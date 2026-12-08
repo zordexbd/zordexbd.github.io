@@ -228,6 +228,8 @@
             <div class="toolcard"><h4>Master Prompt</h4><p>Build a full video master prompt from a channel link, a topic, or a niche + style — 18 niches, 10 styles, Macro Finance Diaries preset included.</p><a href="#" class="acc" onclick="openTool('mp');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>Voice</h4><p>Text to Speech with ElevenLabs or the free browser voice, Voice Clone via your ElevenLabs Voice ID, and Speech to Text.</p><a href="#" class="acc" onclick="openTool('voice');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>Image Generator</h4><p>Type a prompt and generate an image — thumbnail backgrounds, video scenes, product ideas. Square, landscape or portrait, saved to your account with download.</p><a href="#" class="acc" onclick="openTool('img');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Thumbnail Generator</h4><p>Type your thumbnail title, pick size, quality and text color — AI background + big bold title text composited for you, ready to download as PNG.</p><a href="#" class="acc" onclick="openTool('thumb');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>YouTube SEO</h4><p>Title, description, tags — full SEO pack. One title in — SEO title, keywords, file name, thumbnail text, description, tags, hashtags and a pinned comment out. No API key needed, works instantly.</p><a href="#" class="acc" onclick="openTool('pack');return false"><b>Open tool →</b></a></div>
             <div class="toolcard dash"><h4 class="mut">More tools coming soon</h4><p>New AI tools will appear here as they are added — this page is the home for all of them.</p></div>
           </div>
         </div>
@@ -322,6 +324,58 @@
           <h4 style="margin-top:20px">Your images</h4>
           <p class="mut" style="font-size:13px;margin-top:-6px">Ei session-e banano sob image ekhane thakbe — tools theke ekbare ber hoye gele (logout / page bondho) sob chole jabe, abar login-e dekhabe na.</p>
           <div class="gal" id="imGal"><p class="mut">No images yet.</p></div>
+        </div>
+      </div>
+      <!-- Thumbnail tool -->
+      <div id="tool-thumb" style="display:none">
+        <div class="card"><h3>Thumbnail Generator</h3>
+          <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
+          <label>Video Title</label><textarea id="th_title" rows="2" placeholder="e.g. HE LOST EVERYTHING!"></textarea>
+          <div class="frow">
+            <div><label>Size</label>
+            <select id="th_size"><option value="1280x720" selected>YouTube 1280×720</option><option value="1080x1920">Shorts/Reels 1080×1920</option><option value="1080x1080">Square 1080×1080</option></select></div>
+            <div><label>Quality</label>
+            <select id="th_quality"><option value="high" selected>720p — HD quality (best)</option><option value="std">Standard — fast</option></select></div>
+          </div>
+          <button class="btn" style="margin-top:14px" onclick="thGen()">Generate thumbnail</button>
+          <p class="msg" id="thMsg"></p>
+          <div id="thWrap" style="display:none;margin-top:14px">
+            <canvas id="thCanvas" width="1280" height="720" style="width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)"></canvas>
+            <button class="btn" style="margin-top:10px" onclick="thDownload()">Download PNG</button>
+            <p class="mut" style="font-size:13px;margin-top:10px">Sudhu title dao — AI nije vebe background baniye dibe, ar title er lekha boro kore bosiye dibe.</p>
+          </div>
+          <h4 style="margin-top:20px">Your thumbnails</h4>
+          <p class="mut" style="font-size:13px;margin-top:-6px">Ei session-e banano thumbnail ekhane thakbe — logout / page bondho hole chole jabe.</p>
+          <div class="gal" id="thGal"><p class="mut">No thumbnails yet.</p></div>
+        </div>
+      </div>
+      <!-- YouTube SEO tool -->
+      <div id="tool-pack" style="display:none">
+        <div class="card"><h3>YouTube SEO</h3>
+          <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
+          <p class="mut" style="font-size:13.5px">Title, description, tags — full SEO pack. Sudhu title dao — YouTube upload er ja ja lage sob baniye dibe. Kono API key lage na.</p>
+          <label>Video title</label><input id="pk_title" placeholder="e.g. How a Small Tea Stall Owner Became a Millionaire">
+          <button class="btn" style="margin-top:14px" onclick="pkGen()">Generate SEO pack</button>
+          <p class="msg" id="pkMsg"></p>
+          <label>SEO Title (best pick) <span class="mut" id="pk_seo_count"></span></label><textarea id="pk_seo_title" rows="2" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_seo_title',this)">Copy</button></div>
+          <label>Main keyword + related keywords</label><textarea id="pk_keywords" rows="6" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_keywords',this)">Copy</button></div>
+          <label>Video file name</label><textarea id="pk_filename" rows="3" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_filename',this)">Copy</button></div>
+          <label>Thumbnail text</label><textarea id="pk_thumbtext" rows="2" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_thumbtext',this)">Copy</button></div>
+          <label>Title variations (5)</label><textarea id="pk_titles" rows="6" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_titles',this)">Copy</button></div>
+          <label>Description</label><textarea id="pk_desc" rows="14" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_desc',this)">Copy</button></div>
+          <label>Tags (comma separated) <span class="mut" id="pk_tags_count"></span></label><textarea id="pk_tags" rows="4" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_tags',this)">Copy</button></div>
+          <label>Hashtags</label><textarea id="pk_hash" rows="2" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_hash',this)">Copy</button></div>
+          <label>Pinned comment</label><textarea id="pk_pinned" rows="3" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_pinned',this)">Copy</button></div>
+          <button class="btn" style="margin-top:16px" onclick="pkDownload()">Download full pack (.txt)</button>
         </div>
       </div>
     </div>
@@ -672,8 +726,8 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); }
-function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img"].forEach(x => $("tool-" + x).style.display = "none"); }
+function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); }
+function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
 const STYLES = ["Economics Explained","Documentary","Tutorial","Storytelling","Case Study","Listicle","News Explainer","Review","Whiteboard","Motivational"];
@@ -1035,6 +1089,358 @@ async function imGen(){
 }
 function renderGal(){
   $("imGal").innerHTML = IM_SESSION.length ? IM_SESSION.map(x => `<div><img src="${x.u}" loading="lazy"><a class="btn sm" style="margin-top:4px" href="${x.u}" download="${x.n}">Download</a></div>`).join("") : '<p class="mut">No images yet.</p>';
+}
+/* ---------- Thumbnail Generator ---------- */
+let TH_SESSION = [];
+let _thBusy = false;
+/* Fetches ONE image through the same engine chain as imGen():
+   Shared (Premium) → Gemini → Hugging Face → Pollinations.
+   Returns {url} on success, {limit:true} on shared daily-limit, {url:null} if all engines fail. */
+async function fetchOneImage(prompt, W, H, QUAL){
+  const st = imgStore();
+  const aspect = W > H ? "16:9" : H > W ? "9:16" : "1:1";
+  // --- 0) Shared server engine (Premium) ---
+  const ses0 = getSes();
+  if(licState && licState.ok && licState.status === "active" && ses0 && ses0.access_token){
+    let whS = [W, H];
+    if(QUAL !== "high"){ whS = [Math.round(whS[0] / 2), Math.round(whS[1] / 2)]; }
+    const mxS = Math.max(whS[0], whS[1]); if(mxS > 1024){ const kS = 1024 / mxS; whS = [Math.round(whS[0] * kS), Math.round(whS[1] * kS)]; }
+    try{
+      const r = await fetchT(SB_URL + "/functions/v1/zordex-image", {
+        method: "POST",
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + ses0.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, width: whS[0], height: whS[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId() })
+      }, 120000);
+      if(r.ok) return { url: URL.createObjectURL(await r.blob()) };
+      let ej = {}; try{ ej = await r.json(); }catch(e){}
+      if((ej.error || "") === "daily_limit") return { limit: true };
+    }catch(e){ /* fall through to own-key engines */ }
+  }
+  // --- 1) Gemini ---
+  if(st.gemini){
+    const models = [];
+    [st.model, "gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"].forEach(function(x){ if(x && models.indexOf(x) < 0) models.push(x); });
+    const tryOne = async function(model){
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(st.gemini), {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect, imageSize: "1K" } } })
+      });
+      let j = await r.json();
+      if(!r.ok && !/quota/i.test(JSON.stringify(j))){
+        const r2 = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(st.gemini), {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect } } })
+        });
+        j = await r2.json();
+        if(r2.ok){ const p2 = (((j.candidates || [])[0] || {}).content || {}).parts.find(x => x.inlineData); if(p2) return "data:" + p2.inlineData.mimeType + ";base64," + p2.inlineData.data; }
+      }
+      if(!r.ok) throw new Error((j.error && j.error.message) || ("HTTP " + r.status));
+      const part = (((j.candidates || [])[0] || {}).content || {}).parts.find(x => x.inlineData);
+      if(!part) throw new Error("no image");
+      return "data:" + part.inlineData.mimeType + ";base64," + part.inlineData.data;
+    };
+    for(const md of models){ try{ return { url: await tryOne(md) }; }catch(e){} }
+  }
+  // --- 2) Hugging Face FLUX ---
+  if(st.hf){
+    const wh = QUAL === "high" ? (aspect === "16:9" ? [1536, 864] : aspect === "9:16" ? [864, 1536] : [1280, 1280]) : (aspect === "16:9" ? [1344, 768] : aspect === "9:16" ? [768, 1344] : [1024, 1024]);
+    let hfModel = QUAL === "high" ? "black-forest-labs/FLUX.1-dev" : "black-forest-labs/FLUX.1-schnell";
+    try{
+      let r = await fetch("https://router.huggingface.co/hf-inference/models/" + hfModel, {
+        method: "POST", headers: { "Authorization": "Bearer " + st.hf, "Content-Type": "application/json" },
+        body: JSON.stringify({ inputs: prompt, parameters: { width: wh[0], height: wh[1], num_inference_steps: hfModel.endsWith("dev") ? 28 : 4, guidance_scale: 3.5 } })
+      });
+      if(!r.ok && hfModel.endsWith("dev")){ hfModel = "black-forest-labs/FLUX.1-schnell";
+        r = await fetch("https://router.huggingface.co/hf-inference/models/" + hfModel, {
+          method: "POST", headers: { "Authorization": "Bearer " + st.hf, "Content-Type": "application/json" },
+          body: JSON.stringify({ inputs: prompt, parameters: { width: wh[0], height: wh[1] } })
+        });
+      }
+      if(r.ok) return { url: URL.createObjectURL(await r.blob()) };
+    }catch(e){ /* fall through */ }
+  }
+  // --- 3) Pollinations (key mode = fetch + Bearer, naile free URL) ---
+  let wh2 = [W, H]; if(QUAL !== "high"){ wh2 = [Math.round(wh2[0] / 2), Math.round(wh2[1] / 2)]; }
+  const seed = Math.floor(Math.random() * 99999999);
+  if(st.token){
+    const mx = Math.max(wh2[0], wh2[1]); if(mx > 1024){ const k = 1024 / mx; wh2 = [Math.round(wh2[0] * k), Math.round(wh2[1] * k)]; }
+    try{
+      const r = await fetch("https://gen.pollinations.ai/image/" + encodeURIComponent(prompt) + "?model=flux&width=" + wh2[0] + "&height=" + wh2[1] + "&seed=" + seed + "&nologo=true", { headers: { "Authorization": "Bearer " + st.token } });
+      if(r.ok) return { url: URL.createObjectURL(await r.blob()) };
+    }catch(e){ /* fall through */ }
+    return { url: null };
+  }
+  return { url: "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=" + wh2[0] + "&height=" + wh2[1] + "&seed=" + seed + "&nologo=true&model=flux&enhance=true" };
+}
+function thLoadImg(url){
+  return new Promise(function(res, rej){
+    const i = new Image();
+    i.crossOrigin = "anonymous";
+    i.onload = function(){ res(i); };
+    i.onerror = function(){
+      const i2 = new Image();
+      i2.onload = function(){ res(i2); };
+      i2.onerror = function(){ rej(new Error("load fail")); };
+      i2.src = url;
+    };
+    i.src = url;
+  });
+}
+function thWrapLines(ctx, text, maxW){
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines = []; let cur = "";
+  for(const w of words){
+    const t = cur ? cur + " " + w : w;
+    if(ctx.measureText(t).width <= maxW || !cur) cur = t;
+    else { lines.push(cur); cur = w; }
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function drawThumb(img, title, W, H, color){
+  const cv = $("thCanvas"); cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  if(img){
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#0b1730"); g.addColorStop(1, "#000000");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const rg = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.max(W, H) * 0.7);
+    rg.addColorStop(0, "rgba(34,211,238,0.35)"); rg.addColorStop(1, "rgba(34,211,238,0)");
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  }
+  // readability gradients: bottom-up always, plus left for landscape
+  const bg = ctx.createLinearGradient(0, H * 0.30, 0, H);
+  bg.addColorStop(0, "rgba(0,0,0,0)"); bg.addColorStop(1, "rgba(0,0,0,0.80)");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  if(W > H){
+    const lg = ctx.createLinearGradient(0, 0, W * 0.78, 0);
+    lg.addColorStop(0, "rgba(0,0,0,0.45)"); lg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+  }
+  // title text — auto-fit to at most 3 lines
+  const center = H >= W;
+  const maxW = W * (center ? 0.92 : 0.76);
+  const x0 = center ? W / 2 : W * 0.05;
+  ctx.textAlign = center ? "center" : "left";
+  const setF = s => { ctx.font = "900 " + s + "px 'Arial Black','Archivo Black',Impact,sans-serif"; };
+  const text = title.toUpperCase();
+  let size = Math.floor(H * 0.30), lines = [];
+  while(size > Math.max(18, Math.floor(H * 0.045))){
+    setF(size);
+    lines = thWrapLines(ctx, text, maxW);
+    const widest = lines.reduce((a, l) => Math.max(a, ctx.measureText(l).width), 0);
+    if(lines.length <= 3 && widest <= maxW * 1.02) break;
+    size -= 6;
+  }
+  setF(size);
+  lines = thWrapLines(ctx, text, maxW);
+  if(lines.length > 3){ const rest = lines.splice(2).join(" "); lines.push(rest); }
+  const lh = size * 1.08;
+  const y0 = H - H * 0.08 - (lines.length - 1) * lh;
+  ctx.lineJoin = "round";
+  ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = size / 6; ctx.shadowOffsetY = Math.max(2, size / 18);
+  ctx.strokeStyle = "#000000"; ctx.lineWidth = Math.max(2, size / 12);
+  ctx.fillStyle = color;
+  lines.forEach(function(ln, i){ const yy = y0 + i * lh; ctx.strokeText(ln, x0, yy); ctx.fillText(ln, x0, yy); });
+  ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+}
+async function thGen(){
+  const title = $("th_title").value.trim(); const m = $("thMsg");
+  if(!title){ m.textContent = "Age title lekho — thumbnail-e ei lekha tai boro kore bosbe."; m.className = "msg red"; return; }
+  if(_thBusy){ m.textContent = "Age ager ta sesh hok..."; m.className = "msg mut"; return; }
+  _thBusy = true;
+  const wh = $("th_size").value.split("x").map(Number);
+  const W = wh[0], H = wh[1];
+  const QUAL = $("th_quality").value;
+  const color = "#FFDD00";
+  const prompt = "YouTube thumbnail background scene for: " + title + ", dramatic, ultra high contrast, vivid colors, emotional, no text, no words, no letters";
+  m.textContent = "Background image banano hocche — ektu somoy lagte pare..."; m.className = "msg mut";
+  let img = null, noImg = false;
+  try{
+    const res = await fetchOneImage(prompt, W, H, QUAL);
+    if(res.limit){ m.textContent = "Ajker limit sesh (20 ta) — kal abar hobe, naile Settings-e nijer key bosao"; m.className = "msg red"; _thBusy = false; return; }
+    if(res.url){ img = await thLoadImg(res.url).catch(function(){ return null; }); }
+    if(!img) noImg = true;
+  }catch(e){ noImg = true; }
+  drawThumb(img, title, W, H, color);
+  $("thWrap").style.display = "";
+  try{
+    TH_SESSION.unshift($("thCanvas").toDataURL("image/png"));
+    renderThGal();
+  }catch(e){ /* tainted canvas — preview still shows */ }
+  m.textContent = noImg ? "✓ Thumbnail ready — image engine theke chhobi ashe ni bole gradient background diye baniye dilam." : "✓ Thumbnail ready — niche Download PNG chap dao.";
+  m.className = "msg grn";
+  _thBusy = false;
+}
+function thDownload(){
+  const m = $("thMsg");
+  try{
+    $("thCanvas").toBlob(function(b){
+      if(!b){ m.textContent = "Download holo na — abar Generate koro."; m.className = "msg red"; return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "thumbnail.png"; a.click();
+    }, "image/png");
+  }catch(e){ m.textContent = "Download holo na — abar Generate koro."; m.className = "msg red"; }
+}
+function renderThGal(){
+  $("thGal").innerHTML = TH_SESSION.length ? TH_SESSION.map(u => `<div><img src="${u}" loading="lazy"><a class="btn sm" style="margin-top:4px" href="${u}" download="thumbnail.png">Download</a></div>`).join("") : '<p class="mut">No thumbnails yet.</p>';
+}
+/* ---------- YouTube SEO ---------- */
+function pkGen(){
+  const raw = $("pk_title").value.trim(); const m = $("pkMsg");
+  if(!raw){ m.textContent = "Age video title lekho — sudhu title dilei puro SEO pack ready hobe."; m.className = "msg red"; return; }
+  const T = raw.replace(/\s+/g, " ");
+  const bn = /[\u0980-\u09FF]/.test(T); // title-e Bengali script thakle Bangla template, naile English
+  const year = new Date().getFullYear();
+  const cut = s => s.length > 70 ? s.slice(0, 67).trim() + "…" : s;
+  const words = pkWords(T);
+  const mainKw = pkMainKw(words, T.toLowerCase());
+  // SEO title — main keyword front-loaded, full title kept intact, ≤ 70 chars
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const tLow = T.toLowerCase(), kIdx = tLow.indexOf(mainKw);
+  let seoTitle;
+  if(kIdx === 0){
+    seoTitle = cap(mainKw) + T.slice(mainKw.length);
+  } else {
+    seoTitle = cap(mainKw) + ": " + T;
+  }
+  seoTitle = cut(seoTitle);
+  $("pk_seo_title").value = seoTitle;
+  $("pk_seo_count").textContent = "(" + seoTitle.length + " / 100 characters)";
+  // related keywords — title bigrams + trigrams + generic expansions
+  const rel = [];
+  const addRel = t => { t = String(t || "").trim().toLowerCase(); if(t && t !== mainKw && rel.indexOf(t) < 0) rel.push(t); };
+  for(let i = 0; i + 1 < words.length; i++) addRel(words[i] + " " + words[i + 1]);
+  for(let i = 0; i + 2 < words.length; i++) addRel(words[i] + " " + words[i + 1] + " " + words[i + 2]);
+  addRel(mainKw + " explained");
+  addRel(mainKw + " full video");
+  addRel(mainKw + " " + year);
+  addRel(mainKw + " video");
+  addRel(mainKw + " guide");
+  addRel("what is " + mainKw);
+  $("pk_keywords").value = "Main keyword: " + mainKw + "\nRelated keywords:\n" + rel.slice(0, 10).map(k => "• " + k).join("\n");
+  // video file name — keyword slug
+  const slug = mainKw.replace(/[^a-z0-9\u0980-\u09FF]+/g, "-").replace(/^-+|-+$/g, "");
+  $("pk_filename").value = (slug || "video") + ".mp4\n(Upload er age video file er naam eta rekho — file name-e main keyword thakle YouTube bujhte pare video ta ki niye, tai SEO te help kore.)";
+  // thumbnail text — 3–4 most impactful (longest) words, in title order, ALL CAPS
+  const impact = words.slice().sort((a, b) => b.length - a.length).slice(0, 4);
+  let thumbWords = words.filter(w => impact.indexOf(w) >= 0);
+  if(thumbWords.length < 3) thumbWords = words.slice(0, 4);
+  $("pk_thumbtext").value = thumbWords.slice(0, 4).join(" ").toUpperCase();
+  // 5 title variations — number, question, curiosity gap, brackets
+  const titles = [
+    cut(T),
+    cut("5 Shocking Facts About " + T + " (You Didn't Know)"),
+    cut("Why " + T + "? The Real Reason Explained"),
+    cut(T + " — The Untold Truth Nobody Talks About"),
+    cut(T + " [Complete Guide " + year + "]")
+  ];
+  $("pk_titles").value = titles.join("\n");
+  // description — line 1 = SEO title, line 2 = keyword-rich sentence
+  const cta = bn
+    ? "ভিডিওটা ভালো লাগলে LIKE দাও, comment-এ তোমার মতামত জানাও, আর SUBSCRIBE করে bell icon চাপ দাও — যাতে পরের ভিডিও miss না হয়।"
+    : "If this video helped you, LIKE it, comment your thoughts below, and SUBSCRIBE with the bell icon on — so you never miss the next one.";
+  const kwLine = bn
+    ? "এই ভিডিওতে আমরা " + mainKw + " নিয়ে বিস্তারিত আলোচনা করেছি — পুরো গল্প, আসল তথ্য আর তুমি যা শিখতে পারবে। শেষ পর্যন্ত দেখো!"
+    : "In this video we explain " + mainKw + " in detail — the full story, the key facts, and what you can learn from it. Watch till the end!";
+  const hashtags = pkHashtags(T);
+  $("pk_desc").value =
+`${seoTitle}
+${kwLine}
+
+In this video, we break down "${seoTitle}" step by step — the full story, the key facts, and the lessons you can actually use.
+[Ekhan-e tomar video-r summary 2–3 line-e lekho — ki ki cover korecho, viewer ki shikhbe.]
+
+⏱ Chapters:
+00:00 Intro
+00:00 [Chapter 1 — name lekho]
+00:00 [Chapter 2 — name lekho]
+00:00 [Chapter 3 — name lekho]
+
+📌 Watch next: [link]
+📩 Business / contact: [email]
+📱 Follow: [social links]
+
+👉 ${cta}
+
+${hashtags}`;
+  const tagsStr = pkTags(T);
+  $("pk_tags").value = tagsStr;
+  $("pk_tags_count").textContent = "(" + tagsStr.length + " / 500 characters)";
+  $("pk_hash").value = hashtags;
+  // pinned comment — viewer question + subscribe CTA (title er script onujayi Bangla / English)
+  $("pk_pinned").value = bn
+    ? "❓ " + mainKw + " নিয়ে তোমার মতামত কি? Comment-এ জানাও — আমরা প্রতিটা comment পড়ি!\n👇 নতুন হলে SUBSCRIBE করো — প্রতি সপ্তাহে এরকম নতুন ভিডিও আসে।"
+    : "❓ What do you think about " + mainKw + "? Tell us in the comments — we read every single one!\n👇 New here? SUBSCRIBE for more videos like this, every week.";
+  m.textContent = "✓ SEO pack ready — prottek box theke Copy koro, ba purota Download koro."; m.className = "msg grn";
+}
+function pkWords(T){
+  const stop = ["the","a","an","of","to","in","on","for","and","or","is","are","was","were","how","why","what","with","from","this","that","it","its","his","her","their","your","you","my","we","he","she","they","be","been","will","would","can","could","about","into","over","after","before","vs","—","-"];
+  return T.toLowerCase().replace(/[^a-z0-9\u0980-\u09FF\s-]/g, " ").split(/\s+/).filter(w => w && stop.indexOf(w) < 0);
+}
+function pkMainKw(words, tLow){
+  // prefer the longest phrase (trigram, then bigram) that appears verbatim in the title;
+  // skip phrases ending in a weak verb ("...owner became") — they make poor keywords
+  const weakEnd = ["became","become","becomes","got","get","gets","made","make","makes","did","does","went","goes","came","took","gave","said","says","told","found","left","kept"];
+  for(let n = 3; n >= 2; n--){
+    let best = "";
+    for(let i = 0; i + n <= words.length; i++){
+      const p = words.slice(i, i + n).join(" ");
+      if(weakEnd.indexOf(words[i + n - 1]) >= 0) continue;
+      if(tLow && tLow.indexOf(p) >= 0 && p.length > best.length) best = p;
+    }
+    if(best) return best;
+  }
+  let kw = "", bl = 0;
+  for(let i = 0; i + 1 < words.length; i++){ const bg = words[i] + " " + words[i + 1]; if(bg.length > bl){ bl = bg.length; kw = bg; } }
+  return kw || words[0] || "video";
+}
+function pkTags(T){
+  const words = pkWords(T);
+  const year = new Date().getFullYear();
+  const mainKw = pkMainKw(words, T.toLowerCase());
+  const tags = [];
+  const add = t => { t = String(t || "").trim().toLowerCase(); if(t && tags.indexOf(t) < 0) tags.push(t); };
+  add(T);
+  for(let i = 0; i + 1 < words.length; i++) add(words[i] + " " + words[i + 1]);
+  for(let i = 0; i + 2 < words.length; i++) add(words[i] + " " + words[i + 1] + " " + words[i + 2]);
+  add(mainKw + " explained");
+  add(mainKw + " full video");
+  add(mainKw + " " + year);
+  words.forEach(add);
+  add("full video");
+  let out = [], len = 0;
+  for(const t of tags){ if(out.length >= 20) break; if(len + t.length + 2 > 480) break; out.push(t); len += t.length + 2; }
+  return out.join(", ");
+}
+function pkHashtags(T){
+  const words = pkWords(T);
+  const camel = ws => ws.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join("");
+  const hs = [];
+  const addH = h => { if(h && h.length > 1 && hs.indexOf(h) < 0) hs.push(h); };
+  addH("#" + camel(words.slice(0, 3)));
+  addH("#" + camel(words.slice(0, 2)));
+  const longest = words.slice().sort((a, b) => b.length - a.length)[0];
+  if(longest) addH("#" + camel([longest]));
+  addH("#FullVideo");
+  return hs.slice(0, 3).join(" ");
+}
+function pkDownload(){
+  if(!$("pk_seo_title").value){ $("pkMsg").textContent = "Age Generate chap dao."; $("pkMsg").className = "msg red"; return; }
+  const pack = "ZORDEX YOUTUBE SEO PACK\n========================\n\n--- SEO TITLE (BEST PICK) ---\n" + $("pk_seo_title").value +
+    "\n\n--- KEYWORDS ---\n" + $("pk_keywords").value +
+    "\n\n--- VIDEO FILE NAME ---\n" + $("pk_filename").value +
+    "\n\n--- THUMBNAIL TEXT ---\n" + $("pk_thumbtext").value +
+    "\n\n--- TITLE VARIATIONS ---\n" + $("pk_titles").value +
+    "\n\n--- DESCRIPTION ---\n" + $("pk_desc").value +
+    "\n\n--- TAGS ---\n" + $("pk_tags").value +
+    "\n\n--- HASHTAGS ---\n" + $("pk_hash").value +
+    "\n\n--- PINNED COMMENT ---\n" + $("pk_pinned").value + "\n";
+  const blob = new Blob([pack], { type: "text/plain" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "youtube-seo-pack.txt"; a.click();
 }
 /* ---------- boot ---------- */
 $("devIdTxt").textContent = deviceId();
