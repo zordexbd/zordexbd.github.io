@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZORDEX — Owner Admin Panel</title>
+<style>
+  :root{--bg:#0a0c1c;--card:#161a30;--card2:#1e2442;--line:#2a3054;--txt:#eef1ff;--mut:#9aa3c7;--blue:#1e90ff;--cyan:#00c8e6;--green:#22c55e;--orange:#fb923c;--red:#ef4444}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:Segoe UI,system-ui,Arial,sans-serif;padding:14px;max-width:1100px;margin:0 auto}
+  h1{font-size:22px} h2{font-size:17px;margin-bottom:10px}
+  .mut{color:var(--mut)} .small{font-size:12px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .logo{color:var(--cyan);font-weight:800}
+  .banner{background:#3a2a12;border:1px solid var(--orange);color:#ffd9ae;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat b{font-size:24px;display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+  label{font-size:12px;color:var(--mut);display:block;margin:8px 0 4px}
+  input,select,textarea{width:100%;background:#0b0e20;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:10px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  button.ghost{background:var(--card2);border:1px solid var(--line)}
+  button.red{background:var(--red)} button.green{background:var(--green)}
+  button:active{transform:scale(.98)}
+  .once{background:#0f2e1a;border:1px solid var(--green);border-radius:10px;padding:12px;margin-top:12px;display:none}
+  .once code{font-size:18px;font-weight:700;letter-spacing:1px;color:#86efac;display:block;margin:6px 0;word-break:break-all}
+  .twrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-size:11px;letter-spacing:.5px}
+  .badge{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+  .b-active{background:#14532d;color:#86efac}.b-pending{background:#1e3a5f;color:#93c5fd}
+  .b-expiring{background:#3a2a12;color:#fcd9a8}.b-expired{background:#3f1d1d;color:#fca5a5}.b-blocked{background:#3f1d1d;color:#fca5a5}
+  .acts{display:flex;gap:5px;flex-wrap:wrap}
+  .acts button{padding:5px 9px;font-size:11px}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  /* PIN gate */
+  #gate{position:fixed;inset:0;background:rgba(5,6,15,.97);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  #gate .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;width:100%;max-width:340px;text-align:center}
+  #gate input{text-align:center;font-size:20px;letter-spacing:6px;margin:14px 0}
+  .err{color:var(--red);font-size:13px;min-height:18px}
+  @media(max-width:560px){h1{font-size:19px}.stat b{font-size:20px}}
+</style>
+</head>
+<body>
+
+<!-- ============ PIN GATE ============ -->
+<div id="gate">
+  <div class="box">
+    <div style="font-size:34px">🔐</div>
+    <h1><span class="logo">ZORDEX</span></h1>
+    <p class="mut small" style="margin-top:4px">Owner Admin Panel — PIN dao</p>
+    <input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="PIN" autocomplete="off">
+    <div class="err" id="pinErr"></div>
+    <button style="width:100%" onclick="unlock()">Open Panel</button>
+    <p class="mut small" style="margin-top:12px">DEMO PIN: <b>1234</b> — bechar age MUST change korte hobe.<br>
+    (PIN sudhu local gate; asol security server-side <b>ADMIN_SECRET</b> — Settings-e bosalei LIVE mode.)</p>
+  </div>
+</div>
+
+<header>
+  <div>
+    <h1><span class="logo">ZORDEX</span> — Admin Panel <span id="modeBadge" class="badge b-active" style="display:none">● LIVE</span></h1>
+    <div class="mut small">Owner only • PC + Mobile browser</div>
+  </div>
+  <div class="rowbtns" style="margin:0">
+    <button class="ghost" onclick="exportJSON()">⬇ Export</button>
+    <button class="ghost" onclick="document.getElementById('imp').click()">⬆ Import</button>
+    <input id="imp" type="file" accept=".json" style="display:none" onchange="importJSON(event)">
+    <button class="ghost" onclick="lock()">Lock</button>
+  </div>
+</header>
+
+<div class="banner" id="modeBanner">⚠️ <b>DEMO MODE</b> — data sudhu ei browser er <b>localStorage</b>-e thake, kono server nai.
+Real customer der jonno niche <b>⚙️ Server Settings</b>-e Supabase URL + ADMIN_SECRET bosao — tahole <b>LIVE MODE</b> hobe.
+Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol dam tumi bosaba.</div>
+
+<!-- ============ SERVER SETTINGS (LIVE MODE) ============ -->
+<div class="card">
+  <h2>⚙️ Server Settings — Supabase (LIVE mode)</h2>
+  <div class="grid">
+    <div><label>Supabase Project URL</label><input id="setUrl" value="https://xkoysntqrjjcvkjyastr.supabase.co" autocomplete="off"></div>
+    <div><label>ADMIN_SECRET (server-e jeta set korecho)</label><input id="setSecret" type="password" placeholder="••••••••••" autocomplete="off"><label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px;color:var(--mut)"><input type="checkbox" style="width:auto" onchange="document.getElementById('setSecret').type=this.checked?'text':'password'"> Secret ta dekhao (paste kore mille kina chokhe dekhe nao)</label></div>
+  </div>
+  <div class="rowbtns">
+    <button class="green" onclick="saveSettings()">Save & Connect (LIVE)</button>
+    <button class="ghost" onclick="connTest()">🔌 Connection Test</button>
+    <button class="ghost" onclick="exportSetup()">⬇ Setup Save (file)</button>
+    <label class="ghost" style="display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;cursor:pointer;border:1px solid var(--line)">⬆ Setup Load<input type="file" accept=".json,application/json" style="display:none" onchange="importSetup(this)"></label>
+    <button class="ghost" id="backDemoBtn" style="display:none" onclick="backToDemo()">Back to demo</button>
+  </div>
+  <p class="small" id="testMsg" style="margin-top:8px;line-height:1.7"></p>
+  <p class="small mut" id="setMsg" style="margin-top:8px">Settings sudhu ei browser er localStorage-e thakbe — kokhono prefill/share hobe na. Secret vul hole server 401 dibe.</p>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="stats">
+  <div class="stat"><span class="mut small">Total Customers</span><b id="sTotal">0</b></div>
+  <div class="stat"><span class="mut small">Active</span><b id="sActive" style="color:var(--green)">0</b></div>
+  <div class="stat"><span class="mut small">Expiring ≤ 7 days</span><b id="sExpiring" style="color:var(--orange)">0</b></div>
+  <div class="stat"><span class="mut small">Blocked</span><b id="sBlocked" style="color:var(--red)">0</b></div>
+  <div class="stat"><span class="mut small">Revenue (entered prices)</span><b id="sRevenue">৳0</b></div>
+</div>
+
+<!-- ============ GENERATE TOKEN ============ -->
+<div class="card">
+  <h2>🎟️ Generate Token (notun customer)</h2>
+  <div class="grid">
+    <div><label>Customer Name</label><input id="fName" placeholder="e.g. Rahim Uddin"></div>
+    <div><label>Contact / WhatsApp</label><input id="fContact" placeholder="01XXXXXXXXX"></div>
+    <div><label>Plan</label>
+      <select id="fPlan" onchange="planPrice()"><option value="30" selected>1 month (30 days)</option><option value="60">2 month (60 days)</option><option value="90">3 month (90 days)</option></select></div>
+    <div><label>Price ৳ (taka — nije bosao)</label><input id="fPrice" type="number" min="0" value="0"></div>
+    <div><label>Notes</label><input id="fNotes" placeholder="bKash / Nagad ref, etc."></div>
+  </div>
+  <details style="margin-top:10px">
+    <summary style="cursor:pointer;font-size:13px;color:var(--mut)">🎁 Bonus (optional — sudhu jar jonno diba) — proti token er jonno alada; khali rakhle oi customer kono bonus pabe na</summary>
+    <div class="grid" style="margin-top:6px">
+      <div><label>Muse AI — Gmail</label><input id="fBonusMuseEmail" placeholder="claude.customer@gmail.com" autocomplete="off"></div>
+      <div><label>Muse AI — Password</label><input id="fBonusMusePass" placeholder="Muse account password" autocomplete="off"></div>
+      <div><label>Avira VPN — Gmail</label><input id="fBonusVpnEmail" placeholder="vpn.customer@gmail.com" autocomplete="off"></div>
+      <div><label>Avira VPN — Password</label><input id="fBonusVpnPass" placeholder="VPN account password" autocomplete="off"></div>
+    </div>
+    <p class="small mut" style="margin-top:6px">Ei 4 ta field <b>sudhu ei token tar jonnoi</b> — onno customer er token-e egula auto jabe na. Bosale ei customer token Activate korar por app er vitorei (Login / Sign Up window-te) ei login gula dekhte parbe. Khali rakhle oi customer er app-e Bonus ongsho-ta dekhabei na.</p>
+  </details>
+  <div class="rowbtns"><button class="green" onclick="generate()">Generate Token</button></div>
+  <div class="once" id="onceBox">
+    ✅ Token banano hoyeche — <b>ei token ekbar matro dekhano hocche</b>, ekhoni copy kore customer ke pathiye dao:
+    <code id="onceToken"></code>
+    <button onclick="copyOnce()">📋 Copy Token</button>
+    <span class="small mut">Customer app-e paste kore Activate korlei tar Device ID er sathe bind hobe ar meyad shuru hobe.</span>
+  </div>
+</div>
+
+<!-- ============ SIGN UP ACCOUNTS (LIVE only) ============ -->
+<div class="card" id="accountsCard" style="display:none">
+  <h2>📝 Sign Up Accounts — app theke signup kora customer</h2>
+  <p class="mut small" style="margin-bottom:10px">App-e email/password diye <b>Sign Up</b> korlei account ekhane chole asbe.
+  Plan/Price uporer Generate form theke neya hobe — <b>Generate Token</b> chap dile token ta oi account er sathe <b>age thekei link</b> hoye jabe:
+  customer app-e login korlei tar PC te nije nije activate hoye jabe. Token ta chaile customer keo pathiye dite paro (ekbar dekhano hobe).</p>
+  <p class="mut small" style="margin-bottom:10px">💰 <b>Pay/Plan</b> — customer signup-e nije likheche; token dewar age bKash-e miliye nio.</p>
+  <div class="row" style="justify-content:flex-start;margin-bottom:10px">
+    <span class="mut small">Ekhane sudhu <b>Inactive</b> account gula thake — token diye Active hoye gelei ekhan theke sore giye niche <b>Customers</b> list-e chole jabe.</span>
+  </div>
+  <div class="twrap">
+  <table style="min-width:720px">
+    <thead><tr><th>Name</th><th>Email</th><th>Signed Up</th><th>Status</th><th>Device</th><th>Pay ৳</th><th>Action</th></tr></thead>
+    <tbody id="acctBody"></tbody>
+  </table>
+  </div>
+  <div class="once" id="onceBoxAcct">
+    ✅ Token banano hoyeche ar account er sathe link hoye geche — <b>ei token ekbar matro dekhano hocche</b>:
+    <code id="onceTokenAcct"></code>
+    <button onclick="copyOnceAcct()">📋 Copy Token</button>
+    <span class="small mut">Customer sudhu app-e login korlei activate hoye jabe — token pathano optional.</span>
+  </div>
+</div>
+
+<!-- ============ CUSTOMERS ============ -->
+<div class="card">
+  <h2>👥 Customers</h2>
+  <input id="search" placeholder="🔍 Search name / contact / token / device..." oninput="render()">
+  <div class="twrap" style="margin-top:10px">
+  <table>
+    <thead><tr><th>Customer</th><th>Account</th><th>Token</th><th>Device</th><th>Plan</th><th>Price</th><th>Status</th><th>Days Left</th><th>Expires</th><th>Actions</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  </div>
+  <p class="mut small" style="margin-top:8px">Extend = meyad +30 din (notun token lage na) • Reset Device = customer notun PC te gele device unbind (meyad choltei thake) • Block = sathe sathe lock.</p>
+</div>
+
+<script>
+/* ================================================================
+   TWO MODES:
+   - DEMO MODE (default): all data lives in localStorage.
+   - LIVE MODE: Settings-e Supabase URL + ADMIN_SECRET thakle sob
+     action server-e jay:
+       POST <URL>/functions/v1/zordex-license
+       headers: { "x-admin-secret": <secret>, "Content-Type": "application/json" }
+       body: { action: "admin", admin_action: "generate" | "list" | "extend"
+               | "block" | "unblock" | "reset_device" | "delete" | "stats"
+               | "accounts", ... }
+     Server-e token er sudhu SHA-256 hash thake; plain token panel-e
+     sudhu Generate er somoy ekbar ashe.
+   ================================================================ */
+const LS_KEY = "mb_admin_licenses_v1";
+const SET_KEY = "mb_admin_settings_v1";
+const DAY = 86400000;
+const $ = id => document.getElementById(id);
+
+/* ---------- LIVE settings ---------- */
+function getSettings(){ try{ const s = JSON.parse(localStorage.getItem(SET_KEY)); if(s && s.url && s.secret) return s; }catch(e){} return null; }
+const liveMode = () => !!getSettings();
+let liveStats = null;
+async function apiAdmin(admin_action, extra){
+  const s = getSettings();
+  const r = await fetch(s.url.replace(/\/+$/,"") + "/functions/v1/zordex-license", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-admin-secret": (s.secret || "").trim() },
+    body: JSON.stringify(Object.assign({ action: "admin", admin_action }, extra || {})),
+  });
+  const data = await r.json().catch(() => ({}));
+  if(!r.ok || data.ok === false) throw new Error(data.error || ("HTTP " + r.status));
+  return data;
+}
+const toMs = v => v ? new Date(v).getTime() : null;
+function normRow(l){ // server ISO timestamps -> ms numbers the demo UI expects
+  return Object.assign({}, l, { token: "", created_at: toMs(l.created_at) || Date.now(),
+    activated_at: toMs(l.activated_at), expires_at: toMs(l.expires_at) });
+}
+async function refreshLive(){
+  const data = await apiAdmin("list");
+  DB = (data.licenses || []).map(normRow);
+  try{ liveStats = await apiAdmin("stats"); }catch(e){ liveStats = null; }
+  render();
+  refreshAccounts().catch(()=>{});
+}
+function applyModeUI(){
+  const live = liveMode();
+  $("modeBadge").style.display = live ? "" : "none";
+  $("backDemoBtn").style.display = live ? "" : "none";
+  $("accountsCard").style.display = live ? "" : "none";
+  $("modeBanner").innerHTML = live
+    ? "🟢 <b>LIVE MODE</b> — panel ekhon Supabase server er sathe connected. Sob customer/token asol data; token server-e hash hoye thake."
+    : "⚠️ <b>DEMO MODE</b> — data sudhu ei browser er <b>localStorage</b>-e thake, kono server nai. Real customer der jonno <b>⚙️ Server Settings</b>-e Supabase URL + ADMIN_SECRET bosao.";
+  const s = getSettings();
+  if(s) $("setUrl").value = s.url; // secret kokhono prefill hobe na
+}
+async function saveSettings(){
+  const url = $("setUrl").value.trim(), secret = $("setSecret").value.trim();
+  if(!url || !secret){ $("setMsg").textContent = "URL ar ADMIN_SECRET — 2 tai dao."; return; }
+  localStorage.setItem(SET_KEY, JSON.stringify({ url, secret }));
+  $("setSecret").value = "";
+  applyModeUI();
+  $("setMsg").textContent = "Connect hocche...";
+  try{ await refreshLive(); $("setMsg").textContent = "✅ LIVE connected — server theke customer list esheche."; }
+  catch(e){ $("setMsg").textContent = "❌ Connect fail: " + e.message + " — URL thik ache kina, function naam 'zordex-license' kina, ar ADMIN_SECRET mile kina check koro."; }
+}
+async function connTest(){
+  const out = $("testMsg"); out.innerHTML = "Test cholche...";
+  const url = $("setUrl").value.trim(), secret = $("setSecret").value.trim();
+  if(url && secret){ localStorage.setItem(SET_KEY, JSON.stringify({ url, secret })); $("setSecret").value = ""; }
+  if(!getSettings()){ out.innerHTML = "❌ Age URL + ADMIN_SECRET bosao (upore likhe test korte paro)."; return; }
+  applyModeUI();
+  const steps = [["status","Server status"],["list","Customer list"],["stats","Stats"],["accounts","Sign Up Accounts"]];
+  let html = "";
+  for(const [a, label] of steps){
+    try{ const d = await apiAdmin(a); html += "✅ " + label + " — OK" + (a === "list" ? " (" + ((d.licenses || []).length) + " ta license)" : "") + "<br>"; }
+    catch(e){ html += "❌ " + label + " — <b>" + e.message + "</b><br>"; break; }
+  }
+  out.innerHTML = html;
+}
+function exportSetup(){
+  const s = getSettings();
+  if(!s){ $("setMsg").textContent = "Age Save & Connect kore LIVE settings save koro."; return; }
+  const blob = new Blob([JSON.stringify(s, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "zordex-admin-setup.json"; a.click();
+  $("setMsg").textContent = "⚠️ Setup file download hoyeche — etay ADMIN_SECRET ache, karo sathe share koro na.";
+}
+function importSetup(inp){
+  const f = inp.files[0]; if(!f) return;
+  f.text().then(t => { try{
+    const j = JSON.parse(t); if(!j.url || !j.secret) throw new Error("bad");
+    localStorage.setItem(SET_KEY, JSON.stringify({ url: j.url, secret: j.secret }));
+    $("setUrl").value = j.url; applyModeUI();
+    refreshLive().then(() => { $("setMsg").textContent = "✅ Setup load hoyeche — LIVE connected."; })
+      .catch(e => { $("setMsg").textContent = "❌ Setup load hoyeche kintu connect fail: " + e.message; });
+  }catch(e){ $("setMsg").textContent = "❌ Setup file ta thik na."; } });
+}
+function backToDemo(){
+  if(!confirm("Demo mode-e fire jaba? Server data server-ei thakbe, sudhu panel abar local demo data dekhabe.")) return;
+  localStorage.removeItem(SET_KEY); liveStats = null; DB = load(); applyModeUI(); render();
+}
+
+/* --- Demo PIN: 1234, obfuscated only (XOR 7). NOT real security. TODO: server-side ADMIN_SECRET. --- */
+const PIN_OBF = [54,53,52,51];
+const pinOk = v => v === PIN_OBF.map(n => String.fromCharCode(n ^ 7)).join("");
+function unlock(){
+  if(pinOk($("pin").value.trim())){ sessionStorage.setItem("mb_unlocked","1"); $("gate").style.display="none"; }
+  else { $("pinErr").textContent = "Vul PIN. Abar try koro."; }
+}
+function lock(){ sessionStorage.removeItem("mb_unlocked"); location.reload(); }
+if(sessionStorage.getItem("mb_unlocked")==="1") $("gate").style.display="none";
+$("pin").addEventListener("keydown", e => { if(e.key==="Enter") unlock(); });
+
+/* ---------- data ---------- */
+function seed(){
+  const now = Date.now();
+  return [
+    { id: uid(), token:"MB-DEMO-A111-0001", token_prefix:"MB-DEMO", customer_name:"DEMO — Karim Hossain",
+      customer_contact:"01XXXXXXXXX (demo)", device_id:"D3MO-1111-AAAA-0001", plan_days:30, price_bdt:0,
+      status:"active", created_at:now-12*DAY, activated_at:now-12*DAY, expires_at:now+18*DAY, notes:"Demo data — delete kore nio" },
+    { id: uid(), token:"MB-DEMO-B222-0002", token_prefix:"MB-DEMO", customer_name:"DEMO — Sakib Rahman",
+      customer_contact:"01XXXXXXXXX (demo)", device_id:"D3MO-2222-BBBB-0002", plan_days:90, price_bdt:0,
+      status:"active", created_at:now-85*DAY, activated_at:now-85*DAY, expires_at:now+5*DAY, notes:"Demo: expiring soon example" },
+    { id: uid(), token:"MB-DEMO-C333-0003", token_prefix:"MB-DEMO", customer_name:"DEMO — Tanvir Ahmed",
+      customer_contact:"01XXXXXXXXX (demo)", device_id:null, plan_days:30, price_bdt:0,
+      status:"active", created_at:now-1*DAY, activated_at:null, expires_at:null, notes:"Demo: token deya hoyeche, customer ekhono activate kore nai" },
+  ];
+}
+function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
+function load(){ try{ const d = JSON.parse(localStorage.getItem(LS_KEY)); if(Array.isArray(d)) return d; }catch(e){} const s = seed(); localStorage.setItem(LS_KEY, JSON.stringify(s)); return s; }
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }
+let DB = load();
+
+/* ---------- status ---------- */
+function stateOf(l){
+  if(l.status === "blocked") return ["Blocked","b-blocked"];
+  if(!l.activated_at) return ["Pending (not activated)","b-pending"];
+  const left = daysLeft(l);
+  if(left <= 0) return ["Expired","b-expired"];
+  if(left <= 7) return ["Expiring soon","b-expiring"];
+  return ["Active","b-active"];
+}
+function daysLeft(l){
+  if(!l.expires_at) return l.plan_days;
+  return Math.max(0, Math.ceil((l.expires_at - Date.now())/DAY));
+}
+const fmt = ts => ts ? new Date(ts).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "—";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- render ---------- */
+function render(){
+  const q = ($("search").value || "").toLowerCase();
+  const rows = DB.filter(l => !q || [l.customer_name,l.customer_contact,l.account_email||"",l.token_prefix,l.device_id||"",l.token].join(" ").toLowerCase().includes(q));
+  $("tbody").innerHTML = rows.map(l => {
+    const [st, cls] = stateOf(l);
+    return `<tr>
+      <td><b>${esc(l.customer_name)}</b>${(l.bonus_muse_email || l.bonus_vpn_email) ? ` <span class="badge b-pending" title="${esc([l.bonus_muse_email ? "Muse: " + l.bonus_muse_email : "", l.bonus_vpn_email ? "VPN: " + l.bonus_vpn_email : ""].filter(Boolean).join(" • "))}">🎁 Muse+VPN</span>` : ""}<br><span class="mut small">${esc(l.customer_contact)}${l.notes ? "<br>"+esc(l.notes) : ""}</span></td>
+      <td class="small">${l.account_email ? esc(l.account_email) : '<span class="mut">—</span>'}</td>
+      <td><code>${esc(l.token_prefix)}-••••</code></td>
+      <td class="small">${l.device_id ? esc(l.device_id) : '<span class="mut">not bound yet</span>'}</td>
+      <td>${l.plan_days}d</td>
+      <td>${l.price_bdt ? "৳"+l.price_bdt : '<span class="mut">not set</span>'}</td>
+      <td><span class="badge ${cls}">${st}</span></td>
+      <td><b>${l.activated_at ? daysLeft(l) : l.plan_days}</b> <span class="mut small">${l.activated_at ? "days" : "days (starts on activation)"}</span></td>
+      <td class="small">${fmt(l.expires_at)}</td>
+      <td><div class="acts">
+        <button class="ghost" onclick="extendL('${l.id}')">+30d Extend</button>
+        <button class="ghost" onclick="toggleBlock('${l.id}')">${l.status==="blocked" ? "Unblock" : "Block"}</button>
+        <button class="ghost" onclick="resetDevice('${l.id}')">Reset Device</button>
+        <button class="red" onclick="delL('${l.id}')">Delete</button>
+      </div></td></tr>`;
+  }).join("") || `<tr><td colspan="10" class="mut">Kono customer nai.</td></tr>`;
+
+  if(liveMode() && liveStats){ // LIVE: server stats action theke asha number
+    $("sTotal").textContent = liveStats.total;
+    $("sActive").textContent = liveStats.active;
+    $("sExpiring").textContent = liveStats.expiring_7d;
+    $("sBlocked").textContent = liveStats.blocked;
+    $("sRevenue").textContent = "৳" + liveStats.revenue_bdt;
+    return;
+  }
+  $("sTotal").textContent = DB.length;
+  $("sActive").textContent = DB.filter(l => stateOf(l)[0]==="Active" || stateOf(l)[0]==="Expiring soon").length;
+  $("sExpiring").textContent = DB.filter(l => l.activated_at && l.status!=="blocked" && daysLeft(l) > 0 && daysLeft(l) <= 7).length;
+  $("sBlocked").textContent = DB.filter(l => l.status==="blocked").length;
+  $("sRevenue").textContent = "৳" + DB.reduce((a,l) => a + (Number(l.price_bdt)||0), 0);
+}
+
+/* ---------- actions ---------- */
+const ALPH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function genToken(){
+  const g = () => Array.from(crypto.getRandomValues(new Uint8Array(4))).map(b => ALPH[b % ALPH.length]).join("");
+  return `MB-${g()}-${g()}-${g()}`;
+}
+let lastToken = "";
+function planPrice(){ const p=document.getElementById('fPlan').value; const pr={'30':500,'60':1000,'90':1500}; if(pr[p]!==undefined) document.getElementById('fPrice').value=pr[p]; }
+async function generate(){
+  const name = $("fName").value.trim();
+  if(!name){ alert("Customer name dao age."); return; }
+  if(liveMode()){
+    try{
+      const data = await apiAdmin("generate", {
+        customer_name: name, customer_contact: $("fContact").value.trim(),
+        plan_days: Number($("fPlan").value), price_bdt: Number($("fPrice").value)||0,
+        notes: $("fNotes").value.trim(),
+        bonus_muse_email: $("fBonusMuseEmail").value.trim(), bonus_muse_pass: $("fBonusMusePass").value.trim(),
+        bonus_vpn_email: $("fBonusVpnEmail").value.trim(), bonus_vpn_pass: $("fBonusVpnPass").value.trim() });
+      lastToken = data.token;
+      $("onceToken").textContent = data.token;
+      $("onceBox").style.display = "block";
+      $("onceBox").scrollIntoView({behavior:"smooth", block:"center"});
+      $("fName").value = $("fContact").value = $("fNotes").value = "";
+      $("fBonusMuseEmail").value = $("fBonusMusePass").value = $("fBonusVpnEmail").value = $("fBonusVpnPass").value = "";
+      await refreshLive();
+    }catch(e){ alert("Server-e token banate fail: " + e.message); }
+    return;
+  }
+  const token = genToken();
+  DB.unshift({ id: uid(), token, token_prefix: token.slice(0,7),
+    customer_name: name, customer_contact: $("fContact").value.trim(),
+    device_id: null, plan_days: Number($("fPlan").value), price_bdt: Number($("fPrice").value)||0,
+    status: "active", created_at: Date.now(), activated_at: null, expires_at: null,
+    bonus_muse_email: $("fBonusMuseEmail").value.trim() || null, bonus_muse_pass: $("fBonusMusePass").value.trim() || null,
+    bonus_vpn_email: $("fBonusVpnEmail").value.trim() || null, bonus_vpn_pass: $("fBonusVpnPass").value.trim() || null,
+    notes: $("fNotes").value.trim() });
+  save(); render();
+  lastToken = token;
+  $("onceToken").textContent = token;
+  $("onceBox").style.display = "block";
+  $("onceBox").scrollIntoView({behavior:"smooth", block:"center"});
+  $("fName").value = $("fContact").value = $("fNotes").value = "";
+  $("fBonusMuseEmail").value = $("fBonusMusePass").value = $("fBonusVpnEmail").value = $("fBonusVpnPass").value = "";
+}
+function copyOnce(){ navigator.clipboard.writeText(lastToken).then(()=>alert("Token copy hoyeche — customer ke WhatsApp-e pathiye dao.")); }
+async function extendL(id){
+  if(liveMode()){ try{ await apiAdmin("extend", { id, days: 30 }); await refreshLive(); }catch(e){ alert("Extend fail: " + e.message); } return; }
+  const l = DB.find(x => x.id===id); if(!l) return;
+  if(l.expires_at) l.expires_at = Math.max(l.expires_at, Date.now()) + 30*DAY;
+  else l.plan_days += 30;
+  save(); render();
+}
+async function toggleBlock(id){
+  const l = DB.find(x => x.id===id); if(!l) return;
+  if(liveMode()){ try{ await apiAdmin(l.status==="blocked" ? "unblock" : "block", { id }); await refreshLive(); }catch(e){ alert("Block/Unblock fail: " + e.message); } return; }
+  l.status = l.status==="blocked" ? "active" : "blocked"; save(); render();
+}
+async function resetDevice(id){
+  const l = DB.find(x => x.id===id); if(!l) return;
+  if(!confirm("Device unbind korba? Customer notun PC theke abar activate korte parbe. Meyad kintu choltei thakbe.")) return;
+  if(liveMode()){ try{ await apiAdmin("reset_device", { id }); await refreshLive(); }catch(e){ alert("Reset fail: " + e.message); } return; }
+  l.device_id = null; save(); render();
+}
+async function delL(id){
+  if(!confirm("Customer delete korba? Eita undo hobe na" + (liveMode() ? " — SERVER thekeo delete hoye jabe!" : " (demo data)."))) return;
+  if(liveMode()){ try{ await apiAdmin("delete", { id }); await refreshLive(); }catch(e){ alert("Delete fail: " + e.message); } return; }
+  DB = DB.filter(x => x.id!==id); save(); render();
+}
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(DB, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "mybrowser-customers-backup.json"; a.click(); URL.revokeObjectURL(a.href);
+}
+function importJSON(ev){
+  if(liveMode()){ alert("LIVE mode-e Import nai — data server-e thake. Demo mode-e fire giye import korte parba."); ev.target.value=""; return; }
+  const f = ev.target.files[0]; if(!f) return;
+  f.text().then(t => {
+    try{ const d = JSON.parse(t); if(!Array.isArray(d)) throw 0;
+      if(confirm("Import korle ekhonkar sob data bodle jabe. Sure?")){ DB = d; save(); render(); }
+    }catch(e){ alert("File ta thik nai — JSON backup file select koro."); }
+  });
+  ev.target.value = "";
+}
+/* ---------- Sign Up Accounts (LIVE only, v3) ---------- */
+let ACCOUNTS = [];
+let lastTokenAcct = "";
+async function refreshAccounts(){
+  if(!liveMode()) return;
+  const d = await apiAdmin("accounts");
+  ACCOUNTS = d.accounts || [];
+  renderAccounts();
+}
+function acctChip(a){
+  const plan = a.plan_days ? a.plan_days + "d plan" : null;
+  switch(a.license_status){
+    case "active":  return ["Active — " + (plan ? plan + ", " : "") + (a.days_left ?? "?") + " days left", "b-active"];
+    case "blocked": return ["Blocked" + (plan ? " (" + plan + ")" : ""), "b-blocked"];
+    case "expired": return ["Expired" + (plan ? " (" + plan + ")" : ""), "b-expired"];
+    case "pending": return ["Inactive — Token sent" + (plan ? " (" + plan + ")" : ""), "b-pending"];
+    default:        return ["Inactive — No token yet", "b-pending"];
+  }
+}
+let acctFilter = "all";
+function setAcctFilter(f){ acctFilter = f; renderAccounts(); }
+function renderAccounts(){
+  ["all","active","inactive"].forEach(k => { const b = $("af" + k[0].toUpperCase() + k.slice(1)); if(b) b.style.outline = (acctFilter === k) ? "2px solid #19c2ff" : ""; });
+  // Owner rule (2026-12-07): Sign Up Accounts shows ONLY not-yet-active
+  // signups. Once a token activates the account it leaves this list and
+  // lives in the Customers list below.
+  const rows = ACCOUNTS.map((a, i) => [a, i]).filter(([a]) => a.license_status !== "active");
+  $("acctBody").innerHTML = rows.map(([a, i]) => {
+    const [st, cls] = acctChip(a);
+    const pay = (a.price_bdt !== null && a.price_bdt !== undefined)
+      ? "৳" + Number(a.price_bdt).toLocaleString("en-IN")
+      : `<input id="aprice_${i}" type="number" min="0" placeholder="৳" value="${a.signup_paid_bdt || $("fPrice").value || 0}" style="width:90px">${a.signup_paid_bdt ? `<br><span class="mut small">signup-e likheche: ৳${Number(a.signup_paid_bdt).toLocaleString("en-IN")}</span>` : ""}`;
+    return `<tr>
+      <td><b>${esc(a.name || "—")}</b></td>
+      <td class="small">${esc(a.email || "—")}</td>
+      <td class="small">${fmt(toMs(a.created_at))}</td>
+      <td><span class="badge ${cls}">${st}</span>${a.signup_plan_days ? `<br><span class="mut small">Plan: ${a.signup_plan_days} days (signup)</span>` : ""}</td>
+      <td class="small">${a.device_bound ? "bound" : '<span class="mut">not bound</span>'}</td>
+      <td>${pay}</td>
+      <td><div class="acts"><button class="green" onclick="generateForAccount(${i})">Generate Token</button><button onclick="editAccount(${i})">✏️ Edit</button><button class="red" onclick="deleteAccount(${i})">Delete</button></div></td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="mut">${acctFilter === "all" ? "Ekhono keu app theke signup kore nai — ba sobai Active hoye geche." : "Ekhono keu app theke signup kore nai — ba sobai Active hoye geche."}</td></tr>`;
+}
+async function editAccount(i){
+  const a = ACCOUNTS[i]; if(!a) return;
+  const name = prompt("Naam:", a.name || ""); if(name === null) return;
+  const email = prompt("Gmail (login email — bodlale customer notun email diye login korbe):", a.email || ""); if(email === null) return;
+  const paid = prompt("Koto taka pay koreche (৳):", (a.signup_paid_bdt ?? a.price_bdt ?? 0)); if(paid === null) return;
+  const plan = prompt("Plan (din — 30 / 60 / 90):", (a.signup_plan_days ?? a.plan_days ?? 30)); if(plan === null) return;
+  try{
+    await apiAdmin("edit_account", { user_id: a.user_id, name, email, paid_bdt: Number(paid) || 0, plan_days: Number(plan) || 0 });
+    await refreshLive(); alert("Edit save hoyeche.");
+  }catch(e){ alert("Edit fail: " + e.message); }
+}
+async function deleteAccount(i){
+  const a = ACCOUNTS[i]; if(!a) return;
+  if(!confirm('"' + (a.name || a.email) + '" account DELETE korba? Tar token/license-o delete hoye jabe, ar se ar login korte parbe na. Eita undo hobe na!')) return;
+  try{
+    await apiAdmin("delete_account", { user_id: a.user_id });
+    await refreshLive(); alert("Account delete hoyeche.");
+  }catch(e){ alert("Delete fail: " + e.message); }
+}
+async function generateForAccount(i){
+  const a = ACCOUNTS[i]; if(!a) return;
+  try{
+    const data = await apiAdmin("generate", {
+      customer_name: a.name || "", account_name: a.name || "",
+      customer_contact: "", plan_days: a.signup_plan_days ? Number(a.signup_plan_days) : Number($("fPlan").value),
+      price_bdt: Number(($("aprice_" + i) || {}).value ?? $("fPrice").value)||0, notes: "Sign Up account",
+      bonus_muse_email: $("fBonusMuseEmail").value.trim(), bonus_muse_pass: $("fBonusMusePass").value.trim(),
+      bonus_vpn_email: $("fBonusVpnEmail").value.trim(), bonus_vpn_pass: $("fBonusVpnPass").value.trim(),
+      user_id: a.user_id, account_email: a.email || "" });
+    lastTokenAcct = data.token;
+    $("onceTokenAcct").textContent = data.token;
+    $("onceBoxAcct").style.display = "block";
+    $("onceBoxAcct").scrollIntoView({behavior:"smooth", block:"center"});
+    await refreshAccounts();
+    await refreshLive();
+  }catch(e){ alert("Token banate fail: " + e.message); }
+}
+function copyOnceAcct(){ navigator.clipboard.writeText(lastTokenAcct).then(()=>alert("Token copy hoyeche — customer ke pathiye dite paro (optional).")); }
+
+applyModeUI();
+render();
+if(liveMode()){ refreshLive().catch(e => { $("setMsg").textContent = "⚠️ LIVE connect fail: " + e.message; }); }
+</script>
+</body>
+</html>
