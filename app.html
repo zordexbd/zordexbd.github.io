@@ -425,10 +425,12 @@
         <div class="card"><h3>AI Chat</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
           <p class="mut" id="chEngine" style="font-size:13px;margin-top:10px">Engine: —</p>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px;cursor:pointer"><input type="checkbox" id="chVoiceTgl" onchange="chVoiceTglSet(this.checked)" style="width:16px;height:16px;accent-color:var(--acc)"> Auto voice (uttor pore shunabe)</label>
           <div id="chList" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:8px 2px"></div>
           <label>Message</label><textarea id="ch_in" rows="3" placeholder="Ekhane lekho… (Enter = send, Shift+Enter = new line)" onkeydown="chKey(event)"></textarea>
           <div style="display:flex;gap:8px;margin-top:10px">
             <button class="btn" onclick="chSend()">Send</button>
+            <button class="btn ghost" id="chMicBtn" onclick="chMic()" title="Voice diye bolo">🎤</button>
             <button class="btn ghost" onclick="chClear()">Clear chat</button>
           </div>
           <p class="msg" id="chMsg"></p>
@@ -1085,22 +1087,84 @@ async function trFile(){
 let CH_HIST = [];
 let _chBusy = false;
 function chEngineShow(){
+  const tgl = $("chVoiceTgl"); if(tgl) tgl.checked = chVoiceAuto();
   const st = imgStore();
+  const ses = getSes();
+  if(ses && ses.access_token && licState && licState.ok && licState.status === "active"){ $("chEngine").textContent = "Engine: ZORDEX (unlimited)"; return; }
   $("chEngine").textContent = st.gemini ? "Engine: Gemini (tomar key)" : st.token ? "Engine: Pollinations (tomar key)" : "Engine: Free";
 }
 function chSetEngine(which){
-  $("chEngine").textContent = which === "gemini" ? "Engine: Gemini (tomar key)" : which === "pollkey" ? "Engine: Pollinations (tomar key)" : "Engine: Free";
+  $("chEngine").textContent = which === "server" ? "Engine: ZORDEX (unlimited)" : which === "gemini" ? "Engine: Gemini (tomar key)" : which === "pollkey" ? "Engine: Pollinations (tomar key)" : "Engine: Free";
 }
 function chBubble(role, text){
   const d = document.createElement("div");
   d.style.cssText = role === "user"
     ? "align-self:flex-end;background:var(--acc);color:var(--accD);padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;word-break:break-word;font-size:14.5px"
     : "align-self:flex-start;background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;word-break:break-word;font-size:14.5px";
-  d.textContent = text;
+  if(role === "user"){ d.textContent = text; }
+  else{
+    const s = document.createElement("span"); s.textContent = text; d.appendChild(s);
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "🔊"; b.title = "Uttor shono";
+    b.style.cssText = "margin-left:8px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;padding:2px 7px;vertical-align:top;color:inherit";
+    b.onclick = () => chSpeakText(text);
+    d.appendChild(b);
+  }
   const list = $("chList"); list.appendChild(d); list.scrollTop = list.scrollHeight;
 }
 function chKey(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); chSend(); } }
 function chClear(){ CH_HIST = []; $("chList").innerHTML = ""; $("chMsg").textContent = ""; chEngineShow(); }
+/* ---------- AI Chat — voice (mic input + speak replies) ---------- */
+function chVoiceAuto(){ try{ return localStorage.getItem("zx_chat_voice") === "1"; }catch(e){ return false; } }
+function chVoiceTglSet(on){ try{ localStorage.setItem("zx_chat_voice", on ? "1" : "0"); }catch(e){} }
+function chCleanSpeak(t){ return String(t || "").replace(/[*#`>]/g, "").replace(/\s+/g, " ").trim(); }
+function chSpeakText(text){
+  if(!("speechSynthesis" in window)) return;
+  if(speechSynthesis.speaking || speechSynthesis.pending){ speechSynthesis.cancel(); return; }
+  const clean = chCleanSpeak(text);
+  if(!clean) return;
+  const u = new SpeechSynthesisUtterance(clean);
+  const vs = FV_VOICES.length ? FV_VOICES : speechSynthesis.getVoices();
+  const bv = vs.find(v => /^bn/i.test(v.lang || ""));
+  if(bv) u.voice = bv;
+  u.rate = 1;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+let _chRec = null;
+function chMicReset(){ const b = $("chMicBtn"); if(b) b.textContent = "🎤"; _chRec = null; }
+function chMic(){
+  const m = $("chMsg");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ m.textContent = "Ei browser-e mic cholbe na — Chrome browser-e app ta khule mic use koro."; m.className = "msg red"; return; }
+  if(_chRec){ try{ _chRec.stop(); }catch(e){} return; }
+  let rec;
+  try{ rec = new SR(); }catch(e){ m.textContent = "Ei browser-e mic cholbe na — Chrome browser-e app ta khule mic use koro."; m.className = "msg red"; return; }
+  _chRec = rec;
+  rec.lang = "bn-BD"; rec.continuous = false; rec.interimResults = true;
+  const b = $("chMicBtn"); if(b) b.textContent = "🔴 Shunchi...";
+  let finalTxt = "";
+  rec.onresult = e => {
+    let interim = "";
+    for(let i = e.resultIndex; i < e.results.length; i++){
+      const r = e.results[i];
+      if(r.isFinal) finalTxt += r[0].transcript; else interim += r[0].transcript;
+    }
+    $("ch_in").value = (finalTxt + interim).trim();
+  };
+  rec.onerror = e => {
+    if(e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "no-speech" || e.error === "audio-capture"){
+      m.textContent = "Mic er permission dao, ar ektu jore bolo."; m.className = "msg red";
+    }
+    chMicReset();
+  };
+  rec.onend = () => {
+    const wasRec = _chRec === rec;
+    chMicReset();
+    if(wasRec && finalTxt.trim()){ $("ch_in").value = finalTxt.trim(); chSend(); }
+  };
+  try{ rec.start(); }catch(e){ chMicReset(); }
+}
 async function chGemini(key){
   const contents = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "model", parts: [{ text: h.text }] }));
   const models = ["gemini-2.0-flash", "gemini-2.5-flash"];
@@ -1158,21 +1222,40 @@ async function chFree(){
     return t2;
   }
 }
+async function chServer(){
+  const ses = getSes();
+  if(!ses || !ses.access_token) throw new Error("no_session");
+  const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
+  const r = await fetchT(SB_URL + "/functions/v1/zordex-chat", {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: msgs, device_id: deviceId() })
+  }, 90000);
+  let j = {}; try{ j = await r.json(); }catch(e){}
+  if(r.ok && j.ok && j.reply) return j.reply;
+  const code = j.error || ("HTTP " + r.status);
+  const e = new Error(code); e.code = code; throw e;
+}
 async function chSend(){
   const inp = $("ch_in"); const text = inp.value.trim(); const m = $("chMsg");
   if(!text || _chBusy) return;
   inp.value = "";
   chBubble("user", text); CH_HIST.push({ role: "user", text });
   _chBusy = true; m.textContent = "AI likhche…"; m.className = "msg mut";
-  let reply = null, used = "", freeErr = null;
+  let reply = null, used = "", freeErr = null, serverLimit = false;
   const st = imgStore();
-  if(st.gemini){ try{ reply = await chGemini(st.gemini); used = "gemini"; }catch(e){} }
-  if(reply == null && st.token){ try{ reply = await chPollKey(st.token); used = "pollkey"; }catch(e){} }
-  if(reply == null){ try{ reply = await chFree(); used = "free"; }catch(e){ freeErr = e; } }
+  // --- 0) Server chat (Premium — owner er key, unlimited) ---
+  try{ reply = await chServer(); used = "server"; }
+  catch(e){ if(e && e.code === "daily_limit") serverLimit = true; }
+  if(reply == null && !serverLimit && st.gemini){ try{ reply = await chGemini(st.gemini); used = "gemini"; }catch(e){} }
+  if(reply == null && !serverLimit && st.token){ try{ reply = await chPollKey(st.token); used = "pollkey"; }catch(e){} }
+  if(reply == null && !serverLimit){ try{ reply = await chFree(); used = "free"; }catch(e){ freeErr = e; } }
   _chBusy = false;
   if(reply == null){
     CH_HIST.pop();
-    if(freeErr && freeErr.freeLimit){
+    if(serverLimit){
+      m.textContent = "Ajker limit sesh (500) — kal abar hobe";
+    }else if(freeErr && freeErr.freeLimit){
       m.textContent = "Free limit sesh (protidin 100 ta reply) — Settings-e Pollinations key ba Gemini key bosale ar limit thakbe na.";
     }else{
       m.textContent = "AI theke uttor ana gelo na — internet check kore abar try koro." + ((st.gemini || st.token) ? "" : " Settings-e Gemini key bosale aro valo uttor paba.");
@@ -1183,6 +1266,7 @@ async function chSend(){
   CH_HIST.push({ role: "model", text: reply });
   chSetEngine(used);
   chBubble("ai", reply);
+  if(chVoiceAuto()) chSpeakText(reply);
 }
 /* ---------- Image Generator ---------- */
 let IM_SESSION = [];
