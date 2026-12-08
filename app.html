@@ -676,6 +676,16 @@ function delProfile(id){ const run = getRunning(); if(run[id]) return; setProfil
 function runProfile(id){
   const p = getProfiles().find(x => x.id === id); if(!p) return;
   const run = getRunning(); if(!run[id]){ run[id] = Date.now(); localStorage.setItem(rkey, JSON.stringify(run)); }
+  if(window.ZordexNative && window.ZordexNative.openProfile){
+    try{
+      window.ZordexNative.openProfile(JSON.stringify({ id: p.id, name: p.name, cc: p.cc, country: p.country,
+        timezone: p.tz, language: p.locale, currency: p.currency,
+        proxy_type: p.ptype || "", proxy_host: p.phost || "", proxy_port: p.pport || "",
+        proxy_user: p.puser || "", proxy_pass: p.ppass || "", fp: p.fp || null }));
+      renderProfiles();
+      return;
+    }catch(e){ /* bridge fail hole niche identity window-ei khulbe */ }
+  }
   const started = new Date(run[id]).toLocaleString("en-US");
   const html = `<!DOCTYPE html><html><head><title>ZORDEX Browser — ${esc(p.name)}</title><style>
     body{background:#060d1f;color:#e9f2ff;font-family:'Segoe UI',Arial,sans-serif;padding:34px}
