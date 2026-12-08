@@ -317,6 +317,7 @@
           </div>
           <button class="btn" style="margin-top:14px" onclick="imGen()">Generate</button>
           <p class="msg" id="imMsg"></p>
+          <p class="mut" id="imPremNote" style="font-size:13px;display:none">Premium customer der jonno key chara-i image hoy — Token &amp; Plans theke plan active koro; onnora Settings-e nijer key bosao.</p>
           <div id="imResult"></div>
           <h4 style="margin-top:20px">Your images</h4>
           <p class="mut" style="font-size:13px;margin-top:-6px">Ei session-e banano sob image ekhane thakbe — tools theke ekbare ber hoye gele (logout / page bondho) sob chole jabe, abar login-e dekhabe na.</p>
@@ -508,6 +509,7 @@ function renderLicense(){
   }
   $("licBox").innerHTML = html; $("licBox2").innerHTML = html;
   const active = !!(j && j.ok && j.status === "active");
+  const pn = $("imPremNote"); if(pn) pn.style.display = active ? "none" : "";
   $("qsBonus").textContent = active ? "Unlocked" : "Locked — activate a token";
   $("qsBonus").style.color = active ? "var(--green)" : "";
   // VPN + bonus
@@ -870,6 +872,57 @@ async function imGen(){
   _imBusy = true;
   const st = imgStore();
   let fallNote = "";
+  // --- 0) Shared server engine (Premium — owner er key, customer er key lage na) ---
+  const ses0 = getSes();
+  if(licState && licState.ok && licState.status === "active" && ses0 && ses0.access_token){
+    m.textContent = "Premium shared engine diye " + n + " ta image banano hocche..."; m.className = "msg mut";
+    let whS = $("im_shape").value.split("x").map(Number);
+    if(QUAL !== "high"){ whS = [Math.round(whS[0] / 2), Math.round(whS[1] / 2)]; }
+    const mxS = Math.max(whS[0], whS[1]); if(mxS > 1024){ const kS = 1024 / mxS; whS = [Math.round(whS[0] * kS), Math.round(whS[1] * kS)]; }
+    let doneS = 0, stopS = "";
+    for(let i = 0; i < n; i++){
+      const cell = imCell();
+      try{
+        const r = await fetchT(SB_URL + "/functions/v1/zordex-image", {
+          method: "POST",
+          headers: { apikey: SB_KEY, Authorization: "Bearer " + ses0.access_token, "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: q, width: whS[0], height: whS[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId() })
+        }, 120000);
+        if(!r.ok){
+          let ej = {}; try{ ej = await r.json(); }catch(e){}
+          const code = ej.error || "";
+          if(code === "daily_limit"){ stopS = "limit"; cell.remove(); break; }
+          if(code === "owner_key_not_set"){ stopS = "nokey"; cell.remove(); break; }
+          if(code === "engine_busy"){ stopS = "busy"; cell.remove(); break; }
+          if(code === "premium_required" || code === "login_required"){ stopS = "premium"; cell.remove(); break; }
+          throw new Error(code || ("HTTP " + r.status));
+        }
+        const blob = await r.blob();
+        const ourl = URL.createObjectURL(blob);
+        const okSize = await new Promise(function(res){
+          const t = new Image();
+          t.onload = function(){ res(!(t.naturalWidth < whS[0] * 0.75 || t.naturalHeight < whS[1] * 0.75)); };
+          t.onerror = function(){ res(true); };
+          t.src = ourl;
+        });
+        if(!okSize){
+          cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Server chhoto image diyeche — eta rakha holo na. Ektu pore abar try koro.</div>';
+          continue;
+        }
+        imShow(cell, ourl, "zordex-image.jpg");
+        doneS++;
+      }catch(e){
+        if(/timeout/i.test(e.message || "")){ stopS = "busy"; cell.remove(); break; }
+        cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Image ashe ni: ' + esc(e.message).slice(0, 90) + '</div>';
+      }
+    }
+    if(doneS){ m.textContent = "✓ " + doneS + " ta image ready (Premium shared)."; m.className = "msg grn"; _imBusy = false; return; }
+    if(stopS === "limit"){ m.textContent = "Ajker limit sesh (20 ta) — kal abar hobe, naile Settings-e nijer key bosao"; m.className = "msg red"; _imBusy = false; return; }
+    if(stopS === "nokey") fallNote = "Shared Premium engine ekhono ready na — owner server-e key set kore nai. Nijer key diye try hocche. ";
+    else if(stopS === "busy") fallNote = "Shared Premium engine busy — nijer key diye try hocche. ";
+    $("imGrid").innerHTML = "";
+    if(fallNote){ m.textContent = fallNote + "Backup engine diye banachhi..."; m.className = "msg mut"; }
+  }
   // --- 1) Gemini ---
   if(st.gemini){
     m.textContent = "Gemini diye " + n + " ta image banano hocche..."; m.className = "msg mut";
