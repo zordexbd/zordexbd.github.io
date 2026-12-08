@@ -1085,10 +1085,11 @@ async function trFile(){
 let CH_HIST = [];
 let _chBusy = false;
 function chEngineShow(){
-  $("chEngine").textContent = imgStore().gemini ? "Engine: Gemini (tomar key)" : "Engine: Free";
+  const st = imgStore();
+  $("chEngine").textContent = st.gemini ? "Engine: Gemini (tomar key)" : st.token ? "Engine: Pollinations (tomar key)" : "Engine: Free";
 }
 function chSetEngine(which){
-  $("chEngine").textContent = which === "gemini" ? "Engine: Gemini (tomar key)" : "Engine: Free";
+  $("chEngine").textContent = which === "gemini" ? "Engine: Gemini (tomar key)" : which === "pollkey" ? "Engine: Pollinations (tomar key)" : "Engine: Free";
 }
 function chBubble(role, text){
   const d = document.createElement("div");
@@ -1117,17 +1118,42 @@ async function chGemini(key){
   }
   throw lastErr || new Error("Gemini fail");
 }
+function chLimitErr(){ const e = new Error("FREE_LIMIT"); e.freeLimit = true; return e; }
+function chIsLimit(status, bodyText){ return status === 402 || (bodyText || "").includes("Free limit reached"); }
+async function chPollKey(token){
+  const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
+  const hdr = { "Content-Type": "application/json", "Authorization": "Bearer " + token };
+  try{
+    const r = await fetchT("https://gen.pollinations.ai/v1/chat/completions", { method: "POST", headers: hdr, body: JSON.stringify({ model: "openai", messages: msgs }) }, 60000);
+    const j = await r.json().catch(() => ({}));
+    if(r.ok){
+      const t = ((((j.choices || [])[0] || {}).message || {}).content || "").trim();
+      if(t) return t;
+    }
+    throw new Error("HTTP " + r.status);
+  }catch(e){
+    const r2 = await fetchT("https://text.pollinations.ai/", { method: "POST", headers: hdr, body: JSON.stringify({ messages: msgs, model: "openai" }) }, 60000);
+    const t2 = (await r2.text()).trim();
+    if(!r2.ok) throw new Error("HTTP " + r2.status);
+    if(!t2) throw new Error("Empty reply");
+    return t2;
+  }
+}
 async function chFree(){
   const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
   try{
     const r = await fetchT("https://text.pollinations.ai/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, model: "openai" }) }, 60000);
-    if(r.ok){ const t = (await r.text()).trim(); if(t) return t; }
+    const t = (await r.text()).trim();
+    if(r.ok && t) return t;
+    if(chIsLimit(r.status, t)) throw chLimitErr();
     throw new Error("HTTP " + r.status);
   }catch(e){
+    if(e.freeLimit) throw e;
     const flat = CH_HIST.slice(-10).map(h => (h.role === "user" ? "User: " : "Assistant: ") + h.text).join("\n") + "\nAssistant:";
     const r2 = await fetchT("https://text.pollinations.ai/" + encodeURIComponent(flat), {}, 60000);
-    if(!r2.ok) throw new Error("HTTP " + r2.status);
     const t2 = (await r2.text()).trim();
+    if(chIsLimit(r2.status, t2)) throw chLimitErr();
+    if(!r2.ok) throw new Error("HTTP " + r2.status);
     if(!t2) throw new Error("Empty reply");
     return t2;
   }
@@ -1138,14 +1164,19 @@ async function chSend(){
   inp.value = "";
   chBubble("user", text); CH_HIST.push({ role: "user", text });
   _chBusy = true; m.textContent = "AI likhche…"; m.className = "msg mut";
-  let reply = null, used = "";
+  let reply = null, used = "", freeErr = null;
   const st = imgStore();
   if(st.gemini){ try{ reply = await chGemini(st.gemini); used = "gemini"; }catch(e){} }
-  if(reply == null){ try{ reply = await chFree(); used = "free"; }catch(e){} }
+  if(reply == null && st.token){ try{ reply = await chPollKey(st.token); used = "pollkey"; }catch(e){} }
+  if(reply == null){ try{ reply = await chFree(); used = "free"; }catch(e){ freeErr = e; } }
   _chBusy = false;
   if(reply == null){
     CH_HIST.pop();
-    m.textContent = "AI theke uttor ana gelo na — internet check kore abar try koro." + (st.gemini ? "" : " Settings-e Gemini key bosale aro valo uttor paba.");
+    if(freeErr && freeErr.freeLimit){
+      m.textContent = "Free limit sesh (protidin 100 ta reply) — Settings-e Pollinations key ba Gemini key bosale ar limit thakbe na.";
+    }else{
+      m.textContent = "AI theke uttor ana gelo na — internet check kore abar try koro." + ((st.gemini || st.token) ? "" : " Settings-e Gemini key bosale aro valo uttor paba.");
+    }
     m.className = "msg red"; return;
   }
   m.textContent = "";
