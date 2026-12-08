@@ -229,6 +229,8 @@
             <div class="toolcard"><h4>Image Generator</h4><p>Type a prompt and generate an image — thumbnail backgrounds, video scenes, product ideas. Square, landscape or portrait, saved to your account with download.</p><a href="#" class="acc" onclick="openTool('img');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>Thumbnail Generator</h4><p>Type your thumbnail title, pick size, quality and text color — AI background + big bold title text composited for you, ready to download as PNG.</p><a href="#" class="acc" onclick="openTool('thumb');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>YouTube SEO</h4><p>Title, description, tags — full SEO pack. One title in — SEO title, keywords, file name, thumbnail text, description, tags, hashtags and a pinned comment out. No API key needed, works instantly.</p><a href="#" class="acc" onclick="openTool('pack');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Transcript</h4><p>YouTube ba Facebook video link dao — caption thakle puro transcript text akare peye jaba. Channel link dile latest video list asbe. Video/audio file upload koreo transcript hoy (ElevenLabs key lage).</p><a href="#" class="acc" onclick="openTool('transcript');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>AI Chat</h4><p>ChatGPT-r moto AI er sathe chat — code, script, idea, prosner uttor. Nijer Gemini key thakle seta diye, na thakle free engine diye chole.</p><a href="#" class="acc" onclick="openTool('chat');return false"><b>Open tool →</b></a></div>
             <div class="toolcard dash"><h4 class="mut">More tools coming soon</h4><p>New AI tools will appear here as they are added — this page is the home for all of them.</p></div>
           </div>
         </div>
@@ -385,6 +387,52 @@
           <label>Pinned comment</label><textarea id="pk_pinned" rows="3" placeholder="Generate chap dile ekhane asbe…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_pinned',this)">Copy</button></div>
           <button class="btn" style="margin-top:16px" onclick="pkDownload()">Download full pack (.txt)</button>
+        </div>
+      </div>
+      <!-- Transcript tool -->
+      <div id="tool-transcript" style="display:none">
+        <div class="card"><h3>Transcript</h3>
+          <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
+          <p class="mut" style="font-size:13.5px">YouTube video link dile caption theke transcript asbe. Channel link dile channel er latest video list asbe — ekta select korlei transcript hobe.</p>
+          <label>Video / channel link</label><input id="tr_url" placeholder="https://www.youtube.com/watch?v=... ba https://www.youtube.com/@channel">
+          <button class="btn" style="margin-top:14px" onclick="trGet()">Get Transcript</button>
+          <p class="msg" id="trMsg"></p>
+          <div id="trChan" style="display:none">
+            <h4 id="trChanTitle" style="margin-top:14px"></h4>
+            <div id="trChanList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+          </div>
+          <div id="trBox" style="display:none">
+            <h4 id="trTitle" style="margin-top:14px"></h4>
+            <p class="mut" id="trMeta" style="font-size:13px"></p>
+            <textarea id="tr_out" rows="16" readonly placeholder="Transcript ekhane asbe…"></textarea>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <button class="btn sm" onclick="copyTxt('tr_out',this)">Copy</button>
+              <button class="btn sm ghost" onclick="dlTxt('tr_out','zordex-transcript.txt')">Download .txt</button>
+            </div>
+          </div>
+          <hr style="border-color:var(--line);margin:20px 0">
+          <h4>File theke transcript</h4>
+          <p class="mut" style="font-size:13.5px">Facebook video: age video ta download kore ekhane upload korlei transcript hobe. Jekono video/audio file-i cholbe (ElevenLabs Scribe diye hoy — Settings-e ElevenLabs key lage).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <label class="btn ghost" style="margin:0;cursor:pointer">Upload video/audio file<input type="file" id="tr_file" accept="video/*,audio/*,.mp4,.mp3,.m4a,.wav,.webm,.mov,.ogg,.flac" style="display:none" onchange="trFile()"></label>
+          </div>
+          <p class="msg" id="trFileMsg"></p>
+          <p class="mut" style="font-size:13px;margin-top:10px">Video file thakle Voice Studio-r Speech to Text diyeo transcript korte parba.</p>
+        </div>
+      </div>
+      <!-- AI Chat tool -->
+      <div id="tool-chat" style="display:none">
+        <div class="card"><h3>AI Chat</h3>
+          <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
+          <p class="mut" id="chEngine" style="font-size:13px;margin-top:10px">Engine: —</p>
+          <div id="chList" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:8px 2px"></div>
+          <label>Message</label><textarea id="ch_in" rows="3" placeholder="Ekhane lekho… (Enter = send, Shift+Enter = new line)" onkeydown="chKey(event)"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn" onclick="chSend()">Send</button>
+            <button class="btn ghost" onclick="chClear()">Clear chat</button>
+          </div>
+          <p class="msg" id="chMsg"></p>
+          <p class="mut" style="font-size:13px;margin-top:10px">ChatGPT-r motoi kotha bola jay — code, script, idea, prosner uttor sob paba.</p>
         </div>
       </div>
     </div>
@@ -757,8 +805,8 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(); }
-function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack"].forEach(x => $("tool-" + x).style.display = "none"); }
+function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(); if(t === "chat") chEngineShow(); }
+function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
 const STYLES = ["Economics Explained","Documentary","Tutorial","Storytelling","Case Study","Listicle","News Explainer","Review","Whiteboard","Motivational"];
@@ -961,6 +1009,149 @@ async function sttFile(){
     if(!r.ok){ m.textContent = "✗ Holo na (" + r.status + ") — key/credits check koro."; m.className="msg red"; return; }
     $("stt_out").value = j.text || ""; m.textContent = "✓ Transcript ready."; m.className="msg grn";
   }catch(e){ m.textContent = "✗ Network error."; m.className="msg red"; }
+}
+/* ---------- Transcript ---------- */
+let TR_VIDEOS = [];
+const TR_ERR = {
+  need_video_link: "Eta channel/playlist link — ekta nirdishto video er link dao.",
+  no_captions: "Ei video te caption/subtitle nai — tai transcript ana gelo na. Video file thakle Voice Studio-r Speech to Text diye korte parba.",
+  fb_not_available: "Facebook video theke sorasori transcript ana jay na (Facebook caption dey na) — video ta download kore niche file upload koro, transcript hoye jabe.",
+  channel_failed: "Channel theke video list ana gelo na — video link ta dile sorasori transcript hobe.",
+  fetch_failed: "Link theke ana gelo na — link ta thik ache kina dekho, abar try koro."
+};
+function trShow(title, meta, text){
+  $("trTitle").textContent = title || "";
+  $("trMeta").textContent = meta || "";
+  $("tr_out").value = text || "";
+  $("trBox").style.display = "";
+}
+async function trGet(){
+  const url = $("tr_url").value.trim(); const m = $("trMsg");
+  if(!url){ m.textContent = "Age video ba channel link dao."; m.className = "msg red"; return; }
+  m.textContent = "Ana hocche… ektu somoy lagte pare."; m.className = "msg mut";
+  try{
+    const r = await fetchT(SB_URL + "/functions/v1/zordex-transcript", { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ url }) }, 90000);
+    const j = await r.json().catch(() => ({}));
+    if(j && j.ok && j.source === "channel"){
+      TR_VIDEOS = j.videos || [];
+      $("trChanTitle").textContent = (j.channel_title || "Channel") + " — latest videos (ekta te click koro)";
+      const list = $("trChanList"); list.innerHTML = "";
+      TR_VIDEOS.forEach(function(v, i){
+        const b = document.createElement("button");
+        b.className = "btn ghost"; b.style.cssText = "text-align:left;width:100%";
+        const s1 = document.createElement("span"); s1.textContent = v.title;
+        const s2 = document.createElement("span"); s2.className = "mut"; s2.style.cssText = "display:block;font-size:12.5px;margin-top:3px";
+        s2.textContent = v.published ? new Date(v.published).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+        b.appendChild(s1); b.appendChild(s2);
+        b.onclick = function(){ trPick(i); };
+        list.appendChild(b);
+      });
+      $("trChan").style.display = ""; $("trBox").style.display = "none";
+      m.textContent = "✓ Channel er " + TR_VIDEOS.length + " ta video esheche — ekta select koro."; m.className = "msg grn";
+      return;
+    }
+    if(!j || !j.ok){ m.textContent = TR_ERR[(j && j.error)] || "Kichu ekta vul hoyeche — abar try koro."; m.className = "msg red"; return; }
+    $("trChan").style.display = "none";
+    trShow(j.title || "", (j.words || 0) + " words" + (j.lang ? " · Language: " + j.lang : "") + (j.source ? " · Source: " + j.source : ""), j.text);
+    m.textContent = "✓ Transcript ready."; m.className = "msg grn";
+  }catch(e){
+    m.textContent = TR_ERR.fetch_failed; m.className = "msg red";
+  }
+}
+function trPick(i){
+  const v = TR_VIDEOS[i]; if(!v) return;
+  $("tr_url").value = "https://www.youtube.com/watch?v=" + v.id;
+  trGet();
+}
+async function trFile(){
+  const f = $("tr_file").files[0]; const m = $("trFileMsg"); const v = elGet();
+  if(!f) return;
+  if(!v.key){ m.textContent = "File theke transcript korte Settings-e ElevenLabs key bosao."; m.className = "msg red"; $("tr_file").value = ""; return; }
+  m.textContent = "Transcribe hocche… boro file hole ektu somoy lagbe."; m.className = "msg mut";
+  const fd = new FormData(); fd.append("file", f); fd.append("model_id", "scribe_v1");
+  try{
+    const r = await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": v.key }, body: fd });
+    const j = await r.json();
+    if(!r.ok){ m.textContent = "✗ Holo na (" + r.status + ") — key/credits check koro."; m.className = "msg red"; return; }
+    const text = j.text || "";
+    $("trChan").style.display = "none";
+    trShow(f.name, (text.trim() ? text.trim().split(/\s+/).length : 0) + " words · Source: file (ElevenLabs Scribe)", text);
+    m.textContent = "✓ Transcript ready."; m.className = "msg grn";
+    $("trMsg").textContent = "";
+  }catch(e){ m.textContent = "✗ Network error."; m.className = "msg red"; }
+  $("tr_file").value = "";
+}
+/* ---------- AI Chat ---------- */
+let CH_HIST = [];
+let _chBusy = false;
+function chEngineShow(){
+  $("chEngine").textContent = imgStore().gemini ? "Engine: Gemini (tomar key)" : "Engine: Free";
+}
+function chSetEngine(which){
+  $("chEngine").textContent = which === "gemini" ? "Engine: Gemini (tomar key)" : "Engine: Free";
+}
+function chBubble(role, text){
+  const d = document.createElement("div");
+  d.style.cssText = role === "user"
+    ? "align-self:flex-end;background:var(--acc);color:var(--accD);padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;word-break:break-word;font-size:14.5px"
+    : "align-self:flex-start;background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;word-break:break-word;font-size:14.5px";
+  d.textContent = text;
+  const list = $("chList"); list.appendChild(d); list.scrollTop = list.scrollHeight;
+}
+function chKey(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); chSend(); } }
+function chClear(){ CH_HIST = []; $("chList").innerHTML = ""; $("chMsg").textContent = ""; chEngineShow(); }
+async function chGemini(key){
+  const contents = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "model", parts: [{ text: h.text }] }));
+  const models = ["gemini-2.0-flash", "gemini-2.5-flash"];
+  let lastErr = null;
+  for(const model of models){
+    try{
+      const r = await fetchT("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents }) }, 60000);
+      const j = await r.json().catch(() => ({}));
+      if(!r.ok) throw new Error((j.error && j.error.message) || ("HTTP " + r.status));
+      const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
+      const text = parts.map(p => p.text || "").join("").trim();
+      if(text) return text;
+      throw new Error("Empty reply");
+    }catch(e){ lastErr = e; }
+  }
+  throw lastErr || new Error("Gemini fail");
+}
+async function chFree(){
+  const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
+  try{
+    const r = await fetchT("https://text.pollinations.ai/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: msgs, model: "openai" }) }, 60000);
+    if(r.ok){ const t = (await r.text()).trim(); if(t) return t; }
+    throw new Error("HTTP " + r.status);
+  }catch(e){
+    const flat = CH_HIST.slice(-10).map(h => (h.role === "user" ? "User: " : "Assistant: ") + h.text).join("\n") + "\nAssistant:";
+    const r2 = await fetchT("https://text.pollinations.ai/" + encodeURIComponent(flat), {}, 60000);
+    if(!r2.ok) throw new Error("HTTP " + r2.status);
+    const t2 = (await r2.text()).trim();
+    if(!t2) throw new Error("Empty reply");
+    return t2;
+  }
+}
+async function chSend(){
+  const inp = $("ch_in"); const text = inp.value.trim(); const m = $("chMsg");
+  if(!text || _chBusy) return;
+  inp.value = "";
+  chBubble("user", text); CH_HIST.push({ role: "user", text });
+  _chBusy = true; m.textContent = "AI likhche…"; m.className = "msg mut";
+  let reply = null, used = "";
+  const st = imgStore();
+  if(st.gemini){ try{ reply = await chGemini(st.gemini); used = "gemini"; }catch(e){} }
+  if(reply == null){ try{ reply = await chFree(); used = "free"; }catch(e){} }
+  _chBusy = false;
+  if(reply == null){
+    CH_HIST.pop();
+    m.textContent = "AI theke uttor ana gelo na — internet check kore abar try koro." + (st.gemini ? "" : " Settings-e Gemini key bosale aro valo uttor paba.");
+    m.className = "msg red"; return;
+  }
+  m.textContent = "";
+  CH_HIST.push({ role: "model", text: reply });
+  chSetEngine(used);
+  chBubble("ai", reply);
 }
 /* ---------- Image Generator ---------- */
 let IM_SESSION = [];
