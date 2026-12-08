@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZORDEX Web App</title>
+<style>
+  :root{ --bg:#060d1f; --panel:#0b1730; --panel2:#081226; --in:#0a1526; --line:#1a2c4a; --tx:#e9f2ff; --mut:#8fa3c4; --acc:#22d3ee; --accD:#04222b; --green:#22c55e; --red:#f4503c; --wa:#22c55e; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--tx); font-family:'Segoe UI',system-ui,Arial,sans-serif; min-height:100vh; }
+  button{ font-family:inherit; }
+  input,select,textarea{ width:100%; background:var(--in); border:1px solid var(--line); color:var(--tx); border-radius:9px; padding:11px 12px; font-size:15px; outline:none; }
+  input:focus,select:focus,textarea:focus{ border-color:var(--acc); }
+  label{ display:block; color:var(--mut); font-size:13.5px; margin:12px 0 6px; }
+  .btn{ display:inline-block; background:var(--acc); color:var(--accD); border:0; font-weight:700; padding:11px 20px; border-radius:9px; cursor:pointer; font-size:15px; text-align:center; }
+  .btn:hover{ filter:brightness(1.1); }
+  .btn.wa{ background:var(--wa); color:#04160a; }
+  .btn.ghost{ background:transparent; color:var(--tx); border:1px solid var(--line); }
+  .btn.red{ background:var(--red); color:#fff; }
+  .btn.sm{ padding:8px 14px; font-size:13.5px; }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .card h3{ font-size:19px; margin-bottom:10px; }
+  .mut{ color:var(--mut); } .acc{ color:var(--acc); } .grn{ color:var(--green); } .red{ color:var(--red); }
+  .msg{ min-height:20px; font-size:14px; margin-top:10px; }
+  /* AUTH */
+  #authGate{ max-width:520px; margin:0 auto; padding:38px 18px 30px; }
+  #authGate .logo{ text-align:center; font-size:34px; font-weight:800; letter-spacing:9px; color:var(--acc); }
+  #authGate .tag{ text-align:center; color:var(--mut); margin:10px 0 24px; font-size:15.5px; }
+  .toggle{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+  .toggle button{ padding:12px; border-radius:9px; border:1px solid var(--line); background:var(--panel2); color:var(--tx); font-size:15.5px; font-weight:600; cursor:pointer; }
+  .toggle button.on{ background:var(--acc); color:var(--accD); border-color:var(--acc); }
+  .plans3{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+  .plans3 .p{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 8px; text-align:center; font-size:13.5px; }
+  .plans3 .p b{ display:block; font-size:15px; margin-bottom:4px; }
+  .plans3 .p span{ color:var(--acc); font-weight:700; }
+  /* SHELL */
+  #shell{ display:none; grid-template-columns:250px 1fr; min-height:100vh; }
+  aside{ background:#060f22; border-right:1px solid var(--line); padding:24px 18px; position:sticky; top:0; height:100vh; display:flex; flex-direction:column; }
+  aside .logo{ font-size:24px; font-weight:800; letter-spacing:7px; color:var(--acc); margin-bottom:6px; }
+  aside .who{ color:var(--mut); font-size:13.5px; margin-bottom:24px; word-break:break-all; }
+  aside .who b{ color:var(--tx); display:block; font-size:14.5px; }
+  .mi{ display:block; width:100%; text-align:left; background:none; border:0; color:var(--tx); font-size:16px; padding:13px 14px; border-radius:9px; cursor:pointer; margin-bottom:4px; }
+  .mi:hover{ background:var(--panel); }
+  .mi.on{ background:var(--acc); color:var(--accD); font-weight:700; }
+  .mi.out{ color:var(--mut); margin-top:auto; }
+  main{ padding:26px; max-width:1060px; width:100%; margin:0 auto; }
+  .page{ display:none; } .page.on{ display:block; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px 20px; }
+  .stat-grid small{ color:var(--mut); display:block; font-size:13px; }
+  .stat-grid b{ font-size:19px; }
+  .planrow{ display:flex; align-items:center; gap:14px; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:12px; }
+  .planrow .inf{ flex:1; } .planrow .inf b{ font-size:16.5px; } .planrow .inf small{ color:var(--mut); display:block; }
+  .planrow .pr{ color:var(--acc); font-weight:800; font-size:17px; white-space:nowrap; }
+  fieldset{ border:1px solid var(--line); border-radius:12px; padding:6px 14px 14px; margin-top:14px; }
+  legend{ color:var(--mut); font-size:13.5px; padding:0 6px; }
+  .frow{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .prof{ background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:12px; }
+  .prof .top{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .cc{ background:#12325e; color:#7cc4ff; border-radius:6px; padding:2px 8px; font-size:12px; font-weight:700; }
+  .runpill{ background:rgba(34,197,94,.14); color:var(--green); border:1px solid var(--green); border-radius:99px; padding:3px 12px; font-size:12.5px; font-weight:700; }
+  .prof .meta{ color:var(--mut); font-size:13px; margin-top:8px; }
+  .prof .acts{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .lockbox{ background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:14px; color:var(--mut); font-size:14.5px; margin-top:10px; }
+  .cred{ display:flex; gap:8px; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:8px; }
+  .cred code{ flex:1; word-break:break-all; font-size:14.5px; }
+  .toolgrid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .toolcard{ background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .toolcard.dash{ border-style:dashed; }
+  .toolcard h4{ font-size:17px; margin-bottom:8px; }
+  .toolcard p{ color:var(--mut); font-size:14.5px; margin-bottom:12px; }
+  .idgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
+  .idgrid .cell{ border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .idgrid small{ color:var(--mut); display:block; font-size:11.5px; letter-spacing:.5px; }
+  .gal{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+  .gal img{ width:100%; border-radius:10px; border:1px solid var(--line); }
+  @media(max-width:860px){
+    #shell{ grid-template-columns:1fr; }
+    aside{ position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px; }
+    aside .who{ display:none; } .mi{ width:auto; padding:9px 12px; font-size:14.5px; } .mi.out{ margin:0; }
+    .cols,.toolgrid{ grid-template-columns:1fr; } .idgrid{ grid-template-columns:1fr 1fr; }
+    main{ padding:16px; } .plans3{ grid-template-columns:1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH GATE ============ -->
+<div id="authGate">
+  <div class="logo">ZORDEX</div>
+  <p class="tag">Multi-profile browser, VPN and AI Tools — one professional tool.<br>Sign up first; the full workspace opens after that.</p>
+  <div class="toggle">
+    <button id="tabLogin" onclick="authTab('login')">Log in</button>
+    <button id="tabSignup" class="on" onclick="authTab('signup')">Sign up</button>
+  </div>
+  <div class="card">
+    <div id="fName"><label>Your name</label><input id="su_name" placeholder="Your name" autocomplete="name"></div>
+    <label>Email</label><input id="au_email" type="email" placeholder="you@example.com" autocomplete="email">
+    <label>Password</label><input id="au_pass" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+    
+    <div id="fPlan">
+      <label>Choose your plan</label>
+      <select id="su_plan">
+        <option value="30">1 month (30 days) · 500 BDT</option>
+        <option value="60">2 months (60 days) · 1000 BDT</option>
+        <option value="90">3 months (90 days) · 1500 BDT</option>
+      </select>
+      <label>Payment method</label>
+      <select id="su_pay"><option value="">—</option><option>bKash</option><option>Nagad</option><option>Cash</option><option>Other</option></select>
+      <label>Amount paid (BDT)</label><input id="su_paid" type="number" min="0" placeholder="0">
+    </div>
+    <button class="btn" id="authBtn" style="width:100%;margin-top:18px" onclick="doAuth()">Create account — open the tool</button>
+    <p class="msg" id="authMsg"></p>
+    <p class="mut" style="font-size:13.5px">After signup, activate your plan with the token from the admin (MB-XXXX-XXXX-XXXX). This browser's Device ID: <b class="acc" id="devIdTxt"></b> — your token binds to it.</p>
+  </div>
+  
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="shell">
+  <aside>
+    <div class="logo">ZORDEX</div>
+    <div class="who"><b id="whoName"></b><span id="whoEmail"></span></div>
+    <button class="mi on" data-p="dashboard" onclick="go('dashboard')">Dashboard</button>
+    <button class="mi" data-p="profiles" onclick="go('profiles')">Profiles</button>
+    <button class="mi" data-p="vpn" onclick="go('vpn')">VPN &amp; Bonus</button>
+    <button class="mi" data-p="checkip" onclick="go('checkip')">Check IP</button>
+    <button class="mi" data-p="aitools" onclick="go('aitools')">AI Tools</button>
+    <button class="mi" data-p="token" onclick="go('token')">Token &amp; Plans</button>
+    <button class="mi" data-p="settings" onclick="go('settings')">Settings</button>
+    <button class="mi out" onclick="doLogout()">Log out</button>
+  </aside>
+  <main>
+    <!-- DASHBOARD -->
+    <div class="page on" id="pg-dashboard">
+      <div class="cols">
+        <div class="card"><h3>License</h3><div id="licBox"><p class="mut">Loading…</p></div>
+          <hr style="border-color:var(--line);margin:16px 0">
+          <p class="mut" style="font-size:13.5px">This device</p><p><b id="devId2"></b></p>
+          <p class="mut" style="font-size:13.5px" id="devWho"></p>
+        </div>
+        <div class="card"><h3>Quick status</h3>
+          <div class="stat-grid">
+            <div><small>Browser profiles</small><b id="qsProf">0</b></div>
+            <div><small>Profiles running</small><b class="grn" id="qsRun">0</b></div>
+            <div><small>Countries available</small><b>68</b></div>
+            <div><small>Bonus accounts</small><b id="qsBonus" style="font-size:15px">Locked</b></div>
+          </div>
+          <p class="mut" style="font-size:13.5px;margin-top:14px">Workspace tabs<br><span style="color:var(--tx)">Profiles · VPN · AI Tools</span></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn sm" onclick="go('profiles')">Create a profile</button>
+            <button class="btn sm ghost" onclick="go('vpn')">VPN &amp; bonus accounts</button>
+            <button class="btn sm ghost" onclick="go('aitools')">AI Tools</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Buy a plan — WhatsApp</h3>
+        <p class="mut">Pick a plan and tap Buy — WhatsApp opens with the plan message ready to send. The admin replies with your token; paste it in <a href="#" onclick="go('token');return false">Token &amp; Plans</a> to activate. WhatsApp: <a href="https://wa.me/8801955984653" target="_blank" rel="noopener"><b>01955984653</b></a></p>
+        <div id="buyPlans"></div>
+      </div>
+    </div>
+
+    <!-- PROFILES -->
+    <div class="page" id="pg-profiles">
+      <div class="cols">
+        <div class="card"><h3>New profile</h3>
+          <label>Profile name</label><input id="pf_name" placeholder="e.g. US Shop 1">
+          <label>Country (68-country system)</label><select id="pf_country"></select>
+          <fieldset><legend>Proxy (optional)</legend>
+            <div class="frow"><div><label>Type</label><select id="pf_ptype"><option value="">None</option><option>HTTP</option><option>SOCKS5</option></select></div>
+            <div><label>Port</label><input id="pf_pport" type="number" placeholder="8080"></div></div>
+            <label>Host</label><input id="pf_phost" placeholder="proxy.example.com">
+            <div class="frow"><div><label>Username</label><input id="pf_puser"></div><div><label>Password</label><input id="pf_ppass" type="password"></div></div>
+          </fieldset>
+          <button class="btn" style="width:100%;margin-top:16px" onclick="createProfile()">Create profile</button>
+          <p class="msg" id="pfMsg"></p>
+          <p class="mut" style="font-size:13.5px">The fingerprint (timezone, language, screen, CPU, GPU, canvas) is generated from the country and stays the same for this profile every time. Press <b>Run</b> on a profile to open its browser window with that identity, and Stop to close it — like GoLogin / MultiLogin. Note: on the web, Run opens an identity window — real proxy routing and fingerprint spoofing happen in the PC tool.</p>
+        </div>
+        <div class="card"><h3>My profiles (<span id="pfCount">0</span>)</h3><div id="pfList"><p class="mut">No profiles yet. Create the first one — pick a country and the fingerprint is generated automatically.</p></div></div>
+      </div>
+    </div>
+
+    <!-- VPN & BONUS -->
+    <div class="page" id="pg-vpn">
+      <div class="cols">
+        <div class="card"><h3>VPN account (Avira Phantom)</h3>
+          <p class="mut">Every ZORDEX customer gets a <b style="color:var(--tx)">separate</b> VPN account — not a shared one. Connect the VPN first, let the IP be detected, then create and use profiles that match that country.</p>
+          <div id="vpnBox"></div>
+          <ol class="mut" style="margin:16px 0 0 18px;font-size:14.5px;line-height:1.9">
+            <li>Install Avira Phantom VPN and sign in with the login above.</li>
+            <li>Connect to the country you want to work in.</li>
+            <li>Run Check IP — the country should MATCH your profile.</li>
+            <li>Create the profile for that country and start working.</li>
+          </ol>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <a class="btn sm ghost" href="https://www.avira.com/en/free-vpn" target="_blank" rel="noopener">Avira VPN — Windows</a>
+            <a class="btn sm ghost" href="https://play.google.com/store/apps/details?id=com.avira.vpn" target="_blank" rel="noopener">Avira VPN — Android</a>
+          </div>
+        </div>
+        <div class="card"><h3>Bonus account — Muse AI</h3>
+          <p class="mut">Your plan includes a bonus Muse AI account, unlocked by the same token activation.</p>
+          <div id="bonusBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECK IP -->
+    <div class="page" id="pg-checkip">
+      <div class="card"><h3>Check IP — MATCH / MISMATCH</h3>
+        <p class="mut">Connect your VPN or proxy, then run the check. The detected country is compared with the country you pick — for profile work the two must MATCH, the same test the PC tool runs before launching a profile.</p>
+        <div class="frow" style="align-items:end">
+          <div><label>Expected country</label><select id="ci_country"></select></div>
+          <div><label>…or pick from a profile</label><select id="ci_profile"><option value="">Choose profile…</option></select></div>
+        </div>
+        <button class="btn" style="margin-top:16px" onclick="checkIP()">Check IP</button>
+        <div id="ciOut" style="margin-top:14px"></div>
+      </div>
+    </div>
+
+    <!-- AI TOOLS -->
+    <div class="page" id="pg-aitools">
+      <div id="aiHub">
+        <div class="card"><h3>AI Tools</h3>
+          <p class="mut" style="margin-bottom:16px">All AI tools live here. Pick a tool to open it — more tools will be added to this page.</p>
+          <div class="toolgrid">
+            <div class="toolcard"><h4>Master Prompt</h4><p>Build a full video master prompt from a channel link, a topic, or a niche + style — 18 niches, 10 styles, Macro Finance Diaries preset included.</p><a href="#" class="acc" onclick="openTool('mp');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Voice</h4><p>Text to Speech with ElevenLabs or the free browser voice, Voice Clone via your ElevenLabs Voice ID, and Speech to Text.</p><a href="#" class="acc" onclick="openTool('voice');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Image Generator</h4><p>Type a prompt and generate an image — thumbnail backgrounds, video scenes, product ideas. Square, landscape or portrait, saved to your account with download.</p><a href="#" class="acc" onclick="openTool('img');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard dash"><h4 class="mut">More tools coming soon</h4><p>New AI tools will appear here as they are added — this page is the home for all of them.</p></div>
+          </div>
+        </div>
+      </div>
+      <!-- Master Prompt tool -->
+      <div id="tool-mp" style="display:none">
+        <div class="card"><h3>Master Prompt Generator</h3>
+          <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
+          <label>How do you want to start?</label>
+          <select id="mp_mode" onchange="mpMode()">
+            <option value="1">1 — Paste a YouTube channel link (copy that channel's style)</option>
+            <option value="2">2 — Give a topic / niche (or a video file name)</option>
+            <option value="3">3 — Select niche + style</option>
+          </select>
+          <div id="mp_f1"><label>YouTube channel link</label><input id="mp_link" placeholder="https://www.youtube.com/@channel"></div>
+          <div id="mp_f2" style="display:none"><label>Topic / niche</label><input id="mp_topic" placeholder="e.g. The rise and fall of a famous company">
+            <label>…or pick a video file (name/size only — content is not analysed)</label><input type="file" id="mp_file" accept="video/*" onchange="mpFile()"><p class="mut" id="mp_fileinfo" style="font-size:13px"></p></div>
+          <div class="frow">
+            <div><label>Niche</label><select id="mp_niche"></select></div>
+            <div><label>Style</label><select id="mp_style"></select></div>
+          </div>
+          <label>Language</label>
+          <select id="mp_lang"><option>English</option><option>Bangla</option><option>Banglish</option><option>Hindi</option></select>
+          <button class="btn" style="margin-top:16px" onclick="mpGen()">Generate master prompt</button>
+          <button class="btn ghost" style="margin-top:16px" onclick="mpPreset()">Macro Finance Diaries preset</button>
+          <label>Your master prompt</label><textarea id="mp_out" rows="16" placeholder="The generated master prompt appears here…"></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn sm" onclick="copyTxt('mp_out',this)">Copy</button>
+            <button class="btn sm ghost" onclick="dlTxt('mp_out','zordex-master-prompt.txt')">Download .txt</button>
+          </div>
+        </div>
+      </div>
+      <!-- Voice tool -->
+      <div id="tool-voice" style="display:none">
+        <div class="card"><h3>Voice Studio</h3>
+          <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
+          <h4 style="margin-top:16px">Text to Speech — ElevenLabs</h4>
+          <label>Script</label><textarea id="vc_text" rows="5" placeholder="Write or paste your script…"></textarea>
+          <div class="frow">
+            <div><label>Voice ID</label><input id="vc_voice" placeholder="Voice ID from ElevenLabs → Voices"></div>
+            <div><label>Model</label><select id="vc_model"><option value="eleven_v4">Eleven v4</option><option value="eleven_v3">Eleven v3</option><option value="eleven_turbo_v2_5">Turbo v2.5</option></select></div>
+          </div>
+          <div class="frow">
+            <div><label>Stability (0–1)</label><input id="vc_stab" type="number" step="0.05" min="0" max="1" value="0.5"></div>
+            <div><label>Similarity (0–1)</label><input id="vc_sim" type="number" step="0.05" min="0" max="1" value="0.75"></div>
+          </div>
+          <p class="mut" style="font-size:13.5px;margin-top:10px">Uses the ElevenLabs API key saved in Settings — it never leaves your device except to ElevenLabs.</p>
+          <button class="btn" style="margin-top:10px" onclick="vcGen()">Generate voice</button>
+          <p class="msg" id="vcMsg"></p>
+          <audio id="vcAudio" controls style="width:100%;display:none"></audio>
+          <a id="vcDl" class="btn sm ghost" style="display:none;margin-top:8px" download="zordex-voice.mp3">Download.mp3</a>
+          <hr style="border-color:var(--line);margin:20px 0">
+          <h4>Free Browser Voice</h4>
+          <p class="mut" style="font-size:14px">Built-in browser speech — robotic voice, no download. <b class="red">Not safe for YouTube monetization.</b></p>
+          <div class="frow" style="align-items:end">
+            <div><label>Speed</label><input id="fv_rate" type="number" step="0.1" min="0.5" max="2" value="1"></div>
+            <div><label>Pitch</label><input id="fv_pitch" type="number" step="0.1" min="0" max="2" value="1"></div>
+          </div>
+          <button class="btn ghost" style="margin-top:10px" onclick="fvSpeak()">Speak the script</button>
+          <button class="btn ghost" style="margin-top:10px" onclick="speechSynthesis.cancel()">Stop</button>
+          <hr style="border-color:var(--line);margin:20px 0">
+          <h4>Voice Clone</h4>
+          <p class="mut" style="font-size:14.5px">Clone your voice inside ElevenLabs Voice Lab (their site does the training — no fake training here). Then paste the cloned Voice ID into the TTS field above and generate.</p>
+          <hr style="border-color:var(--line);margin:20px 0">
+          <h4>Speech to Text</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button class="btn ghost" onclick="sttMic()">🎤 Record with microphone</button>
+            <label class="btn ghost" style="margin:0;cursor:pointer">Upload audio file<input type="file" id="stt_file" accept="audio/*" style="display:none" onchange="sttFile()"></label>
+          </div>
+          <p class="msg" id="sttMsg"></p>
+          <textarea id="stt_out" rows="4" placeholder="Transcript appears here…"></textarea>
+          <p class="mut" style="font-size:13.5px;margin-top:12px">Monetization safety: your own cloned voice + your own script + your own analysis + visual value is the safest combination for YouTube. Avoid generic robotic voices on monetized videos.</p>
+        </div>
+      </div>
+      <!-- Image tool -->
+      <div id="tool-img" style="display:none">
+        <div class="card"><h3>Image Generator</h3>
+          <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
+          <label>Prompt</label><textarea id="im_prompt" rows="3" placeholder="Describe the image — e.g. dramatic stock market crash chart, dark blue background, cinematic"></textarea>
+          <div class="frow">
+            <div><label>Shape</label>
+            <select id="im_shape"><option value="1280x1280">Square (1280×1280)</option><option value="1920x1080">Landscape (1920×1080)</option><option value="1080x1920">Portrait (1080×1920)</option></select></div>
+            <div><label>Koyta image (ek prompt-e)</label>
+            <select id="im_count"><option value="2">2 ta image</option><option value="3">3 ta image</option><option value="4" selected>4 ta image</option></select></div>
+            <div><label>Quality</label>
+            <select id="im_quality"><option value="high" selected>High — best quality (2K)</option><option value="std">Standard — fast</option></select></div>
+          </div>
+          <button class="btn" style="margin-top:14px" onclick="imGen()">Generate</button>
+          <p class="msg" id="imMsg"></p>
+          <div id="imResult"></div>
+          <h4 style="margin-top:20px">Your images</h4>
+          <p class="mut" style="font-size:13px;margin-top:-6px">Ei session-e banano sob image ekhane thakbe — tools theke ekbare ber hoye gele (logout / page bondho) sob chole jabe, abar login-e dekhabe na.</p>
+          <div class="gal" id="imGal"><p class="mut">No images yet.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOKEN & PLANS -->
+    <div class="page" id="pg-token">
+      <div class="cols">
+        <div class="card"><h3>Activate with token</h3>
+          <p class="mut">Plans are sold by the admin with a token. Paste the token here — it binds to this device and the plan days start immediately.</p>
+          <label>License token</label><input id="tk_input" placeholder="MB-XXXX-XXXX-XXXX" autocomplete="off">
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn ghost" onclick="tkCheck()">Check token</button>
+            <button class="btn" onclick="tkActivate()">Activate</button>
+          </div>
+          <p class="msg" id="tkMsg"></p>
+          <p class="mut" style="font-size:13.5px">One token works on one device. If you change device and get a device-mismatch error, ask the admin to reset the binding — your remaining days keep running.</p>
+        </div>
+        <div>
+          <div class="card"><h3>Plans — buy on WhatsApp</h3>
+            <p class="mut">No plan yet, or renewing? Tap Buy on a plan — WhatsApp opens to <a href="https://wa.me/8801955984653" target="_blank" rel="noopener"><b>01955984653</b></a> with the plan message (and your name, email and Device ID) ready to send. The admin sends your token back on WhatsApp.</p>
+            <div id="buyPlans2"></div>
+          </div>
+          <div class="card" style="margin-top:18px"><h3>Current license</h3><div id="licBox2"><p class="mut">None — activate a token to start a plan.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="pg-settings">
+      <div class="cols">
+        <div class="card"><h3>Account</h3>
+          <label>Name</label><p id="stName"></p>
+          <label>Email</label><p id="stEmail"></p>
+          <label>Device ID (token binding)</label><p id="stDev"></p>
+          <label>Account created</label><p id="stCreated"></p>
+          <button class="btn ghost" style="margin-top:14px" onclick="doLogout()">Log out</button>
+        </div>
+        <div class="card"><h3>ElevenLabs — Voice settings</h3>
+          <p class="mut" style="font-size:14.5px">Your own ElevenLabs API key powers the Voice tool. Get it from ElevenLabs → Developers → API Keys. It is stored only in this browser on your device — never in the page, never shared. Leave the key field empty to keep the saved key.</p>
+          <label>API key <span id="keyState">(none saved)</span><span id="elPill" style="display:none;background:rgba(34,197,94,.14);color:var(--green);border:1px solid var(--green);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700;margin-left:8px">● ACTIVE</span></label>
+          <div style="display:flex;gap:8px"><input id="el_key" type="password" placeholder="sk_..." style="flex:1"><button class="btn ghost sm" onclick="const i=document.getElementById('el_key');i.type=i.type==='password'?'text':'password'">Show</button></div>
+          <label>Voice ID</label><input id="el_voice" placeholder="Voice ID from ElevenLabs → Voices">
+          <label>Model</label><input id="el_model" value="eleven_v4">
+          <button class="btn" style="width:100%;margin-top:16px" onclick="saveVoiceSettings()">Save voice settings</button>
+          <p class="msg" id="elMsg"></p>
+          <hr style="border-color:var(--line);margin:18px 0">
+          <h3 style="font-size:16px">Image Generator — Google Gemini key (free, best quality)</h3>
+          <p class="mut" style="font-size:13.5px">Free anonymous image service er quality kharap + limit ache. <b style="color:var(--tx)">aistudio.google.com</b> theke nijer FREE API key niye ekhane bosao — tahole Gemini diye clear, high-quality image asbe, wait o lagbe na. Key sudhu ei device-ei thake.</p>
+          <label>Google AI Studio API key <span id="gkeyPill" style="display:none;background:rgba(34,197,94,.14);color:var(--green);border:1px solid var(--green);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700;margin-left:8px">● ACTIVE</span><span id="gkeyBad" style="display:none;background:rgba(244,80,60,.12);color:var(--red);border:1px solid var(--red);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700;margin-left:8px">✗ KEY VUL</span></label>
+          <div style="display:flex;gap:8px"><input id="im_gkey" placeholder="AIza..." style="flex:1"><button class="btn sm" onclick="saveImgKeys()">Save</button></div>
+          <label>Gemini image model (playground-e je model select ache, seta)</label>
+          <div style="display:flex;gap:8px"><input id="im_model" placeholder="gemini-2.5-flash-image" style="flex:1"></div>
+<label>Pollinations token (optional — key na thakle)</label>
+          <div style="display:flex;gap:8px"><input id="im_tok" placeholder="(khali rakhle free mode)" style="flex:1"></div>
+          <label>Hugging Face token (free backup — Gemini quota sesh hole)</label>
+          <div style="display:flex;gap:8px"><input id="im_hf" placeholder="hf_..." style="flex:1"></div>
+          <p class="mut" style="font-size:13px">huggingface.co → Settings → Access Tokens → New token (free). FLUX model diye valo quality image dey.</p>
+<p class="msg" id="imTokMsg"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+"use strict";
+const SB_URL = "https://xkoysntqrjjcvkjyastr.supabase.co";
+const SB_KEY = "sb_publishable_njnWu-7sf2iEnyEzzdkb5w_ZJlhwj_s";
+const FN = SB_URL + "/functions/v1/zordex-license";
+const WA_NUM = "8801955984653";
+const COUNTRIES = [{"name": "United States", "code": "US", "tz": "America/New_York", "locale": "en-US", "city": "New York", "currency": "USD"}, {"name": "United Kingdom", "code": "GB", "tz": "Europe/London", "locale": "en-GB", "city": "London", "currency": "GBP"}, {"name": "Canada", "code": "CA", "tz": "America/Toronto", "locale": "en-CA", "city": "Toronto", "currency": "CAD"}, {"name": "Australia", "code": "AU", "tz": "Australia/Sydney", "locale": "en-AU", "city": "Sydney", "currency": "AUD"}, {"name": "Germany", "code": "DE", "tz": "Europe/Berlin", "locale": "de-DE", "city": "Berlin", "currency": "EUR"}, {"name": "France", "code": "FR", "tz": "Europe/Paris", "locale": "fr-FR", "city": "Paris", "currency": "EUR"}, {"name": "Spain", "code": "ES", "tz": "Europe/Madrid", "locale": "es-ES", "city": "Madrid", "currency": "EUR"}, {"name": "Italy", "code": "IT", "tz": "Europe/Rome", "locale": "it-IT", "city": "Rome", "currency": "EUR"}, {"name": "Netherlands", "code": "NL", "tz": "Europe/Amsterdam", "locale": "nl-NL", "city": "Amsterdam", "currency": "EUR"}, {"name": "Belgium", "code": "BE", "tz": "Europe/Brussels", "locale": "nl-BE", "city": "Brussels", "currency": "EUR"}, {"name": "Switzerland", "code": "CH", "tz": "Europe/Zurich", "locale": "de-CH", "city": "Zurich", "currency": "CHF"}, {"name": "Austria", "code": "AT", "tz": "Europe/Vienna", "locale": "de-AT", "city": "Vienna", "currency": "EUR"}, {"name": "Sweden", "code": "SE", "tz": "Europe/Stockholm", "locale": "sv-SE", "city": "Stockholm", "currency": "SEK"}, {"name": "Norway", "code": "NO", "tz": "Europe/Oslo", "locale": "nb-NO", "city": "Oslo", "currency": "NOK"}, {"name": "Denmark", "code": "DK", "tz": "Europe/Copenhagen", "locale": "da-DK", "city": "Copenhagen", "currency": "DKK"}, {"name": "Finland", "code": "FI", "tz": "Europe/Helsinki", "locale": "fi-FI", "city": "Helsinki", "currency": "EUR"}, {"name": "Ireland", "code": "IE", "tz": "Europe/Dublin", "locale": "en-IE", "city": "Dublin", "currency": "EUR"}, {"name": "Portugal", "code": "PT", "tz": "Europe/Lisbon", "locale": "pt-PT", "city": "Lisbon", "currency": "EUR"}, {"name": "Poland", "code": "PL", "tz": "Europe/Warsaw", "locale": "pl-PL", "city": "Warsaw", "currency": "PLN"}, {"name": "Czechia", "code": "CZ", "tz": "Europe/Prague", "locale": "cs-CZ", "city": "Prague", "currency": "CZK"}, {"name": "Hungary", "code": "HU", "tz": "Europe/Budapest", "locale": "hu-HU", "city": "Budapest", "currency": "HUF"}, {"name": "Romania", "code": "RO", "tz": "Europe/Bucharest", "locale": "ro-RO", "city": "Bucharest", "currency": "RON"}, {"name": "Greece", "code": "GR", "tz": "Europe/Athens", "locale": "el-GR", "city": "Athens", "currency": "EUR"}, {"name": "Turkiye", "code": "TR", "tz": "Europe/Istanbul", "locale": "tr-TR", "city": "Istanbul", "currency": "TRY"}, {"name": "Russia", "code": "RU", "tz": "Europe/Moscow", "locale": "ru-RU", "city": "Moscow", "currency": "RUB"}, {"name": "Ukraine", "code": "UA", "tz": "Europe/Kyiv", "locale": "uk-UA", "city": "Kyiv", "currency": "UAH"}, {"name": "United Arab Emirates", "code": "AE", "tz": "Asia/Dubai", "locale": "ar-AE", "city": "Dubai", "currency": "AED"}, {"name": "Saudi Arabia", "code": "SA", "tz": "Asia/Riyadh", "locale": "ar-SA", "city": "Riyadh", "currency": "SAR"}, {"name": "Qatar", "code": "QA", "tz": "Asia/Qatar", "locale": "ar-QA", "city": "Doha", "currency": "QAR"}, {"name": "Kuwait", "code": "KW", "tz": "Asia/Kuwait", "locale": "ar-KW", "city": "Kuwait City", "currency": "KWD"}, {"name": "Israel", "code": "IL", "tz": "Asia/Jerusalem", "locale": "he-IL", "city": "Tel Aviv", "currency": "ILS"}, {"name": "Egypt", "code": "EG", "tz": "Africa/Cairo", "locale": "ar-EG", "city": "Cairo", "currency": "EGP"}, {"name": "Nigeria", "code": "NG", "tz": "Africa/Lagos", "locale": "en-NG", "city": "Lagos", "currency": "NGN"}, {"name": "Kenya", "code": "KE", "tz": "Africa/Nairobi", "locale": "en-KE", "city": "Nairobi", "currency": "KES"}, {"name": "South Africa", "code": "ZA", "tz": "Africa/Johannesburg", "locale": "en-ZA", "city": "Johannesburg", "currency": "ZAR"}, {"name": "India", "code": "IN", "tz": "Asia/Kolkata", "locale": "hi-IN", "city": "Mumbai", "currency": "INR"}, {"name": "Bangladesh", "code": "BD", "tz": "Asia/Dhaka", "locale": "bn-BD", "city": "Dhaka", "currency": "BDT"}, {"name": "Pakistan", "code": "PK", "tz": "Asia/Karachi", "locale": "ur-PK", "city": "Karachi", "currency": "PKR"}, {"name": "Nepal", "code": "NP", "tz": "Asia/Kathmandu", "locale": "ne-NP", "city": "Kathmandu", "currency": "NPR"}, {"name": "Sri Lanka", "code": "LK", "tz": "Asia/Colombo", "locale": "si-LK", "city": "Colombo", "currency": "LKR"}, {"name": "Indonesia", "code": "ID", "tz": "Asia/Jakarta", "locale": "id-ID", "city": "Jakarta", "currency": "IDR"}, {"name": "Malaysia", "code": "MY", "tz": "Asia/Kuala_Lumpur", "locale": "ms-MY", "city": "Kuala Lumpur", "currency": "MYR"}, {"name": "Singapore", "code": "SG", "tz": "Asia/Singapore", "locale": "en-SG", "city": "Singapore", "currency": "SGD"}, {"name": "Thailand", "code": "TH", "tz": "Asia/Bangkok", "locale": "th-TH", "city": "Bangkok", "currency": "THB"}, {"name": "Vietnam", "code": "VN", "tz": "Asia/Ho_Chi_Minh", "locale": "vi-VN", "city": "Ho Chi Minh City", "currency": "VND"}, {"name": "Philippines", "code": "PH", "tz": "Asia/Manila", "locale": "fil-PH", "city": "Manila", "currency": "PHP"}, {"name": "China", "code": "CN", "tz": "Asia/Shanghai", "locale": "zh-CN", "city": "Shanghai", "currency": "CNY"}, {"name": "Hong Kong", "code": "HK", "tz": "Asia/Hong_Kong", "locale": "zh-HK", "city": "Hong Kong", "currency": "HKD"}, {"name": "Taiwan", "code": "TW", "tz": "Asia/Taipei", "locale": "zh-TW", "city": "Taipei", "currency": "TWD"}, {"name": "Japan", "code": "JP", "tz": "Asia/Tokyo", "locale": "ja-JP", "city": "Tokyo", "currency": "JPY"}, {"name": "South Korea", "code": "KR", "tz": "Asia/Seoul", "locale": "ko-KR", "city": "Seoul", "currency": "KRW"}, {"name": "Brazil", "code": "BR", "tz": "America/Sao_Paulo", "locale": "pt-BR", "city": "Sao Paulo", "currency": "BRL"}, {"name": "Mexico", "code": "MX", "tz": "America/Mexico_City", "locale": "es-MX", "city": "Mexico City", "currency": "MXN"}, {"name": "Argentina", "code": "AR", "tz": "America/Argentina/Buenos_Aires", "locale": "es-AR", "city": "Buenos Aires", "currency": "ARS"}, {"name": "Chile", "code": "CL", "tz": "America/Santiago", "locale": "es-CL", "city": "Santiago", "currency": "CLP"}, {"name": "Colombia", "code": "CO", "tz": "America/Bogota", "locale": "es-CO", "city": "Bogota", "currency": "COP"}, {"name": "Peru", "code": "PE", "tz": "America/Lima", "locale": "es-PE", "city": "Lima", "currency": "PEN"}, {"name": "New Zealand", "code": "NZ", "tz": "Pacific/Auckland", "locale": "en-NZ", "city": "Auckland", "currency": "NZD"}, {"name": "Kazakhstan", "code": "KZ", "tz": "Asia/Almaty", "locale": "kk-KZ", "city": "Almaty", "currency": "KZT"}, {"name": "Uzbekistan", "code": "UZ", "tz": "Asia/Tashkent", "locale": "uz-UZ", "city": "Tashkent", "currency": "UZS"}, {"name": "Myanmar", "code": "MM", "tz": "Asia/Yangon", "locale": "my-MM", "city": "Yangon", "currency": "MMK"}, {"name": "Cambodia", "code": "KH", "tz": "Asia/Phnom_Penh", "locale": "km-KH", "city": "Phnom Penh", "currency": "KHR"}, {"name": "Morocco", "code": "MA", "tz": "Africa/Casablanca", "locale": "ar-MA", "city": "Casablanca", "currency": "MAD"}, {"name": "Algeria", "code": "DZ", "tz": "Africa/Algiers", "locale": "ar-DZ", "city": "Algiers", "currency": "DZD"}, {"name": "Ethiopia", "code": "ET", "tz": "Africa/Addis_Ababa", "locale": "am-ET", "city": "Addis Ababa", "currency": "ETB"}, {"name": "Ghana", "code": "GH", "tz": "Africa/Accra", "locale": "en-GH", "city": "Accra", "currency": "GHS"}, {"name": "Uruguay", "code": "UY", "tz": "America/Montevideo", "locale": "es-UY", "city": "Montevideo", "currency": "UYU"}, {"name": "Ecuador", "code": "EC", "tz": "America/Guayaquil", "locale": "es-EC", "city": "Quito", "currency": "USD"}];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- device ---------- */
+function deviceId(){
+  let d = localStorage.getItem("zx_device");
+  if(!d){ const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; const g=()=>Array.from(crypto.getRandomValues(new Uint8Array(5))).map(b=>A[b%32]).join("");
+    d = "WEB-" + g() + "-" + g(); localStorage.setItem("zx_device", d); }
+  return d;
+}
+/* ---------- session ---------- */
+const getSes = () => { try{ return JSON.parse(localStorage.getItem("zx_session")); }catch(e){ return null; } };
+const setSes = s => s ? localStorage.setItem("zx_session", JSON.stringify(s)) : localStorage.removeItem("zx_session");
+async function fetchT(url, opts, ms){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms || 15000);
+  try{ return await fetch(url, { ...(opts||{}), signal: ctl.signal }); }
+  catch(e){ if(e.name === "AbortError") throw new Error("Server response asche na (timeout) — internet check kore abar try koro. Page ta Chrome browser-e khule try koro, app-er preview-te majhe majhe atke jay."); throw e; }
+  finally{ clearTimeout(t); }
+}
+async function authFetch(path, body, method){
+  const r = await fetchT(SB_URL + path, { method: method || "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(()=>({}));
+  return { ok: r.ok, j };
+}
+async function fnCall(action, body, jwt){
+  const r = await fetchT(FN, { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + (jwt || SB_KEY), "Content-Type": "application/json" }, body: JSON.stringify({ action, ...(body||{}) }) });
+  const j = await r.json().catch(()=>({}));
+  return { ok: r.ok, j };
+}
+/* ---------- auth gate ---------- */
+let authMode = localStorage.getItem("zx_has_account") ? "login" : "signup";
+function authTab(m){
+  authMode = m;
+  $("tabLogin").classList.toggle("on", m==="login"); $("tabSignup").classList.toggle("on", m==="signup");
+  $("fName").style.display = m==="signup" ? "" : "none";
+  $("fPlan").style.display = m==="signup" ? "" : "none";
+  $("authBtn").textContent = m==="signup" ? "Create account — open the tool" : "Log in — open the tool";
+}
+async function doAuth(){
+  const email = $("au_email").value.trim(), pass = $("au_pass").value;
+  const msg = $("authMsg"); msg.textContent = "Please wait…"; msg.className = "msg mut";
+  const btn = $("authBtn"); btn.disabled = true; const btnTxt = btn.textContent; btn.textContent = "Wait…";
+  setTimeout(() => { btn.disabled = false; btn.textContent = btnTxt; }, 12000);
+  if(!email || pass.length < 6){ msg.textContent = "Email dao ar 6+ character er password dao."; msg.className="msg red"; return; }
+  try{ await doAuthInner(); }catch(e){ msg.textContent = "✗ " + e.message; msg.className = "msg red"; btn.disabled = false; btn.textContent = btnTxt; }
+}
+async function doAuthInner(){
+  const email = $("au_email").value.trim(), pass = $("au_pass").value;
+  const msg = $("authMsg");
+  if(authMode === "signup"){
+    const name = $("su_name").value.trim();
+    if(!name){ msg.textContent = "Tomar naam ta dao."; msg.className="msg red"; return; }
+    const { ok, j } = await authFetch("/auth/v1/signup", { email, password: pass, data: { name } });
+    if(!ok || !j.access_token){ msg.textContent = "Signup holo na: " + esc(j.msg || j.message || "abar try koro — ei email age theke thakle Log in koro."); msg.className="msg red"; return; }
+    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name });
+    localStorage.setItem("zx_has_account", "1");
+    const plan = Number($("su_plan").value);
+    fnCall("register", { name, plan_days: plan, paid_bdt: Number($("su_paid").value || 0), payment_method: $("su_pay").value }, j.access_token)
+      .then(() => setTimeout(refreshLicense, 600));
+    enterApp();
+  } else {
+    const { ok, j } = await authFetch("/auth/v1/token?grant_type=password", { email, password: pass });
+    if(!ok || !j.access_token){ msg.textContent = "Login holo na: " + esc(j.error_description || "email / password mile nai."); msg.className="msg red"; return; }
+    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name: (j.user.user_metadata||{}).name || "" });
+    enterApp();
+  }
+}
+function doLogout(){
+  IM_SESSION = []; const ir = $("imResult"); if(ir) ir.innerHTML = ""; renderGal();
+  setSes(null);
+  $("shell").style.display = "none"; $("authGate").style.display = "";
+  authTab("login");
+}
+/* ---------- app ---------- */
+let licState = null;
+function go(p){
+  document.querySelectorAll(".page").forEach(e => e.classList.remove("on"));
+  $("pg-" + p).classList.add("on");
+  document.querySelectorAll(".mi[data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  if(p === "aitools"){ closeTool(); }
+  window.scrollTo(0, 0);
+}
+async function enterApp(){
+  const s = getSes(); if(!s) return;
+  $("authGate").style.display = "none";
+  const sh = $("shell"); sh.style.display = "grid";
+  $("whoName").textContent = s.name || s.user.email;
+  $("whoEmail").textContent = s.user.email;
+  $("devIdTxt").textContent = deviceId(); $("devId2").textContent = deviceId();
+  $("devWho").textContent = (s.name || "") + " · " + s.user.email;
+  $("stName").textContent = s.name || "—"; $("stEmail").textContent = s.user.email;
+  $("stDev").textContent = deviceId(); $("stCreated").textContent = s.user.created_at ? new Date(s.user.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "—";
+  fillCountries(); renderPlans(); loadVoiceSettings(); loadImgKeys(); renderProfiles();
+  await refreshLicense();
+}
+async function refreshLicense(){
+  const s = getSes(); if(!s) return;
+  const { j } = await fnCall("mylicense", { device_id: deviceId() }, s.access_token);
+  licState = j;
+  renderLicense();
+}
+function planName(d){ return d === 30 ? "1 month (30 days)" : d === 60 ? "2 months (60 days)" : d === 90 ? "3 months (90 days)" : d + " days"; }
+function renderLicense(){
+  const j = licState; let html;
+  if(j && j.ok && j.status === "active"){
+    html = `<p style="font-size:17px"><b class="grn">PREMIUM — active</b></p>
+      <p class="mut" style="margin-top:8px">Plan: <b style="color:var(--tx)">${esc(planName(j.plan_days))}</b><br>
+      Meyad sesh: <b style="color:var(--tx)">${esc((j.expires_at||"").slice(0,10))}</b> — <b class="acc">${esc(j.days_left)} din baki</b></p>`;
+  } else if(j && j.status === "blocked"){ html = `<p><b class="red">Account blocked</b></p><p class="mut">Admin er sathe WhatsApp-e contact koro.</p>`;
+  } else if(j && j.status === "expired"){ html = `<p><b class="red">Plan expired</b></p><p class="mut">Notun token niye abar activate koro — niche plan gula theke kino.</p>`;
+  } else if(j && j.status === "device_mismatch"){ html = `<p><b class="red">Device mismatch</b></p><p class="mut">Tomar token onno device-e bind ache. Admin ke device reset korte bolo.</p>`;
+  } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">No license is linked to this account yet. Buy a plan from the admin, then paste the token in <a href="#" onclick="go('token');return false">Token &amp; Plans</a> to activate — profiles and bonus accounts unlock right after.</p>`;
+  }
+  $("licBox").innerHTML = html; $("licBox2").innerHTML = html;
+  const active = !!(j && j.ok && j.status === "active");
+  $("qsBonus").textContent = active ? "Unlocked" : "Locked — activate a token";
+  $("qsBonus").style.color = active ? "var(--green)" : "";
+  // VPN + bonus
+  const b = (j && j.bonus) || {};
+  $("vpnBox").innerHTML = b.vpn_email
+    ? credRow("Gmail", b.vpn_email) + credRow("Password", b.vpn_pass)
+    : `<div class="lockbox">🔒 Locked. Activate your token in Token &amp; Plans and your VPN login appears here automatically.</div>`;
+  $("bonusBox").innerHTML = b.claude_email
+    ? credRow("Gmail", b.claude_email) + credRow("Password", b.claude_pass)
+    : `<div class="lockbox">🔒 Locked. Activate your token in Token &amp; Plans to unlock the bonus account.</div>`;
+}
+function credRow(label, val){
+  return `<label>${esc(label)}</label><div class="cred"><code>${esc(val||"")}</code><button class="btn sm ghost" onclick="cp(this,'${esc(String(val||"").replace(/'/g,"\\'"))}')">Copy</button></div>`;
+}
+function cp(btn, txt){
+  if(navigator.clipboard) navigator.clipboard.writeText(txt);
+  const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(()=>btn.textContent=o, 1300);
+}
+/* ---------- plans / WhatsApp ---------- */
+const PLANS = [ {d:30, price:500, label:"1 month", note:"Token activation · device binding · bonus Muse + VPN accounts"}, {d:60, price:1000, label:"2 months", note:"Token activation · device binding · bonus Muse + VPN accounts"}, {d:90, price:1500, label:"3 months", note:"Token activation · device binding · bonus Muse + VPN accounts"} ];
+function waLink(p){
+  const s = getSes() || { name:"", user:{email:""} };
+  const txt = `Ami ZORDEX ${p.d} diner plan kinte chai - ${p.price} BDT\nNaam: ${s.name||""}\nEmail: ${s.user.email||""}\nDevice ID: ${deviceId()}`;
+  return "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(txt);
+}
+function renderPlans(){
+  const html = PLANS.map(p => `<div class="planrow"><div class="inf"><b>${p.label} — ${p.d} days</b><small>${esc(p.note)}</small></div><span class="pr">${p.price} BDT</span><a class="btn wa sm" target="_blank" rel="noopener" href="${waLink(p)}">Buy on WhatsApp</a></div>`).join("");
+  $("buyPlans").innerHTML = html; $("buyPlans2").innerHTML = html;
+}
+/* ---------- token ---------- */
+async function tkCheck(){
+  const t = $("tk_input").value.trim(); const m = $("tkMsg");
+  if(!t){ m.textContent = "Age token ta bosao."; m.className="msg red"; return; }
+  m.textContent = "Check hocche…"; m.className="msg mut";
+  const { j } = await fnCall("validate", { token: t, device_id: deviceId() });
+  if(j.status === "valid" || j.ok){ m.textContent = "✓ Token thik ache — plan: " + planName(j.plan_days) + ". Ekhon Activate chap dao."; m.className="msg grn"; }
+  else { m.textContent = "✗ " + (j.status === "not_found" ? "Token pawa jay ni — thik kore bosao." : "Token status: " + esc(j.status||"invalid")); m.className="msg red"; }
+}
+async function tkActivate(){
+  const t = $("tk_input").value.trim(); const m = $("tkMsg"); const s = getSes();
+  if(!t){ m.textContent = "Age token ta bosao."; m.className="msg red"; return; }
+  m.textContent = "Activate hocche…"; m.className="msg mut";
+  const { j } = await fnCall("activate", { token: t, device_id: deviceId() }, s ? s.access_token : null);
+  if(j.ok){ m.textContent = "✓ Premium active! Meyad: " + esc((j.expires_at||"").slice(0,10)) + " (" + esc(j.days_left) + " din baki)."; m.className="msg grn"; refreshLicense(); }
+  else { m.textContent = "✗ Activate holo na: " + esc(j.status || j.error || "abar try koro"); m.className="msg red"; }
+}
+/* ---------- countries ---------- */
+function fillCountries(){
+  const opts = COUNTRIES.map(c => `<option value="${c.code}">${esc(c.name)} (${c.code}) — ${esc(c.tz)}</option>`).join("");
+  $("pf_country").innerHTML = opts; $("ci_country").innerHTML = opts;
+}
+/* ---------- profiles ---------- */
+const pkey = () => "zx_profiles_" + (getSes() ? getSes().user.id : "anon");
+const getProfiles = () => { try{ return JSON.parse(localStorage.getItem(pkey())) || []; }catch(e){ return []; } };
+const setProfiles = p => localStorage.setItem(pkey(), JSON.stringify(p));
+const rkey = "zx_running";
+const getRunning = () => { try{ return JSON.parse(localStorage.getItem(rkey)) || {}; }catch(e){ return {}; } };
+function hashStr(s){ let h = 2166136261; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+const CPUS = ["Intel Core i5-11400","Intel Core i7-12700","Intel Core i5-12400F","AMD Ryzen 5 5600","AMD Ryzen 7 5800X","Intel Core i9-12900K","AMD Ryzen 5 7600"];
+const GPUS = ["ANGLE (NVIDIA GeForce RTX 3060, Direct3D11)","ANGLE (NVIDIA GeForce GTX 1660 SUPER, Direct3D11)","ANGLE (AMD Radeon RX 6600, Direct3D11)","ANGLE (Intel UHD Graphics 630, Direct3D11)","ANGLE (NVIDIA GeForce RTX 4060, Direct3D11)"];
+const SCREENS = ["1920x1080","2560x1440","1536x864","1366x768","1600x900"];
+function fingerprint(seed){
+  const h = hashStr(seed);
+  const hex = n => Array.from({length:n}, (_,i) => "0123456789abcdef"[(h >> (i % 8)) & 15]).join("");
+  return { cpu: CPUS[h % CPUS.length], gpu: GPUS[h % GPUS.length], screen: SCREENS[h % SCREENS.length], ram: [8,16,32][h % 3] + " GB", canvas: hex(16) };
+}
+function createProfile(){
+  const name = $("pf_name").value.trim(); const m = $("pfMsg");
+  if(!name){ m.textContent = "Profile er ekta naam dao."; m.className="msg red"; return; }
+  const c = COUNTRIES.find(x => x.code === $("pf_country").value) || COUNTRIES[0];
+  const p = { id: "p" + Date.now().toString(36), name, cc: c.code, country: c.name, tz: c.tz, locale: c.locale, currency: c.currency,
+    ptype: $("pf_ptype").value, phost: $("pf_phost").value.trim(), pport: $("pf_pport").value, puser: $("pf_puser").value.trim(), ppass: $("pf_ppass").value,
+    created: new Date().toISOString() };
+  p.fp = fingerprint(p.id + name);
+  const all = getProfiles(); all.unshift(p); setProfiles(all);
+  $("pf_name").value = ""; m.textContent = "✓ Profile banano hoyeche."; m.className="msg grn";
+  renderProfiles();
+}
+function renderProfiles(){
+  const all = getProfiles(); const run = getRunning();
+  $("pfCount").textContent = all.length; $("qsProf").textContent = all.length;
+  $("qsRun").textContent = Object.keys(run).length;
+  $("ci_profile").innerHTML = '<option value="">Choose profile…</option>' + all.map(p => `<option value="${p.cc}">${esc(p.name)} — ${esc(p.country)}</option>`).join("");
+  if(!all.length){ $("pfList").innerHTML = '<p class="mut">No profiles yet. Create the first one — pick a country and the fingerprint is generated automatically.</p>'; return; }
+  $("pfList").innerHTML = all.map(p => {
+    const r = run[p.id];
+    return `<div class="prof"><div class="top"><span class="cc">${esc(p.cc)}</span><b style="font-size:16.5px">${esc(p.name)}</b>
+      <span class="mut">${esc(p.country)} · ${esc(p.tz)}</span>
+      ${r ? `<span class="runpill">● Running · <span data-timer="${p.id}">${fmtDur(Date.now()-r)}</span></span>` : ""}</div>
+      <p class="meta">${p.phost ? esc(p.ptype||"Proxy") + " " + esc(p.phost) + ":" + esc(p.pport) : "No proxy — uses your connection / VPN IP"} · Created ${new Date(p.created).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})} ${r ? "· Browser open" : ""}</p>
+      <div class="acts">
+        ${r ? `<button class="btn sm red" onclick="stopProfile('${p.id}')">■ Stop</button><button class="btn sm ghost" onclick="runProfile('${p.id}')">Open window</button>`
+            : `<button class="btn sm" onclick="runProfile('${p.id}')">Run</button>`}
+        <button class="btn sm ghost" onclick="showFp('${p.id}')">Fingerprint</button>
+        <button class="btn sm ghost" onclick="delProfile('${p.id}')" ${r ? "disabled" : ""}>Delete</button>
+      </div><div id="fp-${p.id}"></div></div>`;
+  }).join("");
+}
+function fmtDur(ms){ const s = Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
+setInterval(() => { document.querySelectorAll("[data-timer]").forEach(el => { const run = getRunning(); const st = run[el.dataset.timer]; if(st) el.textContent = fmtDur(Date.now()-st); }); }, 1000);
+function showFp(id){
+  const p = getProfiles().find(x => x.id === id); if(!p) return;
+  $("fp-" + id).innerHTML = `<div class="idgrid">
+    <div class="cell"><small>SCREEN</small>${esc(p.fp.screen)}</div><div class="cell"><small>CPU</small>${esc(p.fp.cpu)}</div>
+    <div class="cell"><small>RAM</small>${esc(p.fp.ram)}</div><div class="cell"><small>GPU / WEBGL</small>${esc(p.fp.gpu)}</div>
+    <div class="cell"><small>CANVAS HASH</small>${esc(p.fp.canvas)}</div><div class="cell"><small>LANGUAGE</small>${esc(p.locale)}</div>
+    <div class="cell"><small>TIMEZONE</small>${esc(p.tz)}</div><div class="cell"><small>CURRENCY</small>${esc(p.currency)}</div></div>`;
+}
+function delProfile(id){ const run = getRunning(); if(run[id]) return; setProfiles(getProfiles().filter(p => p.id !== id)); renderProfiles(); }
+function runProfile(id){
+  const p = getProfiles().find(x => x.id === id); if(!p) return;
+  const run = getRunning(); if(!run[id]){ run[id] = Date.now(); localStorage.setItem(rkey, JSON.stringify(run)); }
+  const started = new Date(run[id]).toLocaleString("en-US");
+  const html = `<!DOCTYPE html><html><head><title>ZORDEX Browser — ${esc(p.name)}</title><style>
+    body{background:#060d1f;color:#e9f2ff;font-family:'Segoe UI',Arial,sans-serif;padding:34px}
+    .logo{font-size:22px;font-weight:800;letter-spacing:6px;color:#22d3ee}.logo span{color:#e9f2ff;font-size:14px;letter-spacing:2px}
+    h1{font-size:30px;margin:22px 0 6px}.mut{color:#8fa3c4}
+    .pill{display:inline-block;border:1px solid #22c55e;color:#22c55e;border-radius:99px;padding:4px 14px;font-weight:700;font-size:13px;margin-top:10px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+    .cell{border:1px solid #1a2c4a;border-radius:10px;padding:14px}.cell small{color:#8fa3c4;display:block;font-size:11.5px;letter-spacing:.5px;margin-bottom:5px}
+    button{background:#22d3ee;color:#04222b;border:0;font-weight:700;padding:11px 20px;border-radius:9px;cursor:pointer;margin:22px 10px 0 0;font-size:15px}
+    button.g{background:transparent;color:#e9f2ff;border:1px solid #1a2c4a}
+    @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
+    </style></head><body>
+    <div class="logo">ZORDEX <span>BROWSER</span></div>
+    <h1>${esc(p.name)}</h1>
+    <p class="mut">${esc(p.country)} · ${esc(p.tz)} · session running</p>
+    <span class="pill">● RUNNING</span>
+    <div class="grid">
+      <div class="cell"><small>PROFILE</small>${esc(p.name)}</div><div class="cell"><small>COUNTRY</small>${esc(p.country)} (${esc(p.cc)})</div>
+      <div class="cell"><small>TIMEZONE</small>${esc(p.tz)}</div><div class="cell"><small>LANGUAGE</small>${esc(p.locale)}</div>
+      <div class="cell"><small>CURRENCY</small>${esc(p.currency)}</div><div class="cell"><small>SCREEN</small>${esc(p.fp.screen)}</div>
+      <div class="cell"><small>CPU</small>${esc(p.fp.cpu)}</div><div class="cell"><small>RAM</small>${esc(p.fp.ram)}</div>
+      <div class="cell"><small>GPU / WEBGL</small>${esc(p.fp.gpu)}</div><div class="cell"><small>CANVAS HASH</small>${esc(p.fp.canvas)}</div>
+      <div class="cell"><small>PROXY</small>${p.phost ? esc(p.ptype) + " " + esc(p.phost) + ":" + esc(p.pport) : "No proxy — your connection / VPN IP"}</div>
+      <div class="cell"><small>SESSION STARTED</small>${esc(started)}</div>
+    </div>
+    <p class="mut" style="margin-top:20px;font-size:13.5px">Web version: this window shows the profile identity. Real proxy routing and fingerprint spoofing run in the ZORDEX PC tool.</p>
+    <button onclick="window.open('https://www.google.com','_blank')">Open Google</button>
+    <button class="g" onclick="window.open('https://www.youtube.com','_blank')">Open YouTube</button>
+    </body></html>`;
+  const w = window.open("", "_blank", "width=980,height=720");
+  if(w){ w.document.write(html); w.document.close(); }
+  renderProfiles();
+}
+function stopProfile(id){ const run = getRunning(); delete run[id]; localStorage.setItem(rkey, JSON.stringify(run)); renderProfiles(); }
+/* ---------- Check IP ---------- */
+async function checkIP(){
+  const out = $("ciOut");
+  const want = $("ci_profile").value || $("ci_country").value;
+  out.innerHTML = '<p class="mut">Checking your IP…</p>';
+  try{
+    const r = await fetch("https://ipapi.co/json/"); const j = await r.json();
+    const ok = j.country_code === want;
+    const cname = (COUNTRIES.find(c => c.code === want) || {}).name || want;
+    out.innerHTML = `<div class="lockbox" style="font-size:15.5px">Your IP: <b style="color:var(--tx)">${esc(j.ip)}</b> — ${esc(j.country_name)} (${esc(j.country_code)})<br>
+      Expected: <b style="color:var(--tx)">${esc(cname)} (${esc(want)})</b><br><br>
+      <span style="font-size:21px;font-weight:800;color:${ok ? "var(--green)" : "var(--red)"}">${ok ? "✓ MATCH" : "✗ MISMATCH"}</span>
+      <br><small>${ok ? "Ei profile launch kora safe." : "Mismatch — VPN / proxy country profile er sathe milao, nahole account risk."}</small></div>`;
+  }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
+}
+/* ---------- AI Tools nav ---------- */
+function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); }
+function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img"].forEach(x => $("tool-" + x).style.display = "none"); }
+/* ---------- Master Prompt ---------- */
+const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
+const STYLES = ["Economics Explained","Documentary","Tutorial","Storytelling","Case Study","Listicle","News Explainer","Review","Whiteboard","Motivational"];
+$("mp_niche").innerHTML = NICHES.map(n => `<option>${n}</option>`).join("");
+$("mp_style").innerHTML = STYLES.map(s => `<option>${s}</option>`).join("");
+function mpMode(){ const m = $("mp_mode").value; $("mp_f1").style.display = m==="1" ? "" : "none"; $("mp_f2").style.display = m==="2" ? "" : "none"; }
+function mpFile(){ const f = $("mp_file").files[0]; if(f) $("mp_fileinfo").textContent = "File: " + f.name + " (" + (f.size/1048576).toFixed(1) + " MB) — name/size only, content is not analysed."; }
+function mpPreset(){
+  $("mp_mode").value = "3"; mpMode();
+  $("mp_niche").value = "Finance"; $("mp_style").value = "Economics Explained"; $("mp_lang").value = "English";
+  $("mp_topic").value = "";
+  alert("Preset bosano hoyeche: Finance & Business · Economics Explained · calm male narrator (Helio, speed 95) · off-white minimal flat vector · dark blue/black/red/green only · big numbers only · no cartoon character · max 3 elements per scene. Ekhon Generate chap dao.");
+}
+function mpGen(){
+  const m = $("mp_mode").value, niche = $("mp_niche").value, style = $("mp_style").value, lang = $("mp_lang").value;
+  const src = m === "1" ? "Channel link: " + ($("mp_link").value || "—") : m === "2" ? "Topic: " + ($("mp_topic").value || "—") : "Niche + style selection";
+  const preset = (niche === "Finance" && style === "Economics Explained")
+    ? "\nPRESET (Macro Finance Diaries): calm male narrator voice (Helio, speed 95). Visuals: off-white minimal flat vector, dark blue / black / red / green only, big numbers only, NO cartoon character, max 3 elements per scene." : "";
+  $("mp_out").value =
+`ZORDEX MASTER PROMPT — ${niche} · ${style} · ${lang}
+Source: ${src}
+
+1) CHANNEL STYLE
+Niche: ${niche}. Format: ${style}. Language: ${lang}. Study the reference channel/topic first: hook pattern, pacing, average scene length, caption style, and how each video opens and closes. Match that rhythm — do not copy any script word-for-word.${preset}
+
+2) VOICE
+One consistent narrator voice for the whole channel. Calm, clear, confident delivery. Speed ~95%. Voice stays louder than music at all times; background music 8–10% volume only.
+
+3) SCRIPT STRUCTURE
+- 0:00 Hook (the most shocking fact or question, first 5 seconds)
+- Context / setup (why this matters)
+- Main story in 4–6 chapters, each ending on a small cliffhanger
+- Data moments: pause on the big numbers, say them slowly
+- Payoff / lesson
+- CTA: subscribe + next video tease
+Target length: 12–18 minutes (~1,800–2,400 words).
+
+4) VISUAL STYLE
+One visual per spoken beat (change every 4–7 seconds). Real stock footage for generic scenes, generated images only for specific scenes. No watermark, no random text on screen. Subtitles: word-by-word karaoke, bottom centre, high contrast.
+
+5) THUMBNAIL FORMULA
+One subject, 60–70% of the frame. Max 3–4 GIANT words. High contrast, dark background, one curiosity gap (show the problem, hide the answer). Must stay readable at 320px (mobile size).
+
+6) TITLE FORMULA
+Under 60 characters. Number or shock word early. Promise one clear payoff. Never repeat the thumbnail text in the title.
+
+7) DESCRIPTION + TAGS + SEO
+First 2 lines = the hook again + what the viewer will learn. Chapters with timestamps. 3–5 keyword tags in the niche, one pinned comment question to drive comments.
+
+8) CHECKLIST
+□ Facts checked from 2 sources  □ Hook in first 5s  □ Scene changes match spoken words
+□ Voice louder than music  □ Karaoke subtitles verified  □ Thumbnail readable at 320px
+□ Title ≠ thumbnail text  □ AI disclosure set correctly
+
+9) HARD RULES
+- Original script only — never copy another channel's words.
+- No view or income promises anywhere.
+- Every number must come from a checked source.
+- If a fact cannot be verified, leave it out.`;
+}
+function copyTxt(id, btn){ const el = $(id); el.select(); if(navigator.clipboard) navigator.clipboard.writeText(el.value); if(btn){ const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(()=>btn.textContent=o, 1300); } }
+function dlTxt(id, name){ const blob = new Blob([$(id).value], {type:"text/plain"}); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+/* ---------- Voice Studio ---------- */
+const elGet = () => { try{ return JSON.parse(localStorage.getItem("zx_el")) || {}; }catch(e){ return {}; } };
+function loadVoiceSettings(){
+  const v = elGet();
+  $("keyState").textContent = v.key ? "(saved on this device)" : "(none saved)";
+  if(v.key){ verifyEleven(v.key).then(function(ok){ setPill("elPill", null, ok ? "ok" : "none"); }); }
+  if(v.voice) $("el_voice").value = v.voice; if(v.model) $("el_model").value = v.model;
+  if(v.voice) $("vc_voice").value = v.voice; if(v.model) $("vc_model").value = v.model;
+}
+async function verifyGemini(key){
+  try{ const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key)); return r.ok; }catch(e){ return false; }
+}
+async function verifyEleven(key){
+  try{ const r = await fetch("https://api.elevenlabs.io/v1/user", { headers: { "xi-api-key": key } }); return r.ok; }catch(e){ return false; }
+}
+function setPill(okId, badId, state){
+  const ok = $(okId), bad = badId ? $(badId) : null;
+  if(ok) ok.style.display = state === "ok" ? "" : "none";
+  if(bad) bad.style.display = state === "bad" ? "" : "none";
+}
+function saveImgKeys(){
+  const g = $("im_gkey").value.trim(), t = $("im_tok").value.trim();
+  const cur = imgStore();
+  if(g) cur.gemini = g;
+  cur.token = t;
+  const hf = $("im_hf").value.trim(); if(hf) cur.hf = hf;
+  const md = $("im_model").value.trim(); if(md) cur.model = md;
+  localStorage.setItem("zx_img", JSON.stringify(cur));
+  const back = imgStore();
+  if(back.gemini){
+    $("imTokMsg").textContent = "Save hoyeche \u2014 key check hocche...";
+    $("imTokMsg").className = "msg mut";
+    $("im_gkey").value = ""; $("im_gkey").placeholder = "\u2713 Key saved ache \u2014 notun key paste korle bodle jabe";
+    verifyGemini(back.gemini).then(function(ok){
+      setPill("gkeyPill", "gkeyBad", ok ? "ok" : "bad");
+      $("imTokMsg").textContent = ok ? "\u2713 Saved + ACTIVE \u2014 key kaj korche, ekhon image hobe." : "\u2717 Key save hoyeche kintu kaj korche na \u2014 key ta vul, AI Studio theke thik ta copy koro.";
+      $("imTokMsg").className = ok ? "msg grn" : "msg red";
+    });
+  } else {
+    $("imTokMsg").textContent = "Key box khali chilo \u2014 age key paste kore tarpor Save dao.";
+    $("imTokMsg").className = "msg red";
+  }
+}
+function loadImgKeys(){
+  const st = imgStore();
+  if(st.gemini){ $("im_gkey").placeholder = "\u2713 Key saved ache (..." + st.gemini.slice(-4) + ") \u2014 notun key paste korle bodle jabe";
+    verifyGemini(st.gemini).then(function(ok){ setPill("gkeyPill", "gkeyBad", ok ? "ok" : "bad"); }); }
+  if(st.token){ $("im_tok").value = st.token; }
+  if(st.hf){ $("im_hf").value = st.hf; }
+  if(st.model){ $("im_model").value = st.model; }
+}
+function saveVoiceSettings(){
+  const v = elGet();
+  const k = $("el_key").value.trim(); if(k) v.key = k;
+  v.voice = $("el_voice").value.trim(); v.model = $("el_model").value.trim() || "eleven_v4";
+  localStorage.setItem("zx_el", JSON.stringify(v));
+  $("el_key").value = ""; loadVoiceSettings();
+  $("elMsg").textContent = "✓ Voice settings saved (ei device-ei)."; $("elMsg").className = "msg grn";
+  if(v.key){ verifyEleven(v.key).then(function(ok){ setPill("elPill", null, ok ? "ok" : "none");
+    $("elMsg").textContent = ok ? "\u2713 Saved + ACTIVE \u2014 ElevenLabs key kaj korche." : "Key save hoyeche kintu ElevenLabs accept korche na \u2014 key check koro.";
+    $("elMsg").className = ok ? "msg grn" : "msg red"; }); }
+}
+async function vcGen(){
+  const v = elGet(); const m = $("vcMsg");
+  const key = v.key, voice = $("vc_voice").value.trim() || v.voice, text = $("vc_text").value.trim();
+  if(!key){ m.textContent = "Age Settings theke ElevenLabs API key save koro."; m.className="msg red"; return; }
+  if(!voice || !text){ m.textContent = "Script ar Voice ID — 2 tai dao."; m.className="msg red"; return; }
+  m.textContent = "Voice banano hocche…"; m.className="msg mut";
+  try{
+    const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + voice, { method:"POST",
+      headers:{ "xi-api-key": key, "Content-Type":"application/json" },
+      body: JSON.stringify({ text, model_id: $("vc_model").value, voice_settings: { stability: Number($("vc_stab").value), similarity_boost: Number($("vc_sim").value) } }) });
+    if(!r.ok){ const map = {401:"API key vul — Settings-e thik key dao.",402:"ElevenLabs credits sesh.",422:"Voice ID vul.",429:"Rate limit — ektu pore abar try koro."};
+      m.textContent = "✗ " + (map[r.status] || ("Error " + r.status)); m.className="msg red"; return; }
+    const blob = await r.blob(); const url = URL.createObjectURL(blob);
+    const au = $("vcAudio"); au.src = url; au.style.display = "";
+    const dl = $("vcDl"); dl.href = url; dl.style.display = "";
+    m.textContent = "✓ Voice ready — play koro ba download koro."; m.className="msg grn";
+  }catch(e){ m.textContent = "✗ Network error — abar try koro."; m.className="msg red"; }
+}
+function fvSpeak(){
+  const t = $("vc_text").value.trim(); if(!t){ $("vcMsg").textContent = "Age script lekho."; $("vcMsg").className="msg red"; return; }
+  const u = new SpeechSynthesisUtterance(t);
+  u.rate = Number($("fv_rate").value) || 1; u.pitch = Number($("fv_pitch").value) || 1;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function sttMic(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; const m = $("sttMsg");
+  if(!SR){ m.textContent = "Ei browser-e microphone speech recognition nai — Chrome use koro, ba audio file upload koro."; m.className="msg red"; return; }
+  const rec = new SR(); rec.lang = "en-US"; rec.interimResults = false;
+  m.textContent = "🎤 Shunchi… bolo."; m.className="msg mut";
+  rec.onresult = e => { $("stt_out").value = e.results[0][0].transcript; m.textContent = "✓ Transcript ready."; m.className="msg grn"; };
+  rec.onerror = () => { m.textContent = "✗ Mic theke holo na — permission check koro."; m.className="msg red"; };
+  rec.start();
+}
+async function sttFile(){
+  const f = $("stt_file").files[0]; const m = $("sttMsg"); const v = elGet();
+  if(!f) return;
+  if(!v.key){ m.textContent = "File transcription-er jonno Settings-e ElevenLabs API key lagbe."; m.className="msg red"; return; }
+  m.textContent = "Transcribe hocche…"; m.className="msg mut";
+  const fd = new FormData(); fd.append("file", f); fd.append("model_id", "scribe_v1");
+  try{
+    const r = await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method:"POST", headers:{ "xi-api-key": v.key }, body: fd });
+    const j = await r.json();
+    if(!r.ok){ m.textContent = "✗ Holo na (" + r.status + ") — key/credits check koro."; m.className="msg red"; return; }
+    $("stt_out").value = j.text || ""; m.textContent = "✓ Transcript ready."; m.className="msg grn";
+  }catch(e){ m.textContent = "✗ Network error."; m.className="msg red"; }
+}
+/* ---------- Image Generator ---------- */
+let IM_SESSION = [];
+try{ localStorage.removeItem("zx_gallery"); }catch(e){}
+function sessAdd(url, name){ IM_SESSION.unshift({ u: url, n: name }); renderGal(); }
+function imgStore(){ try{ return JSON.parse(localStorage.getItem("zx_img") || "{}"); }catch(e){ return {}; } }
+let _imBusy = false;
+function imCell(txt){
+  const cell = document.createElement("div");
+  cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">' + (txt || "Image asche...") + '</div>';
+  $("imGrid").appendChild(cell);
+  return cell;
+}
+function imShow(cell, url, name){
+  cell.innerHTML = '<img src="' + url + '" style="width:100%;border-radius:12px;border:1px solid var(--line)"><div style="margin-top:6px"><a class="btn sm" href="' + url + '" download="' + name + '">Download</a></div>';
+  sessAdd(url, name);
+}
+async function imGen(){
+  const p = $("im_prompt").value.trim(); const m = $("imMsg");
+  if(!p){ m.textContent = "Age prompt lekho."; m.className = "msg red"; return; }
+  if(_imBusy){ m.textContent = "Age ager gula sesh hok..."; m.className = "msg mut"; return; }
+  const n = Number($("im_count").value || 4);
+  const QUAL = $("im_quality") ? $("im_quality").value : "high";
+  const aspect = $("im_shape").value === "1920x1080" ? "16:9" : $("im_shape").value === "1080x1920" ? "9:16" : "1:1";
+  const q = p + ", ultra detailed, tack sharp focus, frozen moment, no motion blur, high quality, crisp, 8k";
+  $("imResult").innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="imGrid"></div>';
+  _imBusy = true;
+  const st = imgStore();
+  let fallNote = "";
+  // --- 1) Gemini ---
+  if(st.gemini){
+    m.textContent = "Gemini diye " + n + " ta image banano hocche..."; m.className = "msg mut";
+    const models = [];
+    [st.model, "gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"].forEach(function(x){ if(x && models.indexOf(x) < 0) models.push(x); });
+    let done = 0, quota = false, workModel = null;
+    const tryOne = async function(model){
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(st.gemini), {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: q }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect, imageSize: QUAL === "high" ? "2K" : "1K" } } })
+      });
+      let j = await r.json();
+      if(!r.ok && !/quota/i.test(JSON.stringify(j))){
+        const r2 = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(st.gemini), {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: q }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect } } })
+        });
+        j = await r2.json();
+        if(r2.ok){ const p2 = (((j.candidates || [])[0] || {}).content || {}).parts.find(x => x.inlineData); if(p2) return "data:" + p2.inlineData.mimeType + ";base64," + p2.inlineData.data; }
+      }
+      if(!r.ok){ const em = (j.error && j.error.message) || ("HTTP " + r.status); if(/quota/i.test(em) || r.status === 429) quota = true; throw new Error(em); }
+      const part = (((j.candidates || [])[0] || {}).content || {}).parts.find(x => x.inlineData);
+      if(!part) throw new Error("Image ashe ni \u2014 prompt ta bodle try koro.");
+      return "data:" + part.inlineData.mimeType + ";base64," + part.inlineData.data;
+    };
+    for(let i = 0; i < n; i++){
+      const cell = imCell();
+      try{
+        let url = null;
+        if(workModel){ url = await tryOne(workModel); }
+        else{
+          let lastErr = null;
+          for(const md of models){ try{ url = await tryOne(md); workModel = md; break; }catch(e2){ lastErr = e2; } }
+          if(!url) throw lastErr || new Error("kon model-ei holo na");
+        }
+        imShow(cell, url, "zordex-image.png");
+        done++;
+      }catch(e){ cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Image ashe ni: ' + esc(e.message).slice(0, 90) + '</div>'; if(quota && !workModel) break; }
+    }
+    if(done){ m.textContent = "\u2713 " + done + " ta image ready (Gemini)."; m.className = "msg grn"; _imBusy = false; return; }
+    if(quota){ fallNote = "Gemini key thik ache, kintu Google free quota-te IMAGE dey na (billing lage) \u2014 tai backup cholche. "; m.textContent = fallNote + "Backup engine diye banachhi..."; m.className = "msg mut"; $("imGrid").innerHTML = ""; }
+  }
+  // --- 2) Hugging Face FLUX ---
+  if(st.hf){
+    m.textContent = "Hugging Face FLUX diye " + n + " ta banano hocche..."; m.className = "msg mut";
+    const wh = QUAL === "high" ? (aspect === "16:9" ? [1536, 864] : aspect === "9:16" ? [864, 1536] : [1280, 1280]) : (aspect === "16:9" ? [1344, 768] : aspect === "9:16" ? [768, 1344] : [1024, 1024]);
+    let done = 0, hfModel = QUAL === "high" ? "black-forest-labs/FLUX.1-dev" : "black-forest-labs/FLUX.1-schnell";
+    for(let i = 0; i < n; i++){
+      const cell = imCell();
+      try{
+        let r = await fetch("https://router.huggingface.co/hf-inference/models/" + hfModel, {
+          method: "POST", headers: { "Authorization": "Bearer " + st.hf, "Content-Type": "application/json" },
+          body: JSON.stringify({ inputs: q, parameters: { width: wh[0], height: wh[1], num_inference_steps: hfModel.endsWith("dev") ? 28 : 4, guidance_scale: 3.5 } })
+        });
+        if(!r.ok && hfModel.endsWith("dev")){ hfModel = "black-forest-labs/FLUX.1-schnell";
+          r = await fetch("https://router.huggingface.co/hf-inference/models/" + hfModel, {
+            method: "POST", headers: { "Authorization": "Bearer " + st.hf, "Content-Type": "application/json" },
+            body: JSON.stringify({ inputs: q, parameters: { width: wh[0], height: wh[1] } })
+          });
+        }
+        if(!r.ok){ let em = "HTTP " + r.status; try{ const j = await r.json(); em = (j.error && (j.error.message || j.error)) || em; }catch(e){} throw new Error(String(em).slice(0, 90)); }
+        const blob = await r.blob();
+        imShow(cell, URL.createObjectURL(blob), "zordex-image.jpg");
+        done++;
+      }catch(e){ cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Image ashe ni: ' + esc(e.message) + '</div>'; }
+    }
+    if(done){ m.textContent = "\u2713 " + done + " ta image ready (FLUX)."; m.className = "msg grn"; _imBusy = false; return; }
+    fallNote += "HF thekeo holo na. "; m.textContent = fallNote + " \u2014 free mode-e try korchi..."; m.className = "msg mut"; $("imGrid").innerHTML = "";
+  }
+  // --- 3) Free Pollinations (45 sec limit) ---
+  m.textContent = fallNote + (st.token ? "Pollinations KEY mode: key diye banano hocche \u2014 full size asbe." : "Free mode: 45 sec por por 1 ta kore asbe."); m.className = "msg mut";
+  let wh2 = $("im_shape").value.split("x").map(Number); if(QUAL !== "high"){ wh2 = [Math.round(wh2[0] / 2), Math.round(wh2[1] / 2)]; }
+  const urls = [];
+  for(let i = 0; i < n; i++){
+    const seed = Math.floor(Math.random() * 99999999);
+    urls.push(st.token
+      ? "https://gen.pollinations.ai/image/" + encodeURIComponent(q) + "?model=flux&width=" + wh2[0] + "&height=" + wh2[1] + "&seed=" + seed + "&nologo=true&key=" + encodeURIComponent(st.token)
+      : "https://image.pollinations.ai/prompt/" + encodeURIComponent(q) + "?width=" + wh2[0] + "&height=" + wh2[1] + "&seed=" + seed + "&nologo=true&model=flux&enhance=true");
+  }
+  let idx = 0;
+  const next = function(){
+    if(idx >= urls.length){ _imBusy = false; m.textContent = "\u2713 Sob sesh (free mode)."; m.className = "msg grn"; return; }
+    const url = urls[idx++];
+    const cell = imCell();
+    const img = new Image();
+    img.onload = function(){
+      if(img.naturalWidth < wh2[0] * 0.75 || img.naturalHeight < wh2[1] * 0.75){
+        cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Service busy / chhoto image diyeche \u2014 eta rakha holo na. Ektu pore abar try koro.</div>';
+        setTimeout(next, 5000); return;
+      }
+      imShow(cell, url, "zordex-image.jpg"); cell.querySelector("a").target = "_blank"; setTimeout(next, st.token ? 2000 : 46000); };
+    img.onerror = function(){ cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Ashe ni</div>'; setTimeout(next, 5000); };
+    img.src = url;
+  };
+  next();
+}
+function renderGal(){
+  $("imGal").innerHTML = IM_SESSION.length ? IM_SESSION.map(x => `<div><img src="${x.u}" loading="lazy"><a class="btn sm" style="margin-top:4px" href="${x.u}" download="${x.n}">Download</a></div>`).join("") : '<p class="mut">No images yet.</p>';
+}
+/* ---------- boot ---------- */
+$("devIdTxt").textContent = deviceId();
+authTab(authMode);
+renderGal();
+if(getSes()) enterApp();
+</script>
+</body>
+</html>
