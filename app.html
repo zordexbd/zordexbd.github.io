@@ -18,6 +18,7 @@
   .btn.ghost{ background:transparent; color:var(--tx); border:1px solid var(--line); }
   .btn.red{ background:var(--red); color:#fff; }
   .btn.sm{ padding:8px 14px; font-size:13.5px; }
+  .btn.locked{ background:transparent; color:var(--mut); border:1px dashed var(--line); }
   .btn:disabled{ opacity:.45; cursor:not-allowed; }
   .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
   .card h3{ font-size:19px; margin-bottom:10px; }
@@ -113,8 +114,6 @@
     <button class="btn" id="authBtn" style="width:100%;margin-top:18px" onclick="doAuth()">Create account — open the tool</button>
     <p class="msg" id="authMsg"></p>
     <p class="mut" style="font-size:13.5px">After signup, activate your plan with the token from the admin (MB-XXXX-XXXX-XXXX). This browser's Device ID: <b class="acc" id="devIdTxt"></b> — your token binds to it.</p>
-  </div>
-  
   </div>
 </div>
 
@@ -266,12 +265,18 @@
       <div id="tool-voice" style="display:none">
         <div class="card"><h3>Voice Studio</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
-          <h4 style="margin-top:16px">Text to Speech — ElevenLabs</h4>
           <label>Script</label><textarea id="vc_text" rows="5" placeholder="Write or paste your script…"></textarea>
+          <div class="toggle" style="margin-top:16px">
+            <button id="vmEl" class="on" onclick="vcMode('el')">ElevenLabs voice</button>
+            <button id="vmFree" onclick="vcMode('free')">Free browser voice</button>
+          </div>
+          <div id="vcPanelEl">
+          <h4 style="margin-top:6px">Text to Speech — ElevenLabs</h4>
           <div class="frow">
-            <div><label>Voice ID</label><input id="vc_voice" placeholder="Voice ID from ElevenLabs → Voices"></div>
+            <div><label>Voice</label><select id="vc_preset"><option value="21m00Tcm4TlvDq8ikWAM">Rachel</option><option value="pNInz6obpgDQGcFmaJgB">Adam</option><option value="EXAVITQu4vr4xnSDxMaL">Bella</option><option value="ErXwobaYiN019PkySvjV">Antoni</option><option value="MF3mGyEYCl7XYWbV9V6O">Elli</option><option value="TxGEqnHWrfWFTfGW9XjX">Josh</option><option value="VR6AewLTigWG4xSOukaG">Arnold</option><option value="yoZ06aMxZJJ28mfd3POQ">Sam</option><option value="AZnzlk1XvdvUeBnXmlld">Domi</option></select></div>
             <div><label>Model</label><select id="vc_model"><option value="eleven_v4">Eleven v4</option><option value="eleven_v3">Eleven v3</option><option value="eleven_turbo_v2_5">Turbo v2.5</option></select></div>
           </div>
+          <label>Custom Voice ID (optional — eta dile preset er bodle eta-i use hobe)</label><input id="vc_voice" placeholder="Voice ID from ElevenLabs → Voices">
           <div class="frow">
             <div><label>Stability (0–1)</label><input id="vc_stab" type="number" step="0.05" min="0" max="1" value="0.5"></div>
             <div><label>Similarity (0–1)</label><input id="vc_sim" type="number" step="0.05" min="0" max="1" value="0.75"></div>
@@ -282,17 +287,21 @@
           <audio id="vcAudio" controls style="width:100%;display:none"></audio>
           <a id="vcDl" class="btn sm ghost" style="display:none;margin-top:8px" download="zordex-voice.mp3">Download.mp3</a>
           <hr style="border-color:var(--line);margin:20px 0">
-          <h4>Free Browser Voice</h4>
+          <h4>Voice Clone</h4>
+          <p class="mut" style="font-size:14.5px">Clone your voice inside ElevenLabs Voice Lab (their site does the training — no fake training here). Then paste the cloned Voice ID into the Custom Voice ID field above and generate.</p>
+          </div>
+          <div id="vcPanelFree" style="display:none">
+          <h4 style="margin-top:6px">Free Browser Voice</h4>
           <p class="mut" style="font-size:14px">Built-in browser speech — robotic voice, no download. <b class="red">Not safe for YouTube monetization.</b></p>
+          <label>Voice</label><select id="fv_voice"><option value="">Loading voices…</option></select>
           <div class="frow" style="align-items:end">
             <div><label>Speed</label><input id="fv_rate" type="number" step="0.1" min="0.5" max="2" value="1"></div>
             <div><label>Pitch</label><input id="fv_pitch" type="number" step="0.1" min="0" max="2" value="1"></div>
           </div>
-          <button class="btn ghost" style="margin-top:10px" onclick="fvSpeak()">Speak the script</button>
-          <button class="btn ghost" style="margin-top:10px" onclick="speechSynthesis.cancel()">Stop</button>
-          <hr style="border-color:var(--line);margin:20px 0">
-          <h4>Voice Clone</h4>
-          <p class="mut" style="font-size:14.5px">Clone your voice inside ElevenLabs Voice Lab (their site does the training — no fake training here). Then paste the cloned Voice ID into the TTS field above and generate.</p>
+          <button class="btn" style="margin-top:10px" onclick="fvSpeak()">Generate / Speak</button>
+          <button class="btn ghost" style="margin-top:10px" onclick="fvStop()">Stop</button>
+          <p class="msg" id="fvMsg"></p>
+          </div>
           <hr style="border-color:var(--line);margin:20px 0">
           <h4>Speech to Text</h4>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
@@ -491,7 +500,7 @@ async function doAuth(){
   const msg = $("authMsg"); msg.textContent = "Please wait…"; msg.className = "msg mut";
   const btn = $("authBtn"); btn.disabled = true; const btnTxt = btn.textContent; btn.textContent = "Wait…";
   setTimeout(() => { btn.disabled = false; btn.textContent = btnTxt; }, 12000);
-  if(!email || pass.length < 6){ msg.textContent = "Email dao ar 6+ character er password dao."; msg.className="msg red"; return; }
+  if(!email || pass.length < 6){ msg.textContent = "Email dao ar 6+ character er password dao."; msg.className="msg red"; btn.disabled = false; btn.textContent = btnTxt; return; }
   try{ await doAuthInner(); }catch(e){ msg.textContent = "✗ " + e.message; msg.className = "msg red"; btn.disabled = false; btn.textContent = btnTxt; }
 }
 async function doAuthInner(){
@@ -517,12 +526,14 @@ async function doAuthInner(){
 }
 function doLogout(){
   IM_SESSION = []; const ir = $("imResult"); if(ir) ir.innerHTML = ""; renderGal();
+  TH_SESSION = []; renderThGal();
   setSes(null);
   $("shell").style.display = "none"; $("authGate").style.display = "";
   authTab("login");
 }
 /* ---------- app ---------- */
 let licState = null;
+function licActive(){ return !!(licState && licState.ok && licState.status === "active"); }
 function go(p){
   document.querySelectorAll(".page").forEach(e => e.classList.remove("on"));
   $("pg-" + p).classList.add("on");
@@ -562,7 +573,7 @@ function renderLicense(){
   } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">No license is linked to this account yet. Buy a plan from the admin, then paste the token in <a href="#" onclick="go('token');return false">Token &amp; Plans</a> to activate — profiles and bonus accounts unlock right after.</p>`;
   }
   $("licBox").innerHTML = html; $("licBox2").innerHTML = html;
-  const active = !!(j && j.ok && j.status === "active");
+  const active = licActive();
   const pn = $("imPremNote"); if(pn) pn.style.display = active ? "none" : "";
   $("qsBonus").textContent = active ? "Unlocked" : "Locked — activate a token";
   $("qsBonus").style.color = active ? "var(--green)" : "";
@@ -574,6 +585,9 @@ function renderLicense(){
   $("bonusBox").innerHTML = b.claude_email
     ? credRow("Gmail", b.claude_email) + credRow("Password", b.claude_pass)
     : `<div class="lockbox">🔒 Locked. Activate your token in Token &amp; Plans to unlock the bonus account.</div>`;
+  // Plan active na thakle kono profile "running" thakte parbe na — stale running state clear + Run button gula lock/unlock onujayi re-render
+  if(!active){ try{ localStorage.setItem(rkey, "{}"); }catch(e){} }
+  renderProfiles();
 }
 function credRow(label, val){
   return `<label>${esc(label)}</label><div class="cred"><code>${esc(val||"")}</code><button class="btn sm ghost" onclick="cp(this,'${esc(String(val||"").replace(/'/g,"\\'"))}')">Copy</button></div>`;
@@ -644,11 +658,12 @@ function createProfile(){
 }
 function renderProfiles(){
   const all = getProfiles(); const run = getRunning();
+  const locked = !licActive();
   $("pfCount").textContent = all.length; $("qsProf").textContent = all.length;
   $("qsRun").textContent = Object.keys(run).length;
   $("ci_profile").innerHTML = '<option value="">Choose profile…</option>' + all.map(p => `<option value="${p.cc}">${esc(p.name)} — ${esc(p.country)}</option>`).join("");
   if(!all.length){ $("pfList").innerHTML = '<p class="mut">No profiles yet. Create the first one — pick a country and the fingerprint is generated automatically.</p>'; return; }
-  $("pfList").innerHTML = all.map(p => {
+  $("pfList").innerHTML = (locked ? `<div class="lockbox" style="margin-top:0;margin-bottom:12px">🔒 Plan active nai — profile run korte age Token &amp; Plans theke plan active koro.</div>` : "") + all.map(p => {
     const r = run[p.id];
     return `<div class="prof"><div class="top"><span class="cc">${esc(p.cc)}</span><b style="font-size:16.5px">${esc(p.name)}</b>
       <span class="mut">${esc(p.country)} · ${esc(p.tz)}</span>
@@ -656,10 +671,11 @@ function renderProfiles(){
       <p class="meta">${p.phost ? esc(p.ptype||"Proxy") + " " + esc(p.phost) + ":" + esc(p.pport) : "No proxy — uses your connection / VPN IP"} · Created ${new Date(p.created).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})} ${r ? "· Browser open" : ""}</p>
       <div class="acts">
         ${r ? `<button class="btn sm red" onclick="stopProfile('${p.id}')">■ Stop</button><button class="btn sm ghost" onclick="runProfile('${p.id}')">Open window</button>`
+            : locked ? `<button class="btn sm locked" onclick="runProfile('${p.id}')">🔒 Run</button>`
             : `<button class="btn sm" onclick="runProfile('${p.id}')">Run</button>`}
         <button class="btn sm ghost" onclick="showFp('${p.id}')">Fingerprint</button>
         <button class="btn sm ghost" onclick="delProfile('${p.id}')" ${r ? "disabled" : ""}>Delete</button>
-      </div><div id="fp-${p.id}"></div></div>`;
+      </div><div id="runmsg-${p.id}"></div><div id="fp-${p.id}"></div></div>`;
   }).join("");
 }
 function fmtDur(ms){ const s = Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); }
@@ -675,6 +691,11 @@ function showFp(id){
 function delProfile(id){ const run = getRunning(); if(run[id]) return; setProfiles(getProfiles().filter(p => p.id !== id)); renderProfiles(); }
 function runProfile(id){
   const p = getProfiles().find(x => x.id === id); if(!p) return;
+  if(!licActive()){
+    const el = $("runmsg-" + id);
+    if(el){ el.textContent = "Plan active nai — profile run korte age Token & Plans theke plan active koro."; el.className = "msg red"; }
+    return;
+  }
   const run = getRunning(); if(!run[id]){ run[id] = Date.now(); localStorage.setItem(rkey, JSON.stringify(run)); }
   if(window.ZordexNative && window.ZordexNative.openProfile){
     try{
@@ -736,7 +757,7 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); }
+function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(); }
 function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
@@ -807,7 +828,12 @@ function loadVoiceSettings(){
   $("keyState").textContent = v.key ? "(saved on this device)" : "(none saved)";
   if(v.key){ verifyEleven(v.key).then(function(ok){ setPill("elPill", null, ok ? "ok" : "none"); }); }
   if(v.voice) $("el_voice").value = v.voice; if(v.model) $("el_model").value = v.model;
-  if(v.voice) $("vc_voice").value = v.voice; if(v.model) $("vc_model").value = v.model;
+  if(v.voice){
+    const pre = $("vc_preset");
+    if(pre && [...pre.options].some(o => o.value === v.voice)){ pre.value = v.voice; $("vc_voice").value = ""; }
+    else $("vc_voice").value = v.voice;
+  }
+  if(v.model && [...$("vc_model").options].some(o => o.value === v.model)) $("vc_model").value = v.model;
 }
 async function verifyGemini(key){
   try{ const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key)); return r.ok; }catch(e){ return false; }
@@ -838,6 +864,9 @@ function saveImgKeys(){
       $("imTokMsg").textContent = ok ? "\u2713 Saved + ACTIVE \u2014 key kaj korche, ekhon image hobe." : "\u2717 Key save hoyeche kintu kaj korche na \u2014 key ta vul, AI Studio theke thik ta copy koro.";
       $("imTokMsg").className = ok ? "msg grn" : "msg red";
     });
+  } else if(back.token || back.hf){
+    $("imTokMsg").textContent = "\u2713 Save hoyeche (Pollinations / Hugging Face token).";
+    $("imTokMsg").className = "msg grn";
   } else {
     $("imTokMsg").textContent = "Key box khali chilo \u2014 age key paste kore tarpor Save dao.";
     $("imTokMsg").className = "msg red";
@@ -864,9 +893,9 @@ function saveVoiceSettings(){
 }
 async function vcGen(){
   const v = elGet(); const m = $("vcMsg");
-  const key = v.key, voice = $("vc_voice").value.trim() || v.voice, text = $("vc_text").value.trim();
+  const key = v.key, custom = $("vc_voice").value.trim(), voice = custom || $("vc_preset").value || v.voice, text = $("vc_text").value.trim();
   if(!key){ m.textContent = "Age Settings theke ElevenLabs API key save koro."; m.className="msg red"; return; }
-  if(!voice || !text){ m.textContent = "Script ar Voice ID — 2 tai dao."; m.className="msg red"; return; }
+  if(!voice || !text){ m.textContent = "Script ar Voice — 2 tai dao."; m.className="msg red"; return; }
   m.textContent = "Voice banano hocche…"; m.className="msg mut";
   try{
     const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + voice, { method:"POST",
@@ -880,12 +909,37 @@ async function vcGen(){
     m.textContent = "✓ Voice ready — play koro ba download koro."; m.className="msg grn";
   }catch(e){ m.textContent = "✗ Network error — abar try koro."; m.className="msg red"; }
 }
+function vcMode(m){
+  $("vmEl").classList.toggle("on", m === "el"); $("vmFree").classList.toggle("on", m === "free");
+  $("vcPanelEl").style.display = m === "el" ? "" : "none";
+  $("vcPanelFree").style.display = m === "free" ? "" : "none";
+  if(m === "free") fvLoadVoices();
+}
+let FV_VOICES = [];
+function fvLoadVoices(){
+  const sel = $("fv_voice"); if(!sel) return;
+  if(!("speechSynthesis" in window)){ sel.innerHTML = '<option value="">Ei browser-e free voice support nai</option>'; return; }
+  const vs = speechSynthesis.getVoices();
+  if(!vs.length) return; // voices ekhono load hoy ni — voiceschanged event-e abar call hobe
+  FV_VOICES = vs;
+  const cur = sel.value;
+  sel.innerHTML = vs.map((v, i) => `<option value="${i}">${esc(v.name)} — ${esc(v.lang)}${v.default ? " (default)" : ""}</option>`).join("");
+  if(cur !== "" && vs[Number(cur)]) sel.value = cur;
+}
+if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = fvLoadVoices;
 function fvSpeak(){
-  const t = $("vc_text").value.trim(); if(!t){ $("vcMsg").textContent = "Age script lekho."; $("vcMsg").className="msg red"; return; }
+  const m = $("fvMsg");
+  const t = $("vc_text").value.trim(); if(!t){ m.textContent = "Age script lekho."; m.className="msg red"; return; }
+  if(!("speechSynthesis" in window)){ m.textContent = "Ei browser-e free voice nai — Chrome use koro."; m.className="msg red"; return; }
   const u = new SpeechSynthesisUtterance(t);
+  const vs = FV_VOICES.length ? FV_VOICES : speechSynthesis.getVoices();
+  const sel = $("fv_voice").value;
+  if(sel !== "" && vs[Number(sel)]) u.voice = vs[Number(sel)];
   u.rate = Number($("fv_rate").value) || 1; u.pitch = Number($("fv_pitch").value) || 1;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
+  m.textContent = "🔊 Bola hocche…"; m.className="msg mut";
 }
+function fvStop(){ if("speechSynthesis" in window) speechSynthesis.cancel(); }
 function sttMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition; const m = $("sttMsg");
   if(!SR){ m.textContent = "Ei browser-e microphone speech recognition nai — Chrome use koro, ba audio file upload koro."; m.className="msg red"; return; }
