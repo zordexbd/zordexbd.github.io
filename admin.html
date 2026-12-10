@@ -201,6 +201,16 @@ Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol 
   <div id="keysBox"><p class="mut small">Loading…</p></div>
   <p class="small" id="keysMsg" style="margin-top:8px"></p>
   <hr style="border-color:var(--line);margin:16px 0">
+  <h2>🎙️ Voice setting — language onujayi Voice ID</h2>
+  <p class="mut small" style="margin-bottom:10px">Ekhane je voice bosaba, customer ra sei voice-ei pabe — customer ke alada Voice ID bosate hobe na. Khali rakhle default voice cholbe. Native Bangla/Hindi voice chaile ElevenLabs Voice Library theke voice add kore tar Voice ID ekhane bosao.</p>
+  <div class="grid" style="align-items:end">
+    <div><label>Bangla Voice ID</label><input id="vd_bn" placeholder="Khali = default voice" autocomplete="off" spellcheck="false"></div>
+    <div><label>English Voice ID</label><input id="vd_en" placeholder="Khali = default voice" autocomplete="off" spellcheck="false"></div>
+    <div><label>Hindi Voice ID</label><input id="vd_hi" placeholder="Khali = default voice" autocomplete="off" spellcheck="false"></div>
+    <div><button class="green" onclick="v2SaveVoiceDefaults()">Save Voice setting</button></div>
+  </div>
+  <p class="small" id="vdMsg" style="margin-top:8px"></p>
+  <hr style="border-color:var(--line);margin:16px 0">
   <h2>🎬 Video Studio switch</h2>
   <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--txt)"><input type="checkbox" id="studioOn" style="width:auto"> Video Studio sob customer er jonno chalu koro</label>
   <label>Test allowlist — ei email gula switch off thakleo Video Studio dekhbe (proti line-e ekta email)</label>
@@ -607,6 +617,8 @@ async function refreshV2(){
   V2_PLANS = plans.plans || [];
   V2_MODELS = (cfg.config || {}).model_visibility || {};
   renderPayments(); renderCredits(); renderPlansV2(); renderModels(); renderKeys(keys.keys || {});
+  const vd = (cfg.config || {}).voice_defaults || {};
+  $("vd_bn").value = vd.bn || ""; $("vd_en").value = vd.en || ""; $("vd_hi").value = vd.hi || "";
   $("studioOn").checked = !!(cfg.config || {}).video_studio_enabled;
   $("studioAllow").value = (((cfg.config || {}).video_studio_allowlist) || []).join("\n");
 }
@@ -748,6 +760,19 @@ async function v2SaveKey(name){
   }finally{
     btn.disabled = false; inp.disabled = false; btn.textContent = "Save key"; inp.value = "";
   }
+}
+async function v2SaveVoiceDefaults(){
+  const value = { bn: $("vd_bn").value.trim(), en: $("vd_en").value.trim(), hi: $("vd_hi").value.trim() };
+  for(const lang of ["bn","en","hi"]){
+    if(value[lang] && !/^[A-Za-z0-9_-]{1,64}$/.test(value[lang])){
+      $("vdMsg").textContent = "❌ " + lang.toUpperCase() + " Voice ID ta thik mone hocche na — sudhu letter, number, - ar _ thakte parbe. Khali rakhle default voice cholbe.";
+      return;
+    }
+  }
+  try{
+    await apiV2("save_config", { key: "voice_defaults", value });
+    $("vdMsg").textContent = "✅ Voice setting save hoyeche — ekhon theke customer ra ei voice-ei pabe.";
+  }catch(e){ $("vdMsg").textContent = "❌ " + e.message; }
 }
 async function v2SaveStudio(){
   const allow = $("studioAllow").value.split("\n").map(x => x.trim()).filter(Boolean);

@@ -143,8 +143,7 @@
     <button class="mi" data-p="checkip" onclick="go('checkip')">Check IP</button>
     <button class="mi" data-p="aitools" onclick="go('aitools')">AI Tools</button>
     <button class="mi" data-p="studio" id="miStudio" style="display:none" onclick="go('studio')">🎬 Video Studio</button>
-    <button class="mi" data-p="token" onclick="go('token')">Token &amp; Plans</button>
-    <button class="mi" data-p="pay" onclick="go('pay')">🪙 Credits / Payment</button>
+    <button class="mi" data-p="pay" onclick="go('pay')">🪙 Plan / Credit</button>
     <button class="mi" data-p="settings" onclick="go('settings')">Settings</button>
     <button class="mi out" onclick="doLogout()">Log out</button>
   </aside>
@@ -172,13 +171,9 @@
           </div>
         </div>
       </div>
-      <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>🪙 Credit balance</h3><button class="btn sm" onclick="go('pay')">Package kino / Payment</button></div>
+      <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>🪙 Credit balance</h3><button class="btn sm" onclick="go('pay')">Plan / Credit</button></div>
         <p style="font-size:26px;font-weight:800;margin:6px 0"><span id="credBal">—</span> <span class="mut" style="font-size:14px;font-weight:600">credits</span></p>
         <div id="credLog"><p class="mut" style="font-size:13.5px">Loading…</p></div>
-      </div>
-      <div class="card" style="margin-top:18px"><h3>Buy a plan — WhatsApp</h3>
-        <p class="mut">Pick a plan and tap Buy — WhatsApp opens with the plan message ready to send. The admin replies with your token; paste it in <a href="#" onclick="go('token');return false">Token &amp; Plans</a> to activate. WhatsApp: <a href="https://wa.me/8801955984653" target="_blank" rel="noopener"><b>01955984653</b></a></p>
-        <div id="buyPlans"></div>
       </div>
     </div>
 
@@ -246,7 +241,7 @@
           <p class="mut" style="margin-bottom:16px">All AI tools live here. Pick a tool to open it — more tools will be added to this page.</p>
           <div class="toolgrid">
             <div class="toolcard"><h4>Master Prompt</h4><p>Build a full video master prompt from a channel link, a topic, or a niche + style — 18 niches, 10 styles, Macro Finance Diaries preset included.</p><a href="#" class="acc" onclick="openTool('mp');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>Voice</h4><p>Premium server voice (credit katbe) ba free browser voice, nijer clone kora Voice ID, ar Speech to Text. Kono API key bosate hobe na.</p><a href="#" class="acc" onclick="openTool('voice');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Voice</h4><p>Premium server voice (credit katbe) ba free browser voice, ar Speech to Text. Kono API key ba Voice ID bosate hobe na.</p><a href="#" class="acc" onclick="openTool('voice');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>Image Generator</h4><p>Prompt diye image banao — Premium mode-e 4 credit/image, Free mode-e 0 credit. Square, landscape ba portrait, download shoho.</p><a href="#" class="acc" onclick="openTool('img');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>Thumbnail Generator</h4><p>Title dao, size ar quality pick koro — AI background + boro bold title text, PNG download ready. Premium 4 credit, Free 0 credit.</p><a href="#" class="acc" onclick="openTool('thumb');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>YouTube SEO</h4><p>Title, description, tags — full SEO pack. One title in — SEO title, keywords, file name, thumbnail text, description, tags, hashtags and a pinned comment out. Free — instantly works.</p><a href="#" class="acc" onclick="openTool('pack');return false"><b>Open tool →</b></a></div>
@@ -289,6 +284,13 @@
         <div class="card"><h3>Voice Studio</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
           <label>Script</label><textarea id="vc_text" rows="5" placeholder="Write or paste your script…" oninput="updateCreditLabels()"></textarea>
+          <label>Voice language / Bhasha</label>
+          <select id="vc_lang" onchange="vcLangChange()">
+            <option value="bn" selected>Bangla (বাংলা)</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi (हिन्दी)</option>
+          </select>
+          <p class="mut" style="font-size:13.5px">Voice admin theke set kora ache — language select korei generate koro. Bangla select korle Premium voice-e Eleven v3 model auto use hobe.</p>
           <div class="toggle" style="margin-top:16px">
             <button id="vmEl" class="on" onclick="vcMode('el')">Premium voice (credit)</button>
             <button id="vmFree" onclick="vcMode('free')">Free browser voice</button>
@@ -296,10 +298,8 @@
           <div id="vcPanelEl">
           <h4 style="margin-top:6px">Text to Speech — Premium voice (server)</h4>
           <div class="frow">
-            <div><label>Voice</label><select id="vc_preset"><option value="21m00Tcm4TlvDq8ikWAM">Rachel</option><option value="pNInz6obpgDQGcFmaJgB">Adam</option><option value="EXAVITQu4vr4xnSDxMaL">Bella</option><option value="ErXwobaYiN019PkySvjV">Antoni</option><option value="MF3mGyEYCl7XYWbV9V6O">Elli</option><option value="TxGEqnHWrfWFTfGW9XjX">Josh</option><option value="VR6AewLTigWG4xSOukaG">Arnold</option><option value="yoZ06aMxZJJ28mfd3POQ">Sam</option><option value="AZnzlk1XvdvUeBnXmlld">Domi</option></select></div>
-            <div><label>Model</label><select id="vc_model"><option value="eleven_v4">Eleven v4</option><option value="eleven_v3">Eleven v3</option><option value="eleven_turbo_v2_5">Turbo v2.5</option></select></div>
+            <div><label>Model</label><select id="vc_model"><option value="eleven_multilingual_v2" selected>Eleven Multilingual v2 (best)</option><option value="eleven_v3">Eleven v3 (Bangla support)</option><option value="eleven_turbo_v2_5">Eleven Turbo v2.5 (fast)</option><option value="eleven_flash_v2_5">Eleven Flash v2.5 (fastest)</option></select></div>
           </div>
-          <label>Custom Voice ID (optional — eta dile preset er bodle eta-i use hobe)</label><input id="vc_voice" placeholder="Clone kora voice er Voice ID">
           <div class="frow">
             <div><label>Stability (0–1)</label><input id="vc_stab" type="number" step="0.05" min="0" max="1" value="0.5"></div>
             <div><label>Similarity (0–1)</label><input id="vc_sim" type="number" step="0.05" min="0" max="1" value="0.75"></div>
@@ -310,9 +310,6 @@
           <p class="msg" id="vcMsg"></p>
           <audio id="vcAudio" controls style="width:100%;display:none"></audio>
           <a id="vcDl" class="btn sm ghost" style="display:none;margin-top:8px" download="zordex-voice.mp3">Download.mp3</a>
-          <hr style="border-color:var(--line);margin:20px 0">
-          <h4>Voice Clone</h4>
-          <p class="mut" style="font-size:14.5px">Nijer voice clone korte chaile ElevenLabs Voice Lab-e clone kore sei Voice ID ta uporer Custom Voice ID field-e bosao, tarpor Premium voice diye generate koro (credit katbe).</p>
           </div>
           <div id="vcPanelFree" style="display:none">
           <h4 style="margin-top:6px">Free Browser Voice</h4>
@@ -471,33 +468,11 @@
       </div>
     </div>
 
-    <!-- TOKEN & PLANS -->
-    <div class="page" id="pg-token">
-      <div class="cols">
-        <div class="card"><h3>Activate with token</h3>
-          <p class="mut">Plans are sold by the admin with a token. Paste the token here — it binds to this device and the plan days start immediately.</p>
-          <label>License token</label><input id="tk_input" placeholder="MB-XXXX-XXXX-XXXX" autocomplete="off">
-          <div style="display:flex;gap:8px;margin-top:14px">
-            <button class="btn ghost" onclick="tkCheck()">Check token</button>
-            <button class="btn" onclick="tkActivate()">Activate</button>
-          </div>
-          <p class="msg" id="tkMsg"></p>
-          <p class="mut" style="font-size:13.5px">One token works on one device. If you change device and get a device-mismatch error, ask the admin to reset the binding — your remaining days keep running.</p>
-        </div>
-        <div>
-          <div class="card"><h3>Plans — buy on WhatsApp</h3>
-            <p class="mut">No plan yet, or renewing? Tap Buy on a plan — WhatsApp opens to <a href="https://wa.me/8801955984653" target="_blank" rel="noopener"><b>01955984653</b></a> with the plan message (and your name, email and Device ID) ready to send. The admin sends your token back on WhatsApp.</p>
-            <div id="buyPlans2"></div>
-          </div>
-          <div class="card" style="margin-top:18px"><h3>Current license</h3><div id="licBox2"><p class="mut">None — activate a token to start a plan.</p></div></div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- CREDITS / PAYMENT (v2) -->
+    <!-- PLAN / CREDIT (v2): plan status + credit package/payment + token activation -->
     <div class="page" id="pg-pay">
-      <div class="card"><h3>🪙 Credit package</h3>
+      <div class="card"><h3>Current plan</h3><div id="licBox2"><p class="mut">None — package kino ba token diye activate koro.</p></div></div>
+      <div class="card" style="margin-top:18px"><h3>🪙 Credit package</h3>
+        <p style="font-size:22px;font-weight:800;margin:6px 0">Balance: <span id="payBal">—</span> <span class="mut" style="font-size:14px;font-weight:600">credits</span></p>
         <p class="mut">Package kinle credit balance-e jog hobe — Video Studio, premium image/video/voice-e credit katbe. Age bKash/Nagad-e taka pathao, tarpor niche Transaction ID diye Send koro. Admin check kore Active korlei credit + plan chalu hobe — token lagbe na.</p>
         <p style="margin-top:10px">bKash / Nagad (Personal): <b class="acc" style="font-size:18px">01955984653</b></p>
         <div id="payPlans" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px"><p class="mut">Loading…</p></div>
@@ -512,6 +487,16 @@
           <p class="msg" id="payMsg"></p>
         </div>
         <div class="card"><h3>Amar payment status</h3><div id="payMine"><p class="mut">Loading…</p></div></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Token diye active</h3>
+        <p class="mut">Admin theke token (MB-XXXX-XXXX-XXXX) pele ekhane bosao — ei device-e bind hoye plan er din ekhoni suru hobe.</p>
+        <label>License token</label><input id="tk_input" placeholder="MB-XXXX-XXXX-XXXX" autocomplete="off">
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="btn ghost" onclick="tkCheck()">Check token</button>
+          <button class="btn" onclick="tkActivate()">Activate</button>
+        </div>
+        <p class="msg" id="tkMsg"></p>
+        <p class="mut" style="font-size:13.5px">Ekta token ekta device-ei cholbe. Device bodlale mismatch error asle admin ke binding reset korte bolo — baki din gula choltei thakbe.</p>
       </div>
     </div>
 
@@ -548,11 +533,10 @@
         </div>
         <div class="card"><h3>Voice preferences</h3>
           <p class="mut" style="font-size:14.5px">Ekhan e kono API key bosate hobe na. Premium voice/image ZORDEX server diye hoy — plan active thakle credit kete kaj hobe. Free mode-e credit katbe na.</p>
-          <label>Default custom Voice ID (optional)</label><input id="vp_voice" placeholder="Clone kora voice er Voice ID">
-          <label>Default voice model</label><input id="vp_model" value="eleven_v4">
+          <label>Default voice model</label><select id="vp_model"><option value="eleven_multilingual_v2" selected>Eleven Multilingual v2 (best)</option><option value="eleven_v3">Eleven v3 (Bangla support)</option><option value="eleven_turbo_v2_5">Eleven Turbo v2.5 (fast)</option><option value="eleven_flash_v2_5">Eleven Flash v2.5 (fastest)</option></select>
           <button class="btn" style="width:100%;margin-top:16px" onclick="saveVoiceSettings()">Save voice preferences</button>
           <p class="msg" id="elMsg"></p>
-          <p class="mut" style="font-size:13.5px;margin-top:10px">Credit balance ar package: <a href="#" onclick="go('pay');return false"><b>Credits / Payment</b></a> page-e dekho.</p>
+          <p class="mut" style="font-size:13.5px;margin-top:10px">Credit balance ar package: <a href="#" onclick="go('pay');return false"><b>Plan / Credit</b></a> page-e dekho.</p>
         </div>
       </div>
     </div>
@@ -564,7 +548,6 @@
 const SB_URL = "https://xkoysntqrjjcvkjyastr.supabase.co";
 const SB_KEY = "sb_publishable_njnWu-7sf2iEnyEzzdkb5w_ZJlhwj_s";
 const FN = SB_URL + "/functions/v1/zordex-license";
-const WA_NUM = "8801955984653";
 const COUNTRIES = [{"name": "United States", "code": "US", "tz": "America/New_York", "locale": "en-US", "city": "New York", "currency": "USD"}, {"name": "United Kingdom", "code": "GB", "tz": "Europe/London", "locale": "en-GB", "city": "London", "currency": "GBP"}, {"name": "Canada", "code": "CA", "tz": "America/Toronto", "locale": "en-CA", "city": "Toronto", "currency": "CAD"}, {"name": "Australia", "code": "AU", "tz": "Australia/Sydney", "locale": "en-AU", "city": "Sydney", "currency": "AUD"}, {"name": "Germany", "code": "DE", "tz": "Europe/Berlin", "locale": "de-DE", "city": "Berlin", "currency": "EUR"}, {"name": "France", "code": "FR", "tz": "Europe/Paris", "locale": "fr-FR", "city": "Paris", "currency": "EUR"}, {"name": "Spain", "code": "ES", "tz": "Europe/Madrid", "locale": "es-ES", "city": "Madrid", "currency": "EUR"}, {"name": "Italy", "code": "IT", "tz": "Europe/Rome", "locale": "it-IT", "city": "Rome", "currency": "EUR"}, {"name": "Netherlands", "code": "NL", "tz": "Europe/Amsterdam", "locale": "nl-NL", "city": "Amsterdam", "currency": "EUR"}, {"name": "Belgium", "code": "BE", "tz": "Europe/Brussels", "locale": "nl-BE", "city": "Brussels", "currency": "EUR"}, {"name": "Switzerland", "code": "CH", "tz": "Europe/Zurich", "locale": "de-CH", "city": "Zurich", "currency": "CHF"}, {"name": "Austria", "code": "AT", "tz": "Europe/Vienna", "locale": "de-AT", "city": "Vienna", "currency": "EUR"}, {"name": "Sweden", "code": "SE", "tz": "Europe/Stockholm", "locale": "sv-SE", "city": "Stockholm", "currency": "SEK"}, {"name": "Norway", "code": "NO", "tz": "Europe/Oslo", "locale": "nb-NO", "city": "Oslo", "currency": "NOK"}, {"name": "Denmark", "code": "DK", "tz": "Europe/Copenhagen", "locale": "da-DK", "city": "Copenhagen", "currency": "DKK"}, {"name": "Finland", "code": "FI", "tz": "Europe/Helsinki", "locale": "fi-FI", "city": "Helsinki", "currency": "EUR"}, {"name": "Ireland", "code": "IE", "tz": "Europe/Dublin", "locale": "en-IE", "city": "Dublin", "currency": "EUR"}, {"name": "Portugal", "code": "PT", "tz": "Europe/Lisbon", "locale": "pt-PT", "city": "Lisbon", "currency": "EUR"}, {"name": "Poland", "code": "PL", "tz": "Europe/Warsaw", "locale": "pl-PL", "city": "Warsaw", "currency": "PLN"}, {"name": "Czechia", "code": "CZ", "tz": "Europe/Prague", "locale": "cs-CZ", "city": "Prague", "currency": "CZK"}, {"name": "Hungary", "code": "HU", "tz": "Europe/Budapest", "locale": "hu-HU", "city": "Budapest", "currency": "HUF"}, {"name": "Romania", "code": "RO", "tz": "Europe/Bucharest", "locale": "ro-RO", "city": "Bucharest", "currency": "RON"}, {"name": "Greece", "code": "GR", "tz": "Europe/Athens", "locale": "el-GR", "city": "Athens", "currency": "EUR"}, {"name": "Turkiye", "code": "TR", "tz": "Europe/Istanbul", "locale": "tr-TR", "city": "Istanbul", "currency": "TRY"}, {"name": "Russia", "code": "RU", "tz": "Europe/Moscow", "locale": "ru-RU", "city": "Moscow", "currency": "RUB"}, {"name": "Ukraine", "code": "UA", "tz": "Europe/Kyiv", "locale": "uk-UA", "city": "Kyiv", "currency": "UAH"}, {"name": "United Arab Emirates", "code": "AE", "tz": "Asia/Dubai", "locale": "ar-AE", "city": "Dubai", "currency": "AED"}, {"name": "Saudi Arabia", "code": "SA", "tz": "Asia/Riyadh", "locale": "ar-SA", "city": "Riyadh", "currency": "SAR"}, {"name": "Qatar", "code": "QA", "tz": "Asia/Qatar", "locale": "ar-QA", "city": "Doha", "currency": "QAR"}, {"name": "Kuwait", "code": "KW", "tz": "Asia/Kuwait", "locale": "ar-KW", "city": "Kuwait City", "currency": "KWD"}, {"name": "Israel", "code": "IL", "tz": "Asia/Jerusalem", "locale": "he-IL", "city": "Tel Aviv", "currency": "ILS"}, {"name": "Egypt", "code": "EG", "tz": "Africa/Cairo", "locale": "ar-EG", "city": "Cairo", "currency": "EGP"}, {"name": "Nigeria", "code": "NG", "tz": "Africa/Lagos", "locale": "en-NG", "city": "Lagos", "currency": "NGN"}, {"name": "Kenya", "code": "KE", "tz": "Africa/Nairobi", "locale": "en-KE", "city": "Nairobi", "currency": "KES"}, {"name": "South Africa", "code": "ZA", "tz": "Africa/Johannesburg", "locale": "en-ZA", "city": "Johannesburg", "currency": "ZAR"}, {"name": "India", "code": "IN", "tz": "Asia/Kolkata", "locale": "hi-IN", "city": "Mumbai", "currency": "INR"}, {"name": "Bangladesh", "code": "BD", "tz": "Asia/Dhaka", "locale": "bn-BD", "city": "Dhaka", "currency": "BDT"}, {"name": "Pakistan", "code": "PK", "tz": "Asia/Karachi", "locale": "ur-PK", "city": "Karachi", "currency": "PKR"}, {"name": "Nepal", "code": "NP", "tz": "Asia/Kathmandu", "locale": "ne-NP", "city": "Kathmandu", "currency": "NPR"}, {"name": "Sri Lanka", "code": "LK", "tz": "Asia/Colombo", "locale": "si-LK", "city": "Colombo", "currency": "LKR"}, {"name": "Indonesia", "code": "ID", "tz": "Asia/Jakarta", "locale": "id-ID", "city": "Jakarta", "currency": "IDR"}, {"name": "Malaysia", "code": "MY", "tz": "Asia/Kuala_Lumpur", "locale": "ms-MY", "city": "Kuala Lumpur", "currency": "MYR"}, {"name": "Singapore", "code": "SG", "tz": "Asia/Singapore", "locale": "en-SG", "city": "Singapore", "currency": "SGD"}, {"name": "Thailand", "code": "TH", "tz": "Asia/Bangkok", "locale": "th-TH", "city": "Bangkok", "currency": "THB"}, {"name": "Vietnam", "code": "VN", "tz": "Asia/Ho_Chi_Minh", "locale": "vi-VN", "city": "Ho Chi Minh City", "currency": "VND"}, {"name": "Philippines", "code": "PH", "tz": "Asia/Manila", "locale": "fil-PH", "city": "Manila", "currency": "PHP"}, {"name": "China", "code": "CN", "tz": "Asia/Shanghai", "locale": "zh-CN", "city": "Shanghai", "currency": "CNY"}, {"name": "Hong Kong", "code": "HK", "tz": "Asia/Hong_Kong", "locale": "zh-HK", "city": "Hong Kong", "currency": "HKD"}, {"name": "Taiwan", "code": "TW", "tz": "Asia/Taipei", "locale": "zh-TW", "city": "Taipei", "currency": "TWD"}, {"name": "Japan", "code": "JP", "tz": "Asia/Tokyo", "locale": "ja-JP", "city": "Tokyo", "currency": "JPY"}, {"name": "South Korea", "code": "KR", "tz": "Asia/Seoul", "locale": "ko-KR", "city": "Seoul", "currency": "KRW"}, {"name": "Brazil", "code": "BR", "tz": "America/Sao_Paulo", "locale": "pt-BR", "city": "Sao Paulo", "currency": "BRL"}, {"name": "Mexico", "code": "MX", "tz": "America/Mexico_City", "locale": "es-MX", "city": "Mexico City", "currency": "MXN"}, {"name": "Argentina", "code": "AR", "tz": "America/Argentina/Buenos_Aires", "locale": "es-AR", "city": "Buenos Aires", "currency": "ARS"}, {"name": "Chile", "code": "CL", "tz": "America/Santiago", "locale": "es-CL", "city": "Santiago", "currency": "CLP"}, {"name": "Colombia", "code": "CO", "tz": "America/Bogota", "locale": "es-CO", "city": "Bogota", "currency": "COP"}, {"name": "Peru", "code": "PE", "tz": "America/Lima", "locale": "es-PE", "city": "Lima", "currency": "PEN"}, {"name": "New Zealand", "code": "NZ", "tz": "Pacific/Auckland", "locale": "en-NZ", "city": "Auckland", "currency": "NZD"}, {"name": "Kazakhstan", "code": "KZ", "tz": "Asia/Almaty", "locale": "kk-KZ", "city": "Almaty", "currency": "KZT"}, {"name": "Uzbekistan", "code": "UZ", "tz": "Asia/Tashkent", "locale": "uz-UZ", "city": "Tashkent", "currency": "UZS"}, {"name": "Myanmar", "code": "MM", "tz": "Asia/Yangon", "locale": "my-MM", "city": "Yangon", "currency": "MMK"}, {"name": "Cambodia", "code": "KH", "tz": "Asia/Phnom_Penh", "locale": "km-KH", "city": "Phnom Penh", "currency": "KHR"}, {"name": "Morocco", "code": "MA", "tz": "Africa/Casablanca", "locale": "ar-MA", "city": "Casablanca", "currency": "MAD"}, {"name": "Algeria", "code": "DZ", "tz": "Africa/Algiers", "locale": "ar-DZ", "city": "Algiers", "currency": "DZD"}, {"name": "Ethiopia", "code": "ET", "tz": "Africa/Addis_Ababa", "locale": "am-ET", "city": "Addis Ababa", "currency": "ETB"}, {"name": "Ghana", "code": "GH", "tz": "Africa/Accra", "locale": "en-GH", "city": "Accra", "currency": "GHS"}, {"name": "Uruguay", "code": "UY", "tz": "America/Montevideo", "locale": "es-UY", "city": "Montevideo", "currency": "UYU"}, {"name": "Ecuador", "code": "EC", "tz": "America/Guayaquil", "locale": "es-EC", "city": "Quito", "currency": "USD"}];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -586,8 +569,8 @@ const setSes = s => s ? localStorage.setItem("zx_session", JSON.stringify(s)) : 
   try{ localStorage.removeItem("zx_img"); }catch(e){}
   try{
     const old = JSON.parse(localStorage.getItem("zx_el") || "null");
-    if(old && (old.voice || old.model) && !localStorage.getItem("zx_voice_prefs")){
-      localStorage.setItem("zx_voice_prefs", JSON.stringify({ voice: old.voice || "", model: old.model || "" }));
+    if(old && old.model && !localStorage.getItem("zx_voice_prefs")){
+      localStorage.setItem("zx_voice_prefs", JSON.stringify({ model: old.model }));
     }
     localStorage.removeItem("zx_el");
   }catch(e){ try{ localStorage.removeItem("zx_el"); }catch(e2){} }
@@ -925,7 +908,7 @@ async function enterApp(){
   $("devWho").textContent = (s.name || "") + " · " + s.user.email;
   $("stName").textContent = s.name || "—"; $("stEmail").textContent = s.user.email;
   $("stDev").textContent = deviceId(); $("stCreated").textContent = s.user.created_at ? new Date(s.user.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "—";
-  fillCountries(); renderPlans(); loadVoiceSettings(); renderProfiles(); updateCreditLabels();
+  fillCountries(); loadVoiceSettings(); renderProfiles(); updateCreditLabels();
   // Fresh evaluation on EVERY entry, including a restored zx_session.
   // refreshLicense first renews an expired Supabase access token with the
   // stored refresh_token; without that, mylicense returns unauthorized and
@@ -990,9 +973,9 @@ function renderLicense(){
       <p class="mut" style="margin-top:8px">Plan: <b style="color:var(--tx)">${esc(planName(j.plan_days))}</b><br>
       Meyad sesh: <b style="color:var(--tx)">${esc((j.expires_at||"").slice(0,10))}</b> — <b class="acc">${esc(j.days_left)} din baki</b></p>`;
   } else if(j && j.status === "blocked"){ html = `<p><b class="red">Account blocked</b></p><p class="mut">Admin er sathe WhatsApp-e contact koro.</p>`;
-  } else if(j && j.status === "expired"){ html = `<p><b class="red">Plan expired</b></p><p class="mut">Notun token niye abar activate koro — niche plan gula theke kino.</p>`;
+  } else if(j && j.status === "expired"){ html = `<p><b class="red">Plan expired</b></p><p class="mut">Plan ba credit kinte Plan / Credit page-e jao, ba notun token diye activate koro.</p>`;
   } else if(j && j.status === "device_mismatch"){ html = `<p><b class="red">Device mismatch</b></p><p class="mut">Tomar token onno device-e bind ache. Admin ke device reset korte bolo.</p>`;
-  } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">No license is linked to this account yet. Buy a plan from the admin, then paste the token in <a href="#" onclick="go('token');return false">Token &amp; Plans</a> to activate — profiles and bonus accounts unlock right after.</p>`;
+  } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">No license is linked to this account yet. Buy a plan from the admin, then paste the token in <a href="#" onclick="go('pay');return false">Plan / Credit</a> to activate — profiles and bonus accounts unlock right after.</p>`;
   }
   if((licFetchError || licAuthError) && j) html += retryHtml;
   $("licBox").innerHTML = html; $("licBox2").innerHTML = html;
@@ -1007,11 +990,11 @@ function renderLicense(){
   $("vpnBox").innerHTML = b.vpn_email
     ? credRow("Gmail", b.vpn_email) + credRow("Password", b.vpn_pass)
     : unknown ? unknownBox
-    : `<div class="lockbox">🔒 Locked. Activate your token in Token &amp; Plans and your VPN login appears here automatically.</div>`;
+    : `<div class="lockbox">🔒 Locked. Activate your token in Plan / Credit and your VPN login appears here automatically.</div>`;
   $("bonusBox").innerHTML = b.claude_email
     ? credRow("Gmail", b.claude_email) + credRow("Password", b.claude_pass)
     : unknown ? unknownBox
-    : `<div class="lockbox">🔒 Locked. Activate your token in Token &amp; Plans to unlock the bonus account.</div>`;
+    : `<div class="lockbox">🔒 Locked. Activate your token in Plan / Credit to unlock the bonus account.</div>`;
   // A definitive inactive state clears stale running profiles. A transient
   // fetch failure does not: the last known state (if any) remains in force.
   if(!active && !licFetchError && !licAuthError){ try{ localStorage.setItem(rkey, "{}"); }catch(e){} }
@@ -1023,17 +1006,6 @@ function credRow(label, val){
 function cp(btn, txt){
   if(navigator.clipboard) navigator.clipboard.writeText(txt);
   const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(()=>btn.textContent=o, 1300);
-}
-/* ---------- plans / WhatsApp ---------- */
-const PLANS = [ {d:30, price:500, label:"1 month", note:"Token activation · device binding · bonus Muse + VPN accounts"}, {d:60, price:1000, label:"2 months", note:"Token activation · device binding · bonus Muse + VPN accounts"}, {d:90, price:1500, label:"3 months", note:"Token activation · device binding · bonus Muse + VPN accounts"} ];
-function waLink(p){
-  const s = getSes() || { name:"", user:{email:""} };
-  const txt = `Ami ZORDEX ${p.d} diner plan kinte chai - ${p.price} BDT\nNaam: ${s.name||""}\nEmail: ${s.user.email||""}\nDevice ID: ${deviceId()}`;
-  return "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(txt);
-}
-function renderPlans(){
-  const html = PLANS.map(p => `<div class="planrow"><div class="inf"><b>${p.label} — ${p.d} days</b><small>${esc(p.note)}</small></div><span class="pr">${p.price} BDT</span><a class="btn wa sm" target="_blank" rel="noopener" href="${waLink(p)}">Buy on WhatsApp</a></div>`).join("");
-  $("buyPlans").innerHTML = html; $("buyPlans2").innerHTML = html;
 }
 /* ---------- token ---------- */
 async function tkCheck(){
@@ -1059,7 +1031,7 @@ async function tkActivate(){
       m.className="msg red"; return;
     }
     // Immediately reflect the successful activation across Dashboard,
-    // Profiles Run gate, VPN & Bonus and Token & Plans. This also remains
+    // Profiles Run gate, VPN & Bonus and Plan / Credit. This also remains
     // the last-known state if the follow-up mylicense fetch hits a network
     // failure; the awaited refresh then replaces it with server truth.
     licState = { ok: true, status: "active", plan_days: j.plan_days,
@@ -1118,7 +1090,7 @@ function renderProfiles(){
   $("qsRun").textContent = Object.keys(run).length;
   $("ci_profile").innerHTML = '<option value="">Choose profile…</option>' + all.map(p => `<option value="${p.cc}">${esc(p.name)} — ${esc(p.country)}</option>`).join("");
   if(!all.length){ $("pfList").innerHTML = '<p class="mut">No profiles yet. Create the first one — pick a country and the fingerprint is generated automatically.</p>'; return; }
-  $("pfList").innerHTML = (locked ? `<div class="lockbox" style="margin-top:0;margin-bottom:12px">🔒 Plan active nai — profile run korte age Token &amp; Plans theke plan active koro.</div>` : "") + all.map(p => {
+  $("pfList").innerHTML = (locked ? `<div class="lockbox" style="margin-top:0;margin-bottom:12px">🔒 Plan active nai — profile run korte age Plan / Credit theke plan active koro.</div>` : "") + all.map(p => {
     const r = run[p.id];
     return `<div class="prof"><div class="top"><span class="cc">${esc(p.cc)}</span><b style="font-size:16.5px">${esc(p.name)}</b>
       <span class="mut">${esc(p.country)} · ${esc(p.tz)}</span>
@@ -1148,7 +1120,7 @@ function runProfile(id){
   const p = getProfiles().find(x => x.id === id); if(!p) return;
   if(!licActive()){
     const el = $("runmsg-" + id);
-    if(el){ el.textContent = "Plan active nai — profile run korte age Token & Plans theke plan active koro."; el.className = "msg red"; }
+    if(el){ el.textContent = "Plan active nai — profile run korte age Plan / Credit theke plan active koro."; el.className = "msg red"; }
     return;
   }
   const run = getRunning(); if(!run[id]){ run[id] = Date.now(); localStorage.setItem(rkey, JSON.stringify(run)); }
@@ -1212,7 +1184,7 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(); if(t === "chat") chEngineShow(); updateCreditLabels(); }
+function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat") chEngineShow(); updateCreditLabels(); }
 function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
@@ -1277,21 +1249,41 @@ First 2 lines = the hook again + what the viewer will learn. Chapters with times
 function copyTxt(id, btn){ const el = $(id); el.select(); if(navigator.clipboard) navigator.clipboard.writeText(el.value); if(btn){ const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(()=>btn.textContent=o, 1300); } }
 function dlTxt(id, name){ const blob = new Blob([$(id).value], {type:"text/plain"}); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
 /* ---------- Voice Studio ---------- */
+const TTS_MODELS = ["eleven_multilingual_v2", "eleven_v3", "eleven_turbo_v2_5", "eleven_flash_v2_5"];
+const VC_LANG_LOCALES = { bn: "bn-BD", en: "en-US", hi: "hi-IN" };
+function vcLang(){
+  const el = $("vc_lang");
+  let v = el ? el.value : "";
+  if(!VC_LANG_LOCALES[v]){ try{ v = localStorage.getItem("zx_voice_lang") || "bn"; }catch(e){ v = "bn"; } }
+  return VC_LANG_LOCALES[v] ? v : "bn";
+}
+function vcLangChange(){
+  const lang = vcLang();
+  try{ localStorage.setItem("zx_voice_lang", lang); }catch(e){}
+  if(lang === "bn" && $("vc_model")) $("vc_model").value = "eleven_v3";
+  fvLoadVoices(true);
+  updateCreditLabels();
+}
+const DEFAULT_TTS_MODEL = "eleven_multilingual_v2";
+function normalizeTtsModel(model){
+  const m = String(model || "").trim();
+  return TTS_MODELS.indexOf(m) >= 0 ? m : DEFAULT_TTS_MODEL;
+}
 const voicePrefs = () => { try{ return JSON.parse(localStorage.getItem("zx_voice_prefs")) || {}; }catch(e){ return {}; } };
 function loadVoiceSettings(){
   const v = voicePrefs();
-  if(v.voice) $("vp_voice").value = v.voice;
-  if(v.model) $("vp_model").value = v.model;
-  if(v.voice){
-    const pre = $("vc_preset");
-    if(pre && [...pre.options].some(o => o.value === v.voice)){ pre.value = v.voice; $("vc_voice").value = ""; }
-    else $("vc_voice").value = v.voice;
-  }
-  if(v.model && [...$("vc_model").options].some(o => o.value === v.model)) $("vc_model").value = v.model;
+  const model = normalizeTtsModel(v.model);
+  $("vp_model").value = model;
+  $("vc_model").value = model;
+  let savedLang = "bn";
+  try{ savedLang = localStorage.getItem("zx_voice_lang") || "bn"; }catch(e){}
+  if(!VC_LANG_LOCALES[savedLang]) savedLang = "bn";
+  if($("vc_lang")) $("vc_lang").value = savedLang;
+  if(savedLang === "bn") $("vc_model").value = "eleven_v3";
   updateCreditLabels();
 }
 function saveVoiceSettings(){
-  const v = { voice: $("vp_voice").value.trim(), model: $("vp_model").value.trim() || "eleven_v4" };
+  const v = { model: normalizeTtsModel($("vp_model").value) };
   try{ localStorage.setItem("zx_voice_prefs", JSON.stringify(v)); }catch(e){}
   loadVoiceSettings();
   $("elMsg").textContent = "✓ Voice preferences saved (ei device-ei)."; $("elMsg").className = "msg grn";
@@ -1302,6 +1294,7 @@ function setBalance(v){
   if(v === null || v === undefined || v === "" || !isFinite(Number(v))) return;
   V2_BALANCE = Number(v);
   const cb = $("credBal"); if(cb) cb.textContent = Number(V2_BALANCE).toLocaleString("en-IN");
+  const pb = $("payBal"); if(pb) pb.textContent = Number(V2_BALANCE).toLocaleString("en-IN");
   const vs = $("vsBal"); if(vs) vs.textContent = Number(V2_BALANCE).toLocaleString("en-IN");
   updateCreditLabels();
   try{ vsEstimate(); }catch(e){}
@@ -1345,21 +1338,28 @@ function updateCreditLabels(){
   }
 }
 const PLAN_MSG = "Plan active na thakle credit diye kaj hobe na. Tomar credit thakbei — plan renew/active korlei credit diye abar kaj cholbe.";
-function creditErrorInfo(code){
+function creditErrorInfo(code, details){
+  const providerStatus = details && details.provider_status;
+  if((code === "provider_error" || code === "engine_busy") && providerStatus){
+    const what = details.provider_operation === "stt" ? "Transcript" : "Voice";
+    let text = what + " banano gelo na (ElevenLabs error " + providerStatus + ") — credit kata hoy nai.";
+    if(details.provider_message) text += " " + String(details.provider_message).slice(0, 240);
+    return { text, pay: false };
+  }
   switch(code){
-    case "insufficient_credits": return { text: "Credit kom ache — ei kajer jonno balance-e porjapto credit nai. Credits / Payment page theke package kine credit nao, tarpor abar try koro.", pay: true };
+    case "insufficient_credits": return { text: "Credit kom ache — ei kajer jonno balance-e porjapto credit nai. Plan / Credit page theke package kine credit nao, tarpor abar try koro.", pay: true };
     case "premium_required":
     case "login_required": return { text: PLAN_MSG, pay: true };
     case "owner_key_not_set": return { text: "Premium engine ekhono ready na — server setup ekhono complete hoy nai. Kono credit kate nai. Free mode use koro, ba ektu pore abar try koro.", pay: false };
     case "voice_not_enabled": return { text: "Premium voice ekhono chalu hoy nai — kono credit kate nai. Free browser voice diye ekhono kaj korte parba.", pay: false };
     case "engine_busy": return { text: "Engine ekhon busy ache — ektu pore abar try koro.", pay: false };
-    case "invalid_voice": return { text: "Voice ID ta thik na — preset voice select koro, ba Custom Voice ID ta check koro.", pay: false };
+    case "invalid_voice": return { text: "Voice setting-e somossa ache — admin ke bolo. Kono credit kate nai.", pay: false };
     default: return { text: "Kaj ta holo na (" + (code || "error") + ") — ektu pore abar try koro.", pay: false };
   }
 }
-function showCreditMsg(el, code, prefix){
-  const info = creditErrorInfo(code);
-  el.innerHTML = esc((prefix || "") + info.text) + (info.pay ? ' <button class="btn sm" style="margin-left:8px" onclick="go(\'pay\')">Credits / Payment</button>' : "");
+function showCreditMsg(el, code, prefix, details){
+  const info = creditErrorInfo(code, details);
+  el.innerHTML = esc((prefix || "") + info.text) + (info.pay ? ' <button class="btn sm" style="margin-left:8px" onclick="go(\'pay\')">Plan / Credit</button>' : "");
   el.className = "msg red";
 }
 async function ensurePremium(minCost, msgEl){
@@ -1387,7 +1387,13 @@ async function serverStt(file, durationSeconds){
   }, 180000);
   const j = await r.json().catch(() => ({}));
   if(j && j.balance !== undefined) setBalance(j.balance);
-  if(!r.ok || !j.ok){ const code = serverErrCode(j, r.status); const e = new Error(code); e.code = code; throw e; }
+  if(!r.ok || !j.ok){
+    const code = serverErrCode(j, r.status); const e = new Error(code); e.code = code;
+    e.provider_status = j && j.provider_status;
+    e.provider_message = j && j.provider_message;
+    e.provider_operation = (j && j.provider_operation) || "stt";
+    throw e;
+  }
   return j;
 }
 function estimateDuration(file){
@@ -1406,9 +1412,8 @@ function estimateDuration(file){
 }
 async function vcGen(){
   const m = $("vcMsg");
-  const v = voicePrefs();
-  const custom = $("vc_voice").value.trim(), voice = custom || $("vc_preset").value || v.voice, text = $("vc_text").value.trim();
-  if(!voice || !text){ m.textContent = "Script ar Voice — 2 tai dao."; m.className="msg red"; return; }
+  const text = $("vc_text").value.trim();
+  if(!text){ m.textContent = "Age script lekho."; m.className="msg red"; return; }
   const cost = ttsCost(text);
   updateCreditLabels();
   if(!(await ensurePremium(cost, m))) return;
@@ -1419,13 +1424,13 @@ async function vcGen(){
     const r = await fetchT(SB_URL + "/functions/v1/zordex-v2", {
       method: "POST",
       headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "tts", text, voice_id: voice, model: $("vc_model").value,
+      body: JSON.stringify({ action: "tts", text, language_code: vcLang(), model: vcLang() === "bn" ? "eleven_v3" : normalizeTtsModel($("vc_model").value),
         settings: { stability: Number($("vc_stab").value), similarity_boost: Number($("vc_sim").value) },
         device_id: deviceId() })
     }, 180000);
     const j = await r.json().catch(() => ({}));
     if(j && j.balance !== undefined) setBalance(j.balance);
-    if(!r.ok || !j.ok || !j.audio_base64){ showCreditMsg(m, serverErrCode(j, r.status)); return; }
+    if(!r.ok || !j.ok || !j.audio_base64){ showCreditMsg(m, serverErrCode(j, r.status), "", j); return; }
     const bin = atob(j.audio_base64);
     const bytes = new Uint8Array(bin.length);
     for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -1436,7 +1441,7 @@ async function vcGen(){
     m.textContent = "✓ Voice ready — play koro ba download koro. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits keteche · Balance: " + balTxt() + ")";
     m.className="msg grn";
   }catch(e){
-    if(e && e.code) showCreditMsg(m, e.code);
+    if(e && e.code) showCreditMsg(m, e.code, "", e);
     else { m.textContent = "✗ Network error — abar try koro."; m.className="msg red"; }
   }
 }
@@ -1444,11 +1449,15 @@ function vcMode(m){
   $("vmEl").classList.toggle("on", m === "el"); $("vmFree").classList.toggle("on", m === "free");
   $("vcPanelEl").style.display = m === "el" ? "" : "none";
   $("vcPanelFree").style.display = m === "free" ? "" : "none";
-  if(m === "free") fvLoadVoices();
+  if(m === "free") fvLoadVoices(true);
   updateCreditLabels();
 }
 let FV_VOICES = [];
-function fvLoadVoices(){
+function fvMatchingVoiceIndex(vs){
+  const lang = vcLang();
+  return vs.findIndex(v => String(v.lang || "").toLowerCase().replace("_", "-").startsWith(lang));
+}
+function fvLoadVoices(autoPickLang){
   const sel = $("fv_voice"); if(!sel) return;
   if(!("speechSynthesis" in window)){ sel.innerHTML = '<option value="">Ei browser-e free voice support nai</option>'; return; }
   const vs = speechSynthesis.getVoices();
@@ -1456,7 +1465,10 @@ function fvLoadVoices(){
   FV_VOICES = vs;
   const cur = sel.value;
   sel.innerHTML = vs.map((v, i) => `<option value="${i}">${esc(v.name)} — ${esc(v.lang)}${v.default ? " (default)" : ""}</option>`).join("");
-  if(cur !== "" && vs[Number(cur)]) sel.value = cur;
+  const match = fvMatchingVoiceIndex(vs);
+  if(autoPickLang && match >= 0) sel.value = String(match);
+  else if(cur !== "" && vs[Number(cur)]) sel.value = cur;
+  else if(match >= 0) sel.value = String(match);
 }
 if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = fvLoadVoices;
 function fvSpeak(){
@@ -1464,9 +1476,18 @@ function fvSpeak(){
   const t = $("vc_text").value.trim(); if(!t){ m.textContent = "Age script lekho."; m.className="msg red"; return; }
   if(!("speechSynthesis" in window)){ m.textContent = "Ei browser-e free voice nai — Chrome use koro."; m.className="msg red"; return; }
   const u = new SpeechSynthesisUtterance(t);
+  const lang = vcLang();
+  u.lang = VC_LANG_LOCALES[lang];
   const vs = FV_VOICES.length ? FV_VOICES : speechSynthesis.getVoices();
   const sel = $("fv_voice").value;
-  if(sel !== "" && vs[Number(sel)]) u.voice = vs[Number(sel)];
+  const selected = sel !== "" ? vs[Number(sel)] : null;
+  const match = fvMatchingVoiceIndex(vs);
+  if(selected && String(selected.lang || "").toLowerCase().replace("_", "-").startsWith(lang)) u.voice = selected;
+  else if(match >= 0){ u.voice = vs[match]; $("fv_voice").value = String(match); }
+  else {
+    const dflt = vs.find(v => v.default);
+    if(dflt) u.voice = dflt;
+  }
   u.rate = Number($("fv_rate").value) || 1; u.pitch = Number($("fv_pitch").value) || 1;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
   m.textContent = "🔊 Bola hocche…"; m.className="msg mut";
@@ -1505,7 +1526,7 @@ async function sttFile(){
     m.textContent = "✓ Transcript ready. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits keteche · Balance: " + balTxt() + ")";
     m.className = "msg grn";
   }catch(e){
-    if(e && e.code) showCreditMsg(m, e.code);
+    if(e && e.code) showCreditMsg(m, e.code, "", e);
     else { m.textContent = "✗ Network error — abar try koro."; m.className = "msg red"; }
   }
 }
@@ -1590,7 +1611,7 @@ async function trFile(){
     $("trMsg").textContent = "";
     $("tr_file").value = ""; TR_DUR = null; $("trFileBtn").style.display = "none"; updateCreditLabels();
   }catch(e){
-    if(e && e.code) showCreditMsg(m, e.code);
+    if(e && e.code) showCreditMsg(m, e.code, "", e);
     else { m.textContent = "✗ Network error — abar try koro."; m.className = "msg red"; }
   }
 }
@@ -2233,6 +2254,7 @@ async function loadV2(){
 function renderCredits(j){
   V2_BALANCE = Number(j.balance);
   $("credBal").textContent = Number(j.balance).toLocaleString("en-IN");
+  const pb = $("payBal"); if(pb) pb.textContent = Number(j.balance).toLocaleString("en-IN");
   const vs = $("vsBal"); if(vs) vs.textContent = Number(j.balance).toLocaleString("en-IN");
   updateCreditLabels();
   const log = j.log || [];
