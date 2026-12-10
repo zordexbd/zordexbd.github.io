@@ -653,6 +653,14 @@
   .psNote{ display:flex; gap:10px; align-items:flex-start; margin-top:20px; background:rgba(240,171,252,.13); border:1px solid rgba(240,171,252,.3); border-radius:12px; padding:12px 14px; font-size:13.5px; line-height:1.5; color:#f5d0fe; }
   .psNote .ic{ flex:none; width:19px; height:19px; border-radius:50%; border:1.6px solid #f0abfc; color:#f0abfc; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px; }
   .psOld{ margin-top:16px; border-top:1px solid rgba(196,181,253,.18); padding-top:10px; }
+  #payCols.single{ grid-template-columns:1fr; max-width:820px; margin-left:auto; margin-right:auto; }
+  .apPlanName{ font-size:24px; font-weight:900; color:#fff; margin-top:16px; }
+  .apBal{ font-size:34px; font-weight:900; margin-top:12px; background:linear-gradient(90deg,#f0abfc,#e879f9,#a855f7); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .apBal small{ font-size:15px; font-weight:700; }
+  .apBar{ height:10px; border-radius:999px; background:rgba(196,181,253,.18); overflow:hidden; margin-top:14px; }
+  .apBar i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#4ade80,#22c55e); box-shadow:0 0 12px rgba(34,197,94,.65); transition:width .6s ease; }
+  .apBar.exp i{ background:linear-gradient(90deg,#fbbf24,#f59e0b); box-shadow:0 0 12px rgba(245,158,11,.6); }
+  .apLast{ margin-top:14px; font-size:13.5px; color:#c4b5fd; }
 
   /* ===== Voice Studio emerald/mint mockup (scoped to this tool only) ===== */
   #tool-voice{ --acc:#8ff5c8; --acc2:#34d399; --accD:#03251a; --vline:rgba(110,231,183,.35); --vmint:#9ff0c9; }
@@ -776,11 +784,11 @@
     position:sticky; top:18px; }
   .vsProfile{ text-align:center; padding:8px 4px 16px; margin-bottom:14px;
     border-bottom:1px solid rgba(232,121,249,.20); }
-  .vsMascot{ width:86px; height:86px; margin:0 auto 8px; border-radius:50%;
+  .vsMascot{ position:relative; width:86px; height:86px; margin:0 auto 8px; border-radius:50%;
     padding:5px; background:radial-gradient(circle at 35% 30%,rgba(240,171,252,.35),rgba(124,58,237,.18) 70%);
     border:1px solid rgba(232,121,249,.45);
     box-shadow:0 0 0 4px rgba(217,70,239,.10),0 12px 28px rgba(5,0,18,.5),0 0 24px -8px rgba(217,70,239,.9); }
-  .vsMascot svg,.vsEmptyMascot svg,.vsAva svg{ width:100%; height:100%; display:block; }
+  .vsMascotImg{ width:100%; height:100%; border-radius:50%; background-image:url("data:image/webp;base64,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"); background-size:cover; background-position:center; mix-blend-mode:screen; -webkit-mask-image:radial-gradient(circle,#000 64%,transparent 74%); mask-image:radial-gradient(circle,#000 64%,transparent 74%); }
   .vsProfileName{ font-size:19px; font-weight:800; color:#fff; line-height:1.25; }
   .vsConn{ display:inline-flex; align-items:center; gap:7px; margin-top:5px;
     font-size:13px; font-weight:700; color:#86efac; }
@@ -790,7 +798,7 @@
   .vsConn.off{ color:#a8a29e; }
   .vsConn.off .vsConnDot{ background:#78716c; box-shadow:none; animation:none; }
   @keyframes vsConnPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.18); } }
-  .vsEmptyMascot{ width:104px; height:104px; margin:0 auto 14px; border-radius:50%; padding:6px;
+  .vsEmptyMascot{ position:relative; width:104px; height:104px; margin:0 auto 14px; border-radius:50%; padding:6px;
     background:radial-gradient(circle at 35% 30%,rgba(240,171,252,.35),rgba(124,58,237,.18) 70%);
     border:1px solid rgba(232,121,249,.45);
     box-shadow:0 0 0 5px rgba(217,70,239,.10),0 16px 34px rgba(5,0,18,.55),0 0 30px -8px rgba(217,70,239,.95); }
@@ -814,24 +822,75 @@
   .vsActivity.done .vsActCaret{ display:none; }
   @keyframes vsCaret{ 0%,55%{ opacity:1; } 56%,100%{ opacity:0; } }
 
-  /* Video Studio animated mascot + live status (Muse-style) */
-  #pg-studio .vsMascot svg,#pg-studio .vsEmptyMascot svg{ animation:vsBob 3.4s ease-in-out infinite; }
-  #pg-studio.vsWorking .vsMascot svg,#pg-studio.vsWorking .vsEmptyMascot svg{ animation-duration:1.05s; }
-  @keyframes vsBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
-  .vsEye{ transform-box:fill-box; transform-origin:center; animation:vsBlink 4.6s infinite; }
-  @keyframes vsBlink{ 0%,92%,100%{ transform:scaleY(1); } 95%{ transform:scaleY(.08); } }
-  .vsOrb{ transform-box:fill-box; transform-origin:center;
-    filter:drop-shadow(0 0 4px rgba(240,171,252,.85));
-    animation:vsOrbPulse 2.8s ease-in-out infinite; }
-  #pg-studio.vsWorking .vsOrb{ filter:drop-shadow(0 0 10px rgba(240,171,252,1));
-    animation-duration:.85s; }
-  @keyframes vsOrbPulse{ 0%,100%{ transform:scale(1); opacity:.85; } 50%{ transform:scale(1.28); opacity:1; } }
-  .vsSpark{ transform-box:fill-box; transform-origin:center; opacity:.35;
-    animation:vsSparkle 2.8s ease-in-out infinite; }
-  .vsSpark.s2{ animation-delay:.9s; } .vsSpark.s3{ animation-delay:1.7s; }
-  #pg-studio.vsWorking .vsSpark{ opacity:1; animation-duration:.9s; }
+  /* Video Studio genie mascot (owner image) + live status + state effects */
+  #pg-studio .vsMascotImg,#pg-studio .vsEmptyMascot .vsMascotImg{
+    transform-origin:50% 88%; animation:vsImgFloat 3.6s ease-in-out infinite;
+    filter:drop-shadow(0 0 10px rgba(56,189,248,.45)) drop-shadow(0 0 22px rgba(217,70,239,.35)); }
+  .vsAva .vsMascotImg{ animation:vsImgFloat 3.6s ease-in-out infinite; }
+  @keyframes vsImgFloat{ 0%,100%{ transform:translateY(0) rotate(-1deg); }
+    50%{ transform:translateY(-4px) rotate(1deg); } }
+  @keyframes vsBlink{ 0%,80%,100%{ opacity:.25; transform:translateY(0); }
+    40%{ opacity:1; transform:translateY(-3px); } }
+  /* fx overlays (hidden unless state shows them) */
+  .vsFxRing,.vsFxOrb,.vsFxScreen,.vsFxChart,.vsFxBurst,.vsFxWarn,.vsFxZzz,.vsFxSpark{
+    position:absolute; pointer-events:none; opacity:0; }
+  .vsFxRing{ inset:-7px; border-radius:50%;
+    border:2px solid transparent;
+    border-top-color:#38bdf8; border-right-color:rgba(232,121,249,.85);
+    border-bottom-color:rgba(245,197,66,.75);
+    filter:drop-shadow(0 0 6px rgba(56,189,248,.9)); }
+  .vsFxOrb{ width:26%; height:26%; left:37%; top:-13%; border-radius:50%;
+    background:radial-gradient(circle at 38% 34%,#fff,#7dd3fc 34%,#2563eb 62%,rgba(124,58,237,.15) 78%,transparent 82%);
+    box-shadow:0 0 18px 6px rgba(56,189,248,.75),0 0 34px 12px rgba(217,70,239,.45); }
+  .vsFxScreen{ left:8%; right:8%; bottom:-4%; height:34%; border-radius:9px;
+    background:linear-gradient(160deg,rgba(56,189,248,.20),rgba(124,58,237,.16));
+    border:1px solid rgba(125,211,252,.75);
+    box-shadow:0 0 18px rgba(56,189,248,.55),inset 0 0 14px rgba(56,189,248,.35);
+    padding:9% 10%; box-sizing:border-box; }
+  .vsFxScreen i{ display:block; height:3px; border-radius:2px; margin-bottom:5px;
+    background:linear-gradient(90deg,#7dd3fc,#e879f9); transform-origin:left center; }
+  .vsFxScreen i:nth-child(2){ width:72%; background:linear-gradient(90deg,#6ee7b7,#38bdf8); }
+  .vsFxScreen i:nth-child(3){ width:86%; background:linear-gradient(90deg,#fde68a,#f59e0b); }
+  .vsFxScreen i:nth-child(4){ width:55%; }
+  .vsFxChart{ right:-9%; bottom:4%; width:42%; height:40%; border-radius:9px;
+    background:linear-gradient(165deg,rgba(14,116,233,.24),rgba(124,58,237,.18));
+    border:1px solid rgba(125,211,252,.8);
+    box-shadow:0 0 18px rgba(56,189,248,.6),inset 0 0 12px rgba(56,189,248,.3);
+    display:flex; align-items:flex-end; gap:9%; padding:10% 12%; box-sizing:border-box; }
+  .vsFxChart i{ flex:1; border-radius:3px 3px 0 0;
+    background:linear-gradient(180deg,#f0abfc,#38bdf8); height:38%; }
+  .vsFxChart i:nth-child(2){ height:64%; } .vsFxChart i:nth-child(3){ height:48%; }
+  .vsFxChart i:nth-child(4){ height:84%; } .vsFxChart i:nth-child(5){ height:70%; }
+  .vsFxBurst{ inset:-16%; border-radius:50%;
+    background:radial-gradient(circle,rgba(255,236,170,.95) 0,rgba(245,197,66,.55) 34%,rgba(245,158,11,.22) 56%,transparent 72%); }
+  .vsFxWarn{ top:-4%; right:-4%; width:30%; height:30%; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; font-weight:900; color:#fff;
+    background:radial-gradient(circle at 38% 32%,#fca5a5,#ef4444 58%,#b45309);
+    box-shadow:0 0 16px rgba(239,68,68,.9),0 0 26px rgba(245,158,11,.6); }
+  .vsEmptyMascot .vsFxWarn{ font-size:23px; }
+  .vsFxZzz{ top:2%; right:0; font-size:15px; font-weight:800; color:#c4b5fd;
+    text-shadow:0 0 10px rgba(167,139,250,.9); }
+  .vsFxSpark{ color:#fbcfe8; text-shadow:0 0 9px rgba(232,121,249,.95); font-size:15px; }
+  .vsFxSpark.s1{ left:-4%; top:16%; } .vsFxSpark.s2{ right:-3%; top:8%; color:#fde68a; }
+  .vsFxSpark.s3{ right:2%; bottom:14%; font-size:12px; }
+  @keyframes vsRingSpin{ to{ transform:rotate(360deg); } }
+  @keyframes vsOrbGlow{ 0%,100%{ transform:translateY(0) scale(.88); opacity:.75; }
+    50%{ transform:translateY(-4px) scale(1.12); opacity:1; } }
+  @keyframes vsScreenFlicker{ 0%,100%{ opacity:.82; } 50%{ opacity:1; } }
+  @keyframes vsLineType{ 0%,100%{ transform:scaleX(.45); opacity:.55; }
+    45%,70%{ transform:scaleX(1); opacity:1; } }
+  @keyframes vsChartGrow{ 0%,100%{ transform:scaleY(.55); } 50%{ transform:scaleY(1); } }
+  @keyframes vsBurstGold{ 0%{ opacity:0; transform:scale(.55); }
+    28%{ opacity:1; transform:scale(1.12); } 72%{ opacity:.9; transform:scale(1.02); }
+    100%{ opacity:0; transform:scale(1.18); } }
+  @keyframes vsWarnPulse{ 0%,100%{ opacity:.65; transform:scale(.92); }
+    50%{ opacity:1; transform:scale(1.1); } }
+  @keyframes vsZzzFloat{ 0%{ opacity:0; transform:translate(0,4px) scale(.8); }
+    35%{ opacity:1; } 100%{ opacity:0; transform:translate(7px,-11px) scale(1.18); } }
   @keyframes vsSparkle{ 0%,100%{ transform:scale(.55) rotate(0deg); opacity:.25; }
-    50%{ transform:scale(1.15) rotate(24deg); opacity:1; } }
+    50%{ transform:scale(1.2) rotate(24deg); opacity:1; } }
+  /* status line */
   .vsConn.working{ color:#f5d0fe; }
   .vsConn.working .vsConnDot{ background:#e879f9;
     box-shadow:0 0 0 3px rgba(232,121,249,.20),0 0 14px rgba(232,121,249,1);
@@ -844,145 +903,90 @@
   .vsEmptyStatus{ display:inline-flex; align-items:center; gap:7px; margin-top:2px;
     font-size:13px; font-weight:700; color:#86efac; }
   .vsEmptyStatus.working{ color:#f5d0fe; } .vsEmptyStatus.errSt{ color:#fca5a5; }
-
-  /* Video Studio mascot animation states (rotating styles, Muse-like) */
-  .vsMouth,.vsBlush,.vsHandL,.vsHandR,.vsOrbG,.vsQ,.vsZzz,.vsBurst{
-    transform-box:fill-box; transform-origin:center; }
-  .vsQ,.vsZzz,.vsBurst{ opacity:0; pointer-events:none; }
-  #pg-studio .vsMascot svg,#pg-studio .vsEmptyMascot svg{ transform-origin:50% 88%; }
-  /* wave — greeting on Studio open */
-  #pg-studio.vsSt-wave .vsMascot svg,#pg-studio.vsSt-wave .vsEmptyMascot svg{
-    animation:vsWaveBounce .5s ease-in-out 4; }
-  @keyframes vsWaveBounce{ 0%,100%{ transform:translateY(0) rotate(0); }
-    50%{ transform:translateY(-6px) rotate(-2deg); } }
-  #pg-studio.vsSt-wave .vsMascot .vsHandR,#pg-studio.vsSt-wave .vsEmptyMascot .vsHandR{
-    animation:vsWaveArm .42s ease-in-out 5; }
-  @keyframes vsWaveArm{ 0%,100%{ transform:translate(9px,-26px) rotate(-18deg); }
-    50%{ transform:translate(13px,-29px) rotate(22deg); } }
-  #pg-studio.vsSt-wave .vsMascot .vsMouth,#pg-studio.vsSt-wave .vsEmptyMascot .vsMouth{
-    transform:scale(1.35); }
   /* idle variations */
-  #pg-studio.vsSt-look .vsMascot svg,#pg-studio.vsSt-look .vsEmptyMascot svg{
-    animation:vsBob 3.4s ease-in-out infinite; }
-  #pg-studio.vsSt-look .vsMascot .vsEye,#pg-studio.vsSt-look .vsEmptyMascot .vsEye{
-    animation:vsLook 3.2s ease-in-out infinite; }
-  @keyframes vsLook{ 0%,18%{ transform:translateX(0); } 30%,48%{ transform:translateX(-2.6px); }
-    60%,80%{ transform:translateX(2.6px); } 92%,100%{ transform:translateX(0); } }
-  #pg-studio.vsSt-sway .vsMascot svg,#pg-studio.vsSt-sway .vsEmptyMascot svg{
-    animation:vsSway 2.6s ease-in-out infinite; }
-  @keyframes vsSway{ 0%,100%{ transform:rotate(-3.2deg); } 50%{ transform:rotate(3.2deg); } }
-  #pg-studio.vsSt-smile .vsMascot svg,#pg-studio.vsSt-smile .vsEmptyMascot svg{
-    animation:vsBob 2.2s ease-in-out infinite; }
-  #pg-studio.vsSt-smile .vsMascot .vsMouth,#pg-studio.vsSt-smile .vsEmptyMascot .vsMouth{
-    animation:vsSmileGrow 2.2s ease-in-out infinite; }
-  @keyframes vsSmileGrow{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.45); } }
-  #pg-studio.vsSt-smile .vsMascot .vsBlush,#pg-studio.vsSt-smile .vsEmptyMascot .vsBlush{
-    opacity:1; }
-  #pg-studio.vsSt-toss .vsMascot svg,#pg-studio.vsSt-toss .vsEmptyMascot svg{
-    animation:vsBob 3.4s ease-in-out infinite; }
-  #pg-studio.vsSt-toss .vsMascot .vsOrbG,#pg-studio.vsSt-toss .vsEmptyMascot .vsOrbG{
-    animation:vsToss 1.7s ease-in-out infinite; }
-  @keyframes vsToss{ 0%,100%{ transform:translateY(0); } 42%{ transform:translateY(-15px); }
-    58%{ transform:translateY(-15px); } }
-  #pg-studio.vsSt-toss .vsMascot .vsHandL,#pg-studio.vsSt-toss .vsEmptyMascot .vsHandL,
-  #pg-studio.vsSt-toss .vsMascot .vsHandR,#pg-studio.vsSt-toss .vsEmptyMascot .vsHandR{
-    animation:vsHandsToss 1.7s ease-in-out infinite; }
-  @keyframes vsHandsToss{ 0%,100%{ transform:translateY(0); } 42%,58%{ transform:translateY(-5px); } }
-  /* thinking */
-  #pg-studio.vsSt-thinking .vsMascot svg,#pg-studio.vsSt-thinking .vsEmptyMascot svg{
-    animation:vsTilt 1.9s ease-in-out infinite; }
-  @keyframes vsTilt{ 0%,100%{ transform:rotate(-5deg); } 50%{ transform:rotate(5deg); } }
-  #pg-studio.vsSt-thinking .vsMascot .vsOrbG,#pg-studio.vsSt-thinking .vsEmptyMascot .vsOrbG{
-    animation:vsOrbSpin 2.6s linear infinite; }
-  @keyframes vsOrbSpin{ to{ transform:rotate(360deg); } }
-  #pg-studio.vsSt-thinking .vsMascot .vsQ,#pg-studio.vsSt-thinking .vsEmptyMascot .vsQ{
-    animation:vsQFloat 1.9s ease-in-out infinite; }
-  @keyframes vsQFloat{ 0%,100%{ opacity:.25; transform:translateY(2px) rotate(-6deg); }
-    50%{ opacity:1; transform:translateY(-3px) rotate(6deg); } }
-  /* generating / working */
-  #pg-studio.vsSt-working .vsMascot .vsHandL,#pg-studio.vsSt-working .vsEmptyMascot .vsHandL,
-  #pg-studio.vsSt-working .vsMascot .vsHandR,#pg-studio.vsSt-working .vsEmptyMascot .vsHandR{
-    animation:vsHandsUp .85s ease-in-out infinite; }
-  @keyframes vsHandsUp{ 0%,100%{ transform:translateY(-4px); } 50%{ transform:translateY(-9px); } }
-  /* laptop-work — headphones + typing on laptop (owner video style) */
-  .vsLaptopG{ opacity:0; transform:translateY(7px) scale(.9);
-    transform-box:fill-box; transform-origin:center 78%;
-    transition:opacity .35s ease,transform .35s ease; pointer-events:none; }
-  #pg-studio.vsSt-laptop .vsLaptopG{ opacity:1; transform:translateY(0) scale(1); }
-  #pg-studio.vsSt-laptop .vsMascot svg,#pg-studio.vsSt-laptop .vsEmptyMascot svg{
-    animation:vsLaptopNod .92s ease-in-out infinite; }
-  @keyframes vsLaptopNod{ 0%,100%{ transform:translateY(0) rotate(-1.4deg); }
-    50%{ transform:translateY(1.6px) rotate(1.4deg); } }
-  #pg-studio.vsSt-laptop .vsOrbG,#pg-studio.vsSt-laptop .vsHandL,
-  #pg-studio.vsSt-laptop .vsHandR{ opacity:0; }
-  .vsTypeHand,.vsCode,.vsEarPad,.vsNote,.vsScreenGlow{
-    transform-box:fill-box; transform-origin:center; }
-  .vsCode{ transform-origin:left center; }
-  #pg-studio.vsSt-laptop .vsTypeL{ animation:vsTypeTap .3s ease-in-out infinite alternate; }
-  #pg-studio.vsSt-laptop .vsTypeR{ animation:vsTypeTap .3s ease-in-out .15s infinite alternate-reverse; }
-  @keyframes vsTypeTap{ from{ transform:translate(0,0); }
-    to{ transform:translate(-1.6px,-2.8px); } }
-  #pg-studio.vsSt-laptop .vsCode{ animation:vsCodeType 1.6s ease-in-out infinite; }
-  #pg-studio.vsSt-laptop .vsCode.c2{ animation-delay:.35s; }
-  #pg-studio.vsSt-laptop .vsCode.c3{ animation-delay:.7s; }
-  #pg-studio.vsSt-laptop .vsCode.c4{ animation-delay:1.05s; }
-  @keyframes vsCodeType{ 0%,100%{ transform:scaleX(.45); opacity:.55; }
-    45%,70%{ transform:scaleX(1); opacity:1; } }
-  #pg-studio.vsSt-laptop .vsCursor{ animation:vsCaret 1s steps(1) infinite; }
-  #pg-studio.vsSt-laptop .vsScreenGlow{ animation:vsGlowPulse 1.8s ease-in-out infinite; }
-  @keyframes vsGlowPulse{ 0%,100%{ opacity:.45; transform:scale(.94); }
-    50%{ opacity:1; transform:scale(1.06); } }
-  #pg-studio.vsSt-laptop .vsEarPad{ animation:vsPadPulse .92s ease-in-out infinite; }
-  @keyframes vsPadPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.07); } }
-  .vsNote{ opacity:0; }
-  #pg-studio.vsSt-laptop .vsNote{ animation:vsNoteFloat 2.2s ease-in-out infinite; }
-  #pg-studio.vsSt-laptop .vsNote.n2{ animation-delay:1.1s; }
-  @keyframes vsNoteFloat{ 0%{ opacity:0; transform:translateY(3px) rotate(-6deg); }
-    35%{ opacity:1; } 100%{ opacity:0; transform:translateY(-7px) rotate(8deg); } }
-  /* happy / done */
-  #pg-studio.vsSt-happy .vsMascot svg,#pg-studio.vsSt-happy .vsEmptyMascot svg{
-    animation:vsHappyJump .72s ease-in-out 2; }
+  #pg-studio.vsSt-wave .vsMascotImg{ animation:vsWaveBounce .5s ease-in-out 4; }
+  @keyframes vsWaveBounce{ 0%,100%{ transform:translateY(0) rotate(0); }
+    50%{ transform:translateY(-7px) rotate(-3deg); } }
+  #pg-studio.vsSt-wave .vsFxRing{ opacity:1; animation:vsRingSpin 1.6s linear infinite; }
+  #pg-studio.vsSt-look .vsMascotImg{ animation:vsLookShift 3.2s ease-in-out infinite; }
+  @keyframes vsLookShift{ 0%,18%{ transform:translateX(0); } 30%,48%{ transform:translateX(-4px) rotate(-2deg); }
+    60%,80%{ transform:translateX(4px) rotate(2deg); } 92%,100%{ transform:translateX(0); } }
+  #pg-studio.vsSt-sway .vsMascotImg{ animation:vsSway 2.6s ease-in-out infinite; }
+  @keyframes vsSway{ 0%,100%{ transform:rotate(-3.4deg); } 50%{ transform:rotate(3.4deg); } }
+  #pg-studio.vsSt-smile .vsMascotImg{ animation:vsSmilePulse 2.2s ease-in-out infinite; }
+  @keyframes vsSmilePulse{ 0%,100%{ transform:scale(1); filter:brightness(1) drop-shadow(0 0 10px rgba(56,189,248,.45)); }
+    50%{ transform:scale(1.05) translateY(-3px); filter:brightness(1.14) drop-shadow(0 0 18px rgba(232,121,249,.75)); } }
+  #pg-studio.vsSt-toss .vsMascotImg{ animation:vsTossHop 1.7s ease-in-out infinite; }
+  @keyframes vsTossHop{ 0%,100%{ transform:translateY(0); } 42%,58%{ transform:translateY(-9px) rotate(2deg); } }
+  #pg-studio.vsSt-toss .vsFxSpark{ animation:vsSparkle 1.7s ease-in-out infinite; }
+  /* listening — light ring spins around character */
+  #pg-studio.vsSt-listening .vsMascotImg{ animation:vsImgFloat 1.6s ease-in-out infinite;
+    filter:brightness(1.1) drop-shadow(0 0 16px rgba(56,189,248,.8)); }
+  #pg-studio.vsSt-listening .vsFxRing{ opacity:1; animation:vsRingSpin 1.15s linear infinite; }
+  /* thinking — energy orb glows above head + ring */
+  #pg-studio.vsSt-thinking .vsMascotImg{ animation:vsTilt 1.9s ease-in-out infinite; }
+  @keyframes vsTilt{ 0%,100%{ transform:rotate(-4deg); } 50%{ transform:rotate(4deg); } }
+  #pg-studio.vsSt-thinking .vsFxRing{ opacity:.9; animation:vsRingSpin 2.6s linear infinite; }
+  #pg-studio.vsSt-thinking .vsFxOrb{ animation:vsOrbGlow 1.5s ease-in-out infinite; }
+  /* working — holographic screen glow overlay */
+  #pg-studio.vsSt-working .vsMascotImg{ animation:vsImgFloat 1.05s ease-in-out infinite;
+    filter:brightness(1.13) saturate(1.15) drop-shadow(0 0 20px rgba(56,189,248,.85)); }
+  #pg-studio.vsSt-working .vsFxScreen{ opacity:1; animation:vsScreenFlicker 1.8s ease-in-out infinite; }
+  #pg-studio.vsSt-working .vsFxScreen i{ animation:vsLineType 1.9s ease-in-out infinite; }
+  #pg-studio.vsSt-working .vsFxSpark{ animation:vsSparkle .95s ease-in-out infinite; }
+  #pg-studio.vsSt-working .vsFxSpark.s2{ animation-delay:.3s; }
+  #pg-studio.vsSt-working .vsFxSpark.s3{ animation-delay:.6s; }
+  /* typing — fast typing motion + screen lines */
+  #pg-studio.vsSt-laptop .vsMascotImg{ animation:vsTypeBob .34s ease-in-out infinite alternate;
+    filter:brightness(1.1) drop-shadow(0 0 16px rgba(56,189,248,.75)); }
+  @keyframes vsTypeBob{ from{ transform:translateY(0) rotate(-1.3deg); }
+    to{ transform:translateY(2.4px) rotate(1.3deg); } }
+  #pg-studio.vsSt-laptop .vsFxScreen{ opacity:1; animation:vsScreenFlicker 1.1s ease-in-out infinite; }
+  #pg-studio.vsSt-laptop .vsFxScreen i{ animation:vsLineType .85s ease-in-out infinite; }
+  #pg-studio.vsSt-laptop .vsFxScreen i:nth-child(2){ animation-delay:.18s; }
+  #pg-studio.vsSt-laptop .vsFxScreen i:nth-child(3){ animation-delay:.36s; }
+  #pg-studio.vsSt-laptop .vsFxScreen i:nth-child(4){ animation-delay:.54s; }
+  /* analyzing — data/chart hologram overlay */
+  #pg-studio.vsSt-analyzing .vsMascotImg{ animation:vsImgFloat 1.5s ease-in-out infinite;
+    filter:brightness(1.12) drop-shadow(0 0 18px rgba(56,189,248,.85)); }
+  #pg-studio.vsSt-analyzing .vsFxChart{ opacity:1; animation:vsScreenFlicker 1.6s ease-in-out infinite; }
+  #pg-studio.vsSt-analyzing .vsFxChart i{ transform-origin:bottom; animation:vsChartGrow 1.15s ease-in-out infinite; }
+  #pg-studio.vsSt-analyzing .vsFxChart i:nth-child(2){ animation-delay:.14s; }
+  #pg-studio.vsSt-analyzing .vsFxChart i:nth-child(3){ animation-delay:.28s; }
+  #pg-studio.vsSt-analyzing .vsFxChart i:nth-child(4){ animation-delay:.42s; }
+  #pg-studio.vsSt-analyzing .vsFxChart i:nth-child(5){ animation-delay:.56s; }
+  #pg-studio.vsSt-analyzing .vsFxRing{ opacity:.65; animation:vsRingSpin 3.4s linear infinite; }
+  /* completed — golden light burst */
+  #pg-studio.vsSt-happy .vsMascotImg{ animation:vsHappyJump .72s ease-in-out 2;
+    filter:brightness(1.18) drop-shadow(0 0 24px rgba(245,197,66,.95)); }
   @keyframes vsHappyJump{ 0%,100%{ transform:translateY(0) rotate(0); }
     30%{ transform:translateY(-11px) rotate(-5deg); }
     55%{ transform:translateY(0) rotate(4deg); }
     75%{ transform:translateY(-6px) rotate(-3deg); } }
-  #pg-studio.vsSt-happy .vsMascot .vsMouth,#pg-studio.vsSt-happy .vsEmptyMascot .vsMouth{
-    transform:scale(1.55); }
-  #pg-studio.vsSt-happy .vsMascot .vsBurst,#pg-studio.vsSt-happy .vsEmptyMascot .vsBurst{
-    animation:vsBurstPop 1.45s ease-out 1; }
-  @keyframes vsBurstPop{ 0%{ opacity:0; transform:scale(.55); }
-    25%{ opacity:1; transform:scale(1.12); } 70%{ opacity:1; transform:scale(1); }
-    100%{ opacity:0; transform:scale(1.05) translateY(-4px); } }
+  #pg-studio.vsSt-happy .vsFxBurst{ animation:vsBurstGold 1.45s ease-out 1; }
+  #pg-studio.vsSt-happy .vsFxSpark{ color:#fde68a; animation:vsSparkle .8s ease-in-out infinite; }
   /* sleep */
-  #pg-studio.vsSt-sleep .vsMascot svg,#pg-studio.vsSt-sleep .vsEmptyMascot svg{
-    animation:vsBreathe 3.8s ease-in-out infinite; }
+  #pg-studio.vsSt-sleep .vsMascotImg{ animation:vsBreathe 3.8s ease-in-out infinite;
+    filter:brightness(.62) saturate(.65); }
   @keyframes vsBreathe{ 0%,100%{ transform:scale(1) translateY(0); }
-    50%{ transform:scale(1.035) translateY(-1px); } }
-  #pg-studio.vsSt-sleep .vsMascot .vsEye,#pg-studio.vsSt-sleep .vsEmptyMascot .vsEye{
-    animation:none; transform:scaleY(.08); }
-  #pg-studio.vsSt-sleep .vsMascot .vsOrb,#pg-studio.vsSt-sleep .vsEmptyMascot .vsOrb{
-    animation:none; opacity:.32; filter:none; }
-  #pg-studio.vsSt-sleep .vsMascot .vsSpark,#pg-studio.vsSt-sleep .vsEmptyMascot .vsSpark{
-    animation:none; opacity:.12; }
-  #pg-studio.vsSt-sleep .vsMascot .vsZzz,#pg-studio.vsSt-sleep .vsEmptyMascot .vsZzz{
-    animation:vsZzzFloat 2.8s ease-in-out infinite; }
-  @keyframes vsZzzFloat{ 0%{ opacity:0; transform:translate(0,4px) scale(.8); }
-    35%{ opacity:1; } 100%{ opacity:0; transform:translate(7px,-11px) scale(1.18); } }
-  /* error */
-  #pg-studio.vsSt-error .vsMascot svg,#pg-studio.vsSt-error .vsEmptyMascot svg{
-    animation:vsShake .44s ease-in-out 3; }
+    50%{ transform:scale(1.03) translateY(-1px); } }
+  #pg-studio.vsSt-sleep .vsFxZzz{ animation:vsZzzFloat 2.8s ease-in-out infinite; }
+  /* error — warning signal red/amber pulse */
+  #pg-studio.vsSt-error .vsMascotImg{ animation:vsShake .44s ease-in-out 3;
+    filter:brightness(.85) saturate(.7) drop-shadow(0 0 18px rgba(239,68,68,.8)); }
   @keyframes vsShake{ 0%,100%{ transform:translateX(0) rotate(0); }
     25%{ transform:translateX(-4px) rotate(-3deg); }
     75%{ transform:translateX(4px) rotate(3deg); } }
-  #pg-studio.vsSt-error .vsMascot .vsOrb,#pg-studio.vsSt-error .vsEmptyMascot .vsOrb{
-    animation:none; opacity:.3; filter:grayscale(.6); }
+  #pg-studio.vsSt-error .vsFxWarn{ animation:vsWarnPulse .62s ease-in-out infinite; }
+  #pg-studio.vsSt-error .vsFxRing{ opacity:1; border-top-color:#ef4444;
+    border-right-color:#f59e0b; border-bottom-color:rgba(239,68,68,.6);
+    animation:vsWarnPulse .62s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce){
-    #pg-studio .vsMascot svg,#pg-studio .vsEmptyMascot svg,.vsEye,.vsOrb,.vsSpark,
-    .vsConnDot,.vsDotsAnim::after,.vsMouth,.vsHandL,.vsHandR,.vsOrbG,.vsQ,.vsZzz,
-    .vsBurst,.vsTypeHand,.vsCode,.vsEarPad,.vsNote,.vsScreenGlow,.vsCursor{
-      animation:none !important; }
-    .vsLaptopG{ transition:none; } .vsNote{ opacity:0 !important; }
-    .vsQ,.vsZzz,.vsBurst{ opacity:0 !important; }
+    #pg-studio .vsMascotImg,.vsAva .vsMascotImg,.vsFxRing,.vsFxOrb,.vsFxScreen,
+    .vsFxScreen i,.vsFxChart,.vsFxChart i,.vsFxBurst,.vsFxWarn,.vsFxZzz,.vsFxSpark,
+    .vsConnDot,.vsDotsAnim::after{ animation:none !important; }
+    .vsFxRing,.vsFxOrb,.vsFxScreen,.vsFxChart,.vsFxBurst,.vsFxWarn,.vsFxZzz,
+    .vsFxSpark{ opacity:0 !important; }
   }
   .vsNewBtn{ width:100%; }
   .vsSideTitle{ color:var(--mut); font-size:12px; font-weight:700; letter-spacing:1.2px;
@@ -1078,6 +1082,46 @@
     .vsEmpty h2{ font-size:25px; }
     .vsEst{ margin-left:0; width:100%; text-align:left; }
   }
+
+  /* ===== Code Assistant ===== */
+  .caHead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .caHead h3{font-size:28px;margin:0}
+  .caSub{color:var(--mut);margin-top:6px;font-size:15px;line-height:1.55}
+  .caNote{margin-top:14px;padding:11px 14px;border:1px solid rgba(232,121,249,.34);border-radius:12px;background:rgba(217,70,239,.08);color:#f5d0fe;font-size:13.5px}
+  .caChips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .caChips button{border:1px solid rgba(232,121,249,.38);background:rgba(38,16,64,.58);color:#f5d0fe;border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:700;font-size:13.5px;transition:all .15s ease}
+  .caChips button:hover{border-color:#f0abfc;background:rgba(217,70,239,.16);transform:translateY(-1px)}
+  .caLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.92fr);gap:18px;margin-top:18px;align-items:start}
+  .caChatCol{min-width:0}
+  #caList{display:flex;flex-direction:column;gap:11px;max-height:560px;overflow-y:auto;padding:6px 2px 10px;scroll-behavior:smooth}
+  .caBubble{max-width:92%;padding:12px 15px;border-radius:16px;white-space:pre-wrap;word-break:break-word;font-size:14.5px;line-height:1.62;box-shadow:0 8px 22px rgba(5,0,18,.32)}
+  .caBubble.user{align-self:flex-end;background:linear-gradient(135deg,#f0abfc,#d946ef 55%,#9333ea);color:#fff;border-bottom-right-radius:5px}
+  .caBubble.ai{align-self:flex-start;background:linear-gradient(160deg,rgba(240,171,252,.07),rgba(255,255,255,.012)),rgba(38,16,64,.58);border:1px solid rgba(232,121,249,.28);border-bottom-left-radius:5px}
+  .caBubble.error{border-color:rgba(251,113,133,.55);color:#fecdd3}
+  .caFileBox{margin-top:12px;padding:12px;border:1px solid rgba(232,121,249,.34);border-radius:13px;background:rgba(18,6,31,.55);white-space:normal}
+  .caFileName{font-weight:800;color:#f0abfc;word-break:break-all}
+  .caFileMeta{color:var(--mut);font-size:12.5px;margin-top:3px}
+  .caActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .caActions .btn{padding:8px 12px;font-size:13px}
+  .caTyping{align-self:flex-start;display:flex;align-items:center;gap:9px;color:#f5d0fe;background:rgba(38,16,64,.58);border:1px solid rgba(232,121,249,.28);border-radius:16px;border-bottom-left-radius:5px;padding:12px 15px;font-size:14px}
+  .caDots{display:inline-flex;gap:4px}.caDots i{width:7px;height:7px;border-radius:50%;background:#f0abfc;animation:caDot 1s infinite ease-in-out}.caDots i:nth-child(2){animation-delay:.15s}.caDots i:nth-child(3){animation-delay:.3s}
+  @keyframes caDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .caComposer{display:flex;gap:10px;align-items:flex-end;margin-top:12px;padding:10px;border:1px solid rgba(232,121,249,.38);border-radius:18px;background:rgba(29,11,51,.82);box-shadow:0 12px 30px rgba(5,0,18,.35)}
+  .caComposer textarea{flex:1;min-height:48px;max-height:150px;resize:none;border:0;background:transparent;box-shadow:none!important;padding:11px 8px}
+  .caSend{flex:none;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#f0abfc,#d946ef 55%,#9333ea);color:#fff;font-size:21px;font-weight:900;box-shadow:0 9px 22px rgba(5,0,18,.5),0 0 18px -6px rgba(217,70,239,.95)}
+  .caSend:disabled{opacity:.45;cursor:not-allowed}
+  .caPreviewPanel{position:sticky;top:18px;overflow:hidden;border:1px solid rgba(232,121,249,.36);border-radius:16px;background:rgba(18,6,31,.72);box-shadow:0 14px 34px rgba(5,0,18,.5)}
+  .caPreviewHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 15px;border-bottom:1px solid rgba(232,121,249,.24);background:rgba(38,16,64,.72)}
+  .caPreviewHead b{font-size:15px}.caPreviewHead span{color:var(--mut);font-size:12.5px;word-break:break-all}
+  .caPreviewTabs{margin-left:auto;display:flex;gap:7px}.caPreviewTabs button{border:1px solid rgba(232,121,249,.34);background:transparent;color:#f5d0fe;border-radius:9px;padding:7px 11px;cursor:pointer;font-weight:700;font-size:12.5px}.caPreviewTabs button.on{background:linear-gradient(135deg,#f0abfc,#a855f7);color:#fff;border-color:transparent}
+  .caPreviewWrap{position:relative;height:560px;background:#fff}
+  #caPreview{width:100%;height:100%;border:0;display:block;background:#fff}
+  #caPreviewEmpty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:28px;background:radial-gradient(420px 260px at 50% 20%,rgba(217,70,239,.22),transparent 65%),#180828;color:#e9d5ff}
+  #caPreviewEmpty .big{font-size:42px;color:#f0abfc;font-weight:900;letter-spacing:-2px}
+  #caCodeView{display:none;height:560px;overflow:auto;margin:0;padding:16px;background:#0d0419;color:#f5d0fe;font:12.5px/1.65 Consolas,Monaco,monospace;white-space:pre;tab-size:2}
+  @media(max-width:980px){.caLayout{grid-template-columns:1fr}.caPreviewPanel{position:static}.caPreviewWrap,#caCodeView{height:460px}#caList{max-height:480px}}
+  @media(max-width:560px){.caHead h3{font-size:24px}.caBubble{max-width:97%}.caPreviewWrap,#caCodeView{height:400px}.caActions .btn{flex:1}}
+
 </style>
 </head>
 <body data-page="dashboard">
@@ -1194,6 +1238,7 @@
           <button class="shortcutCard"  onclick="dashOpenTool('pack')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>YouTube SEO</h4><p>Full SEO pack from a title — tags, description, hashtags</p><span class="credTag">Free</span></span></button>
           <button class="shortcutCard"  onclick="dashOpenTool('transcript')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span><h4>Transcript</h4><p>Transcript from a video link or file, with AI formatting</p><span class="credTag">Free / 5 credit</span></span></button>
           <button class="shortcutCard"  onclick="dashOpenTool('chat')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></span><span><h4>AI Chat</h4><p>ChatGPT-style AI chat — scripts, ideas, answers to your questions</p><span class="credTag">Free</span></span></button>
+          <button class="shortcutCard" onclick="dashOpenTool('code')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span><span><h4>Code Assistant</h4><p>Describe a website, app or game — AI builds it with live preview and download</p><span class="credTag">Free</span></span></button>
           <button class="shortcutCard" id="dashStudioCard" style="display:none" onclick="go('studio')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Studio</h4><p>Shorts, long videos and Master Prompt in one box — the AI picks the mode itself</p><span class="credTag">With credits</span></span></button>
       </div>
 
@@ -1288,6 +1333,7 @@
             <button class="shortcutCard"  onclick="dashOpenTool('pack')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>YouTube SEO</h4><p>Professional SEO pack with AI — just enter a title and get the SEO title, keywords, description, tags, hashtags and pinned comment, all ready.</p><span class="credTag">Free — no credits charged</span></span></button>
             <button class="shortcutCard"  onclick="dashOpenTool('transcript')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span><h4>Transcript</h4><p>Transcript from a YouTube/Facebook link or file upload. A channel link gives the latest video list. AI professional formatting is free.</p><span class="credTag">Link free · file min 5 credits</span></span></button>
             <button class="shortcutCard"  onclick="dashOpenTool('chat')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></span><span><h4>AI Chat</h4><p>ChatGPT-style AI chat — code, scripts, ideas, answers to your questions. Chat history is saved, and you can talk by voice too.</p><span class="credTag">Free — no credits charged</span></span></button>
+            <button class="shortcutCard" onclick="dashOpenTool('code')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span><span><h4>Code Assistant</h4><p>Describe a website, app or game and AI builds one complete HTML file — preview it live, view the code, copy it or download it.</p><span class="credTag">Free — no credits charged</span></span></button>
             <div class="shortcutCard" style="cursor:default;border-style:dashed"><span class="icoTile"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2z"/></svg></span><span><h4 class="mut">More tools coming soon</h4><p>New AI tools will appear here as they are added — this page is the home for all of them.</p></span></div>
         </div>
       </div>
@@ -1596,7 +1642,7 @@
         <div class="card"><h3>AI Chat</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
           <p class="mut" id="chEngine" style="font-size:13px;margin-top:10px">Engine: —</p>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px;cursor:pointer"><input type="checkbox" id="chVoiceTgl" onchange="chVoiceTglSet(this.checked)" style="width:16px;height:16px;accent-color:var(--acc)"> Auto voice (reads replies aloud)</label>
+          <p class="mut" style="font-size:13px;margin-top:6px">Tap 🔊 on a reply to listen to it.</p>
           <div class="chwrap">
             <div class="chside">
               <button class="btn newbtn" onclick="chNew()">➕ New Chat</button>
@@ -1616,6 +1662,56 @@
           <p class="mut" style="font-size:13px;margin-top:10px">Chat just like ChatGPT — code, scripts, ideas, answers to your questions, all here. Chat history is saved — leave and come back and your previous chats are still here.</p>
         </div>
       </div>
+      <!-- Code Assistant tool -->
+      <div id="tool-code" style="display:none">
+        <div class="card caCard">
+          <div class="caHead">
+            <div>
+              <h3>&lt;/&gt; Code Assistant</h3>
+              <p class="caSub">Describe a website, app or game. AI builds it as one complete HTML file — then preview, copy or download it. Ask for changes in the same chat.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn sm ghost" onclick="caNew()">➕ New chat</button>
+              <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
+            </div>
+          </div>
+          <div class="caNote">Preview &amp; download your site/app code. Publishing/hosting coming soon.</div>
+          <div class="caChips">
+            <button type="button" onclick="caChip(this)">Make a shop website</button>
+            <button type="button" onclick="caChip(this)">Make a snake game</button>
+            <button type="button" onclick="caChip(this)">Make a calculator app</button>
+            <button type="button" onclick="caChip(this)">Make a portfolio site</button>
+          </div>
+          <div class="caLayout">
+            <div class="caChatCol">
+              <div id="caList" aria-live="polite">
+                <div class="caBubble ai">Hi! Tell me what to build — for example, “Make a shop website for a clothing store” or “Make a snake game”. I’ll create the complete file and show a live preview.</div>
+              </div>
+              <div class="caComposer">
+                <textarea id="ca_in" rows="2" placeholder="Describe your website, app or game… (Enter = send, Shift+Enter = new line)" onkeydown="caKey(event)" oninput="caGrow(this)"></textarea>
+                <button class="caSend" id="caSendBtn" type="button" onclick="caSend()" title="Send">↑</button>
+              </div>
+              <p class="msg" id="caMsg"></p>
+              <p class="mut" style="font-size:13px">Free — no credits charged. Your chat stays in this session.</p>
+            </div>
+            <div class="caPreviewPanel">
+              <div class="caPreviewHead">
+                <b>Preview</b><span id="caFileName">No file yet</span>
+                <div class="caPreviewTabs">
+                  <button type="button" id="caTabPreview" class="on" onclick="caShowPanel('preview')">▶ Preview</button>
+                  <button type="button" id="caTabCode" onclick="caShowPanel('code')">&lt;/&gt; Code</button>
+                </div>
+              </div>
+              <div class="caPreviewWrap" id="caPreviewWrap">
+                <iframe id="caPreview" title="Generated website preview" sandbox="allow-scripts"></iframe>
+                <div id="caPreviewEmpty"><div class="big">&lt;/&gt;</div><b>Your live preview will appear here</b><span>Ask Code Assistant to build something to get started.</span></div>
+              </div>
+              <pre id="caCodeView" aria-label="Generated code"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <!-- PLAN / CREDIT (v2): plan status + credit package/payment -->
@@ -1634,7 +1730,7 @@
       <div class="secHead"><h2><span class="spark">✦</span> Credit package</h2><span>Pick a package and send payment below</span></div>
       <div id="payPlans" class="pkgGrid"><p class="mut">Loading…</p></div>
       <p class="mut" style="margin-top:16px;font-size:14px">First send the money via bKash/Nagad, then enter the Transaction ID + payment screenshot below and press Send. Once the admin checks and activates it, your credits + plan start.</p>
-      <div class="cols" style="margin-top:18px">
+      <div class="cols single" id="payCols" style="margin-top:18px">
         <div class="card"><div class="dashCardHead"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><h3>Send payment</h3></div>
           <div class="payNumBox">
             <p class="pnInst">Pay to this number and upload the screenshot</p>
@@ -1653,7 +1749,7 @@
           <button class="btn" id="payBtn" style="width:100%;margin-top:16px" onclick="paySend()">Send payment</button>
           <p class="msg" id="payMsg"></p>
         </div>
-        <div class="card"><div class="psHead"><span class="psTitle">Payment Status</span><span class="psBadge none" id="payStatusBadge">—</span></div><div id="payMine"><p class="mut" style="margin-top:14px">Loading…</p></div></div>
+        <div class="card" id="payStatusCard" style="display:none"><div class="psHead"><span class="psTitle" id="payStatusTitle">Payment Status</span><span class="psBadge none" id="payStatusBadge">—</span></div><div id="payMine"></div></div>
       </div>
     </div>
 
@@ -1662,7 +1758,7 @@
       <div class="vsShell">
         <div class="vsSide">
           <div class="vsProfile">
-            <div class="vsMascot"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10c4-6 12-8 17-4-1 6-6 10-13 10" fill="#f0abfc"/><path d="M50 14c22 0 36 17 36 41 0 23-15 35-36 35S14 78 14 55c0-24 14-41 36-41z" fill="#c084fc"/><ellipse cx="50" cy="56" rx="27" ry="23" fill="#fff7ed"/><circle class="vsEye" cx="41" cy="54" r="3.2" fill="#3b0764"/><circle class="vsEye" cx="59" cy="54" r="3.2" fill="#3b0764"/><path class="vsMouth" d="M45 63q5 5 10 0" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round"/><ellipse class="vsBlush" cx="33" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><ellipse class="vsBlush" cx="67" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><path d="M50 22l1.8 4.2L56 28l-4.2 1.8L50 34l-1.8-4.2L44 28l4.2-1.8z" fill="#fde68a"/><ellipse class="vsHandL" cx="38" cy="82" rx="6" ry="4.5" fill="#a855f7"/><ellipse class="vsHandR" cx="62" cy="82" rx="6" ry="4.5" fill="#a855f7"/><g class="vsOrbG"><circle class="vsOrb" cx="50" cy="80" r="6.5" fill="#f0abfc"/><circle class="vsOrbHi" cx="48" cy="78" r="2" fill="#fff"/></g><path class="vsSpark s1" d="M24 34l1.4 3.4L29 39l-3.6 1.6L24 44l-1.4-3.4L19 39l3.6-1.6z" fill="#fbcfe8"/><path class="vsSpark s2" d="M76 30l1.2 3L80.4 34.4 77.2 35.8 76 39l-1.2-3.2L71.6 34.4 74.8 33z" fill="#fde68a"/><path class="vsSpark s3" d="M70 66l1 2.6 2.8 1.2-2.8 1.2L70 74l-1-3-2.8-1.2 2.8-1.2z" fill="#fbcfe8"/><g class="vsLaptopG"><ellipse class="vsScreenGlow" cx="50" cy="60" rx="25" ry="19" fill="#f0abfc" opacity=".16"/><path class="vsPhones" d="M21 54C18 26 32 11 50 11c18 0 32 15 29 43" fill="none" stroke="#312e81" stroke-width="5.5" stroke-linecap="round"/><path class="vsPhonesHi" d="M21 54C18 26 32 11 50 11c18 0 32 15 29 43" fill="none" stroke="#e879f9" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><rect class="vsEarPad" x="13.5" y="45" width="12" height="21" rx="6" fill="#7c3aed" stroke="#f0abfc" stroke-width="1.6"/><rect class="vsEarPad" x="74.5" y="45" width="12" height="21" rx="6" fill="#7c3aed" stroke="#f0abfc" stroke-width="1.6"/><rect x="17.5" y="50" width="4" height="11" rx="2" fill="#f0abfc" opacity=".85"/><rect x="78.5" y="50" width="4" height="11" rx="2" fill="#f0abfc" opacity=".85"/><text class="vsNote n1" x="7" y="38" font-size="12" font-weight="800" fill="#f0abfc">♪</text><text class="vsNote n2" x="86" y="34" font-size="10" font-weight="800" fill="#fde68a">♫</text><rect x="28" y="65" width="44" height="27" rx="3.5" fill="#1e1b4b" stroke="#e879f9" stroke-width="1.8"/><rect x="31.5" y="68.5" width="37" height="20" rx="2" fill="#2e1065"/><rect class="vsCode c1" x="35" y="71.5" width="19" height="2.6" rx="1.3" fill="#f0abfc"/><rect class="vsCode c2" x="38.5" y="75.8" width="14" height="2.6" rx="1.3" fill="#6ee7b7"/><rect class="vsCode c3" x="35" y="80.1" width="23" height="2.6" rx="1.3" fill="#fde68a"/><rect class="vsCode c4" x="38.5" y="84.4" width="11" height="2.6" rx="1.3" fill="#93c5fd"/><rect class="vsCursor" x="61" y="83.6" width="2.2" height="4.4" fill="#fff"/><path d="M24 92h52l4.5 6.5h-61z" fill="#4c1d95" stroke="#e879f9" stroke-width="1.4" stroke-linejoin="round"/><rect x="38" y="94.2" width="24" height="2" rx="1" fill="#c4b5fd" opacity=".65"/><ellipse class="vsTypeHand vsTypeL" cx="39" cy="91" rx="6.2" ry="4.4" fill="#a855f7"/><ellipse class="vsTypeHand vsTypeR" cx="61" cy="91" rx="6.2" ry="4.4" fill="#a855f7"/></g><text class="vsQ" x="73" y="27" font-size="17" font-weight="800" fill="#f0abfc">?</text><text class="vsZzz" x="68" y="32" font-size="13" font-weight="800" fill="#c4b5fd">Zzz</text><g class="vsBurst"><path d="M18 22l1.6 4 4 1.6-4 1.6L18 33l-1.6-3.8-4-1.6 4-1.6z" fill="#fde68a"/><path d="M82 18l1.4 3.6 3.6 1.4-3.6 1.4L82 28l-1.4-3.6L77 23l3.6-1.4z" fill="#f9a8d4"/><path d="M50 4c1.8-2.6 6-1.4 6 1.6 0 2.4-3.4 4-6 6-2.6-2-6-3.6-6-6 0-3 4.2-4.2 6-1.6z" fill="#f472b6"/><path d="M14 52c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#f472b6"/><path d="M86 50c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#fde68a"/></g></svg></div>
+            <div class="vsMascot"><div class="vsMascotImg" role="img" aria-label="Zordex AI mascot"></div><span class="vsFxRing" aria-hidden="true"></span><span class="vsFxOrb" aria-hidden="true"></span><span class="vsFxScreen" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="vsFxChart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="vsFxBurst" aria-hidden="true"></span><span class="vsFxWarn" aria-hidden="true">!</span><span class="vsFxZzz" aria-hidden="true">Zzz</span><span class="vsFxSpark s1" aria-hidden="true">✦</span><span class="vsFxSpark s2" aria-hidden="true">✦</span><span class="vsFxSpark s3" aria-hidden="true">✦</span></div>
             <div class="vsProfileName">Zordex AI</div>
             <div class="vsConn" id="vsConn"><span class="vsConnDot"></span><span id="vsConnText">Connected</span></div>
           </div>
@@ -1673,7 +1769,7 @@
         </div>
         <div class="vsMain">
           <div id="vsEmpty" class="vsEmpty">
-            <div class="vsEmptyMascot"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10c4-6 12-8 17-4-1 6-6 10-13 10" fill="#f0abfc"/><path d="M50 14c22 0 36 17 36 41 0 23-15 35-36 35S14 78 14 55c0-24 14-41 36-41z" fill="#c084fc"/><ellipse cx="50" cy="56" rx="27" ry="23" fill="#fff7ed"/><circle class="vsEye" cx="41" cy="54" r="3.2" fill="#3b0764"/><circle class="vsEye" cx="59" cy="54" r="3.2" fill="#3b0764"/><path class="vsMouth" d="M45 63q5 5 10 0" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round"/><ellipse class="vsBlush" cx="33" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><ellipse class="vsBlush" cx="67" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><path d="M50 22l1.8 4.2L56 28l-4.2 1.8L50 34l-1.8-4.2L44 28l4.2-1.8z" fill="#fde68a"/><ellipse class="vsHandL" cx="38" cy="82" rx="6" ry="4.5" fill="#a855f7"/><ellipse class="vsHandR" cx="62" cy="82" rx="6" ry="4.5" fill="#a855f7"/><g class="vsOrbG"><circle class="vsOrb" cx="50" cy="80" r="6.5" fill="#f0abfc"/><circle class="vsOrbHi" cx="48" cy="78" r="2" fill="#fff"/></g><path class="vsSpark s1" d="M24 34l1.4 3.4L29 39l-3.6 1.6L24 44l-1.4-3.4L19 39l3.6-1.6z" fill="#fbcfe8"/><path class="vsSpark s2" d="M76 30l1.2 3L80.4 34.4 77.2 35.8 76 39l-1.2-3.2L71.6 34.4 74.8 33z" fill="#fde68a"/><path class="vsSpark s3" d="M70 66l1 2.6 2.8 1.2-2.8 1.2L70 74l-1-3-2.8-1.2 2.8-1.2z" fill="#fbcfe8"/><g class="vsLaptopG"><ellipse class="vsScreenGlow" cx="50" cy="60" rx="25" ry="19" fill="#f0abfc" opacity=".16"/><path class="vsPhones" d="M21 54C18 26 32 11 50 11c18 0 32 15 29 43" fill="none" stroke="#312e81" stroke-width="5.5" stroke-linecap="round"/><path class="vsPhonesHi" d="M21 54C18 26 32 11 50 11c18 0 32 15 29 43" fill="none" stroke="#e879f9" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><rect class="vsEarPad" x="13.5" y="45" width="12" height="21" rx="6" fill="#7c3aed" stroke="#f0abfc" stroke-width="1.6"/><rect class="vsEarPad" x="74.5" y="45" width="12" height="21" rx="6" fill="#7c3aed" stroke="#f0abfc" stroke-width="1.6"/><rect x="17.5" y="50" width="4" height="11" rx="2" fill="#f0abfc" opacity=".85"/><rect x="78.5" y="50" width="4" height="11" rx="2" fill="#f0abfc" opacity=".85"/><text class="vsNote n1" x="7" y="38" font-size="12" font-weight="800" fill="#f0abfc">♪</text><text class="vsNote n2" x="86" y="34" font-size="10" font-weight="800" fill="#fde68a">♫</text><rect x="28" y="65" width="44" height="27" rx="3.5" fill="#1e1b4b" stroke="#e879f9" stroke-width="1.8"/><rect x="31.5" y="68.5" width="37" height="20" rx="2" fill="#2e1065"/><rect class="vsCode c1" x="35" y="71.5" width="19" height="2.6" rx="1.3" fill="#f0abfc"/><rect class="vsCode c2" x="38.5" y="75.8" width="14" height="2.6" rx="1.3" fill="#6ee7b7"/><rect class="vsCode c3" x="35" y="80.1" width="23" height="2.6" rx="1.3" fill="#fde68a"/><rect class="vsCode c4" x="38.5" y="84.4" width="11" height="2.6" rx="1.3" fill="#93c5fd"/><rect class="vsCursor" x="61" y="83.6" width="2.2" height="4.4" fill="#fff"/><path d="M24 92h52l4.5 6.5h-61z" fill="#4c1d95" stroke="#e879f9" stroke-width="1.4" stroke-linejoin="round"/><rect x="38" y="94.2" width="24" height="2" rx="1" fill="#c4b5fd" opacity=".65"/><ellipse class="vsTypeHand vsTypeL" cx="39" cy="91" rx="6.2" ry="4.4" fill="#a855f7"/><ellipse class="vsTypeHand vsTypeR" cx="61" cy="91" rx="6.2" ry="4.4" fill="#a855f7"/></g><text class="vsQ" x="73" y="27" font-size="17" font-weight="800" fill="#f0abfc">?</text><text class="vsZzz" x="68" y="32" font-size="13" font-weight="800" fill="#c4b5fd">Zzz</text><g class="vsBurst"><path d="M18 22l1.6 4 4 1.6-4 1.6L18 33l-1.6-3.8-4-1.6 4-1.6z" fill="#fde68a"/><path d="M82 18l1.4 3.6 3.6 1.4-3.6 1.4L82 28l-1.4-3.6L77 23l3.6-1.4z" fill="#f9a8d4"/><path d="M50 4c1.8-2.6 6-1.4 6 1.6 0 2.4-3.4 4-6 6-2.6-2-6-3.6-6-6 0-3 4.2-4.2 6-1.6z" fill="#f472b6"/><path d="M14 52c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#f472b6"/><path d="M86 50c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#fde68a"/></g></svg></div>
+            <div class="vsEmptyMascot"><div class="vsMascotImg" role="img" aria-label="Zordex AI mascot"></div><span class="vsFxRing" aria-hidden="true"></span><span class="vsFxOrb" aria-hidden="true"></span><span class="vsFxScreen" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="vsFxChart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="vsFxBurst" aria-hidden="true"></span><span class="vsFxWarn" aria-hidden="true">!</span><span class="vsFxZzz" aria-hidden="true">Zzz</span><span class="vsFxSpark s1" aria-hidden="true">✦</span><span class="vsFxSpark s2" aria-hidden="true">✦</span><span class="vsFxSpark s3" aria-hidden="true">✦</span></div>
             <h2>What video do you want to make?</h2>
             <div class="vsEmptyStatus" id="vsEmptyStatus"><span class="vsConnDot"></span><span id="vsEmptyStatusText">Connected</span></div>
             <p>A Shorts prompt, a long video script, or a Master Prompt — write it in the chat and the AI picks the right mode itself. If needed, it will ask for category / duration / style.</p>
@@ -2350,10 +2446,12 @@ async function doAuthInner(){
   }
 }
 function doLogout(){
+  chStopSpeak();
   chResetState();
   IM_SESSION = []; const ir = $("imResult"); if(ir) ir.innerHTML = ""; renderGal();
   TH_SESSION = []; renderThGal();
   licState = null; licLastGood = null; licFetchError = false; licAuthError = false; licOwnerId = null;
+  PAY_ROWS = null; renderPaySide();
   clearPendingVerify();
   const _out = getSes();
   if(_out && _out.user) setAccounts(getAccounts().filter(a => a.user_id !== _out.user.id));
@@ -2365,6 +2463,7 @@ function doLogout(){
 /* ---------- app ---------- */
 let licState = null;
 let V2_BALANCE = null;
+let PAY_ROWS = null;
 let licLastGood = null;
 let licFetchError = false;
 let licAuthError = false;
@@ -2372,6 +2471,7 @@ let licOwnerId = null;
 let licRefreshing = false;
 function licActive(){ return !!(licState && licState.ok && licState.status === "active"); }
 function go(p){
+  chStopSpeak();
   document.body.dataset.page = p; if(p !== "aitools") delete document.body.dataset.tool;
   document.querySelectorAll(".page").forEach(e => e.classList.remove("on"));
   $("pg-" + p).classList.add("on");
@@ -2491,6 +2591,7 @@ function renderLicense(){
   // A definitive inactive state clears stale running profiles. A transient
   // fetch failure does not: the last known state (if any) remains in force.
   if(!active && !licFetchError && !licAuthError){ try{ localStorage.setItem(rkey, "{}"); }catch(e){} }
+  renderPaySide();
   renderProfiles();
 }
 function credRow(label, val){
@@ -2713,8 +2814,8 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check failed — check your internet connection.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ document.body.dataset.tool = t; $("aiHub").style.display = "none"; ["mp","voice","img","vidgen","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } if(t === "img" || t === "vidgen") genMicInit(); updateCreditLabels(); }
-function closeTool(){ delete document.body.dataset.tool; $("aiHub").style.display = ""; ["mp","voice","img","vidgen","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = "none"); }
+function openTool(t){ if(t !== "chat") chStopSpeak(); document.body.dataset.tool = t; $("aiHub").style.display = "none"; ["mp","voice","img","vidgen","thumb","pack","transcript","chat","code"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } if(t === "img" || t === "vidgen") genMicInit(); updateCreditLabels(); }
+function closeTool(){ chStopSpeak(); delete document.body.dataset.tool; $("aiHub").style.display = ""; ["mp","voice","img","vidgen","thumb","pack","transcript","chat","code"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
 const STYLES = ["Economics Explained","Documentary","Tutorial","Storytelling","Case Study","Listicle","News Explainer","Review","Whiteboard","Motivational"];
@@ -3258,7 +3359,7 @@ async function trFile(){
   }
 }
 /* ---------- Professional AI text (server engine chain) ---------- */
-/* Gemini -> Grok -> Pollinations, owner keys server-side only.
+/* Gemini -> Groq -> OpenRouter -> Grok -> Pollinations, owner keys server-side only.
    Free for customers — no credit deduction. Throws with .code. */
 async function aiText(task, payload){
   const ses = await ensureFreshSession(false);
@@ -3273,7 +3374,8 @@ async function aiText(task, payload){
   const e = new Error(j.error || ("HTTP " + r.status)); e.code = j.error || ""; throw e;
 }
 function aiEngineName(engine){
-  return engine === "gemini" ? "Gemini AI" : engine === "grok" ? "Grok AI" : "ZORDEX AI";
+  return engine === "gemini" ? "Gemini AI" : engine === "groq" ? "Groq AI"
+    : engine === "openrouter" ? "OpenRouter AI" : engine === "grok" ? "Grok AI" : "ZORDEX AI";
 }
 /* ---------- AI Chat ---------- */
 let CH_HIST = [];
@@ -3286,6 +3388,7 @@ let CH_OWNER = null;        // user_id the in-memory chat belongs to
 let CH_LOADED = false;      // history fetched for CH_OWNER
 let _chSaveTimer = null;
 function chResetState(){
+  chStopSpeak();
   CH_HIST = []; CH_CONV_ID = null; CH_CONVS = []; CH_OWNER = null; CH_LOADED = false;
   if(_chSaveTimer){ clearTimeout(_chSaveTimer); _chSaveTimer = null; }
   const l = $("chList"); if(l) l.innerHTML = "";
@@ -3315,7 +3418,11 @@ function chRenderConvs(){
 }
 function chRenderHist(){
   const list = $("chList"); list.innerHTML = "";
-  CH_HIST.forEach(h => chBubble(h.role === "user" ? "user" : "ai", h.text));
+  let lastUserLang = null;
+  CH_HIST.forEach(h => {
+    if(h.role === "user") lastUserLang = chDetectLang(h.text);
+    chBubble(h.role === "user" ? "user" : "ai", h.text, lastUserLang);
+  });
   list.scrollTop = list.scrollHeight;
 }
 async function chApi(action, body){
@@ -3337,6 +3444,7 @@ async function chLoadHistory(){
   if(CH_CONVS.length && !CH_CONV_ID && !CH_HIST.length) await chOpen(CH_CONVS[0].id);
 }
 async function chOpen(id){
+  chStopSpeak();
   if(_chBusy) return;
   const { ok, j } = await chApi("chat_get", { id });
   if(!ok || !j.ok || !j.chat) return;
@@ -3348,6 +3456,7 @@ async function chOpen(id){
   chRenderHist(); chRenderConvs(); chEngineShow();
 }
 function chNew(){
+  chStopSpeak();
   if(_chBusy) return;
   CH_CONV_ID = null; CH_HIST = [];
   $("chList").innerHTML = ""; $("chMsg").textContent = "";
@@ -3363,6 +3472,7 @@ async function chDelete(id){
   chRenderConvs();
 }
 function chDeleteCurrent(){
+  chStopSpeak();
   if(CH_CONV_ID){ chDelete(CH_CONV_ID); return; }
   CH_HIST = []; $("chList").innerHTML = ""; $("chMsg").textContent = "";
 }
@@ -3391,7 +3501,6 @@ async function chSaveNow(){
   if(_chSaveQueued){ _chSaveQueued = false; chSaveNow(); }
 }
 function chEngineShow(){
-  const tgl = $("chVoiceTgl"); if(tgl) tgl.checked = chVoiceAuto();
   if(licActive()){ $("chEngine").textContent = "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — no credits charged)"; return; }
   $("chEngine").textContent = "Engine: Free (no credits charged)";
 }
@@ -3400,7 +3509,7 @@ function chSetEngine(which){
     ? "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — no credits charged)"
     : "Engine: Free (no credits charged)";
 }
-function chBubble(role, text){
+function chBubble(role, text, tieLang){
   const d = document.createElement("div");
   d.style.cssText = role === "user"
     ? "align-self:flex-end;background:var(--acc);color:var(--accD);padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;word-break:break-word;font-size:14.5px"
@@ -3411,18 +3520,35 @@ function chBubble(role, text){
     const b = document.createElement("button");
     b.type = "button"; b.textContent = "🔊"; b.title = "Listen to the reply";
     b.style.cssText = "margin-left:8px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;padding:2px 7px;vertical-align:top;color:inherit";
-    b.onclick = () => chSpeakText(text);
+    b.onclick = () => chSpeakText(text, tieLang);
     d.appendChild(b);
   }
   const list = $("chList"); list.appendChild(d); list.scrollTop = list.scrollHeight;
 }
 function chKey(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); chSend(); } }
 /* ---------- AI Chat — voice (mic input + speak replies) ---------- */
-function chVoiceAuto(){ try{ return localStorage.getItem("zx_chat_voice") === "1"; }catch(e){ return false; } }
-function chVoiceTglSet(on){ try{ localStorage.setItem("zx_chat_voice", on ? "1" : "0"); }catch(e){} }
+/* No auto voice: replies are spoken ONLY when the customer taps 🔊.
+   Clear the old auto-voice preference so a stored ON can never speak. */
+try{ localStorage.removeItem("zx_chat_voice"); }catch(e){}
+let _chSpeakToken = 0;
+function chStopSpeak(){
+  try{ _chSpeakToken++; }catch(e){ /* called before init finished */ }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+}
 function chCleanSpeak(t){ return String(t || "").replace(/[*#`>]/g, "").replace(/\s+/g, " ").trim(); }
-/* Reply language from the script: Bangla script -> bn-BD, Devanagari -> hi-IN, otherwise en-US.
-   For a mixed reply, the script with more characters wins. */
+/* Reply language: Bangla script -> bn-BD, Devanagari -> hi-IN, Banglish
+   (Bangla written in Latin letters, e.g. "ami video banate chai") -> bn-BD,
+   otherwise en-US. Without the Banglish check, Banglish replies were
+   spoken by the English voice. */
+const CH_BANGLISH = ["ami","tumi","apni","amar","tomar","apnar","amake","tomake","hobe","hocche","hoise","korbo","koro","kori","korchi","koren","kore","ache","achhe","nai","nei","ekhon","keno","kivabe","kemon","bolo","bolen","bolchi","dao","chaile","chai","hole","theke","diye","jonno","banate","banabo","baniye","banano","likhe","likhbo","dekhte","dekho","valo","bhalo","kharap","ekta","kintu","tahole","jodi","tumi","she","se","ora","amra","tomra","apnara","kichu","kisu","sob","shob","onek","ektu","abar","pore","age","ekhane","okhane","kothay","kobe","koto","konta","lagbe","parbo","parbe","pari","jabo","jabe","ashbe","asbe","dibo","dibe","nibo","bujhlam","bujhi","jani","jano","mone","matha","kaj","kotha","bhai","apa","dada","channelta","videota","linkta"];
+function chIsBanglish(text){
+  const words = String(text || "").toLowerCase().match(/[a-z]+/g) || [];
+  if(!words.length) return false;
+  let hits = 0;
+  for(const w of words) if(CH_BANGLISH.indexOf(w) >= 0) hits++;
+  return hits >= 2 || (hits >= 1 && hits / words.length >= 0.25);
+}
+let _chUserLang = null; // language of the customer's last message
 function chDetectLang(text){
   const t = String(text || "");
   const bn = (t.match(/[\u0980-\u09FF]/g) || []).length;
@@ -3430,23 +3556,39 @@ function chDetectLang(text){
   const en = (t.match(/[A-Za-z]/g) || []).length;
   if(bn > 0 && bn >= hi && bn >= en) return { code: "bn", locale: "bn-BD" };
   if(hi > 0 && hi >= en) return { code: "hi", locale: "hi-IN" };
+  if(chIsBanglish(t)) return { code: "bn", locale: "bn-BD" };
   return { code: "en", locale: "en-US" };
 }
-function chSpeakText(text){
+let _chSpeakingText = "";
+function chSpeakText(text, tieLang){
   if(!("speechSynthesis" in window)) return;
-  if(speechSynthesis.speaking || speechSynthesis.pending){ speechSynthesis.cancel(); return; }
   const clean = chCleanSpeak(text);
   if(!clean) return;
-  const lang = chDetectLang(clean);
+  // Tapping 🔊 again on the reply that is speaking stops it; tapping a
+  // different reply switches to that one.
+  if((speechSynthesis.speaking || speechSynthesis.pending) && _chSpeakingText === clean){ chStopSpeak(); _chSpeakingText = ""; return; }
+  // The REPLY language decides the voice: Bengali script -> bn-BD,
+  // Devanagari -> hi-IN, Banglish markers -> bn-BD, otherwise English.
+  // The customer's language is only a tiebreak for a very short reply
+  // with no language markers of its own (e.g. "Okay, done.").
+  let lang = chDetectLang(clean);
+  const wordCount = clean.split(/\s+/).filter(Boolean).length;
+  const tie = tieLang || _chUserLang;
+  if(lang.code === "en" && wordCount < 4 && tie && tie.code !== "en") lang = tie;
   const u = new SpeechSynthesisUtterance(clean);
   u.lang = lang.locale;
   const fresh = speechSynthesis.getVoices();
   const vs = fresh.length >= FV_VOICES.length ? fresh : FV_VOICES;
   const norm = v => String(v.lang || "").toLowerCase().replace(/_/g, "-");
-  const voice = vs.find(v => norm(v) === lang.locale.toLowerCase())
-    || vs.find(v => norm(v).startsWith(lang.code));
+  const prefs = lang.code === "bn" ? ["bn-bd", "bn-in", "bn"]
+    : lang.code === "hi" ? ["hi-in", "hi"] : [lang.locale.toLowerCase(), lang.code];
+  let voice = null;
+  for(const p of prefs){ voice = vs.find(v => norm(v) === p) || vs.find(v => norm(v).startsWith(p)); if(voice) break; }
   if(voice) u.voice = voice;
   u.rate = 1;
+  const token = ++_chSpeakToken;
+  _chSpeakingText = clean;
+  u.onend = u.onerror = () => { if(token === _chSpeakToken) _chSpeakingText = ""; };
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
 }
@@ -3507,7 +3649,7 @@ async function chFree(){
 }
 async function chServer(){
   const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
-  // 0) Professional engine chain (Gemini -> Grok -> Pollinations)
+  // 0) Chat backup chain (Gemini -> Groq -> OpenRouter -> Grok -> Pollinations)
   try{
     const j = await aiText("chat", { messages: msgs });
     CH_LAST_ENGINE = aiEngineName(j.engine);
@@ -3528,18 +3670,61 @@ async function chServer(){
   const code = j.error || ("HTTP " + r.status);
   const e = new Error(code); e.code = code; throw e;
 }
+
+/* ---------- YouTube link -> real channel data for the AI ----------
+   The chat AI cannot open links by itself; when the customer pastes a
+   YouTube channel/video link we fetch the real data from our server
+   (zordex-transcript channel flow) and hand it to the AI as context,
+   so it analyzes instead of asking the customer for details. */
+function zxYtUrl(text){
+  const m = String(text || "").match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/[^\s<>"')\]]+/i);
+  if(!m) return "";
+  let u = m[0].replace(/[.,;!?]+$/, "");
+  if(!/^https?:\/\//i.test(u)) u = "https://" + u;
+  return u;
+}
+async function zxYtContext(text){
+  const url = zxYtUrl(text);
+  if(!url) return "";
+  try{
+    const r = await fetchT(SB_URL + "/functions/v1/zordex-transcript",
+      { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ url }) }, 60000);
+    const j = await r.json().catch(() => ({}));
+    if(j && j.ok && j.source === "channel" && (j.videos || []).length){
+      const lines = j.videos.slice(0, 15).map((v, i) =>
+        (i + 1) + ". \"" + v.title + "\"" + (v.published ? " (" + String(v.published).slice(0, 10) + ")" : "")).join("\n");
+      return "[SYSTEM CONTEXT — real data fetched just now from the customer's YouTube link. Channel name: \"" +
+        (j.channel_title || "unknown") + "\". Latest " + j.videos.length + " videos (newest first):\n" + lines +
+        "\nINSTRUCTION: Analyze THIS data — the niche/topics, title patterns and hooks, upload rhythm from the dates, and the likely thumbnail-text style from the titles. Do NOT ask the customer for channel details you already have here. Then propose a similar-style NEW original video plan (new topic, not a copy): title options, hook, structure, thumbnail text, and the credit estimate. Only ask a question if something essential is truly missing.]";
+    }
+    if(j && j.ok && j.text){
+      return "[SYSTEM CONTEXT — real data fetched just now from the customer's YouTube video link. Video title: \"" +
+        (j.title || "unknown") + "\". Transcript excerpt: " + String(j.text).slice(0, 1500) +
+        "\nINSTRUCTION: Analyze THIS video's style/topic/hook from the data above. Do NOT ask the customer for details you already have here. Then propose a similar-style NEW original video plan. Only ask a question if something essential is truly missing.]";
+    }
+    throw new Error((j && j.error) || "fetch_failed");
+  }catch(e){
+    return "[SYSTEM NOTE — we tried to load the customer's YouTube link just now but it could not be fetched (YouTube blocked/failed). INSTRUCTION: Tell the customer honestly in one line that the channel could not be loaded right now, and ask ONLY for the one missing thing that unblocks you — the channel name, or a screenshot of the channel page. Do NOT ask generic detail questions (category/duration/style lists) as if no link was given.]";
+  }
+}
 async function chSend(){
   const inp = $("ch_in"); const text = inp.value.trim(); const m = $("chMsg");
   if(!text || _chBusy) return;
   inp.value = "";
+  _chUserLang = chDetectLang(text);
   chBubble("user", text); CH_HIST.push({ role: "user", text });
-  _chBusy = true; m.textContent = "AI likhche…"; m.className = "msg mut";
+  _chBusy = true; m.textContent = "AI is writing…"; m.className = "msg mut";
   let reply = null, used = "", freeErr = null, serverLimit = false;
+  // YouTube link in the message? Fetch real channel data for the AI first.
+  const _ytCtx = await zxYtContext(text);
+  const _ytEntry = _ytCtx ? { role: "user", text: _ytCtx } : null;
+  if(_ytEntry) CH_HIST.push(_ytEntry);
   // --- 0) Server chat (free for active plan) ---
   try{ reply = await chServer(); used = "server"; }
   catch(e){ if(e && e.code === "daily_limit") serverLimit = true; }
   // --- 1) Anonymous free engine ---
   if(reply == null && !serverLimit){ try{ reply = await chFree(); used = "free"; }catch(e){ freeErr = e; } }
+  if(_ytEntry){ const _i = CH_HIST.indexOf(_ytEntry); if(_i >= 0) CH_HIST.splice(_i, 1); }
   _chBusy = false;
   if(reply == null){
     CH_HIST.pop();
@@ -3555,10 +3740,355 @@ async function chSend(){
   m.textContent = "";
   CH_HIST.push({ role: "model", text: reply });
   chSetEngine(used);
-  chBubble("ai", reply);
+  chBubble("ai", reply, _chUserLang);
   chSaveSoon();
-  if(chVoiceAuto()) chSpeakText(reply);
+  // No auto voice — the customer taps 🔊 on the reply to listen.
 }
+
+/* ---------- Code Assistant ---------- */
+let CA_HIST = [];       // session-only: {role:"user"|"model", text, code?, fileName?}
+let CA_FILES = [];      // generated files in this session: {code, name}
+let _caBusy = false;
+let _caCurrentFile = -1;
+const CA_SYSTEM = [
+  "You are ZORDEX Code Assistant, an expert front-end developer inside the ZORDEX creator tool.",
+  "When the customer asks you to build or change a website, web app, game, landing page, portfolio, calculator, form, or similar browser project, reply with:",
+  "1) A short explanation in 1-2 lines, in the customer's language.",
+  "2) Exactly ONE fenced code block labelled html containing ONE complete, working single-file HTML document.",
+  "The file must start with <!DOCTYPE html> and include all CSS in a <style> tag and all JavaScript in a <script> tag. Do not split it into multiple files and do not leave placeholders, TODOs, or unfinished sections.",
+  "Do not depend on external files, APIs, images, or libraries. A Google Fonts CDN link is allowed, but the page must still work if it fails. Use CSS shapes, gradients, emoji, or inline SVG instead of external images.",
+  "Make it polished, responsive for mobile and desktop, accessible, and fully interactive where appropriate. Keep the complete file compact, ideally under 6500 characters, without sacrificing the requested features.",
+  "On follow-up edit requests, return the FULL updated HTML file again in one html code block, not a diff or partial snippet. Preserve everything the customer did not ask to change.",
+  "If the customer only asks a coding question or asks you to explain/debug code, answer normally and clearly; do not force a complete HTML file unless building or editing a project is requested.",
+  "Never claim the site/app was published, hosted, installed, or turned into an APK. The customer can preview and download the HTML file; publishing/hosting is coming soon.",
+  "Never include real passwords, API keys, payment details, or instructions that steal data. Use harmless demo data only."
+].join("\n");
+
+function caGrow(el){
+  if(!el) return;
+  el.style.height = "auto";
+  el.style.height = Math.min(el.scrollHeight, 150) + "px";
+}
+function caKey(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); caSend(); } }
+function caChip(btn){
+  if(_caBusy) return;
+  const inp = $("ca_in");
+  inp.value = btn.textContent.trim();
+  caGrow(inp);
+  caSend();
+}
+function caScroll(){
+  const list = $("caList");
+  if(list) list.scrollTop = list.scrollHeight;
+}
+function caBubbleUser(text){
+  const d = document.createElement("div");
+  d.className = "caBubble user";
+  d.textContent = text;
+  $("caList").appendChild(d);
+  caScroll();
+  return d;
+}
+function caParseReply(reply){
+  const text = String(reply || "").trim();
+  const blocks = [];
+  const re = /```([a-zA-Z0-9_-]*)\s*\n?([\s\S]*?)```/g;
+  let m;
+  while((m = re.exec(text)) !== null){
+    blocks.push({ lang: (m[1] || "").toLowerCase(), code: m[2].trim(), full: m[0] });
+  }
+  if(!blocks.length){
+    const open = text.match(/```(?:html)?\s*\n([\s\S]*)$/i);
+    if(open && /<!doctype\s+html|<html[\s>]/i.test(open[1])){
+      blocks.push({ lang: "html", code: open[1].trim(), full: open[0] });
+    }
+  }
+  let picked = blocks.find(b => b.lang === "html" && /<!doctype\s+html|<html[\s>]/i.test(b.code))
+    || blocks.find(b => /<!doctype\s+html|<html[\s>]/i.test(b.code))
+    || blocks.sort((a,b) => b.code.length - a.code.length)[0]
+    || null;
+  let code = "";
+  let explanation = text;
+  if(picked){
+    code = picked.code;
+    explanation = text.replace(picked.full, "").replace(/\n{3,}/g, "\n\n").trim();
+  }else if(/^\s*(<!doctype\s+html|<html[\s>])/i.test(text)){
+    code = text;
+    explanation = "Your file is ready — preview it or download it below.";
+  }
+  if(code && !/<!doctype\s+html|<html[\s>]/i.test(code)){
+    // The model returned a fragment despite instructions; wrap it so the
+    // preview/download is still one complete, working HTML file.
+    code = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>ZORDEX App</title>\n</head>\n<body>\n" + code + "\n</body>\n</html>";
+  }
+  if(!explanation) explanation = code ? "Your file is ready — preview it or download it below." : text;
+  return { explanation, code };
+}
+function caFileName(code){
+  const m = String(code || "").match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  let base = m ? m[1].replace(/<[^>]*>/g, " ").trim() : "";
+  base = base.toLowerCase().replace(/&amp;/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
+  return (base || "zordex-app") + ".html";
+}
+function caShowPanel(which){
+  const showCode = which === "code";
+  $("caPreviewWrap").style.display = showCode ? "none" : "";
+  $("caCodeView").style.display = showCode ? "block" : "none";
+  $("caTabPreview").className = showCode ? "" : "on";
+  $("caTabCode").className = showCode ? "on" : "";
+}
+function caPreview(i){
+  const f = CA_FILES[i]; if(!f) return;
+  _caCurrentFile = i;
+  $("caFileName").textContent = f.name;
+  $("caPreviewEmpty").style.display = "none";
+  $("caCodeView").textContent = f.code;
+  // Sandboxed preview: scripts may run, but the generated page gets an
+  // opaque origin (no allow-same-origin), so it cannot touch ZORDEX.
+  $("caPreview").srcdoc = f.code;
+  caShowPanel("preview");
+  if(window.innerWidth <= 980){
+    document.querySelector(".caPreviewPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function caViewCode(i){
+  const f = CA_FILES[i]; if(!f) return;
+  _caCurrentFile = i;
+  $("caFileName").textContent = f.name;
+  $("caPreviewEmpty").style.display = "none";
+  $("caCodeView").textContent = f.code;
+  $("caPreview").srcdoc = f.code;
+  caShowPanel("code");
+  if(window.innerWidth <= 980){
+    document.querySelector(".caPreviewPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function caDownload(i){
+  const f = CA_FILES[i]; if(!f) return;
+  const blob = new Blob([f.code], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = f.name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+async function caCopy(i, btn){
+  const f = CA_FILES[i]; if(!f) return;
+  const old = btn.textContent;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(f.code);
+    }else{
+      const ta = document.createElement("textarea");
+      ta.value = f.code;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    btn.textContent = "📋 Copied ✓";
+  }catch(e){
+    btn.textContent = "Copy failed";
+  }
+  setTimeout(() => { btn.textContent = old; }, 1400);
+}
+function caBubbleAI(reply, engine){
+  const parsed = caParseReply(reply);
+  const d = document.createElement("div");
+  d.className = "caBubble ai";
+  const s = document.createElement("span");
+  s.textContent = parsed.explanation;
+  d.appendChild(s);
+  if(engine){
+    const em = document.createElement("div");
+    em.className = "caFileMeta";
+    em.textContent = "via " + engine;
+    d.appendChild(em);
+  }
+  let fileIndex = -1;
+  let fileName = "";
+  if(parsed.code){
+    fileName = caFileName(parsed.code);
+    CA_FILES.push({ code: parsed.code, name: fileName });
+    fileIndex = CA_FILES.length - 1;
+    const box = document.createElement("div");
+    box.className = "caFileBox";
+    const name = document.createElement("div");
+    name.className = "caFileName";
+    name.textContent = "📄 " + fileName;
+    const meta = document.createElement("div");
+    meta.className = "caFileMeta";
+    meta.textContent = "Complete single-file HTML · " + Math.max(1, Math.round(parsed.code.length / 102.4) / 10) + " KB";
+    const acts = document.createElement("div");
+    acts.className = "caActions";
+    const mk = (label, fn, ghost) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn sm" + (ghost ? " ghost" : "");
+      b.textContent = label;
+      b.onclick = () => fn(b);
+      acts.appendChild(b);
+    };
+    mk("▶ Preview", () => caPreview(fileIndex), false);
+    mk("</> Code view", () => caViewCode(fileIndex), true);
+    mk("⬇ Download .html", () => caDownload(fileIndex), true);
+    mk("📋 Copy code", b => caCopy(fileIndex, b), true);
+    box.appendChild(name);
+    box.appendChild(meta);
+    box.appendChild(acts);
+    d.appendChild(box);
+  }
+  $("caList").appendChild(d);
+  caScroll();
+  if(fileIndex >= 0) caPreview(fileIndex); // latest generation auto-previews
+  return { explanation: parsed.explanation, code: parsed.code, fileName };
+}
+function caTypingShow(){
+  caTypingHide();
+  const d = document.createElement("div");
+  d.className = "caTyping";
+  d.id = "caTyping";
+  d.innerHTML = '<span class="caDots"><i></i><i></i><i></i></span><span>Building your code…</span>';
+  $("caList").appendChild(d);
+  caScroll();
+}
+function caTypingHide(){
+  const d = $("caTyping");
+  if(d) d.remove();
+}
+function caErrorBubble(message){
+  const d = document.createElement("div");
+  d.className = "caBubble ai error";
+  d.id = "caErrorBubble";
+  const s = document.createElement("span");
+  s.textContent = message;
+  d.appendChild(s);
+  const acts = document.createElement("div");
+  acts.className = "caActions";
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "btn sm";
+  b.textContent = "↻ Retry";
+  b.onclick = () => caRetry();
+  acts.appendChild(b);
+  d.appendChild(acts);
+  $("caList").appendChild(d);
+  caScroll();
+}
+function caMessagesForAI(){
+  const msgs = [
+    { role: "user", content: CA_SYSTEM },
+    { role: "assistant", content: "Understood. I will build complete single-file HTML projects, return the full updated file for edits, and answer coding questions normally." }
+  ];
+  const hist = CA_HIST.slice(-14);
+  let latestCodeAt = -1;
+  hist.forEach((h, i) => { if(h.role === "model" && h.code) latestCodeAt = i; });
+  hist.forEach((h, i) => {
+    if(h.role === "user"){
+      msgs.push({ role: "user", content: h.text });
+    }else if(h.code && i === latestCodeAt){
+      // Include the latest full file so follow-up edits modify the real code.
+      msgs.push({ role: "assistant", content: h.text + "\n\n```html\n" + h.code + "\n```" });
+    }else if(h.code){
+      msgs.push({ role: "assistant", content: h.text + "\n[An earlier HTML file was generated here and is omitted from context.]" });
+    }else{
+      msgs.push({ role: "assistant", content: h.text });
+    }
+  });
+  return msgs;
+}
+async function caFree(msgs){
+  const r = await fetchT("https://text.pollinations.ai/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: msgs, model: "openai" })
+  }, 120000);
+  const t = (await r.text()).trim();
+  if(r.ok && t) return t;
+  if(chIsLimit(r.status, t)) throw chLimitErr();
+  throw new Error("HTTP " + r.status);
+}
+async function caRequest(){
+  if(_caBusy) return;
+  const m = $("caMsg");
+  const btn = $("caSendBtn");
+  _caBusy = true;
+  if(btn) btn.disabled = true;
+  m.textContent = "";
+  m.className = "msg";
+  caTypingShow();
+  const msgs = caMessagesForAI();
+  let reply = null;
+  let replyEngine = "";
+  let dailyLimit = false;
+  let freeLimit = false;
+  try{
+    // Backup routing: code = OpenRouter coder -> Gemini -> Groq ->
+    // Pollinations (server-side; one limit hole porer ta chole).
+    const j = await aiText("code", { messages: msgs });
+    reply = j.text;
+    replyEngine = aiEngineName(j.engine);
+  }catch(e){
+    if(e && e.code === "daily_limit") dailyLimit = true;
+  }
+  if(reply == null && !dailyLimit){
+    try{ reply = await caFree(msgs); replyEngine = aiEngineName("pollinations"); }
+    catch(e){ if(e && e.freeLimit) freeLimit = true; }
+  }
+  caTypingHide();
+  _caBusy = false;
+  if(btn) btn.disabled = false;
+  if(reply == null){
+    caErrorBubble(dailyLimit
+      ? "Today's AI limit has been reached. Please try again tomorrow."
+      : freeLimit
+        ? "The free AI limit has been reached for today. Please try again tomorrow."
+        : "I could not get a reply from the AI. Check your internet connection and tap Retry.");
+    return;
+  }
+  const shown = caBubbleAI(reply, replyEngine);
+  CA_HIST.push({ role: "model", text: shown.explanation, code: shown.code, fileName: shown.fileName });
+}
+function caRetry(){
+  if(_caBusy) return;
+  const err = $("caErrorBubble");
+  if(err) err.remove();
+  if(!CA_HIST.length || CA_HIST[CA_HIST.length - 1].role !== "user") return;
+  caRequest();
+}
+async function caSend(){
+  const inp = $("ca_in");
+  const text = inp.value.trim();
+  if(!text || _caBusy) return;
+  inp.value = "";
+  caGrow(inp);
+  const err = $("caErrorBubble");
+  if(err) err.remove();
+  caBubbleUser(text);
+  CA_HIST.push({ role: "user", text });
+  await caRequest();
+  inp.focus();
+}
+function caNew(){
+  if(_caBusy) return;
+  CA_HIST = [];
+  CA_FILES = [];
+  _caCurrentFile = -1;
+  $("caList").innerHTML = '<div class="caBubble ai">Hi! Tell me what to build — for example, “Make a shop website for a clothing store” or “Make a snake game”. I’ll create the complete file and show a live preview.</div>';
+  $("caFileName").textContent = "No file yet";
+  $("caPreview").srcdoc = "";
+  $("caCodeView").textContent = "";
+  $("caPreviewEmpty").style.display = "";
+  $("caMsg").textContent = "";
+  caShowPanel("preview");
+  $("ca_in").focus();
+}
+
 /* ---------- Image Generator ---------- */
 let IM_SESSION = [];
 let IM_FILTER = "all";
@@ -4282,6 +4812,7 @@ function renderCredits(j){
   const vs = $("vsBal"); if(vs) vs.textContent = Number(j.balance).toLocaleString("en-IN");
   renderCredCalc();
   updateCreditLabels();
+  renderPaySide();
 }
 function renderPayPlans(){
   const box = $("payPlans"), sel = $("pay_plan");
@@ -4316,48 +4847,95 @@ function zxOrderId(p){
   let h = 0; for(let i = 0; i < src.length; i++){ h = ((h << 5) - h + src.charCodeAt(i)) | 0; }
   return "ZD-" + String(Math.abs(h) % 900000 + 100000);
 }
+function payScrollPackages(){
+  const el = $("payPlans");
+  if(el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 function renderMyPayments(rows){
+  PAY_ROWS = Array.isArray(rows) ? rows : [];
+  renderPaySide();
+}
+function renderPaySide(){
+  const card = $("payStatusCard"), cols = $("payCols"), title = $("payStatusTitle");
   const el = $("payMine"), badge = $("payStatusBadge");
+  if(!card || !el) return;
+  const rows = PAY_ROWS;
+  // No payment yet (or not loaded): hide the side card entirely and let the
+  // payment form take a clean centered layout.
+  if(!rows || !rows.length){
+    card.style.display = "none";
+    if(cols) cols.classList.add("single");
+    return;
+  }
+  card.style.display = "";
+  if(cols) cols.classList.remove("single");
   const stepsHtml = (state) => {
     const s3 = state === "active" ? ["done", "✓", "Verified — Credit Added"]
       : state === "rejected" ? ["bad", "✕", "Rejected"]
-      : state === "pending" ? ["now", "•", "Awaiting Verification"]
-      : ["", "3", "Awaiting Verification"];
-    const fill = state === "active" ? 68 : (state === "pending" || state === "rejected") ? 34 : 0;
-    const d1 = state === "none" ? ["", "1"] : ["done", "✓"];
-    const d2 = state === "none" ? ["", "2"] : ["done", "✓"];
+      : ["now", "•", "Awaiting Verification"];
+    const fill = state === "active" ? 68 : 34;
     return `<div class="psSteps"><div class="psFill" style="width:${fill}%"></div>
-      <div class="psStep ${d1[0]}"><div class="psDot">${d1[1]}</div><p>Payment Sent to bKash/Nagad</p></div>
-      <div class="psStep ${d2[0]}"><div class="psDot">${d2[1]}</div><p>Transaction ID Submitted</p></div>
+      <div class="psStep done"><div class="psDot">✓</div><p>Payment Sent to bKash/Nagad</p></div>
+      <div class="psStep done"><div class="psDot">✓</div><p>Transaction ID Submitted</p></div>
       <div class="psStep ${s3[0]}"><div class="psDot">${s3[1]}</div><p>${s3[2]}</p></div></div>`;
   };
-  if(!rows.length){
-    if(badge){ badge.className = "psBadge none"; badge.textContent = "NO PAYMENT"; }
-    el.innerHTML = `<p class="mut" style="margin-top:14px">No payment yet — pick a package and send payment, and the status will show here.</p>${stepsHtml("none")}
-      <div class="psNote"><span class="ic">i</span><span>Verification usually takes 5-10 minutes. You will receive credits once payment is confirmed.</span></div>`;
-    return;
-  }
+  const prevHtml = () => {
+    if(rows.length <= 1) return "";
+    const stTxt = { pending: "⏳ Pending", active: "✅ Active", rejected: "❌ Rejected" };
+    return `<div class="psOld"><p class="mut" style="font-size:13px;margin-bottom:4px">Previous payments:</p>` + rows.slice(1).map(o => {
+      const op = V2_PLANS.find(x => x.key === o.plan_key);
+      return `<p style="margin:6px 0;font-size:13.5px"><b>${esc(op ? op.name : o.plan_key)}</b> · ৳${Number(o.amount_bdt).toLocaleString("en-IN")} · ${esc(o.method || "")} · <span class="mut">TrxID: ${esc(o.trx_id || "")} · ${new Date(o.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span> · ${stTxt[o.status] || esc(o.status)}</p>`;
+    }).join("") + `</div>`;
+  };
   const p = rows[0];
   const plan = V2_PLANS.find(x => x.key === p.plan_key);
   const credits = plan ? Number(plan.credits) : 0;
   const st = ["pending", "active", "rejected"].includes(p.status) ? p.status : "pending";
+
+  // Approved payment + plan currently active/expired: show the plan card
+  // instead of Payment Status. (Pending/rejected always show Payment Status,
+  // even if an older plan is still active — e.g. a renewal awaiting check.)
+  if(st === "active" && licState && (licActive() || licState.status === "expired")){
+    const expired = licState.status === "expired";
+    if(title) title.textContent = expired ? "Plan Expired" : "Active Plan";
+    if(badge){ badge.className = "psBadge " + (expired ? "pending" : "active"); badge.textContent = expired ? "EXPIRED" : "ACTIVE"; }
+    const planLabel = plan ? plan.name : planName(licState.plan_days);
+    const bal = (V2_BALANCE === null || V2_BALANCE === undefined || !isFinite(Number(V2_BALANCE)))
+      ? "—" : Number(V2_BALANCE).toLocaleString("en-IN");
+    const expDate = (licState.expires_at || "").slice(0, 10);
+    const daysLeft = Number(licState.days_left);
+    const planDays = Number(licState.plan_days) || (plan ? Number(plan.days) : 0);
+    let barHtml = "";
+    if(planDays > 0 && isFinite(daysLeft)){
+      const usedPct = expired ? 100 : Math.max(0, Math.min(100, (planDays - daysLeft) / planDays * 100));
+      barHtml = `<div class="apBar${expired ? " exp" : ""}"><i style="width:${usedPct.toFixed(1)}%"></i></div>`;
+    }
+    const daysTxt = expired
+      ? `Expired${expDate ? " on <b>" + esc(expDate) + "</b>" : ""} — renew to unlock everything again.`
+      : `<b class="acc">${isFinite(daysLeft) ? esc(daysLeft) + " days left" : "Active"}</b>${expDate ? " · expires <b>" + esc(expDate) + "</b>" : ""}`;
+    el.innerHTML = `
+      <p class="apPlanName">${esc(planLabel)}</p>
+      <p class="apBal">${bal} <small>credits</small></p>
+      ${barHtml}
+      <p style="margin-top:12px;font-size:14.5px">${daysTxt}</p>
+      <button class="btn" style="width:100%;margin-top:16px" onclick="payScrollPackages()">${expired ? "Renew plan" : "Renew / Extend"}</button>
+      <p class="apLast">Last payment: ${zxOrderId(p)} ✓</p>
+      ${prevHtml()}`;
+    return;
+  }
+
+  // Pending / rejected (or approved but license state unclear): Payment Status.
+  if(title) title.textContent = "Payment Status";
   if(badge){ badge.className = "psBadge " + st; badge.textContent = st.toUpperCase() + (st === "pending" ? " •" : ""); }
   const note = st === "active" ? "Payment confirmed — your credits + plan are now active. Enjoy ZORDEX!"
     : st === "rejected" ? "This payment could not be confirmed — check the TrxID/screenshot and send again, or contact us on WhatsApp."
     : "Verification usually takes 5-10 minutes. You will receive credits once payment is confirmed.";
-  let html = `
+  el.innerHTML = `
     <div class="psRow"><span class="k">Order ID:</span><span class="psOrder">${zxOrderId(p)}</span></div>
     <div class="psRow"><span class="k">Selected Plan:</span><span class="psPlan">${Number(p.amount_bdt).toLocaleString("en-IN")}৳${credits ? " — " + credits.toLocaleString("en-IN") + " Credits" : ""}</span></div>
     ${stepsHtml(st)}
-    <div class="psNote"><span class="ic">i</span><span>${note}</span></div>`;
-  if(rows.length > 1){
-    const stTxt = { pending: "⏳ Pending", active: "✅ Active", rejected: "❌ Rejected" };
-    html += `<div class="psOld"><p class="mut" style="font-size:13px;margin-bottom:4px">Previous payments:</p>` + rows.slice(1).map(o => {
-      const op = V2_PLANS.find(x => x.key === o.plan_key);
-      return `<p style="margin:6px 0;font-size:13.5px"><b>${esc(op ? op.name : o.plan_key)}</b> · ৳${Number(o.amount_bdt).toLocaleString("en-IN")} · ${esc(o.method || "")} · <span class="mut">TrxID: ${esc(o.trx_id || "")} · ${new Date(o.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span> · ${stTxt[o.status] || esc(o.status)}</p>`;
-    }).join("") + `</div>`;
-  }
-  el.innerHTML = html;
+    <div class="psNote"><span class="ic">i</span><span>${note}</span></div>
+    ${prevHtml()}`;
 }
 let PAY_PROOF = "";
 function payProofPick(inp){
@@ -4436,8 +5014,8 @@ async function paySend(){
 /* ---------- Video Studio chat ---------- */
 let VS_HIST = [], _vsBusy = false;
 let VS_CONVS = [], VS_CONV_ID = null;
-const VS_SYSTEM = "You are the ZORDEX Video Studio assistant. The customer writes what video they want to make in one box. Your job: (1) Understand the mode — a short prompt means Shorts (Prompt to Video), a script or long topic means Auto Full Video (stills + stock + voice), a Master Prompt means Master Video Maker. (2) If a Master Prompt or unclear request comes in, ask 3 things in the chat: category (Business/Finance/History etc.), duration (5/10/15 minutes), style. If the Master Prompt says to select a topic yourself and make the full video, pick a topic yourself and give the plan. (3) State the credit estimate: Shorts at 720p cost 5 credits per second (8s=40), 1080p costs 8 credits/second, 480p ~3.33 credits/second; a 10-minute long video = 250 credits (50 with free images, 200 with your own voice). (4) NEVER say a video has been made and never give a download link — video generation is not live yet. If they ask for generation, confirm the plan (mode, duration, style, estimated credits) and say: 'Video generation is not live yet — coming very soon. Your plan is ready.' For now you can create scripts, plans, thumbnail text and SEO right in the chat — make them when the customer asks, with no credits charged. Reply in English by default, short and clear; if the customer writes in Bangla or Banglish, reply in that same language.";
-const VS_MASCOT = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10c4-6 12-8 17-4-1 6-6 10-13 10" fill="#f0abfc"/><path d="M50 14c22 0 36 17 36 41 0 23-15 35-36 35S14 78 14 55c0-24 14-41 36-41z" fill="#c084fc"/><ellipse cx="50" cy="56" rx="27" ry="23" fill="#fff7ed"/><circle class="vsEye" cx="41" cy="54" r="3.2" fill="#3b0764"/><circle class="vsEye" cx="59" cy="54" r="3.2" fill="#3b0764"/><path class="vsMouth" d="M45 63q5 5 10 0" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round"/><ellipse class="vsBlush" cx="33" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><ellipse class="vsBlush" cx="67" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><path d="M50 22l1.8 4.2L56 28l-4.2 1.8L50 34l-1.8-4.2L44 28l4.2-1.8z" fill="#fde68a"/><ellipse class="vsHandL" cx="38" cy="82" rx="6" ry="4.5" fill="#a855f7"/><ellipse class="vsHandR" cx="62" cy="82" rx="6" ry="4.5" fill="#a855f7"/><g class="vsOrbG"><circle class="vsOrb" cx="50" cy="80" r="6.5" fill="#f0abfc"/><circle class="vsOrbHi" cx="48" cy="78" r="2" fill="#fff"/></g><path class="vsSpark s1" d="M24 34l1.4 3.4L29 39l-3.6 1.6L24 44l-1.4-3.4L19 39l3.6-1.6z" fill="#fbcfe8"/><path class="vsSpark s2" d="M76 30l1.2 3L80.4 34.4 77.2 35.8 76 39l-1.2-3.2L71.6 34.4 74.8 33z" fill="#fde68a"/><path class="vsSpark s3" d="M70 66l1 2.6 2.8 1.2-2.8 1.2L70 74l-1-3-2.8-1.2 2.8-1.2z" fill="#fbcfe8"/><text class="vsQ" x="73" y="27" font-size="17" font-weight="800" fill="#f0abfc">?</text><text class="vsZzz" x="68" y="32" font-size="13" font-weight="800" fill="#c4b5fd">Zzz</text><g class="vsBurst"><path d="M18 22l1.6 4 4 1.6-4 1.6L18 33l-1.6-3.8-4-1.6 4-1.6z" fill="#fde68a"/><path d="M82 18l1.4 3.6 3.6 1.4-3.6 1.4L82 28l-1.4-3.6L77 23l3.6-1.4z" fill="#f9a8d4"/><path d="M50 4c1.8-2.6 6-1.4 6 1.6 0 2.4-3.4 4-6 6-2.6-2-6-3.6-6-6 0-3 4.2-4.2 6-1.6z" fill="#f472b6"/><path d="M14 52c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#f472b6"/><path d="M86 50c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#fde68a"/></g></svg>';
+const VS_SYSTEM = "You are the ZORDEX Video Studio assistant. The customer writes what video they want to make in one box. Your job: (1) Understand the mode — a short prompt means Shorts (Prompt to Video), a script or long topic means Auto Full Video (stills + stock + voice), a Master Prompt means Master Video Maker. (2) If a Master Prompt or unclear request comes in, ask 3 things in the chat: category (Business/Finance/History etc.), duration (5/10/15 minutes), style. If the Master Prompt says to select a topic yourself and make the full video, pick a topic yourself and give the plan. (3) State the credit estimate: Shorts at 720p cost 5 credits per second (8s=40), 1080p costs 8 credits/second, 480p ~3.33 credits/second; a 10-minute long video = 250 credits (50 with free images, 200 with your own voice). (4) NEVER say a video has been made and never give a download link — video generation is not live yet. If they ask for generation, confirm the plan (mode, duration, style, estimated credits) and say: 'Video generation is not live yet — coming very soon. Your plan is ready.' For now you can create scripts, plans, thumbnail text and SEO right in the chat — make them when the customer asks, with no credits charged. Reply in English by default, short and clear; if the customer writes in Bangla or Banglish, reply in that same language. (5) If the customer gives a YouTube channel/video link, the system fetches the real channel data and gives it to you as SYSTEM CONTEXT — analyze that data (niche, title patterns, hooks, upload rhythm, thumbnail-text style) and propose a similar-style new original video plan; NEVER ask the customer for channel details that are already in the fetched data. If a SYSTEM NOTE says the link could not be loaded, say so honestly in one line and ask only for the channel name or a screenshot.";
+const VS_MASCOT = '<div class="vsMascotImg" role="img" aria-label="Zordex AI mascot"></div>';
 let _vsStatusMode = "idle";
 function vsStatusSet(mode, text){
   _vsStatusMode = mode;
@@ -4506,7 +5084,7 @@ function vsIntentStatus(text){
 }
 
 /* Video Studio mascot animation state machine — a different style at different times */
-const VS_STATES = ["wave","bob","look","sway","smile","toss","thinking","laptop","working","happy","sleep","error"];
+const VS_STATES = ["wave","bob","look","sway","smile","toss","listening","thinking","laptop","working","analyzing","happy","sleep","error"];
 const VS_IDLE_STYLES = ["bob","look","sway","smile","toss"];
 let _vsMascotOn = false, _vsMascotState = "", _vsIdleTimer = null,
     _vsSleepTimer = null, _vsStateTimer = null, _vsListenBound = false;
@@ -4558,7 +5136,7 @@ function vsMascotEnter(){
   }
   vsMascotClearTimers();
   vsSleepArm();
-  if(_vsBusy){ vsMascotSet("laptop"); return; }
+  if(_vsBusy){ vsMascotSet("working"); return; }
   if(_vsReduced()){ vsMascotSet("bob"); return; }
   vsMascotSet("wave");
   _vsStateTimer = setTimeout(vsIdleRotate, 2100);
@@ -4584,23 +5162,27 @@ function vsActivityStart(steps, statusSteps){
   box.className = "vsActivity";
   box.style.display = "";
   const st = (statusSteps && statusSteps.length) ? statusSteps : ["Thinking"];
-  vsStatusSet("working", st[0]);
+  vsStatusSet("working", "Listening");
   if(_vsIdleTimer) clearTimeout(_vsIdleTimer);
   if(_vsStateTimer) clearTimeout(_vsStateTimer);
-  vsMascotSet("thinking"); vsSleepArm();
-  /* laptop-work is the main working state; alternate with sparkle-working
-     every ~4s for variety until the reply lands */
-  let _vsLapOn = false;
-  const vsLapFlip = () => {
+  /* send -> Listening (ring spin) -> Thinking (energy orb) ->
+     Working / Typing / Analyzing rotation until the reply lands */
+  vsMascotSet("listening"); vsSleepArm();
+  _vsActTimers.push(setTimeout(() => {
+    if(token === _vsActToken && _vsMascotOn) vsMascotSet("thinking");
+  }, 650));
+  const _vsWorkCycle = ["working", "laptop", "analyzing"];
+  let _vsWorkI = 0;
+  const vsWorkFlip = () => {
     if(token !== _vsActToken) return;
-    _vsLapOn = !_vsLapOn;
-    if(_vsMascotOn) vsMascotSet(_vsLapOn ? "laptop" : "working");
-    _vsActTimers.push(setTimeout(vsLapFlip, 4000));
+    if(_vsMascotOn) vsMascotSet(_vsWorkCycle[_vsWorkI % _vsWorkCycle.length]);
+    _vsWorkI++;
+    _vsActTimers.push(setTimeout(vsWorkFlip, 3200));
   };
-  _vsActTimers.push(setTimeout(vsLapFlip, 1250));
+  _vsActTimers.push(setTimeout(vsWorkFlip, 1900));
   /* Muse-style detail status rotating during the wait (intent-aware) */
   const intent = st[1] || "making something";
-  const detail = ["Checking your request", intent, "Checking details",
+  const detail = [st[0], "Checking your request", intent, "Checking details",
                   "Polishing the plan", intent];
   let _vsDetI = 0;
   const vsDetailNext = () => {
@@ -4609,7 +5191,7 @@ function vsActivityStart(steps, statusSteps){
     _vsDetI++;
     _vsActTimers.push(setTimeout(vsDetailNext, 2800));
   };
-  _vsActTimers.push(setTimeout(vsDetailNext, 1250));
+  _vsActTimers.push(setTimeout(vsDetailNext, 700));
   /* Activity feed: intent steps first, then detail loop */
   const feedTail = ["Checking your request…", "Reviewing the details…",
                     "Polishing the plan…"];
@@ -4769,8 +5351,10 @@ async function vsGenerate(){
   const _vsBtn = $("vsGenBtn"); if(_vsBtn) _vsBtn.disabled = true;
   // Reuse the AI Chat engine chain; it reads CH_HIST, so swap in the
   // studio history with the system primer, then restore.
+  const _ytCtx = await zxYtContext(text);
   const saved = CH_HIST;
   CH_HIST = [{ role: "user", text: VS_SYSTEM }, { role: "model", text: "Understood — I am the ZORDEX Video Studio assistant." }].concat(VS_HIST.slice(-18));
+  if(_ytCtx) CH_HIST.push({ role: "user", text: _ytCtx });
   let reply = null, serverLimit = false, freeErr = null;
   try{ reply = await chServer(); }catch(e){ if(e && e.code === "daily_limit") serverLimit = true; }
   if(reply == null && !serverLimit){ try{ reply = await chFree(); }catch(e){ freeErr = e; } }

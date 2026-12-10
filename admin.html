@@ -357,9 +357,10 @@ Demo customers are marked <b>DEMO</b>; prices are placeholders — set the real 
   <p class="mut small" style="margin-bottom:10px">Paste a key into the box next to it and click <b>Save key</b>. After saving, the box clears immediately — the key is never shown anywhere again, only a <b>Set / Not set</b> badge. To replace a key, enter the new key and click Save again.</p>
   <p class="mut small" style="margin-bottom:10px">📌 <b>Which key powers which tool:</b><br>
   • <b>GEMINI_KEY / GROK_KEYS</b> = YouTube SEO, Master Prompt, AI Chat, Thumbnail text, Transcript professional format (a free Gemini key from AI Studio gives ChatGPT-level quality)<br>
+  • <b>GROQ_KEY / OPENROUTER_KEY</b> = free chat/code backup (runs after Gemini, before Grok — get keys from console.groq.com and openrouter.ai)<br>
   • <b>FAL_KEY</b> = Thumbnail / Premium image background (fal.ai), later Video Studio video<br>
   • <b>ELEVENLABS_KEY</b> = Premium voice + file transcript<br>
-  • <b>POLLINATIONS_KEY</b> = backup engine (runs if Gemini/Grok is missing or busy)</p>
+  • <b>POLLINATIONS_KEY</b> = last backup engine (runs if the engines above are missing or busy)</p>
   <div id="keysBox"><p class="mut small">Loading…</p></div>
   <p class="small" id="keysMsg" style="margin-top:8px"></p>
   <hr style="border-color:var(--line);margin:16px 0">
@@ -922,8 +923,9 @@ async function v2SaveModels(){
 /* Owner key management: a key goes to the server only on Save (set_api_key);
    never prefilled/rendered/stored in the panel — only a Set/Not set badge. */
 const KEY_ROWS = [["FAL_KEY","fal.ai (Veo / Nano Banana)"],["ELEVENLABS_KEY","ElevenLabs voice"],
-  ["GROK_KEYS","Grok chat"],["POLLINATIONS_KEY","Pollinations (image/chat)"],
-  ["GEMINI_KEY","Google Gemini"],["MUSE_KEY","Muse chat"]];
+  ["GEMINI_KEY","Google Gemini"],["GROQ_KEY","Groq chat/code (free)"],
+  ["OPENROUTER_KEY","OpenRouter chat/code (free models)"],["GROK_KEYS","Grok chat"],
+  ["POLLINATIONS_KEY","Pollinations (image/chat)"],["MUSE_KEY","Muse chat"]];
 function keyBadge(set){
   return set ? '<span class="badge b-active">● Set</span>'
              : '<span class="badge b-blocked">○ Not set</span>';
