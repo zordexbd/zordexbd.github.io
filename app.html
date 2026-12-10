@@ -135,7 +135,7 @@
     <!-- DASHBOARD -->
     <div class="page on" id="pg-dashboard">
       <div class="cols">
-        <div class="card"><h3>License</h3><div id="licBox"><p class="mut">Loading…</p></div>
+        <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h3>License</h3><button class="btn sm ghost" id="licRefreshBtn" onclick="refreshLicense()">Refresh status</button></div><div id="licBox"><p class="mut">Loading…</p></div>
           <hr style="border-color:var(--line);margin:16px 0">
           <p class="mut" style="font-size:13.5px">This device</p><p><b id="devId2"></b></p>
           <p class="mut" style="font-size:13.5px" id="devWho"></p>
@@ -519,6 +519,34 @@ function deviceId(){
 /* ---------- session ---------- */
 const getSes = () => { try{ return JSON.parse(localStorage.getItem("zx_session")); }catch(e){ return null; } };
 const setSes = s => s ? localStorage.setItem("zx_session", JSON.stringify(s)) : localStorage.removeItem("zx_session");
+function sessionExp(s){
+  if(s && s.expires_at) return Number(s.expires_at);
+  try{
+    const p = String((s && s.access_token) || "").split(".")[1];
+    if(!p) return 0;
+    const b = p.replace(/-/g, "+").replace(/_/g, "/");
+    return Number(JSON.parse(atob(b + "=".repeat((4 - b.length % 4) % 4))).exp || 0);
+  }catch(e){ return 0; }
+}
+let sessionRefreshInvalid = false;
+async function ensureFreshSession(force){
+  const s = getSes(); if(!s) return null;
+  const exp = sessionExp(s);
+  if(!force && exp && exp * 1000 > Date.now() + 60000) return s;
+  if(!s.refresh_token){ sessionRefreshInvalid = true; return force ? null : s; }
+  try{
+    const { ok, j } = await authFetch("/auth/v1/token?grant_type=refresh_token", { refresh_token: s.refresh_token });
+    if(!ok || !j.access_token){ sessionRefreshInvalid = true; return force ? null : s; }
+    const ns = { ...s, access_token: j.access_token, refresh_token: j.refresh_token || s.refresh_token,
+      user: j.user || s.user, expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) };
+    setSes(ns); sessionRefreshInvalid = false;
+    return ns;
+  }catch(e){
+    // Network failure is not proof the refresh token is invalid. Keep the
+    // old session; the license call itself will surface the connection error.
+    return force ? null : s;
+  }
+}
 async function fetchT(url, opts, ms){
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms || 15000);
@@ -561,7 +589,7 @@ async function doAuthInner(){
     if(!name){ msg.textContent = "Tomar naam ta dao."; msg.className="msg red"; return; }
     const { ok, j } = await authFetch("/auth/v1/signup", { email, password: pass, data: { name } });
     if(!ok || !j.access_token){ msg.textContent = "Signup holo na: " + esc(j.msg || j.message || "abar try koro — ei email age theke thakle Log in koro."); msg.className="msg red"; return; }
-    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name });
+    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name, expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
     localStorage.setItem("zx_has_account", "1");
     const plan = Number($("su_plan").value);
     fnCall("register", { name, plan_days: plan, paid_bdt: Number($("su_paid").value || 0), payment_method: $("su_pay").value }, j.access_token)
@@ -570,19 +598,25 @@ async function doAuthInner(){
   } else {
     const { ok, j } = await authFetch("/auth/v1/token?grant_type=password", { email, password: pass });
     if(!ok || !j.access_token){ msg.textContent = "Login holo na: " + esc(j.error_description || "email / password mile nai."); msg.className="msg red"; return; }
-    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name: (j.user.user_metadata||{}).name || "" });
+    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name: (j.user.user_metadata||{}).name || "", expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
     enterApp();
   }
 }
 function doLogout(){
   IM_SESSION = []; const ir = $("imResult"); if(ir) ir.innerHTML = ""; renderGal();
   TH_SESSION = []; renderThGal();
+  licState = null; licLastGood = null; licFetchError = false; licAuthError = false; licOwnerId = null;
   setSes(null);
   $("shell").style.display = "none"; $("authGate").style.display = "";
   authTab("login");
 }
 /* ---------- app ---------- */
 let licState = null;
+let licLastGood = null;
+let licFetchError = false;
+let licAuthError = false;
+let licOwnerId = null;
+let licRefreshing = false;
 function licActive(){ return !!(licState && licState.ok && licState.status === "active"); }
 function go(p){
   document.querySelectorAll(".page").forEach(e => e.classList.remove("on"));
@@ -593,6 +627,10 @@ function go(p){
 }
 async function enterApp(){
   const s = getSes(); if(!s) return;
+  if(licOwnerId !== s.user.id){
+    licState = null; licLastGood = null; licFetchError = false; licAuthError = false;
+    licOwnerId = s.user.id;
+  }
   $("authGate").style.display = "none";
   const sh = $("shell"); sh.style.display = "grid";
   $("whoName").textContent = s.name || s.user.email;
@@ -602,18 +640,65 @@ async function enterApp(){
   $("stName").textContent = s.name || "—"; $("stEmail").textContent = s.user.email;
   $("stDev").textContent = deviceId(); $("stCreated").textContent = s.user.created_at ? new Date(s.user.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "—";
   fillCountries(); renderPlans(); loadVoiceSettings(); loadImgKeys(); renderProfiles();
+  // Fresh evaluation on EVERY entry, including a restored zx_session.
+  // refreshLicense first renews an expired Supabase access token with the
+  // stored refresh_token; without that, mylicense returns unauthorized and
+  // an active plan was incorrectly rendered as "No plan activated yet".
   await refreshLicense();
 }
 async function refreshLicense(){
-  const s = getSes(); if(!s) return;
-  const { j } = await fnCall("mylicense", { device_id: deviceId() }, s.access_token);
-  licState = j;
-  renderLicense();
+  const initial = getSes(); if(!initial) return null;
+  if(licRefreshing) return licState;
+  licRefreshing = true;
+  const btn = $("licRefreshBtn");
+  if(btn){ btn.disabled = true; btn.textContent = "Refreshing…"; }
+  try{
+    if(licOwnerId !== initial.user.id){
+      licState = null; licLastGood = null; licOwnerId = initial.user.id;
+    }
+    let s = await ensureFreshSession(false);
+    if(!s) throw new Error("session_unavailable");
+    let { j } = await fnCall("mylicense", { device_id: deviceId() }, s.access_token);
+    if(j && (j.status === "unauthorized" || j.error === "unauthorized")){
+      // Access token may have expired between the local expiry check and the
+      // server call (or the stored expiry was absent). Force one refresh and
+      // retry exactly once before declaring the session invalid.
+      const refreshed = await ensureFreshSession(true);
+      if(refreshed){
+        s = refreshed;
+        ({ j } = await fnCall("mylicense", { device_id: deviceId() }, s.access_token));
+      } else if(!sessionRefreshInvalid){
+        throw new Error("session_refresh_network_failed");
+      }
+    }
+    if(!j || j.status === "unauthorized" || j.error === "unauthorized"){
+      licAuthError = true; licFetchError = false; licState = licLastGood;
+      return licState;
+    }
+    if(j.error === "server_error" || (!j.status && !j.ok)) throw new Error("license_fetch_failed");
+    licState = j; licLastGood = j; licFetchError = false; licAuthError = false;
+    return licState;
+  }catch(e){
+    // A network/timeout/server failure says nothing about whether a plan
+    // exists. Preserve the last definitive state from this session instead
+    // of replacing it with a false "No plan activated yet".
+    licFetchError = true; licAuthError = false; licState = licLastGood;
+    return licState;
+  }finally{
+    licRefreshing = false;
+    if(btn){ btn.disabled = false; btn.textContent = "Refresh status"; }
+    renderLicense();
+  }
 }
 function planName(d){ return d === 30 ? "1 month (30 days)" : d === 60 ? "2 months (60 days)" : d === 90 ? "3 months (90 days)" : d + " days"; }
 function renderLicense(){
   const j = licState; let html;
-  if(j && j.ok && j.status === "active"){
+  const retryHtml = `<p class="mut" style="margin-top:10px">Server-e connect hote parlo na — internet check kore abar try koro.</p><button class="btn sm" style="margin-top:10px" onclick="refreshLicense()">Retry</button>`;
+  if(licAuthError && !j){
+    html = `<p><b class="red">Login session expired</b></p><p class="mut" style="margin-top:8px">Plan check korte abar log in koro.</p><button class="btn sm" style="margin-top:10px" onclick="doLogout()">Log in again</button>`;
+  } else if(licFetchError && !j){
+    html = `<p><b class="red">License status jana gelo na</b></p>${retryHtml}`;
+  } else if(j && j.ok && j.status === "active"){
     html = `<p style="font-size:17px"><b class="grn">PREMIUM — active</b></p>
       <p class="mut" style="margin-top:8px">Plan: <b style="color:var(--tx)">${esc(planName(j.plan_days))}</b><br>
       Meyad sesh: <b style="color:var(--tx)">${esc((j.expires_at||"").slice(0,10))}</b> — <b class="acc">${esc(j.days_left)} din baki</b></p>`;
@@ -622,21 +707,27 @@ function renderLicense(){
   } else if(j && j.status === "device_mismatch"){ html = `<p><b class="red">Device mismatch</b></p><p class="mut">Tomar token onno device-e bind ache. Admin ke device reset korte bolo.</p>`;
   } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">No license is linked to this account yet. Buy a plan from the admin, then paste the token in <a href="#" onclick="go('token');return false">Token &amp; Plans</a> to activate — profiles and bonus accounts unlock right after.</p>`;
   }
+  if((licFetchError || licAuthError) && j) html += retryHtml;
   $("licBox").innerHTML = html; $("licBox2").innerHTML = html;
   const active = licActive();
+  const unknown = !j && (licFetchError || licAuthError);
   const pn = $("imPremNote"); if(pn) pn.style.display = active ? "none" : "";
-  $("qsBonus").textContent = active ? "Unlocked" : "Locked — activate a token";
+  $("qsBonus").textContent = active ? "Unlocked" : unknown ? "Unknown — retry" : "Locked — activate a token";
   $("qsBonus").style.color = active ? "var(--green)" : "";
   // VPN + bonus
   const b = (j && j.bonus) || {};
+  const unknownBox = `<div class="lockbox">Server-e connect hote parlo na — internet check kore abar try koro. <button class="btn sm" style="margin-left:8px" onclick="refreshLicense()">Retry</button></div>`;
   $("vpnBox").innerHTML = b.vpn_email
     ? credRow("Gmail", b.vpn_email) + credRow("Password", b.vpn_pass)
+    : unknown ? unknownBox
     : `<div class="lockbox">🔒 Locked. Activate your token in Token &amp; Plans and your VPN login appears here automatically.</div>`;
   $("bonusBox").innerHTML = b.claude_email
     ? credRow("Gmail", b.claude_email) + credRow("Password", b.claude_pass)
+    : unknown ? unknownBox
     : `<div class="lockbox">🔒 Locked. Activate your token in Token &amp; Plans to unlock the bonus account.</div>`;
-  // Plan active na thakle kono profile "running" thakte parbe na — stale running state clear + Run button gula lock/unlock onujayi re-render
-  if(!active){ try{ localStorage.setItem(rkey, "{}"); }catch(e){} }
+  // A definitive inactive state clears stale running profiles. A transient
+  // fetch failure does not: the last known state (if any) remains in force.
+  if(!active && !licFetchError && !licAuthError){ try{ localStorage.setItem(rkey, "{}"); }catch(e){} }
   renderProfiles();
 }
 function credRow(label, val){
@@ -667,12 +758,39 @@ async function tkCheck(){
   else { m.textContent = "✗ " + (j.status === "not_found" ? "Token pawa jay ni — thik kore bosao." : "Token status: " + esc(j.status||"invalid")); m.className="msg red"; }
 }
 async function tkActivate(){
-  const t = $("tk_input").value.trim(); const m = $("tkMsg"); const s = getSes();
+  const t = $("tk_input").value.trim(); const m = $("tkMsg");
   if(!t){ m.textContent = "Age token ta bosao."; m.className="msg red"; return; }
   m.textContent = "Activate hocche…"; m.className="msg mut";
-  const { j } = await fnCall("activate", { token: t, device_id: deviceId() }, s ? s.access_token : null);
-  if(j.ok){ m.textContent = "✓ Premium active! Meyad: " + esc((j.expires_at||"").slice(0,10)) + " (" + esc(j.days_left) + " din baki)."; m.className="msg grn"; refreshLicense(); }
-  else { m.textContent = "✗ Activate holo na: " + esc(j.status || j.error || "abar try koro"); m.className="msg red"; }
+  try{
+    // Renew first so the server can link an unlinked token to this account.
+    // With an expired access token it previously activated by device only,
+    // then mylicense (account-based) still could not see the plan.
+    const s = await ensureFreshSession(false);
+    const { j } = await fnCall("activate", { token: t, device_id: deviceId() }, s ? s.access_token : null);
+    if(!j.ok){
+      m.textContent = "✗ Activate holo na: " + esc(j.status || j.error || "abar try koro");
+      m.className="msg red"; return;
+    }
+    // Immediately reflect the successful activation across Dashboard,
+    // Profiles Run gate, VPN & Bonus and Token & Plans. This also remains
+    // the last-known state if the follow-up mylicense fetch hits a network
+    // failure; the awaited refresh then replaces it with server truth.
+    licState = { ok: true, status: "active", plan_days: j.plan_days,
+      expires_at: j.expires_at, days_left: j.days_left,
+      bonus: (licLastGood && licLastGood.bonus) || undefined };
+    licLastGood = licState; licFetchError = false; licAuthError = false;
+    const ses = getSes(); if(ses) licOwnerId = ses.user.id;
+    renderLicense();
+    m.textContent = "✓ Premium active! Meyad: " + esc((j.expires_at||"").slice(0,10)) + " (" + esc(j.days_left) + " din baki).";
+    m.className="msg grn";
+    await refreshLicense();
+    if(licFetchError){
+      m.textContent += " Dashboard-e Premium dekhano hocche; server status refresh-e connect hote parlo na — internet check kore Refresh status chap dao.";
+    }
+  }catch(e){
+    m.textContent = "✗ Activate holo na: Server-e connect hote parlo na — internet check kore abar try koro.";
+    m.className="msg red";
+  }
 }
 /* ---------- countries ---------- */
 function fillCountries(){
