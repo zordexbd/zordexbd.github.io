@@ -25,8 +25,6 @@
   button.red{background:var(--red)} button.green{background:var(--green)}
   button:active{transform:scale(.98)}
   button:disabled{opacity:.55;cursor:wait}
-  .once{background:#0f2e1a;border:1px solid var(--green);border-radius:10px;padding:12px;margin-top:12px;display:none}
-  .once code{font-size:18px;font-weight:700;letter-spacing:1px;color:#86efac;display:block;margin:6px 0;word-break:break-all}
   .twrap{overflow-x:auto}
   table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
   th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -105,45 +103,14 @@ Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol 
   <div class="stat"><span class="mut small">Revenue (entered prices)</span><b id="sRevenue">৳0</b></div>
 </div>
 
-<!-- ============ GENERATE TOKEN ============ -->
-<div class="card">
-  <h2>🎟️ Generate Token (notun customer)</h2>
-  <div class="grid">
-    <div><label>Customer Name</label><input id="fName" placeholder="e.g. Rahim Uddin"></div>
-    <div><label>Contact / WhatsApp</label><input id="fContact" placeholder="01XXXXXXXXX"></div>
-    <div><label>Plan</label>
-      <select id="fPlan" onchange="planPrice()"><option value="30" selected>1 month (30 days)</option><option value="60">2 month (60 days)</option><option value="90">3 month (90 days)</option></select></div>
-    <div><label>Price ৳ (taka — nije bosao)</label><input id="fPrice" type="number" min="0" value="0"></div>
-    <div><label>Notes</label><input id="fNotes" placeholder="bKash / Nagad ref, etc."></div>
-  </div>
-  <details style="margin-top:10px">
-    <summary style="cursor:pointer;font-size:13px;color:var(--mut)">🎁 Bonus (optional — sudhu jar jonno diba) — proti token er jonno alada; khali rakhle oi customer kono bonus pabe na</summary>
-    <div class="grid" style="margin-top:6px">
-      <div><label>Muse AI — Gmail</label><input id="fBonusMuseEmail" placeholder="claude.customer@gmail.com" autocomplete="off"></div>
-      <div><label>Muse AI — Password</label><input id="fBonusMusePass" placeholder="Muse account password" autocomplete="off"></div>
-      <div><label>Avira VPN — Gmail</label><input id="fBonusVpnEmail" placeholder="vpn.customer@gmail.com" autocomplete="off"></div>
-      <div><label>Avira VPN — Password</label><input id="fBonusVpnPass" placeholder="VPN account password" autocomplete="off"></div>
-    </div>
-    <p class="small mut" style="margin-top:6px">Ei 4 ta field <b>sudhu ei token tar jonnoi</b> — onno customer er token-e egula auto jabe na. Bosale ei customer token Activate korar por app er vitorei (Login / Sign Up window-te) ei login gula dekhte parbe. Khali rakhle oi customer er app-e Bonus ongsho-ta dekhabei na.</p>
-  </details>
-  <div class="rowbtns"><button class="green" onclick="generate()">Generate Token</button></div>
-  <div class="once" id="onceBox">
-    ✅ Token banano hoyeche — <b>ei token ekbar matro dekhano hocche</b>, ekhoni copy kore customer ke pathiye dao:
-    <code id="onceToken"></code>
-    <button onclick="copyOnce()">📋 Copy Token</button>
-    <span class="small mut">Customer app-e paste kore Activate korlei tar Device ID er sathe bind hobe ar meyad shuru hobe.</span>
-  </div>
-</div>
-
 <!-- ============ SIGN UP ACCOUNTS (LIVE only) ============ -->
 <div class="card" id="accountsCard" style="display:none">
   <h2>📝 Sign Up Accounts — app theke signup kora customer</h2>
   <p class="mut small" style="margin-bottom:10px">App-e email/password diye <b>Sign Up</b> korlei account ekhane chole asbe.
-  Plan/Price uporer Generate form theke neya hobe — <b>Generate Token</b> chap dile token ta oi account er sathe <b>age thekei link</b> hoye jabe:
-  customer app-e login korlei tar PC te nije nije activate hoye jabe. Token ta chaile customer keo pathiye dite paro (ekbar dekhano hobe).</p>
-  <p class="mut small" style="margin-bottom:10px">💰 <b>Pay/Plan</b> — customer signup-e nije likheche; token dewar age bKash-e miliye nio.</p>
+  Customer Plan / Credit page theke payment pathale seta niche <b>Pending Payments</b>-e asbe — screenshot + taka miliye <b>Active</b> chap dilei tar plan + credit chalu hobe.</p>
+  <p class="mut small" style="margin-bottom:10px">💰 <b>Pay/Plan</b> — customer signup-e nije likheche; payment Active korar age bKash/Nagad-e miliye nio.</p>
   <div class="row" style="justify-content:flex-start;margin-bottom:10px">
-    <span class="mut small">Ekhane sudhu <b>Inactive</b> account gula thake — token diye Active hoye gelei ekhan theke sore giye niche <b>Customers</b> list-e chole jabe.</span>
+    <span class="mut small">Ekhane sudhu <b>Inactive</b> account gula thake — payment Active hoye gelei ekhan theke sore giye niche <b>Customers</b> list-e chole jabe.</span>
   </div>
   <div class="twrap">
   <table style="min-width:720px">
@@ -151,19 +118,13 @@ Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol 
     <tbody id="acctBody"></tbody>
   </table>
   </div>
-  <div class="once" id="onceBoxAcct">
-    ✅ Token banano hoyeche ar account er sathe link hoye geche — <b>ei token ekbar matro dekhano hocche</b>:
-    <code id="onceTokenAcct"></code>
-    <button onclick="copyOnceAcct()">📋 Copy Token</button>
-    <span class="small mut">Customer sudhu app-e login korlei activate hoye jabe — token pathano optional.</span>
-  </div>
 </div>
 
 
 <!-- ============ v2: PENDING PAYMENTS (LIVE only) ============ -->
 <div class="card v2card" style="display:none">
   <h2>💳 Pending Payments — bKash/Nagad payment (v2 package)</h2>
-  <p class="mut small" style="margin-bottom:10px">Customer app theke payment pathale ekhane <b>Pending</b> asbe, payment er <b>screenshot</b> shoho (chobite click korle boro dekhabe). Screenshot + bKash/Nagad-e taka + Transaction ID miliye niye <b>Active</b> chap dao — ek sathe tool active hobe, package er credit jog hobe, plan er meyad shuru hobe. Token pathate hobe na.</p>
+  <p class="mut small" style="margin-bottom:10px">Customer app theke payment pathale ekhane <b>Pending</b> asbe, payment er <b>screenshot</b> shoho (chobite click korle boro dekhabe). Screenshot + bKash/Nagad-e taka + Transaction ID miliye niye <b>Active</b> chap dao — ek sathe tool active hobe, package er credit jog hobe, plan er meyad shuru hobe.</p>
   <div class="twrap"><table style="min-width:940px">
     <thead><tr><th>Customer</th><th>Package</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Sender</th><th>Screenshot</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
     <tbody id="payBody"><tr><td colspan="10" class="mut">Loading…</td></tr></tbody>
@@ -175,6 +136,28 @@ Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol 
     <img id="proofModalImg" alt="Payment screenshot" style="max-width:100%;max-height:82vh;border-radius:12px">
     <p id="proofModalCap" class="small" style="color:#fff;margin:10px 0"></p>
     <button onclick="proofClose()">✕ Bondho koro</button>
+  </div>
+</div>
+
+<!-- ============ BONUS EDITOR (per-customer Muse AI + Avira VPN logins) ============ -->
+<div id="bonusModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:999;align-items:center;justify-content:center;padding:18px" onclick="bonusClose()">
+  <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;width:100%;max-width:520px;max-height:92vh;overflow:auto" onclick="event.stopPropagation()">
+    <h2>🎁 Bonus — <span id="bonusWho"></span></h2>
+    <p class="mut small" style="margin-bottom:6px">Ekhane Muse AI + Avira VPN login bosale customer tar app er <b>VPN &amp; Bonus</b> page-e dekhte parbe (plan active thakle). Ghor khali rakhle oi bonus ta dekhabe na.</p>
+    <label>Bonus Muse AI — Email / Gmail</label>
+    <input id="bn_muse_email" placeholder="bonus-claude@gmail.com" autocomplete="off" spellcheck="false">
+    <label>Bonus Muse AI — Password</label>
+    <div style="display:flex;gap:6px"><input id="bn_muse_pass" type="password" placeholder="••••••••" autocomplete="off"><button class="ghost" type="button" onclick="bonusTogglePass('bn_muse_pass',this)">👁 Dekhao</button></div>
+    <label>Bonus Avira VPN — Email</label>
+    <input id="bn_vpn_email" placeholder="bonus-vpn@gmail.com" autocomplete="off" spellcheck="false">
+    <label>Bonus Avira VPN — Password</label>
+    <div style="display:flex;gap:6px"><input id="bn_vpn_pass" type="password" placeholder="••••••••" autocomplete="off"><button class="ghost" type="button" onclick="bonusTogglePass('bn_vpn_pass',this)">👁 Dekhao</button></div>
+    <p class="small" id="bonusMsg" style="margin-top:10px"></p>
+    <div class="rowbtns">
+      <button class="green" id="bonusSaveBtn" onclick="bonusSave()">💾 Save Bonus</button>
+      <button class="red" onclick="bonusClear()">🗑 Clear bonus</button>
+      <button class="ghost" onclick="bonusClose()">✕ Bondho koro</button>
+    </div>
   </div>
 </div>
 
@@ -231,17 +214,37 @@ Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol 
   <p class="small" id="studioMsg" style="margin-top:8px"></p>
 </div>
 
+<!-- ============ v2: ANNOUNCEMENT + REFERRAL BONUS (LIVE only) ============ -->
+<div class="card v2card" style="display:none">
+  <h2>📢 Announcement — customer Dashboard-e dekhabe</h2>
+  <p class="mut small" style="margin-bottom:10px">Ekhane ja likhba, sob customer er Dashboard er upore banner hisebe dekhabe. Khali rakhle banner dekhabe na. Offer, update, joruri notice — sob ekhane dao.</p>
+  <textarea id="annText" rows="3" placeholder="🎉 Eid offer: Package 3 kinle extra 500 credit free!"></textarea>
+  <div class="rowbtns">
+    <button class="green" onclick="v2SaveAnnouncement()">Save announcement</button>
+    <button class="ghost" onclick="v2ClearAnnouncement()">Clear / banner bondho koro</button>
+  </div>
+  <p class="small" id="annMsg" style="margin-top:8px"></p>
+  <hr style="border-color:var(--line);margin:16px 0">
+  <h2>🎁 Referral bonus (credit)</h2>
+  <p class="mut small" style="margin-bottom:10px">Bondhu package kinle duijonei koto credit free pabe.</p>
+  <div class="grid" style="align-items:end">
+    <div><label>Bonus credit (duijoner jonnoi)</label><input id="refBonus" type="number" min="0" step="1" placeholder="100"></div>
+    <div><button class="green" onclick="v2SaveRefBonus()">Save referral bonus</button></div>
+  </div>
+  <p class="small" id="refBonusMsg" style="margin-top:8px"></p>
+</div>
+
 <!-- ============ CUSTOMERS ============ -->
 <div class="card">
   <h2>👥 Customers</h2>
-  <input id="search" placeholder="🔍 Search name / contact / token / device..." oninput="render()">
+  <input id="search" placeholder="🔍 Search name / contact / email / device..." oninput="render()">
   <div class="twrap" style="margin-top:10px">
   <table>
-    <thead><tr><th>Customer</th><th>Account</th><th>Token</th><th>Device</th><th>Plan</th><th>Price</th><th>Status</th><th>Days Left</th><th>Expires</th><th>Actions</th></tr></thead>
+    <thead><tr><th>Customer</th><th>Account</th><th>Device</th><th>Plan</th><th>Price</th><th>Status</th><th>Days Left</th><th>Expires</th><th>Actions</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table>
   </div>
-  <p class="mut small" style="margin-top:8px">Extend = meyad +30 din (notun token lage na) • Reset Device = customer notun PC te gele device unbind (meyad choltei thake) • Block = sathe sathe lock.</p>
+  <p class="mut small" style="margin-top:8px">Extend = meyad +30 din • Reset Device = customer notun PC te gele device unbind (meyad choltei thake) • 🎁 Bonus = customer er Muse AI + Avira VPN login bosao/bodlao • Block = sathe sathe lock.</p>
 </div>
 
 <script>
@@ -252,11 +255,11 @@ Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol 
      action server-e jay:
        POST <URL>/functions/v1/zordex-license
        headers: { "x-admin-secret": <secret>, "Content-Type": "application/json" }
-       body: { action: "admin", admin_action: "generate" | "list" | "extend"
+       body: { action: "admin", admin_action: "list" | "extend"
                | "block" | "unblock" | "reset_device" | "delete" | "stats"
                | "accounts", ... }
-     Server-e token er sudhu SHA-256 hash thake; plain token panel-e
-     sudhu Generate er somoy ekbar ashe.
+     Plan activation ekhon sudhu payment diye: customer payment pathay,
+     owner Pending Payments theke Active chap dey (zordex-v2).
    ================================================================ */
 const LS_KEY = "mb_admin_licenses_v1";
 const SET_KEY = "mb_admin_settings_v1";
@@ -280,7 +283,7 @@ async function apiAdmin(admin_action, extra){
 }
 const toMs = v => v ? new Date(v).getTime() : null;
 function normRow(l){ // server ISO timestamps -> ms numbers the demo UI expects
-  return Object.assign({}, l, { token: "", created_at: toMs(l.created_at) || Date.now(),
+  return Object.assign({}, l, { created_at: toMs(l.created_at) || Date.now(),
     activated_at: toMs(l.activated_at), expires_at: toMs(l.expires_at) });
 }
 async function refreshLive(){
@@ -298,7 +301,7 @@ function applyModeUI(){
   $("accountsCard").style.display = live ? "" : "none";
   document.querySelectorAll(".v2card").forEach(e => e.style.display = live ? "" : "none");
   $("modeBanner").innerHTML = live
-    ? "🟢 <b>LIVE MODE</b> — panel ekhon Supabase server er sathe connected. Sob customer/token asol data; token server-e hash hoye thake."
+    ? "🟢 <b>LIVE MODE</b> — panel ekhon Supabase server er sathe connected. Sob customer/plan asol data."
     : "⚠️ <b>DEMO MODE</b> — data sudhu ei browser er <b>localStorage</b>-e thake, kono server nai. Real customer der jonno <b>⚙️ Server Settings</b>-e Supabase URL + ADMIN_SECRET bosao.";
   const s = getSettings();
   if(s) $("setUrl").value = s.url; // secret kokhono prefill hobe na
@@ -364,15 +367,15 @@ $("pin").addEventListener("keydown", e => { if(e.key==="Enter") unlock(); });
 function seed(){
   const now = Date.now();
   return [
-    { id: uid(), token:"MB-DEMO-A111-0001", token_prefix:"MB-DEMO", customer_name:"DEMO — Karim Hossain",
+    { id: uid(), customer_name:"DEMO — Karim Hossain",
       customer_contact:"01XXXXXXXXX (demo)", device_id:"D3MO-1111-AAAA-0001", plan_days:30, price_bdt:0,
       status:"active", created_at:now-12*DAY, activated_at:now-12*DAY, expires_at:now+18*DAY, notes:"Demo data — delete kore nio" },
-    { id: uid(), token:"MB-DEMO-B222-0002", token_prefix:"MB-DEMO", customer_name:"DEMO — Sakib Rahman",
+    { id: uid(), customer_name:"DEMO — Sakib Rahman",
       customer_contact:"01XXXXXXXXX (demo)", device_id:"D3MO-2222-BBBB-0002", plan_days:90, price_bdt:0,
       status:"active", created_at:now-85*DAY, activated_at:now-85*DAY, expires_at:now+5*DAY, notes:"Demo: expiring soon example" },
-    { id: uid(), token:"MB-DEMO-C333-0003", token_prefix:"MB-DEMO", customer_name:"DEMO — Tanvir Ahmed",
+    { id: uid(), customer_name:"DEMO — Tanvir Ahmed",
       customer_contact:"01XXXXXXXXX (demo)", device_id:null, plan_days:30, price_bdt:0,
-      status:"active", created_at:now-1*DAY, activated_at:null, expires_at:null, notes:"Demo: token deya hoyeche, customer ekhono activate kore nai" },
+      status:"active", created_at:now-1*DAY, activated_at:null, expires_at:null, notes:"Demo: plan ekhono active hoy nai" },
   ];
 }
 function uid(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
@@ -383,7 +386,7 @@ let DB = load();
 /* ---------- status ---------- */
 function stateOf(l){
   if(l.status === "blocked") return ["Blocked","b-blocked"];
-  if(!l.activated_at) return ["Pending (not activated)","b-pending"];
+  if(!l.activated_at) return ["Pending (plan chalu hoy nai)","b-pending"];
   const left = daysLeft(l);
   if(left <= 0) return ["Expired","b-expired"];
   if(left <= 7) return ["Expiring soon","b-expiring"];
@@ -402,26 +405,26 @@ const avatarImg = (name, email, avatar) => (avatar && /^data:image\/(jpeg|png|we
 /* ---------- render ---------- */
 function render(){
   const q = ($("search").value || "").toLowerCase();
-  const rows = DB.filter(l => !q || [l.customer_name,l.customer_contact,l.account_email||"",l.token_prefix,l.device_id||"",l.token].join(" ").toLowerCase().includes(q));
+  const rows = DB.filter(l => !q || [l.customer_name,l.customer_contact,l.account_email||"",l.device_id||""].join(" ").toLowerCase().includes(q));
   $("tbody").innerHTML = rows.map(l => {
     const [st, cls] = stateOf(l);
     return `<tr>
       <td>${avatarImg(l.customer_name, l.account_email, l.avatar)}<b>${esc(l.customer_name)}</b>${(l.bonus_muse_email || l.bonus_vpn_email) ? ` <span class="badge b-pending" title="${esc([l.bonus_muse_email ? "Muse: " + l.bonus_muse_email : "", l.bonus_vpn_email ? "VPN: " + l.bonus_vpn_email : ""].filter(Boolean).join(" • "))}">🎁 Muse+VPN</span>` : ""}<br><span class="mut small">${esc(l.customer_contact)}${l.notes ? "<br>"+esc(l.notes) : ""}</span></td>
       <td class="small">${l.account_email ? esc(l.account_email) : '<span class="mut">—</span>'}</td>
-      <td><code>${esc(l.token_prefix)}-••••</code></td>
       <td class="small">${l.device_id ? esc(l.device_id) : '<span class="mut">not bound yet</span>'}</td>
       <td>${l.plan_days}d</td>
       <td>${l.price_bdt ? "৳"+l.price_bdt : '<span class="mut">not set</span>'}</td>
       <td><span class="badge ${cls}">${st}</span></td>
-      <td><b>${l.activated_at ? daysLeft(l) : l.plan_days}</b> <span class="mut small">${l.activated_at ? "days" : "days (starts on activation)"}</span></td>
+      <td><b>${l.activated_at ? daysLeft(l) : l.plan_days}</b> <span class="mut small">${l.activated_at ? "days" : "days (plan chalu hole suru hobe)"}</span></td>
       <td class="small">${fmt(l.expires_at)}</td>
       <td><div class="acts">
         <button class="ghost" onclick="extendL('${l.id}')">+30d Extend</button>
         <button class="ghost" onclick="toggleBlock('${l.id}')">${l.status==="blocked" ? "Unblock" : "Block"}</button>
         <button class="ghost" onclick="resetDevice('${l.id}')">Reset Device</button>
+        <button class="ghost" onclick="bonusOpen('${l.id}')">🎁 Bonus</button>
         <button class="red" onclick="delL('${l.id}')">Delete</button>
       </div></td></tr>`;
-  }).join("") || `<tr><td colspan="10" class="mut">Kono customer nai.</td></tr>`;
+  }).join("") || `<tr><td colspan="9" class="mut">Kono customer nai.</td></tr>`;
 
   if(liveMode() && liveStats){ // LIVE: server stats action theke asha number
     $("sTotal").textContent = liveStats.total;
@@ -439,51 +442,6 @@ function render(){
 }
 
 /* ---------- actions ---------- */
-const ALPH = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-function genToken(){
-  const g = () => Array.from(crypto.getRandomValues(new Uint8Array(4))).map(b => ALPH[b % ALPH.length]).join("");
-  return `MB-${g()}-${g()}-${g()}`;
-}
-let lastToken = "";
-function planPrice(){ const p=document.getElementById('fPlan').value; const pr={'30':500,'60':1000,'90':1500}; if(pr[p]!==undefined) document.getElementById('fPrice').value=pr[p]; }
-async function generate(){
-  const name = $("fName").value.trim();
-  if(!name){ alert("Customer name dao age."); return; }
-  if(liveMode()){
-    try{
-      const data = await apiAdmin("generate", {
-        customer_name: name, customer_contact: $("fContact").value.trim(),
-        plan_days: Number($("fPlan").value), price_bdt: Number($("fPrice").value)||0,
-        notes: $("fNotes").value.trim(),
-        bonus_muse_email: $("fBonusMuseEmail").value.trim(), bonus_muse_pass: $("fBonusMusePass").value.trim(),
-        bonus_vpn_email: $("fBonusVpnEmail").value.trim(), bonus_vpn_pass: $("fBonusVpnPass").value.trim() });
-      lastToken = data.token;
-      $("onceToken").textContent = data.token;
-      $("onceBox").style.display = "block";
-      $("onceBox").scrollIntoView({behavior:"smooth", block:"center"});
-      $("fName").value = $("fContact").value = $("fNotes").value = "";
-      $("fBonusMuseEmail").value = $("fBonusMusePass").value = $("fBonusVpnEmail").value = $("fBonusVpnPass").value = "";
-      await refreshLive();
-    }catch(e){ alert("Server-e token banate fail: " + e.message); }
-    return;
-  }
-  const token = genToken();
-  DB.unshift({ id: uid(), token, token_prefix: token.slice(0,7),
-    customer_name: name, customer_contact: $("fContact").value.trim(),
-    device_id: null, plan_days: Number($("fPlan").value), price_bdt: Number($("fPrice").value)||0,
-    status: "active", created_at: Date.now(), activated_at: null, expires_at: null,
-    bonus_muse_email: $("fBonusMuseEmail").value.trim() || null, bonus_muse_pass: $("fBonusMusePass").value.trim() || null,
-    bonus_vpn_email: $("fBonusVpnEmail").value.trim() || null, bonus_vpn_pass: $("fBonusVpnPass").value.trim() || null,
-    notes: $("fNotes").value.trim() });
-  save(); render();
-  lastToken = token;
-  $("onceToken").textContent = token;
-  $("onceBox").style.display = "block";
-  $("onceBox").scrollIntoView({behavior:"smooth", block:"center"});
-  $("fName").value = $("fContact").value = $("fNotes").value = "";
-  $("fBonusMuseEmail").value = $("fBonusMusePass").value = $("fBonusVpnEmail").value = $("fBonusVpnPass").value = "";
-}
-function copyOnce(){ navigator.clipboard.writeText(lastToken).then(()=>alert("Token copy hoyeche — customer ke WhatsApp-e pathiye dao.")); }
 async function extendL(id){
   if(liveMode()){ try{ await apiAdmin("extend", { id, days: 30 }); await refreshLive(); }catch(e){ alert("Extend fail: " + e.message); } return; }
   const l = DB.find(x => x.id===id); if(!l) return;
@@ -498,7 +456,7 @@ async function toggleBlock(id){
 }
 async function resetDevice(id){
   const l = DB.find(x => x.id===id); if(!l) return;
-  if(!confirm("Device unbind korba? Customer notun PC theke abar activate korte parbe. Meyad kintu choltei thakbe.")) return;
+  if(!confirm("Device unbind korba? Customer notun PC theke login kore kaj korte parbe. Meyad kintu choltei thakbe.")) return;
   if(liveMode()){ try{ await apiAdmin("reset_device", { id }); await refreshLive(); }catch(e){ alert("Reset fail: " + e.message); } return; }
   l.device_id = null; save(); render();
 }
@@ -506,6 +464,66 @@ async function delL(id){
   if(!confirm("Customer delete korba? Eita undo hobe na" + (liveMode() ? " — SERVER thekeo delete hoye jabe!" : " (demo data)."))) return;
   if(liveMode()){ try{ await apiAdmin("delete", { id }); await refreshLive(); }catch(e){ alert("Delete fail: " + e.message); } return; }
   DB = DB.filter(x => x.id!==id); save(); render();
+}
+/* ---------- per-customer Bonus editor (Muse AI + Avira VPN logins) ---------- */
+let bonusId = null;
+function bonusFill(b){
+  $("bn_muse_email").value = b.bonus_muse_email || "";
+  $("bn_muse_pass").value = b.bonus_muse_pass || "";
+  $("bn_vpn_email").value = b.bonus_vpn_email || "";
+  $("bn_vpn_pass").value = b.bonus_vpn_pass || "";
+  ["bn_muse_pass","bn_vpn_pass"].forEach(id => { $(id).type = "password"; });
+}
+async function bonusOpen(id){
+  const l = DB.find(x => x.id===id); if(!l) return;
+  bonusId = id;
+  $("bonusWho").textContent = (l.customer_name || "") + (l.account_email ? " · " + l.account_email : "");
+  $("bonusMsg").textContent = "";
+  bonusFill(l); // list row theke prefill (license_overview-e bonus column ache)
+  $("bonusModal").style.display = "flex";
+  if(liveMode()){
+    $("bonusMsg").textContent = "Server theke bonus load hocche...";
+    try{ const d = await apiAdmin("get_bonus", { id }); bonusFill(d.bonus || {}); $("bonusMsg").textContent = ""; }
+    catch(e){ $("bonusMsg").textContent = "⚠️ Server theke load fail: " + e.message + " — list er purono data dekhano hocche."; }
+  }
+}
+function bonusClose(){ $("bonusModal").style.display = "none"; bonusId = null; bonusFill({}); }
+function bonusTogglePass(id, btn){
+  const inp = $(id);
+  inp.type = inp.type === "password" ? "text" : "password";
+  btn.textContent = inp.type === "password" ? "👁 Dekhao" : "🙈 Lukao";
+}
+function bonusValues(){
+  return {
+    bonus_muse_email: $("bn_muse_email").value.trim(),
+    bonus_muse_pass: $("bn_muse_pass").value,
+    bonus_vpn_email: $("bn_vpn_email").value.trim(),
+    bonus_vpn_pass: $("bn_vpn_pass").value,
+  };
+}
+async function bonusSave(){
+  if(!bonusId) return;
+  const vals = bonusValues();
+  const btn = $("bonusSaveBtn"); btn.disabled = true;
+  try{
+    if(liveMode()){ await apiAdmin("set_bonus", Object.assign({ id: bonusId }, vals)); }
+    else { const l = DB.find(x => x.id===bonusId); if(l) Object.assign(l, vals); save(); }
+    bonusClose();
+    if(liveMode()) await refreshLive(); else render();
+    alert("✅ Bonus save hoyeche — customer app er VPN & Bonus page-e dekhte parbe (plan active thakle).");
+  }catch(e){ $("bonusMsg").textContent = "❌ Save fail: " + e.message; }
+  btn.disabled = false;
+}
+async function bonusClear(){
+  if(!bonusId) return;
+  if(!confirm("Ei customer er bonus (Muse AI + Avira VPN login) muche felba? Customer ar egula dekhte parbe na.")) return;
+  try{
+    if(liveMode()){ await apiAdmin("set_bonus", { id: bonusId, clear: true }); }
+    else { const l = DB.find(x => x.id===bonusId); if(l) Object.assign(l, { bonus_muse_email:"", bonus_muse_pass:"", bonus_vpn_email:"", bonus_vpn_pass:"" }); save(); }
+    bonusClose();
+    if(liveMode()) await refreshLive(); else render();
+    alert("🗑 Bonus muche fela hoyeche.");
+  }catch(e){ $("bonusMsg").textContent = "❌ Clear fail: " + e.message; }
 }
 function exportJSON(){
   const blob = new Blob([JSON.stringify(DB, null, 2)], {type:"application/json"});
@@ -524,7 +542,6 @@ function importJSON(ev){
 }
 /* ---------- Sign Up Accounts (LIVE only, v3) ---------- */
 let ACCOUNTS = [];
-let lastTokenAcct = "";
 async function refreshAccounts(){
   if(!liveMode()) return;
   const d = await apiAdmin("accounts");
@@ -537,8 +554,8 @@ function acctChip(a){
     case "active":  return ["Active — " + (plan ? plan + ", " : "") + (a.days_left ?? "?") + " days left", "b-active"];
     case "blocked": return ["Blocked" + (plan ? " (" + plan + ")" : ""), "b-blocked"];
     case "expired": return ["Expired" + (plan ? " (" + plan + ")" : ""), "b-expired"];
-    case "pending": return ["Inactive — Token sent" + (plan ? " (" + plan + ")" : ""), "b-pending"];
-    default:        return ["Inactive — No token yet", "b-pending"];
+    case "pending": return ["Inactive — activation baki" + (plan ? " (" + plan + ")" : ""), "b-pending"];
+    default:        return ["Inactive — plan active hoy nai", "b-pending"];
   }
 }
 let acctFilter = "all";
@@ -546,14 +563,14 @@ function setAcctFilter(f){ acctFilter = f; renderAccounts(); }
 function renderAccounts(){
   ["all","active","inactive"].forEach(k => { const b = $("af" + k[0].toUpperCase() + k.slice(1)); if(b) b.style.outline = (acctFilter === k) ? "2px solid #19c2ff" : ""; });
   // Owner rule (2026-12-07): Sign Up Accounts shows ONLY not-yet-active
-  // signups. Once a token activates the account it leaves this list and
+  // signups. Once payment activates the account it leaves this list and
   // lives in the Customers list below.
   const rows = ACCOUNTS.map((a, i) => [a, i]).filter(([a]) => a.license_status !== "active");
   $("acctBody").innerHTML = rows.map(([a, i]) => {
     const [st, cls] = acctChip(a);
     const pay = (a.price_bdt !== null && a.price_bdt !== undefined)
       ? "৳" + Number(a.price_bdt).toLocaleString("en-IN")
-      : `<input id="aprice_${i}" type="number" min="0" placeholder="৳" value="${a.signup_paid_bdt || $("fPrice").value || 0}" style="width:90px">${a.signup_paid_bdt ? `<br><span class="mut small">signup-e likheche: ৳${Number(a.signup_paid_bdt).toLocaleString("en-IN")}</span>` : ""}`;
+      : `<input id="aprice_${i}" type="number" min="0" placeholder="৳" value="${a.signup_paid_bdt || 0}" style="width:90px">${a.signup_paid_bdt ? `<br><span class="mut small">signup-e likheche: ৳${Number(a.signup_paid_bdt).toLocaleString("en-IN")}</span>` : ""}`;
     return `<tr>
       <td>${avatarImg(a.name, a.email, a.avatar)}<b>${esc(a.name || "—")}</b></td>
       <td class="small">${esc(a.email || "—")}</td>
@@ -561,7 +578,7 @@ function renderAccounts(){
       <td><span class="badge ${cls}">${st}</span>${a.signup_plan_days ? `<br><span class="mut small">Plan: ${a.signup_plan_days} days (signup)</span>` : ""}</td>
       <td class="small">${a.device_bound ? "bound" : '<span class="mut">not bound</span>'}</td>
       <td>${pay}</td>
-      <td><div class="acts"><button class="green" onclick="generateForAccount(${i})">Generate Token</button><button onclick="editAccount(${i})">✏️ Edit</button><button class="red" onclick="deleteAccount(${i})">Delete</button></div></td></tr>`;
+      <td><div class="acts"><button onclick="editAccount(${i})">✏️ Edit</button><button class="red" onclick="deleteAccount(${i})">Delete</button></div></td></tr>`;
   }).join("") || `<tr><td colspan="7" class="mut">${acctFilter === "all" ? "Ekhono keu app theke signup kore nai — ba sobai Active hoye geche." : "Ekhono keu app theke signup kore nai — ba sobai Active hoye geche."}</td></tr>`;
 }
 async function editAccount(i){
@@ -577,32 +594,12 @@ async function editAccount(i){
 }
 async function deleteAccount(i){
   const a = ACCOUNTS[i]; if(!a) return;
-  if(!confirm('"' + (a.name || a.email) + '" account DELETE korba? Tar token/license-o delete hoye jabe, ar se ar login korte parbe na. Eita undo hobe na!')) return;
+  if(!confirm('"' + (a.name || a.email) + '" account DELETE korba? Tar plan/license-o delete hoye jabe, ar se ar login korte parbe na. Eita undo hobe na!')) return;
   try{
     await apiAdmin("delete_account", { user_id: a.user_id });
     await refreshLive(); alert("Account delete hoyeche.");
   }catch(e){ alert("Delete fail: " + e.message); }
 }
-async function generateForAccount(i){
-  const a = ACCOUNTS[i]; if(!a) return;
-  try{
-    const data = await apiAdmin("generate", {
-      customer_name: a.name || "", account_name: a.name || "",
-      customer_contact: "", plan_days: a.signup_plan_days ? Number(a.signup_plan_days) : Number($("fPlan").value),
-      price_bdt: Number(($("aprice_" + i) || {}).value ?? $("fPrice").value)||0, notes: "Sign Up account",
-      bonus_muse_email: $("fBonusMuseEmail").value.trim(), bonus_muse_pass: $("fBonusMusePass").value.trim(),
-      bonus_vpn_email: $("fBonusVpnEmail").value.trim(), bonus_vpn_pass: $("fBonusVpnPass").value.trim(),
-      user_id: a.user_id, account_email: a.email || "" });
-    lastTokenAcct = data.token;
-    $("onceTokenAcct").textContent = data.token;
-    $("onceBoxAcct").style.display = "block";
-    $("onceBoxAcct").scrollIntoView({behavior:"smooth", block:"center"});
-    await refreshAccounts();
-    await refreshLive();
-  }catch(e){ alert("Token banate fail: " + e.message); }
-}
-function copyOnceAcct(){ navigator.clipboard.writeText(lastTokenAcct).then(()=>alert("Token copy hoyeche — customer ke pathiye dite paro (optional).")); }
-
 applyModeUI();
 render();
 if(liveMode()){ refreshLive().catch(e => { $("setMsg").textContent = "⚠️ LIVE connect fail: " + e.message; }); }
@@ -636,6 +633,10 @@ async function refreshV2(){
   $("vd_bn").value = vd.bn || ""; $("vd_en").value = vd.en || ""; $("vd_hi").value = vd.hi || "";
   $("studioOn").checked = !!(cfg.config || {}).video_studio_enabled;
   $("studioAllow").value = (((cfg.config || {}).video_studio_allowlist) || []).join("\n");
+  $("annText").value = typeof (cfg.config || {}).announcement === "string" ? cfg.config.announcement : "";
+  const refBonusRaw = (cfg.config || {}).referral_bonus;
+  const refBonus = (refBonusRaw == null || refBonusRaw === "") ? 100 : Number(refBonusRaw);
+  $("refBonus").value = Number.isFinite(refBonus) ? refBonus : 100;
 }
 function payBadge(st){
   return st === "pending" ? '<span class="badge b-pending">Pending</span>'
@@ -814,6 +815,34 @@ async function v2SaveStudio(){
       ? "✅ Video Studio sob customer er jonno CHALU."
       : "✅ Video Studio bondho — sudhu allowlist er " + allow.length + " ta email dekhbe.";
   }catch(e){ $("studioMsg").textContent = "❌ " + e.message; }
+}
+async function v2SaveAnnouncement(){
+  const value = $("annText").value.trim();
+  try{
+    await apiV2("save_config", { key: "announcement", value });
+    $("annMsg").textContent = value
+      ? "✅ Announcement save hoyeche — customer ra Dashboard-e dekhbe."
+      : "✅ Announcement khali save hoyeche — banner bondho, customer ra ar banner dekhbe na.";
+  }catch(e){ $("annMsg").textContent = "❌ " + e.message; }
+}
+async function v2ClearAnnouncement(){
+  if(!confirm("Announcement banner bondho kore diba? Customer ra ar banner ta dekhbe na.")) return;
+  $("annText").value = "";
+  try{
+    await apiV2("save_config", { key: "announcement", value: "" });
+    $("annMsg").textContent = "✅ Banner bondho hoyeche — customer ra ar announcement dekhbe na.";
+  }catch(e){ $("annMsg").textContent = "❌ " + e.message; }
+}
+async function v2SaveRefBonus(){
+  const value = Number($("refBonus").value);
+  if($("refBonus").value.trim() === "" || !Number.isInteger(value) || value < 0){
+    $("refBonusMsg").textContent = "❌ Bonus credit 0 ba tar beshi ekta puro number (integer) dao — jemon 100.";
+    return;
+  }
+  try{
+    await apiV2("save_config", { key: "referral_bonus", value });
+    $("refBonusMsg").textContent = "✅ Referral bonus save hoyeche — bondhu package kinle duijonei " + value + " credit free pabe.";
+  }catch(e){ $("refBonusMsg").textContent = "❌ " + e.message; }
 }
 </script>
 </body>

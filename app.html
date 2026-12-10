@@ -83,6 +83,23 @@
   .acctrow{ display:flex; gap:12px; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:10px; }
   .acctrow .inf{ flex:1; min-width:0; } .acctrow .inf b{ display:block; } .acctrow .inf span{ color:var(--mut); font-size:13px; word-break:break-all; }
   .badge-act{ background:rgba(34,197,94,.14); color:var(--green); border:1px solid var(--green); border-radius:99px; padding:2px 10px; font-size:12px; font-weight:700; white-space:nowrap; }
+  /* AI CHAT history */
+  .chwrap{ display:grid; grid-template-columns:230px 1fr; gap:16px; margin-top:12px; align-items:start; }
+  .chside{ background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .chside .newbtn{ width:100%; }
+  #chConvs{ margin-top:10px; display:flex; flex-direction:column; gap:6px; max-height:460px; overflow-y:auto; }
+  .chconv{ display:flex; align-items:center; gap:6px; background:transparent; border:1px solid transparent; border-radius:9px; padding:8px 10px; cursor:pointer; }
+  .chconv:hover{ background:var(--panel); }
+  .chconv.on{ background:var(--panel); border-color:var(--acc); }
+  .chconv .t{ flex:1; min-width:0; }
+  .chconv .t b{ display:block; font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chconv .t small{ color:var(--mut); font-size:11.5px; }
+  .chconv .del{ background:transparent; border:0; cursor:pointer; font-size:14px; padding:2px 4px; opacity:.75; }
+  .chconv .del:hover{ opacity:1; }
+  @media(max-width:860px){
+    .chwrap{ grid-template-columns:1fr; }
+    #chConvs{ max-height:180px; }
+  }
   @media(max-width:860px){
     #shell{ grid-template-columns:1fr; }
     aside{ position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px; }
@@ -90,9 +107,48 @@
     .cols,.toolgrid{ grid-template-columns:1fr; } .idgrid{ grid-template-columns:1fr 1fr; }
     main{ padding:16px; } .plans3{ grid-template-columns:1fr 1fr 1fr; }
   }
+  /* DASHBOARD: banners / recent / referral */
+  .dashBanner{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; border-radius:14px; padding:14px 16px; margin-bottom:18px; font-size:15px; line-height:1.55; }
+  .bannerWarn{ border:1.5px solid transparent; background:linear-gradient(135deg,rgba(245,158,11,.13),rgba(244,80,60,.10)) padding-box,linear-gradient(90deg,#f59e0b,#f4503c) border-box; box-shadow:0 6px 20px rgba(244,80,60,.12); }
+  .bannerWarn span{ flex:1; min-width:200px; font-weight:600; }
+  .bannerWarn .btn{ flex:none; }
+  .bannerAnnounce{ background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(34,211,238,.04)); border:1px solid rgba(34,211,238,.45); white-space:pre-line; box-shadow:0 6px 20px rgba(34,211,238,.08); }
+  .credCalc{ color:var(--mut); font-size:14px; margin-top:8px; line-height:1.65; }
+  .credCalc b{ color:var(--acc); }
+  .recentSub{ color:var(--mut); font-size:13px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; margin-bottom:8px; }
+  .recentRow{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:11px 14px; margin-bottom:8px; cursor:pointer; transition:border-color .15s ease,transform .15s ease; }
+  .recentRow:hover{ border-color:var(--acc); transform:translateY(-1px); }
+  .recentRow .t{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-weight:600; font-size:14.5px; }
+  .recentRow .d{ color:var(--mut); font-size:12.5px; white-space:nowrap; }
+  .recentImgs{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+  .recentImgs img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:10px; border:1px solid var(--line); cursor:pointer; transition:transform .15s ease,border-color .15s ease; }
+  .recentImgs img:hover{ transform:scale(1.04); border-color:var(--acc); }
+  .refRow{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .refRow input{ flex:1; min-width:220px; }
+  .refRow .btn{ flex:none; }
+  .refStats{ margin-top:12px; font-size:14.5px; }
+  @media(max-width:860px){
+    .recentImgs{ grid-template-columns:repeat(3,1fr); }
+    .dashBanner{ padding:12px 14px; }
+    .bannerWarn .btn{ width:100%; }
+  }
+  /* FLOATING WHATSAPP SUPPORT */
+  .waFloat{ position:fixed; right:18px; bottom:18px; width:56px; height:56px; border-radius:50%; background:#25D366; border:0; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,.45); z-index:900; transition:transform .15s ease; }
+  .waFloat:hover{ transform:scale(1.08); }
+  .waFloat svg{ width:30px; height:30px; fill:#fff; }
+  .waFloat .waTip{ position:absolute; right:66px; top:50%; transform:translateY(-50%); background:var(--panel); color:var(--tx); border:1px solid var(--line); padding:6px 10px; border-radius:8px; font-size:13px; font-weight:600; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s ease; }
+  .waFloat:hover .waTip{ opacity:1; }
+  @media(max-width:860px){
+    .waFloat{ right:14px; bottom:14px; width:52px; height:52px; }
+    main{ padding-bottom:96px; }
+    #authGate{ padding-bottom:110px; }
+  }
 </style>
 </head>
 <body>
+
+<!-- Floating WhatsApp support (sob screen-e) -->
+<button class="waFloat" title="Support" aria-label="WhatsApp Support" onclick="waSupport()"><span class="waTip">Support</span><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14 6.9-4.8 5.9-18.4 18-18.4 43.9 0 25.9 18.9 50.9 22.6 54.4 2.8 2.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></button>
 
 <!-- ============ AUTH GATE ============ -->
 <div id="authGate">
@@ -136,7 +192,7 @@
     <p class="mut" style="font-size:13px;margin-top:14px">Code na pele Gmail-er Spam/Promotions folder-o check koro.</p>
    </div>
     <p class="msg" id="authMsg"></p>
-    <p class="mut" style="font-size:13.5px">After signup, activate your plan with the token from the admin (MB-XXXX-XXXX-XXXX). This browser's Device ID: <b class="acc" id="devIdTxt"></b> — your token binds to it.</p>
+    <p class="mut" style="font-size:13.5px">Signup er por Plan / Credit page theke package kine payment pathao — admin Active korlei plan chalu hobe. This browser's Device ID: <b class="acc" id="devIdTxt"></b> — plan ei device er sathei bind thakbe.</p>
   </div>
 </div>
 
@@ -158,6 +214,8 @@
   <main>
     <!-- DASHBOARD -->
     <div class="page on" id="pg-dashboard">
+      <div id="dashExpiry" class="dashBanner bannerWarn" style="display:none" role="alert"></div>
+      <div id="dashAnnounce" class="dashBanner bannerAnnounce" style="display:none"></div>
       <div class="cols">
         <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h3>License</h3><button class="btn sm ghost" id="licRefreshBtn" onclick="refreshLicense()">Refresh status</button></div><div id="licBox"><p class="mut">Loading…</p></div>
           <hr style="border-color:var(--line);margin:16px 0">
@@ -181,6 +239,22 @@
       </div>
       <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>🪙 Credit balance</h3><button class="btn sm" onclick="go('pay')">Plan / Credit</button></div>
         <p style="font-size:26px;font-weight:800;margin:6px 0"><span id="credBal">—</span> <span class="mut" style="font-size:14px;font-weight:600">credits</span></p>
+        <p id="credCalc" class="credCalc" style="display:none"></p>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>🕘 Recent kaj</h3>
+        <p class="recentSub">💬 Recent chat</p>
+        <div id="recentChats"><p class="mut">Ekhono kono chat nai — AI Chat-e kotha bolo, ekhane dekhabe.</p></div>
+        <p class="recentSub" style="margin-top:16px">🖼️ Recent image</p>
+        <div id="recentImgs"><p class="mut">Ei session-e ekhono image banao nai.</p></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>🎁 Referral — free credit pao</h3>
+        <p class="mut">Bondhu ke invite koro — bondhu package kinle duijonei <b class="acc"><span id="refBonusTxt">100</span> credit</b> free!</p>
+        <div class="refRow">
+          <input id="refLink" readonly placeholder="Referral link load hocche…" onclick="this.select()">
+          <button class="btn" onclick="copyRefLink(this)">Copy link</button>
+        </div>
+        <p id="refStats" class="refStats mut">Join ar earning er hisab ekhane dekhabe.</p>
+        <p class="msg" id="refMsg"></p>
       </div>
     </div>
 
@@ -222,7 +296,7 @@
           </div>
         </div>
         <div class="card"><h3>Bonus account — Muse AI</h3>
-          <p class="mut">Your plan includes a bonus Muse AI account, unlocked by the same token activation.</p>
+          <p class="mut">Your plan includes a bonus Muse AI account, unlocked when your plan is active.</p>
           <div id="bonusBox"></div>
         </div>
       </div>
@@ -356,9 +430,11 @@
             <div><label>Mode</label>
             <select id="im_mode" onchange="updateCreditLabels()"><option value="premium" selected>Premium — 4 credit/image</option><option value="free">Free — 0 credit</option></select></div>
             <div><label>Koyta image (ek prompt-e)</label>
-            <select id="im_count" onchange="updateCreditLabels()"><option value="2">2 ta image</option><option value="3">3 ta image</option><option value="4" selected>4 ta image</option></select></div>
+            <select id="im_count" onchange="updateCreditLabels()"><option value="1">1 ta image</option><option value="2" selected>2 ta image</option><option value="3">3 ta image</option><option value="4">4 ta image</option></select></div>
             <div><label>Quality</label>
             <select id="im_quality"><option value="high" selected>720p — HD quality (best)</option><option value="std">Standard — fast</option></select></div>
+            <div><label>Model (Premium)</label>
+            <select id="im_model"><option value="nano-banana-pro" selected>Nano Banana Pro</option><option value="imagen-4">Imagen 4</option><option value="flux-schnell">Flux Schnell</option><option value="flux-dev">Flux Dev</option></select></div>
           </div>
           <p class="mut" id="imCost" style="font-size:13.5px;margin-top:12px"></p>
           <button class="btn" style="margin-top:8px" onclick="imGen()">Generate</button>
@@ -471,25 +547,33 @@
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
           <p class="mut" id="chEngine" style="font-size:13px;margin-top:10px">Engine: —</p>
           <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px;cursor:pointer"><input type="checkbox" id="chVoiceTgl" onchange="chVoiceTglSet(this.checked)" style="width:16px;height:16px;accent-color:var(--acc)"> Auto voice (uttor pore shunabe)</label>
-          <div id="chList" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:8px 2px"></div>
-          <label>Message</label><textarea id="ch_in" rows="3" placeholder="Ekhane lekho… (Enter = send, Shift+Enter = new line)" onkeydown="chKey(event)"></textarea>
-          <div style="display:flex;gap:8px;margin-top:10px">
-            <button class="btn" onclick="chSend()">Send</button>
-            <button class="btn ghost" id="chMicBtn" onclick="chMic()" title="Voice diye bolo">🎤</button>
-            <button class="btn ghost" onclick="chClear()">Clear chat</button>
+          <div class="chwrap">
+            <div class="chside">
+              <button class="btn newbtn" onclick="chNew()">➕ New Chat</button>
+              <div id="chConvs"><p class="mut" style="font-size:13px">Chat history load hocche…</p></div>
+            </div>
+            <div>
+              <div id="chList" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:8px 2px"></div>
+              <label>Message</label><textarea id="ch_in" rows="3" placeholder="Ekhane lekho… (Enter = send, Shift+Enter = new line)" onkeydown="chKey(event)"></textarea>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn" onclick="chSend()">Send</button>
+                <button class="btn ghost" id="chMicBtn" onclick="chMic()" title="Voice diye bolo">🎤</button>
+                <button class="btn ghost" onclick="chDeleteCurrent()">🗑 Ei chat muche felo</button>
+              </div>
+              <p class="msg" id="chMsg"></p>
+            </div>
           </div>
-          <p class="msg" id="chMsg"></p>
-          <p class="mut" style="font-size:13px;margin-top:10px">ChatGPT-r motoi kotha bola jay — code, script, idea, prosner uttor sob paba.</p>
+          <p class="mut" style="font-size:13px;margin-top:10px">ChatGPT-r motoi kotha bola jay — code, script, idea, prosner uttor sob paba. Chat history save thake — ber hoye abar asleo ager chat paba.</p>
         </div>
       </div>
     </div>
 
-    <!-- PLAN / CREDIT (v2): plan status + credit package/payment + token activation -->
+    <!-- PLAN / CREDIT (v2): plan status + credit package/payment -->
     <div class="page" id="pg-pay">
-      <div class="card"><h3>Current plan</h3><div id="licBox2"><p class="mut">None — package kino ba token diye activate koro.</p></div></div>
+      <div class="card"><h3>Current plan</h3><div id="licBox2"><p class="mut">None — package kine payment pathao, admin Active korlei plan chalu hobe.</p></div></div>
       <div class="card" style="margin-top:18px"><h3>🪙 Credit package</h3>
         <p style="font-size:22px;font-weight:800;margin:6px 0">Balance: <span id="payBal">—</span> <span class="mut" style="font-size:14px;font-weight:600">credits</span></p>
-        <p class="mut">Package kinle credit balance-e jog hobe — Video Studio, premium image/video/voice-e credit katbe. Age bKash/Nagad-e taka pathao, tarpor niche Transaction ID + payment er screenshot diye Send koro. Admin check kore Active korlei credit + plan chalu hobe — token lagbe na.</p>
+        <p class="mut">Package kinle credit balance-e jog hobe — Video Studio, premium image/video/voice-e credit katbe. Age bKash/Nagad-e taka pathao, tarpor niche Transaction ID + payment er screenshot diye Send koro. Admin check kore Active korlei credit + plan chalu hobe.</p>
         <p style="margin-top:10px">bKash / Nagad (Personal): <b class="acc" style="font-size:18px">01955984653</b></p>
         <div id="payPlans" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px"><p class="mut">Loading…</p></div>
       </div>
@@ -509,16 +593,6 @@
           <p class="msg" id="payMsg"></p>
         </div>
         <div class="card"><h3>Amar payment status</h3><div id="payMine"><p class="mut">Loading…</p></div></div>
-      </div>
-      <div class="card" style="margin-top:18px"><h3>Token diye active</h3>
-        <p class="mut">Admin theke token (MB-XXXX-XXXX-XXXX) pele ekhane bosao — ei device-e bind hoye plan er din ekhoni suru hobe.</p>
-        <label>License token</label><input id="tk_input" placeholder="MB-XXXX-XXXX-XXXX" autocomplete="off">
-        <div style="display:flex;gap:8px;margin-top:14px">
-          <button class="btn ghost" onclick="tkCheck()">Check token</button>
-          <button class="btn" onclick="tkActivate()">Activate</button>
-        </div>
-        <p class="msg" id="tkMsg"></p>
-        <p class="mut" style="font-size:13.5px">Ekta token ekta device-ei cholbe. Device bodlale mismatch error asle admin ke binding reset korte bolo — baki din gula choltei thakbe.</p>
       </div>
     </div>
 
@@ -559,7 +633,7 @@
           <div style="display:flex;gap:8px"><input id="stNameInput" placeholder="Tomar naam"><button class="btn sm" onclick="saveName()">Save</button></div>
           <p class="msg" id="nameMsg"></p>
           <label>Email (Gmail)</label><p id="stEmail"></p>
-          <label>Device ID (token binding)</label><p id="stDev"></p>
+          <label>Device ID</label><p id="stDev"></p>
           <label>Account created</label><p id="stCreated"></p>
           <button class="btn ghost" style="margin-top:14px" onclick="doLogout()">Log out</button>
         </div>
@@ -606,6 +680,16 @@ function deviceId(){
 /* ---------- session ---------- */
 const getSes = () => { try{ return JSON.parse(localStorage.getItem("zx_session")); }catch(e){ return null; } };
 const setSes = s => s ? localStorage.setItem("zx_session", JSON.stringify(s)) : localStorage.removeItem("zx_session");
+/* ---------- floating WhatsApp support ---------- */
+function waSupport(){
+  const s = getSes();
+  let msg = "Assalamu alaikum, Zordex niye help lagbe.";
+  if(s && s.user && s.user.email){
+    const nm = String(s.name || "").trim();
+    msg = "Assalamu alaikum, ami " + (nm ? nm + " (" + s.user.email + ")" : s.user.email) + ". Zordex niye help lagbe.";
+  }
+  window.open("https://wa.me/8801955984653?text=" + encodeURIComponent(msg), "_blank");
+}
 /* ---------- saved accounts (multi-account switcher) ---------- */
 function getAccounts(){ try{ const a = JSON.parse(localStorage.getItem("zx_accounts")); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function setAccounts(a){ try{ localStorage.setItem("zx_accounts", JSON.stringify(a)); }catch(e){} }
@@ -960,6 +1044,14 @@ async function finishVerifiedAuth(j, p){
       payment_method: p && p.payment_method ? p.payment_method : ""
     }, j.access_token);
   }catch(e){}
+  try{
+    const refCode = localStorage.getItem("zx_ref");
+    if(refCode){
+      const rr = await v2Call("claim_referral", { ref_code: refCode }, j.access_token);
+      if(rr.j && (rr.j.ok || rr.j.error === "invalid_code" || rr.j.error === "self_referral"))
+        localStorage.removeItem("zx_ref");
+    }
+  }catch(e){}
   clearPendingVerify();
   if(otpCooldownTimer){ clearInterval(otpCooldownTimer); otpCooldownTimer = null; }
   $("otpStep").style.display = "none";
@@ -1141,6 +1233,7 @@ async function doAuthInner(){
   }
 }
 function doLogout(){
+  chResetState();
   IM_SESSION = []; const ir = $("imResult"); if(ir) ir.innerHTML = ""; renderGal();
   TH_SESSION = []; renderThGal();
   licState = null; licLastGood = null; licFetchError = false; licAuthError = false; licOwnerId = null;
@@ -1174,6 +1267,7 @@ async function enterApp(){
     licState = null; licLastGood = null; licFetchError = false; licAuthError = false;
     licOwnerId = s.user.id;
   }
+  if(CH_OWNER !== s.user.id) chResetState(); // chat history is per-account
   $("authGate").style.display = "none";
   const sh = $("shell"); sh.style.display = "grid";
   saveCurrentAccount(); // migrate existing single session into the list
@@ -1236,6 +1330,7 @@ async function refreshLicense(){
 }
 function planName(d){ return d === 30 ? "1 month (30 days)" : d === 60 ? "2 months (60 days)" : d === 90 ? "3 months (90 days)" : d + " days"; }
 function renderLicense(){
+  renderExpiryAlert();
   const j = licState; let html;
   const retryHtml = `<p class="mut" style="margin-top:10px">Server-e connect hote parlo na — internet check kore abar try koro.</p><button class="btn sm" style="margin-top:10px" onclick="refreshLicense()">Retry</button>`;
   if(licAuthError && !j){
@@ -1247,16 +1342,16 @@ function renderLicense(){
       <p class="mut" style="margin-top:8px">Plan: <b style="color:var(--tx)">${esc(planName(j.plan_days))}</b><br>
       Meyad sesh: <b style="color:var(--tx)">${esc((j.expires_at||"").slice(0,10))}</b> — <b class="acc">${esc(j.days_left)} din baki</b></p>`;
   } else if(j && j.status === "blocked"){ html = `<p><b class="red">Account blocked</b></p><p class="mut">Admin er sathe WhatsApp-e contact koro.</p>`;
-  } else if(j && j.status === "expired"){ html = `<p><b class="red">Plan expired</b></p><p class="mut">Plan ba credit kinte Plan / Credit page-e jao, ba notun token diye activate koro.</p>`;
-  } else if(j && j.status === "device_mismatch"){ html = `<p><b class="red">Device mismatch</b></p><p class="mut">Tomar token onno device-e bind ache. Admin ke device reset korte bolo.</p>`;
-  } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">No license is linked to this account yet. Buy a plan from the admin, then paste the token in <a href="#" onclick="go('pay');return false">Plan / Credit</a> to activate — profiles and bonus accounts unlock right after.</p>`;
+  } else if(j && j.status === "expired"){ html = `<p><b class="red">Plan expired</b></p><p class="mut">Plan ba credit kinte Plan / Credit page-e jao.</p>`;
+  } else if(j && j.status === "device_mismatch"){ html = `<p><b class="red">Device mismatch</b></p><p class="mut">Tomar plan onno device-e bind ache. Admin ke device reset korte bolo.</p>`;
+  } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">Ekhono kono plan active hoy nai. <a href="#" onclick="go('pay');return false">Plan / Credit</a> page theke package kine payment pathao — admin Active korlei profiles ar bonus account unlock hoye jabe.</p>`;
   }
   if((licFetchError || licAuthError) && j) html += retryHtml;
   $("licBox").innerHTML = html; $("licBox2").innerHTML = html;
   const active = licActive();
   const unknown = !j && (licFetchError || licAuthError);
   updateCreditLabels();
-  $("qsBonus").textContent = active ? "Unlocked" : unknown ? "Unknown — retry" : "Locked — activate a token";
+  $("qsBonus").textContent = active ? "Unlocked" : unknown ? "Unknown — retry" : "Locked — plan active koro";
   $("qsBonus").style.color = active ? "var(--green)" : "";
   // VPN + bonus
   const b = (j && j.bonus) || {};
@@ -1264,11 +1359,11 @@ function renderLicense(){
   $("vpnBox").innerHTML = b.vpn_email
     ? credRow("Gmail", b.vpn_email) + credRow("Password", b.vpn_pass)
     : unknown ? unknownBox
-    : `<div class="lockbox">🔒 Locked. Activate your token in Plan / Credit and your VPN login appears here automatically.</div>`;
+    : `<div class="lockbox">🔒 Locked. Plan / Credit theke package kine plan active koro — VPN login ekhane auto asbe.</div>`;
   $("bonusBox").innerHTML = b.claude_email
     ? credRow("Gmail", b.claude_email) + credRow("Password", b.claude_pass)
     : unknown ? unknownBox
-    : `<div class="lockbox">🔒 Locked. Activate your token in Plan / Credit to unlock the bonus account.</div>`;
+    : `<div class="lockbox">🔒 Locked. Plan / Credit theke package kine plan active korlei bonus account unlock hobe.</div>`;
   // A definitive inactive state clears stale running profiles. A transient
   // fetch failure does not: the last known state (if any) remains in force.
   if(!active && !licFetchError && !licAuthError){ try{ localStorage.setItem(rkey, "{}"); }catch(e){} }
@@ -1281,49 +1376,79 @@ function cp(btn, txt){
   if(navigator.clipboard) navigator.clipboard.writeText(txt);
   const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(()=>btn.textContent=o, 1300);
 }
-/* ---------- token ---------- */
-async function tkCheck(){
-  const t = $("tk_input").value.trim(); const m = $("tkMsg");
-  if(!t){ m.textContent = "Age token ta bosao."; m.className="msg red"; return; }
-  m.textContent = "Check hocche…"; m.className="msg mut";
-  const { j } = await fnCall("validate", { token: t, device_id: deviceId() });
-  if(j.status === "valid" || j.ok){ m.textContent = "✓ Token thik ache — plan: " + planName(j.plan_days) + ". Ekhon Activate chap dao."; m.className="msg grn"; }
-  else { m.textContent = "✗ " + (j.status === "not_found" ? "Token pawa jay ni — thik kore bosao." : "Token status: " + esc(j.status||"invalid")); m.className="msg red"; }
-}
-async function tkActivate(){
-  const t = $("tk_input").value.trim(); const m = $("tkMsg");
-  if(!t){ m.textContent = "Age token ta bosao."; m.className="msg red"; return; }
-  m.textContent = "Activate hocche…"; m.className="msg mut";
-  try{
-    // Renew first so the server can link an unlinked token to this account.
-    // With an expired access token it previously activated by device only,
-    // then mylicense (account-based) still could not see the plan.
-    const s = await ensureFreshSession(false);
-    const { j } = await fnCall("activate", { token: t, device_id: deviceId() }, s ? s.access_token : null);
-    if(!j.ok){
-      m.textContent = "✗ Activate holo na: " + esc(j.status || j.error || "abar try koro");
-      m.className="msg red"; return;
-    }
-    // Immediately reflect the successful activation across Dashboard,
-    // Profiles Run gate, VPN & Bonus and Plan / Credit. This also remains
-    // the last-known state if the follow-up mylicense fetch hits a network
-    // failure; the awaited refresh then replaces it with server truth.
-    licState = { ok: true, status: "active", plan_days: j.plan_days,
-      expires_at: j.expires_at, days_left: j.days_left,
-      bonus: (licLastGood && licLastGood.bonus) || undefined };
-    licLastGood = licState; licFetchError = false; licAuthError = false;
-    const ses = getSes(); if(ses) licOwnerId = ses.user.id;
-    renderLicense();
-    m.textContent = "✓ Premium active! Meyad: " + esc((j.expires_at||"").slice(0,10)) + " (" + esc(j.days_left) + " din baki).";
-    m.className="msg grn";
-    await refreshLicense();
-    if(licFetchError){
-      m.textContent += " Dashboard-e Premium dekhano hocche; server status refresh-e connect hote parlo na — internet check kore Refresh status chap dao.";
-    }
-  }catch(e){
-    m.textContent = "✗ Activate holo na: Server-e connect hote parlo na — internet check kore abar try koro.";
-    m.className="msg red";
+/* ---------- dashboard: expiry alert / credit calc / recent / referral ---------- */
+function renderExpiryAlert(){
+  const el = $("dashExpiry"); if(!el) return;
+  const j = licState; let txt = "";
+  if(j && j.status === "expired"){
+    txt = "⚠️ Tomar plan er meyad sesh hoye geche — renew koro";
+  } else if(j && j.ok && j.status === "active"){
+    const d = Number(j.days_left);
+    if(isFinite(d) && d <= 7) txt = "⚠️ Tomar plan er meyad " + d + " din baki — renew koro";
   }
+  if(!txt){ el.style.display = "none"; el.innerHTML = ""; return; }
+  el.innerHTML = "<span>" + esc(txt) + "</span><button class=\"btn sm\" onclick=\"go('pay')\">Renew koro</button>";
+  el.style.display = "";
+}
+function renderCredCalc(){
+  const el = $("credCalc"); if(!el) return;
+  const bal = V2_BALANCE;
+  if(bal === null || bal === undefined || !isFinite(Number(bal))){ el.style.display = "none"; el.innerHTML = ""; return; }
+  const n = v => Math.floor(Number(bal) / v).toLocaleString("en-IN");
+  el.innerHTML = "Ei credit diye ~<b>" + n(4) + "</b> ta premium image, ~<b>" + n(40) + "</b> ta Shorts (8s), ba ~<b>" + n(5) + "</b> minute premium voice hobe";
+  el.style.display = "";
+}
+function renderRecentImages(){
+  const box = $("recentImgs"); if(!box) return;
+  const imgs = (typeof IM_SESSION !== "undefined" && Array.isArray(IM_SESSION)) ? IM_SESSION.slice(0, 6) : [];
+  box.innerHTML = imgs.length
+    ? '<div class="recentImgs">' + imgs.map(x => `<img src="${esc(x.u)}" alt="${esc(x.n || "image")}" loading="lazy" title="Image Generator khulo" onclick="go('aitools');openTool('img')">`).join("") + "</div>"
+    : '<p class="mut">Ei session-e ekhono image banao nai.</p>';
+}
+async function loadRecent(jwt){
+  renderRecentImages();
+  const box = $("recentChats"); if(!box || !jwt) return;
+  try{
+    const { ok, j } = await v2Call("chat_list", {}, jwt);
+    const chats = (ok && j.ok && Array.isArray(j.chats)) ? j.chats.slice(0, 3) : [];
+    box.innerHTML = chats.length
+      ? chats.map(c => `<div class="recentRow" onclick="dashOpenChat('${esc(c.id)}')"><span class="t">💬 ${esc(c.title || "New chat")}</span><span class="d">${esc(chFmtDate(c.updated_at || c.created_at))}</span></div>`).join("")
+      : '<p class="mut">Ekhono kono chat nai — AI Chat-e kotha bolo, ekhane dekhabe.</p>';
+  }catch(e){
+    box.innerHTML = '<p class="mut">Ekhono kono chat nai — AI Chat-e kotha bolo, ekhane dekhabe.</p>';
+  }
+}
+async function dashOpenChat(id){
+  go("aitools"); openTool("chat");
+  await chLoadHistory();
+  await chOpen(id);
+}
+async function loadReferral(jwt){
+  if(!jwt) return;
+  const msg = $("refMsg");
+  try{
+    const { ok, j } = await v2Call("myreferral", {}, jwt);
+    if(!ok || !j.ok) throw new Error("myreferral_failed");
+    if(j.link) $("refLink").value = j.link;
+    if(j.bonus !== null && j.bonus !== undefined && isFinite(Number(j.bonus)))
+      $("refBonusTxt").textContent = Number(j.bonus).toLocaleString("en-IN");
+    $("refStats").textContent = Number(j.joined || 0).toLocaleString("en-IN") + " jon join koreche · " + Number(j.earned || 0).toLocaleString("en-IN") + " credit peyecho";
+    if(msg){ msg.textContent = ""; msg.className = "msg"; }
+  }catch(e){
+    if(msg){ msg.textContent = "Referral link load holo na — page refresh diye abar try koro."; msg.className = "msg red"; }
+  }
+}
+function copyRefLink(btn){
+  const inp = $("refLink");
+  const v = inp ? inp.value.trim() : "";
+  const msg = $("refMsg");
+  if(!v){
+    if(msg){ msg.textContent = "Link ekhono load hoy nai — ektu pore abar try koro."; msg.className = "msg red"; }
+    return;
+  }
+  try{ inp.select(); }catch(e){}
+  cp(btn, v);
+  if(msg){ msg.textContent = "Link copy hoyeche — bondhu ke pathiye dao!"; msg.className = "msg grn"; }
 }
 /* ---------- countries ---------- */
 function fillCountries(){
@@ -1458,7 +1583,7 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat") chEngineShow(); updateCreditLabels(); }
+function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } updateCreditLabels(); }
 function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
@@ -1586,6 +1711,7 @@ function setBalance(v){
   const cb = $("credBal"); if(cb) cb.textContent = Number(V2_BALANCE).toLocaleString("en-IN");
   const pb = $("payBal"); if(pb) pb.textContent = Number(V2_BALANCE).toLocaleString("en-IN");
   const vs = $("vsBal"); if(vs) vs.textContent = Number(V2_BALANCE).toLocaleString("en-IN");
+  renderCredCalc();
   updateCreditLabels();
   try{ vsEstimate(); }catch(e){}
 }
@@ -1597,7 +1723,7 @@ function updateCreditLabels(){
   const im = $("imCost");
   if(im){
     const mode = $("im_mode") ? $("im_mode").value : "premium";
-    const n = Number(($("im_count") || {}).value || 4);
+    const n = Number(($("im_count") || {}).value || 2);
     im.innerHTML = mode === "premium"
       ? "Premium mode: <b>4 credit/image</b> × " + n + " ta = mot <b>" + (n * 4) + " credits</b> katbe · Tomar balance: <b>" + bal + "</b>" + (licActive() ? "" : " · Plan active na thakle Premium cholbe na — Free mode use korte parba.")
       : "Free mode: <b>0 credit</b> katbe (anonymous free engine, quality/limit thakte pare) · Tomar balance: <b>" + bal + "</b>";
@@ -1960,6 +2086,117 @@ function aiEngineName(engine){
 let CH_HIST = [];
 let _chBusy = false;
 let CH_LAST_ENGINE = "";
+/* ---------- AI Chat history (server-side, per account) ---------- */
+let CH_CONV_ID = null;      // current conversation id (null = new, unsaved)
+let CH_CONVS = [];          // [{id,title,updated_at}] newest first
+let CH_OWNER = null;        // user_id the in-memory chat belongs to
+let CH_LOADED = false;      // history fetched for CH_OWNER
+let _chSaveTimer = null;
+function chResetState(){
+  CH_HIST = []; CH_CONV_ID = null; CH_CONVS = []; CH_OWNER = null; CH_LOADED = false;
+  if(_chSaveTimer){ clearTimeout(_chSaveTimer); _chSaveTimer = null; }
+  const l = $("chList"); if(l) l.innerHTML = "";
+  const c = $("chConvs"); if(c) c.innerHTML = "";
+  const m = $("chMsg"); if(m) m.textContent = "";
+}
+function chFmtDate(iso){
+  try{
+    const d = new Date(iso), now = new Date();
+    const sameDay = d.toDateString() === now.toDateString();
+    return sameDay
+      ? d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+      : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  }catch(e){ return ""; }
+}
+function chRenderConvs(){
+  const box = $("chConvs"); if(!box) return;
+  if(!CH_CONVS.length){
+    box.innerHTML = '<p class="mut" style="font-size:13px">Ekhono kono chat nai — New Chat diye suru koro.</p>';
+    return;
+  }
+  box.innerHTML = CH_CONVS.map(c =>
+    `<div class="chconv${c.id === CH_CONV_ID ? " on" : ""}" onclick="chOpen('${esc(c.id)}')">
+       <div class="t"><b>${esc(c.title || "New chat")}</b><small>${esc(chFmtDate(c.updated_at))}</small></div>
+       <button class="del" title="Chat muche felo" onclick="event.stopPropagation();chDelete('${esc(c.id)}')">🗑</button>
+     </div>`).join("");
+}
+function chRenderHist(){
+  const list = $("chList"); list.innerHTML = "";
+  CH_HIST.forEach(h => chBubble(h.role === "user" ? "user" : "ai", h.text));
+  list.scrollTop = list.scrollHeight;
+}
+async function chApi(action, body){
+  const s = await ensureFreshSession(false);
+  if(!s || !s.access_token) return { ok: false, j: {} };
+  return v2Call(action, body || {}, s.access_token);
+}
+async function chLoadHistory(){
+  const s = getSes(); if(!s || !s.user) return;
+  if(CH_OWNER !== s.user.id){ chResetState(); CH_OWNER = s.user.id; }
+  if(CH_LOADED){ chRenderConvs(); return; }
+  const box = $("chConvs");
+  if(box) box.innerHTML = '<p class="mut" style="font-size:13px">Chat history load hocche…</p>';
+  const { ok, j } = await chApi("chat_list");
+  if(!getSes() || getSes().user.id !== CH_OWNER) return; // account changed mid-load
+  CH_LOADED = true;
+  CH_CONVS = (ok && j.ok && Array.isArray(j.chats)) ? j.chats : [];
+  chRenderConvs();
+  if(CH_CONVS.length && !CH_CONV_ID && !CH_HIST.length) await chOpen(CH_CONVS[0].id);
+}
+async function chOpen(id){
+  if(_chBusy) return;
+  const { ok, j } = await chApi("chat_get", { id });
+  if(!ok || !j.ok || !j.chat) return;
+  CH_CONV_ID = j.chat.id;
+  CH_HIST = (Array.isArray(j.chat.messages) ? j.chat.messages : [])
+    .filter(h => h && h.text)
+    .map(h => ({ role: h.role === "user" ? "user" : "model", text: String(h.text) }));
+  $("chMsg").textContent = "";
+  chRenderHist(); chRenderConvs(); chEngineShow();
+}
+function chNew(){
+  if(_chBusy) return;
+  CH_CONV_ID = null; CH_HIST = [];
+  $("chList").innerHTML = ""; $("chMsg").textContent = "";
+  chRenderConvs(); chEngineShow();
+  const inp = $("ch_in"); if(inp) inp.focus();
+}
+async function chDelete(id){
+  if(!confirm("Ei chat ta muche felba?")) return;
+  const { ok, j } = await chApi("chat_delete", { id });
+  if(!ok || !j.ok) return;
+  CH_CONVS = CH_CONVS.filter(c => c.id !== id);
+  if(CH_CONV_ID === id){ CH_CONV_ID = null; CH_HIST = []; $("chList").innerHTML = ""; }
+  chRenderConvs();
+}
+function chDeleteCurrent(){
+  if(CH_CONV_ID){ chDelete(CH_CONV_ID); return; }
+  CH_HIST = []; $("chList").innerHTML = ""; $("chMsg").textContent = "";
+}
+function chSaveSoon(){
+  if(_chSaveTimer) clearTimeout(_chSaveTimer);
+  _chSaveTimer = setTimeout(chSaveNow, 600);
+}
+let _chSaveBusy = false, _chSaveQueued = false;
+async function chSaveNow(){
+  _chSaveTimer = null;
+  if(_chSaveBusy){ _chSaveQueued = true; return; } // one save at a time (no duplicate rows)
+  const s = getSes(); if(!s || !s.user || !CH_HIST.length) return;
+  if(CH_OWNER !== s.user.id) return; // never save into another account
+  _chSaveBusy = true;
+  try{
+    const snapshot = CH_HIST.slice(-100);
+    const { ok, j } = await chApi("chat_save", { id: CH_CONV_ID || undefined, messages: snapshot });
+    if(ok && j.ok && j.chat && getSes() && getSes().user.id === CH_OWNER){
+      CH_CONV_ID = j.chat.id;
+      const row = { id: j.chat.id, title: j.chat.title, updated_at: j.chat.updated_at };
+      CH_CONVS = [row].concat(CH_CONVS.filter(c => c.id !== row.id));
+      chRenderConvs();
+    }
+  }catch(e){ /* save failure is silent; next exchange retries */ }
+  _chSaveBusy = false;
+  if(_chSaveQueued){ _chSaveQueued = false; chSaveNow(); }
+}
 function chEngineShow(){
   const tgl = $("chVoiceTgl"); if(tgl) tgl.checked = chVoiceAuto();
   if(licActive()){ $("chEngine").textContent = "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — credit kate na)"; return; }
@@ -1987,20 +2224,35 @@ function chBubble(role, text){
   const list = $("chList"); list.appendChild(d); list.scrollTop = list.scrollHeight;
 }
 function chKey(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); chSend(); } }
-function chClear(){ CH_HIST = []; $("chList").innerHTML = ""; $("chMsg").textContent = ""; chEngineShow(); }
 /* ---------- AI Chat — voice (mic input + speak replies) ---------- */
 function chVoiceAuto(){ try{ return localStorage.getItem("zx_chat_voice") === "1"; }catch(e){ return false; } }
 function chVoiceTglSet(on){ try{ localStorage.setItem("zx_chat_voice", on ? "1" : "0"); }catch(e){} }
 function chCleanSpeak(t){ return String(t || "").replace(/[*#`>]/g, "").replace(/\s+/g, " ").trim(); }
+/* Reply er bhasha script dekhe bujha: Bangla script -> bn-BD, Devanagari -> hi-IN, na hole en-US.
+   Mixed reply hole je script beshi, sei bhasha. */
+function chDetectLang(text){
+  const t = String(text || "");
+  const bn = (t.match(/[\u0980-\u09FF]/g) || []).length;
+  const hi = (t.match(/[\u0900-\u097F]/g) || []).length;
+  const en = (t.match(/[A-Za-z]/g) || []).length;
+  if(bn > 0 && bn >= hi && bn >= en) return { code: "bn", locale: "bn-BD" };
+  if(hi > 0 && hi >= en) return { code: "hi", locale: "hi-IN" };
+  return { code: "en", locale: "en-US" };
+}
 function chSpeakText(text){
   if(!("speechSynthesis" in window)) return;
   if(speechSynthesis.speaking || speechSynthesis.pending){ speechSynthesis.cancel(); return; }
   const clean = chCleanSpeak(text);
   if(!clean) return;
+  const lang = chDetectLang(clean);
   const u = new SpeechSynthesisUtterance(clean);
-  const vs = FV_VOICES.length ? FV_VOICES : speechSynthesis.getVoices();
-  const bv = vs.find(v => /^bn/i.test(v.lang || ""));
-  if(bv) u.voice = bv;
+  u.lang = lang.locale;
+  const fresh = speechSynthesis.getVoices();
+  const vs = fresh.length >= FV_VOICES.length ? fresh : FV_VOICES;
+  const norm = v => String(v.lang || "").toLowerCase().replace(/_/g, "-");
+  const voice = vs.find(v => norm(v) === lang.locale.toLowerCase())
+    || vs.find(v => norm(v).startsWith(lang.code));
+  if(voice) u.voice = voice;
   u.rate = 1;
   speechSynthesis.cancel();
   speechSynthesis.speak(u);
@@ -2111,6 +2363,7 @@ async function chSend(){
   CH_HIST.push({ role: "model", text: reply });
   chSetEngine(used);
   chBubble("ai", reply);
+  chSaveSoon();
   if(chVoiceAuto()) chSpeakText(reply);
 }
 /* ---------- Image Generator ---------- */
@@ -2132,7 +2385,7 @@ async function imGen(){
   const p = $("im_prompt").value.trim(); const m = $("imMsg");
   if(!p){ m.textContent = "Age prompt lekho."; m.className = "msg red"; return; }
   if(_imBusy){ m.textContent = "Age ager gula sesh hok..."; m.className = "msg mut"; return; }
-  const n = Number($("im_count").value || 4);
+  const n = Number($("im_count").value || 2);
   const mode = $("im_mode") ? $("im_mode").value : "premium";
   const QUAL = $("im_quality") ? $("im_quality").value : "high";
   const q = p + ", ultra detailed, tack sharp focus, frozen moment, no motion blur, high quality, crisp, 8k";
@@ -2154,7 +2407,7 @@ async function imGen(){
         const r = await fetchT(SB_URL + "/functions/v1/zordex-image", {
           method: "POST",
           headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: q, width: wh[0], height: wh[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId() })
+          body: JSON.stringify({ prompt: q, width: wh[0], height: wh[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId(), model: $("im_model") ? $("im_model").value : "" })
         }, 120000);
         setBalance(r.headers.get("X-Zordex-Balance"));
         if(!r.ok){
@@ -2232,6 +2485,7 @@ async function imGen(){
 }
 function renderGal(){
   $("imGal").innerHTML = IM_SESSION.length ? IM_SESSION.map(x => `<div><img src="${x.u}" loading="lazy"><a class="btn sm" style="margin-top:4px" href="${x.u}" download="${x.n}">Download</a></div>`).join("") : '<p class="mut">No images yet.</p>';
+  renderRecentImages();
 }
 /* ---------- Thumbnail Generator ---------- */
 let TH_SESSION = [];
@@ -2646,6 +2900,13 @@ function pkDownload(){
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "youtube-seo-pack.txt"; a.click();
 }
 /* ---------- boot ---------- */
+try{
+  const _refParam = new URLSearchParams(location.search).get("ref");
+  if(_refParam){
+    const _refCode = _refParam.trim().toUpperCase().slice(0, 20);
+    if(_refCode) localStorage.setItem("zx_ref", _refCode);
+  }
+}catch(e){}
 $("devIdTxt").textContent = deviceId();
 authTab(authMode);
 renderGal();
@@ -2655,6 +2916,16 @@ handleAuthCallback().then(done => { if(!done && getSes()) enterApp(); });
 /* ================= v2: credits / payment / Video Studio ================= */
 const FN2 = SB_URL + "/functions/v1/zordex-v2";
 let V2_PLANS = [];
+let V2_MODELS = null;
+function renderImModels(){
+  const sel = $("im_model"); if(!sel || !V2_MODELS) return;
+  const imgs = (Array.isArray(V2_MODELS.image) ? V2_MODELS.image : [])
+    .filter(m => m && m.visible !== false && m.key !== "pollinations-free");
+  if(!imgs.length) return;
+  const cur = sel.value;
+  sel.innerHTML = imgs.map(m => `<option value="${esc(m.key)}">${esc(m.name || m.key)}</option>`).join("");
+  if(imgs.some(m => m.key === cur)) sel.value = cur;
+}
 async function v2Call(action, body, jwt){
   const r = await fetchT(FN2, { method: "POST",
     headers: { apikey: SB_KEY, Authorization: "Bearer " + (jwt || SB_KEY), "Content-Type": "application/json" },
@@ -2671,14 +2942,28 @@ async function loadV2(){
   const cfg = await v2Call("myconfig", {}, jwt);
   if(cfg.ok && cfg.j.ok){
     V2_PLANS = cfg.j.plans || [];
+    V2_MODELS = cfg.j.model_visibility || null;
+    renderImModels();
     $("miStudio").style.display = cfg.j.video_studio ? "" : "none";
     renderPayPlans();
+    const ann = typeof cfg.j.announcement === "string" ? cfg.j.announcement.trim() : "";
+    const ab = $("dashAnnounce");
+    if(ab){
+      if(ann){ ab.textContent = "📢 " + ann; ab.style.display = ""; }
+      else { ab.textContent = ""; ab.style.display = "none"; }
+    }
+    if(cfg.j.referral_bonus !== null && cfg.j.referral_bonus !== undefined && isFinite(Number(cfg.j.referral_bonus))){
+      const rb = $("refBonusTxt");
+      if(rb) rb.textContent = Number(cfg.j.referral_bonus).toLocaleString("en-IN");
+    }
   }
   if(jwt){
     const cr = await v2Call("mycredits", {}, jwt);
     if(cr.ok && cr.j.ok){ V2_BALANCE = cr.j.balance; renderCredits(cr.j); }
     const mp = await v2Call("mypayments", {}, jwt);
     if(mp.ok && mp.j.ok) renderMyPayments(mp.j.payments || []);
+    loadRecent(jwt).catch(()=>{});
+    loadReferral(jwt).catch(()=>{});
   }
   vsEstimate();
   updateCreditLabels();
@@ -2688,6 +2973,7 @@ function renderCredits(j){
   $("credBal").textContent = Number(j.balance).toLocaleString("en-IN");
   const pb = $("payBal"); if(pb) pb.textContent = Number(j.balance).toLocaleString("en-IN");
   const vs = $("vsBal"); if(vs) vs.textContent = Number(j.balance).toLocaleString("en-IN");
+  renderCredCalc();
   updateCreditLabels();
 }
 function renderPayPlans(){
