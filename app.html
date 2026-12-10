@@ -143,9 +143,317 @@
     main{ padding-bottom:96px; }
     #authGate{ padding-bottom:110px; }
   }
+
+  /* ===== ZORDEX PREMIUM GLASS REDESIGN (owner-approved mockups) ===== */
+  :root{ --acc2:#0ea5e9; --glass:rgba(13,26,52,.62); --line2:rgba(125,180,255,.16); }
+  body{ background:radial-gradient(900px 520px at 88% -12%,rgba(34,211,238,.15),transparent 60%),radial-gradient(820px 520px at -12% 112%,rgba(167,139,250,.11),transparent 60%),radial-gradient(600px 400px at 50% 120%,rgba(14,165,233,.07),transparent 60%),#060d1f; background-attachment:fixed; }
+  /* per-section accent (background stays navy; buttons/borders/glows change) */
+  body[data-page="aitools"],body[data-page="studio"]{ --acc:#a78bfa; --acc2:#e879f9; --accD:#1e1040; }
+  body[data-page="pay"]{ --acc:#f5c451; --acc2:#f59e0b; --accD:#2a1c02; }
+  body[data-tool="voice"]{ --acc:#34d399; --acc2:#10b981; --accD:#022c1e; }
+  body[data-tool="img"],body[data-tool="thumb"]{ --acc:#fb923c; --acc2:#f43f5e; --accD:#2b1202; }
+  ::selection{ background:var(--acc); color:var(--accD); }
+  ::-webkit-scrollbar{ width:10px; height:10px; } ::-webkit-scrollbar-thumb{ background:rgba(125,180,255,.22); border-radius:99px; border:2px solid #060d1f; } ::-webkit-scrollbar-track{ background:transparent; }
+  /* glass surfaces */
+  .card,.toolcard,.prof,.planrow,.acctrow,.chside,.lockbox,.cred,.recentRow,.idgrid .cell,.plans3 .p{ background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),var(--glass); border:1px solid var(--line2); border-radius:16px; box-shadow:0 12px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+  .card{ padding:24px; }
+  .card h3{ letter-spacing:.2px; }
+  .card>h3::before{ content:""; display:inline-block; width:8px; height:18px; border-radius:4px; background:linear-gradient(180deg,var(--acc),var(--acc2)); margin-right:10px; vertical-align:-3px; box-shadow:0 0 12px var(--acc); }
+  .toolcard{ transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+  .toolcard:hover{ transform:translateY(-3px); border-color:var(--acc); box-shadow:0 18px 38px rgba(0,0,0,.5),0 0 22px -6px var(--acc); }
+  .toolcard h4{ font-size:17.5px; }
+  .prof,.planrow,.acctrow,.recentRow{ transition:border-color .15s ease,transform .15s ease; }
+  .prof:hover,.planrow:hover,.acctrow:hover{ border-color:var(--acc); }
+  /* buttons */
+  .btn{ background:linear-gradient(135deg,var(--acc),var(--acc2)); color:var(--accD); border-radius:11px; box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 16px -6px var(--acc); transition:transform .15s ease,filter .15s ease,box-shadow .15s ease; }
+  .btn:hover{ transform:translateY(-1px); filter:brightness(1.08); }
+  .btn:active{ transform:translateY(0) scale(.99); }
+  .btn.ghost{ background:rgba(255,255,255,.03); border:1px solid var(--line2); color:var(--tx); box-shadow:none; }
+  .btn.ghost:hover{ border-color:var(--acc); color:var(--acc); }
+  .btn.red{ background:linear-gradient(135deg,#f4503c,#dc2626); color:#fff; }
+  .btn.wa{ background:linear-gradient(135deg,#25D366,#128C7E); color:#04160a; }
+  .btn.locked{ background:rgba(255,255,255,.02); color:var(--mut); border:1px dashed var(--line2); box-shadow:none; }
+  /* inputs */
+  input,select,textarea{ background:rgba(6,13,31,.55); border:1px solid var(--line2); border-radius:11px; transition:border-color .15s ease,box-shadow .15s ease; }
+  input:focus,select:focus,textarea:focus{ border-color:var(--acc); box-shadow:0 0 0 3px rgba(34,211,238,.16); box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 24%,transparent); }
+  select option{ background:#0b1730; color:var(--tx); }
+  fieldset{ border:1px solid var(--line2); border-radius:14px; background:rgba(255,255,255,.015); }
+  hr{ border:0; border-top:1px solid var(--line2) !important; }
+  /* sidebar */
+  aside{ background:linear-gradient(180deg,rgba(10,22,46,.88),rgba(6,13,31,.94)); border-right:1px solid var(--line2); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  aside .logo,#authGate .logo{ background:linear-gradient(92deg,#22d3ee,#818cf8 55%,#e879f9); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 14px rgba(34,211,238,.35)); }
+  .mi{ border-radius:11px; transition:background .15s ease,transform .15s ease; }
+  .mi:hover{ background:rgba(255,255,255,.055); }
+  .mi.on{ background:linear-gradient(135deg,var(--acc),var(--acc2)); color:var(--accD); box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 18px -6px var(--acc); }
+  .avatar{ background:linear-gradient(135deg,#12325e,#1d4ed8); box-shadow:0 0 0 2px var(--acc),0 4px 14px rgba(0,0,0,.4); }
+  /* auth gate */
+  #authGate{ padding-top:52px; }
+  #authGate .card{ border-radius:20px; padding:28px; }
+  .toggle button{ background:rgba(255,255,255,.03); border:1px solid var(--line2); border-radius:11px; transition:all .15s ease; }
+  .toggle button.on{ background:linear-gradient(135deg,var(--acc),var(--acc2)); color:var(--accD); border-color:transparent; box-shadow:0 8px 20px rgba(0,0,0,.4); }
+  /* badges + pills */
+  .cc{ background:rgba(34,211,238,.14); color:#7cc4ff; border:1px solid rgba(124,196,255,.35); border-radius:99px; padding:2px 10px; }
+  .runpill,.badge-act{ background:rgba(34,197,94,.13); box-shadow:0 0 12px -4px var(--green); }
+  /* dashboard bits */
+  .bannerAnnounce{ background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(167,139,250,.07)); border:1px solid rgba(34,211,238,.45); border-radius:16px; backdrop-filter:blur(8px); }
+  .dashBanner{ border-radius:16px; }
+  .goldCard{ --acc:#f5c451; --acc2:#f59e0b; --accD:#2a1c02; border-color:rgba(245,196,81,.38); box-shadow:0 12px 32px rgba(0,0,0,.38),0 0 26px -10px rgba(245,196,81,.55),inset 0 1px 0 rgba(255,255,255,.06); }
+  .recentImgs img,.gal img{ border-radius:12px; border:1px solid var(--line2); box-shadow:0 8px 20px rgba(0,0,0,.35); }
+  /* chat */
+  .chconv{ border-radius:11px; transition:background .15s ease,border-color .15s ease; }
+  .chconv.on{ background:rgba(167,139,250,.12); border-color:var(--acc); }
+  #chList>div{ border-radius:16px !important; box-shadow:0 8px 22px rgba(0,0,0,.32); line-height:1.6; }
+  #chList>div[style*="flex-end"]{ background:linear-gradient(135deg,var(--acc),var(--acc2)) !important; color:var(--accD) !important; border-bottom-right-radius:5px !important; }
+  #chList>div[style*="flex-start"]{ background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),var(--glass) !important; border:1px solid var(--line2) !important; border-bottom-left-radius:5px !important; backdrop-filter:blur(8px); }
+  a.acc{ text-decoration:none; } a.acc:hover{ text-decoration:underline; }
+  @media(max-width:560px){
+    .frow{ grid-template-columns:1fr; }
+    .gal{ grid-template-columns:1fr 1fr; }
+    aside .logo{ font-size:19px; letter-spacing:4px; }
+    .card{ padding:18px; }
+    #authGate .card{ padding:20px; }
+  }
+
+  /* ===== ZORDEX BLACK GOLD LUXURY THEME ===== */
+  :root{
+    --bg:#070605; --panel:#141109; --panel2:#100d08; --in:#0b0906;
+    --line:rgba(212,175,55,.24); --line2:rgba(212,175,55,.24);
+    --tx:#f5efe0; --mut:#b8ab8a;
+    --acc:#e6c15c; --acc2:#b8860b; --accD:#1a1205;
+    --glass:rgba(20,18,12,.72);
+    --green:#4ade80; --red:#fb6f5c; --wa:#25D366;
+  }
+  body{
+    background:
+      radial-gradient(920px 540px at 88% -12%,rgba(212,175,55,.13),transparent 62%),
+      radial-gradient(820px 540px at -12% 112%,rgba(146,96,24,.10),transparent 62%),
+      radial-gradient(640px 420px at 50% 122%,rgba(245,213,118,.055),transparent 62%),
+      linear-gradient(180deg,#0a0907,#050505 58%,#070605);
+    background-attachment:fixed; color:var(--tx);
+  }
+  /* One luxury theme everywhere: only subtle gold shade changes by section. */
+  body[data-page="aitools"],body[data-page="studio"]{ --acc:#f0d48a; --acc2:#c99a2e; --accD:#1d1505; }
+  body[data-page="pay"]{ --acc:#f5d576; --acc2:#b8860b; --accD:#1a1205; }
+  body[data-tool="voice"]{ --acc:#e8cf8f; --acc2:#b98a24; --accD:#1b1406; }
+  body[data-tool="img"],body[data-tool="thumb"]{ --acc:#f2c96d; --acc2:#a87408; --accD:#1c1304; }
+  ::selection{ background:#d4af37; color:#171106; }
+  ::-webkit-scrollbar-thumb{ background:rgba(212,175,55,.34); border:2px solid #070605; }
+  h1,h2,h3,h4{ color:#f7f0dc; }
+  .card,.toolcard,.prof,.planrow,.acctrow,.chside,.lockbox,.cred,.recentRow,.idgrid .cell,.plans3 .p{
+    background:linear-gradient(160deg,rgba(245,213,118,.055),rgba(255,255,255,.012)),var(--glass);
+    border:1px solid rgba(212,175,55,.25); border-radius:16px;
+    box-shadow:0 14px 34px rgba(0,0,0,.52),inset 0 1px 0 rgba(245,213,118,.08);
+  }
+  .card>h3::before{ background:linear-gradient(180deg,#f5d576,#b8860b); box-shadow:0 0 13px rgba(212,175,55,.72); }
+  .toolcard:hover,.prof:hover,.planrow:hover,.acctrow:hover,.recentRow:hover{
+    border-color:rgba(245,213,118,.72);
+    box-shadow:0 18px 40px rgba(0,0,0,.58),0 0 24px -7px rgba(212,175,55,.78);
+  }
+  .btn{
+    background:linear-gradient(135deg,#f5d576 0%,#d4af37 52%,#b8860b 100%);
+    color:#1a1205; border:1px solid rgba(255,231,160,.36);
+    box-shadow:0 9px 22px rgba(0,0,0,.48),0 0 18px -7px rgba(212,175,55,.88);
+  }
+  .btn:hover{ filter:brightness(1.07); }
+  .btn.ghost{ background:rgba(245,213,118,.035); border:1px solid rgba(212,175,55,.30); color:var(--tx); box-shadow:none; }
+  .btn.ghost:hover{ border-color:#d4af37; color:#f5d576; }
+  .btn.red{ background:linear-gradient(135deg,#fb6f5c,#c93a2e); color:#fff7ed; border-color:rgba(255,180,160,.28); }
+  .btn.wa{ background:linear-gradient(135deg,#25D366,#128C7E); color:#04160a; border-color:rgba(150,255,190,.28); }
+  .btn.locked{ background:rgba(245,213,118,.025); color:var(--mut); border:1px dashed rgba(212,175,55,.30); }
+  input,select,textarea{
+    background:rgba(9,8,6,.78); border:1px solid rgba(212,175,55,.24); color:var(--tx);
+  }
+  input::placeholder,textarea::placeholder{ color:#8d8065; }
+  input:focus,select:focus,textarea:focus{
+    border-color:#d4af37; box-shadow:0 0 0 3px rgba(212,175,55,.18);
+  }
+  select option{ background:#17130c; color:var(--tx); }
+  fieldset{ border-color:rgba(212,175,55,.24); background:rgba(245,213,118,.018); }
+  hr{ border-top-color:rgba(212,175,55,.20) !important; }
+  aside{
+    background:linear-gradient(180deg,rgba(18,15,10,.94),rgba(5,5,5,.97));
+    border-right:1px solid rgba(212,175,55,.25);
+  }
+  aside .logo,#authGate .logo{
+    background:linear-gradient(92deg,#fff0b8 0%,#f5d576 34%,#d4af37 62%,#9a6b08 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 15px rgba(212,175,55,.38));
+  }
+  .mi{ color:#e9dfc9; }
+  .mi:hover{ background:rgba(245,213,118,.065); color:#fff3cf; }
+  .mi.on{
+    background:linear-gradient(135deg,#f5d576,#d4af37 55%,#b8860b); color:#1a1205;
+    box-shadow:0 9px 24px rgba(0,0,0,.5),0 0 19px -6px rgba(212,175,55,.9);
+  }
+  .avatar{
+    background:linear-gradient(135deg,#3a2c10,#171106); color:#f5d576;
+    box-shadow:0 0 0 2px #d4af37,0 5px 16px rgba(0,0,0,.5);
+  }
+  .toggle button{ background:rgba(245,213,118,.035); border-color:rgba(212,175,55,.24); color:var(--tx); }
+  .toggle button.on{
+    background:linear-gradient(135deg,#f5d576,#d4af37 55%,#b8860b); color:#1a1205;
+    border-color:rgba(255,231,160,.36); box-shadow:0 9px 22px rgba(0,0,0,.46),0 0 17px -7px rgba(212,175,55,.85);
+  }
+  .cc{ background:rgba(212,175,55,.13); color:#f5d576; border:1px solid rgba(212,175,55,.38); }
+  .runpill,.badge-act{ background:rgba(74,222,128,.12); color:#86efac; border-color:rgba(74,222,128,.62); box-shadow:0 0 13px -5px rgba(74,222,128,.8); }
+  .stat-grid b,#credBal,#payBal,#vsBal{
+    background:linear-gradient(92deg,#fff0b8,#d4af37 68%,#b8860b);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .bannerAnnounce{
+    background:linear-gradient(135deg,rgba(212,175,55,.17),rgba(212,175,55,.045));
+    border:1px solid rgba(212,175,55,.48); box-shadow:0 8px 24px rgba(0,0,0,.38),0 0 22px -12px rgba(212,175,55,.75);
+  }
+  .bannerWarn{
+    background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(201,58,46,.10)) padding-box,
+               linear-gradient(90deg,#d4af37,#c93a2e) border-box;
+  }
+  .goldCard{
+    --acc:#f5d576; --acc2:#b8860b; --accD:#1a1205;
+    border-color:rgba(245,213,118,.46);
+    box-shadow:0 14px 34px rgba(0,0,0,.52),0 0 28px -10px rgba(212,175,55,.72),inset 0 1px 0 rgba(245,213,118,.10);
+  }
+  .recentImgs img,.gal img{ border-color:rgba(212,175,55,.25); }
+  .chconv:hover{ background:rgba(245,213,118,.055); }
+  .chconv.on{ background:rgba(212,175,55,.13); border-color:#d4af37; }
+  #chList>div[style*="flex-end"]{
+    background:linear-gradient(135deg,#f5d576,#d4af37 58%,#b8860b) !important;
+    color:#1a1205 !important; box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 18px -8px rgba(212,175,55,.8);
+  }
+  #chList>div[style*="flex-start"]{
+    background:linear-gradient(160deg,rgba(245,213,118,.05),rgba(255,255,255,.012)),rgba(20,18,12,.74) !important;
+    border:1px solid rgba(212,175,55,.25) !important; color:var(--tx) !important;
+  }
+  .waFloat{ background:#25D366; box-shadow:0 7px 20px rgba(0,0,0,.58),0 0 18px -7px rgba(37,211,102,.85); }
+  .waFloat .waTip{ background:#17130c; color:#f5efe0; border-color:rgba(212,175,55,.32); }
+
+
+  /* ===== ZORDEX PURPLE COSMIC THEME (owner reference image) ===== */
+  :root{
+    --bg:#12061f; --panel:#1d0b33; --panel2:#180828; --in:#150726;
+    --line:rgba(232,121,249,.28); --line2:rgba(232,121,249,.28);
+    --tx:#ffffff; --mut:#c4b5fd;
+    --acc:#e879f9; --acc2:#a855f7; --accD:#ffffff;
+    --glass:rgba(38,16,64,.55);
+    --green:#4ade80; --red:#fb7185; --wa:#25D366;
+  }
+  body{
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.85),transparent 60%),
+      radial-gradient(1px 1px at 28% 64%,rgba(255,255,255,.6),transparent 60%),
+      radial-gradient(1.5px 1.5px at 44% 12%,rgba(240,171,252,.8),transparent 60%),
+      radial-gradient(1px 1px at 58% 38%,rgba(255,255,255,.55),transparent 60%),
+      radial-gradient(1.5px 1.5px at 71% 78%,rgba(255,255,255,.7),transparent 60%),
+      radial-gradient(1px 1px at 83% 24%,rgba(196,181,253,.8),transparent 60%),
+      radial-gradient(1.5px 1.5px at 92% 56%,rgba(255,255,255,.65),transparent 60%),
+      radial-gradient(1px 1px at 6% 86%,rgba(240,171,252,.6),transparent 60%),
+      radial-gradient(980px 560px at 90% -14%,rgba(217,70,239,.30),transparent 62%),
+      radial-gradient(880px 560px at -14% 112%,rgba(124,58,237,.34),transparent 62%),
+      radial-gradient(700px 460px at 52% 124%,rgba(168,85,247,.18),transparent 62%),
+      radial-gradient(560px 380px at 18% -8%,rgba(88,28,135,.42),transparent 62%),
+      linear-gradient(180deg,#180830,#12061f 55%,#0d0419);
+    background-attachment:fixed; color:var(--tx);
+  }
+  /* One cosmic theme everywhere: only subtle pink/purple shade changes by section. */
+  body[data-page="aitools"],body[data-page="studio"]{ --acc:#f0abfc; --acc2:#c026d3; --accD:#ffffff; }
+  body[data-page="pay"]{ --acc:#e879f9; --acc2:#9333ea; --accD:#ffffff; }
+  body[data-tool="voice"]{ --acc:#d8b4fe; --acc2:#a855f7; --accD:#ffffff; }
+  body[data-tool="img"],body[data-tool="thumb"]{ --acc:#f0abfc; --acc2:#db2777; --accD:#ffffff; }
+  ::selection{ background:#d946ef; color:#ffffff; }
+  ::-webkit-scrollbar-thumb{ background:rgba(217,70,239,.40); border:2px solid #12061f; }
+  h1,h2,h3,h4{ color:#ffffff; }
+  .card,.toolcard,.prof,.planrow,.acctrow,.chside,.lockbox,.cred,.recentRow,.idgrid .cell,.plans3 .p{
+    background:linear-gradient(160deg,rgba(240,171,252,.07),rgba(255,255,255,.012)),var(--glass);
+    border:1px solid rgba(232,121,249,.28); border-radius:16px;
+    box-shadow:0 14px 34px rgba(5,0,18,.55),0 0 24px -14px rgba(217,70,239,.65),inset 0 1px 0 rgba(240,171,252,.10);
+  }
+  .card>h3::before{ background:linear-gradient(180deg,#f0abfc,#a855f7); box-shadow:0 0 13px rgba(232,121,249,.85); }
+  .toolcard:hover,.prof:hover,.planrow:hover,.acctrow:hover,.recentRow:hover{
+    border-color:rgba(240,171,252,.75);
+    box-shadow:0 18px 40px rgba(5,0,18,.6),0 0 26px -7px rgba(217,70,239,.85);
+  }
+  .btn{
+    background:linear-gradient(135deg,#f0abfc 0%,#e879f9 42%,#a855f7 100%);
+    color:#ffffff; border:1px solid rgba(250,208,255,.40);
+    box-shadow:0 9px 22px rgba(5,0,18,.5),0 0 18px -6px rgba(217,70,239,.9);
+  }
+  .btn:hover{ filter:brightness(1.08); }
+  .btn.ghost{ background:rgba(240,171,252,.05); border:1px solid rgba(232,121,249,.34); color:var(--tx); box-shadow:none; }
+  .btn.ghost:hover{ border-color:#e879f9; color:#f0abfc; }
+  .btn.red{ background:linear-gradient(135deg,#fb7185,#e11d48); color:#fff1f2; border-color:rgba(255,180,200,.3); }
+  .btn.wa{ background:linear-gradient(135deg,#25D366,#128C7E); color:#04160a; border-color:rgba(150,255,190,.28); }
+  .btn.locked{ background:rgba(240,171,252,.03); color:var(--mut); border:1px dashed rgba(232,121,249,.34); }
+  input,select,textarea{
+    background:rgba(24,8,40,.72); border:1px solid rgba(232,121,249,.28); color:var(--tx);
+  }
+  input::placeholder,textarea::placeholder{ color:#a78bca; }
+  input:focus,select:focus,textarea:focus{
+    border-color:#e879f9; box-shadow:0 0 0 3px rgba(217,70,239,.22);
+  }
+  select option{ background:#1d0b33; color:var(--tx); }
+  fieldset{ border-color:rgba(232,121,249,.28); background:rgba(240,171,252,.025); }
+  hr{ border-top-color:rgba(232,121,249,.22) !important; }
+  aside{
+    background:linear-gradient(180deg,rgba(38,14,68,.92),rgba(16,4,32,.96));
+    border-right:1px solid rgba(232,121,249,.30);
+    box-shadow:12px 0 34px rgba(5,0,18,.45),inset -1px 0 0 rgba(240,171,252,.08);
+  }
+  aside .logo,#authGate .logo{
+    background:linear-gradient(92deg,#fbcfe8 0%,#f0abfc 34%,#e879f9 62%,#a855f7 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 15px rgba(217,70,239,.55));
+  }
+  .mi{ color:#ede9fe; }
+  .mi:hover{ background:rgba(240,171,252,.08); color:#ffffff; }
+  .mi.on{
+    background:linear-gradient(135deg,#f0abfc,#d946ef 55%,#9333ea); color:#ffffff;
+    box-shadow:0 9px 24px rgba(5,0,18,.55),0 0 20px -5px rgba(217,70,239,.95);
+  }
+  .avatar{
+    background:linear-gradient(135deg,#7c3aed,#c026d3); color:#ffffff;
+    box-shadow:0 0 0 2px #e879f9,0 5px 16px rgba(5,0,18,.55),0 0 16px -6px rgba(217,70,239,.9);
+  }
+  .toggle button{ background:rgba(240,171,252,.05); border-color:rgba(232,121,249,.28); color:var(--tx); }
+  .toggle button.on{
+    background:linear-gradient(135deg,#f0abfc,#d946ef 55%,#9333ea); color:#ffffff;
+    border-color:rgba(250,208,255,.4); box-shadow:0 9px 22px rgba(5,0,18,.5),0 0 18px -6px rgba(217,70,239,.9);
+  }
+  .cc{ background:rgba(217,70,239,.15); color:#f0abfc; border:1px solid rgba(232,121,249,.42); }
+  .runpill,.badge-act{ background:rgba(74,222,128,.12); color:#86efac; border-color:rgba(74,222,128,.62); box-shadow:0 0 13px -5px rgba(74,222,128,.8); }
+  .stat-grid b,#credBal,#payBal,#vsBal{
+    background:linear-gradient(92deg,#fbcfe8,#e879f9 62%,#a855f7);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .bannerAnnounce{
+    background:linear-gradient(135deg,rgba(217,70,239,.20),rgba(124,58,237,.08));
+    border:1px solid rgba(232,121,249,.52); box-shadow:0 8px 24px rgba(5,0,18,.45),0 0 24px -12px rgba(217,70,239,.85);
+  }
+  .bannerWarn{
+    background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(225,29,72,.10)) padding-box,
+               linear-gradient(90deg,#e879f9,#e11d48) border-box;
+  }
+  .goldCard{
+    --acc:#f0abfc; --acc2:#c026d3; --accD:#ffffff;
+    border-color:rgba(240,171,252,.52);
+    box-shadow:0 14px 34px rgba(5,0,18,.55),0 0 30px -10px rgba(217,70,239,.85),inset 0 1px 0 rgba(240,171,252,.12);
+  }
+  .recentImgs img,.gal img{ border-color:rgba(232,121,249,.30); }
+  .chconv:hover{ background:rgba(240,171,252,.07); }
+  .chconv.on{ background:rgba(217,70,239,.16); border-color:#e879f9; }
+  #chList>div[style*="flex-end"]{
+    background:linear-gradient(135deg,#f0abfc,#d946ef 58%,#9333ea) !important;
+    color:#ffffff !important; box-shadow:0 10px 24px rgba(5,0,18,.5),0 0 18px -7px rgba(217,70,239,.9);
+  }
+  #chList>div[style*="flex-start"]{
+    background:linear-gradient(160deg,rgba(240,171,252,.06),rgba(255,255,255,.012)),rgba(38,16,64,.62) !important;
+    border:1px solid rgba(232,121,249,.28) !important; color:var(--tx) !important;
+  }
+  .waFloat{ background:#25D366; box-shadow:0 7px 20px rgba(5,0,18,.6),0 0 18px -7px rgba(37,211,102,.85); }
+  .waFloat .waTip{ background:#1d0b33; color:#ffffff; border-color:rgba(232,121,249,.36); }
+
 </style>
 </head>
-<body>
+<body data-page="dashboard">
 
 <!-- Floating WhatsApp support (sob screen-e) -->
 <button class="waFloat" title="Support" aria-label="WhatsApp Support" onclick="waSupport()"><span class="waTip">Support</span><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14 6.9-4.8 5.9-18.4 18-18.4 43.9 0 25.9 18.9 50.9 22.6 54.4 2.8 2.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></button>
@@ -162,20 +470,10 @@
   <div class="card">
    <div id="authForm">
     <div id="fName"><label>Your name</label><input id="su_name" placeholder="Your name" autocomplete="name"></div>
+    <div id="fPhone"><label>Phone number (mobile)</label><input id="su_phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
     <label>Gmail</label><input id="au_email" type="email" placeholder="you@gmail.com" autocomplete="email">
     <label>Password</label><input id="au_pass" type="password" placeholder="At least 6 characters" autocomplete="current-password">
-    
-    <div id="fPlan">
-      <label>Choose your plan</label>
-      <select id="su_plan">
-        <option value="30">1 month (30 days) · 500 BDT</option>
-        <option value="60">2 months (60 days) · 1000 BDT</option>
-        <option value="90">3 months (90 days) · 1500 BDT</option>
-      </select>
-      <label>Payment method</label>
-      <select id="su_pay"><option value="">—</option><option>bKash</option><option>Nagad</option><option>Cash</option><option>Other</option></select>
-      <label>Amount paid (BDT)</label><input id="su_paid" type="number" min="0" placeholder="0">
-    </div>
+    <div id="fPass2"><label>Confirm password</label><input id="su_pass2" type="password" placeholder="Password ta abar dao" autocomplete="new-password"></div>
     <button class="btn" id="authBtn" style="width:100%;margin-top:18px" onclick="doAuth()">Create account — open the tool</button>
    </div>
    <div id="otpStep" style="display:none">
@@ -247,7 +545,7 @@
         <p class="recentSub" style="margin-top:16px">🖼️ Recent image</p>
         <div id="recentImgs"><p class="mut">Ei session-e ekhono image banao nai.</p></div>
       </div>
-      <div class="card" style="margin-top:18px"><h3>🎁 Referral — free credit pao</h3>
+      <div class="card goldCard" style="margin-top:18px"><h3>🎁 Referral — free credit pao</h3>
         <p class="mut">Bondhu ke invite koro — bondhu package kinle duijonei <b class="acc"><span id="refBonusTxt">100</span> credit</b> free!</p>
         <div class="refRow">
           <input id="refLink" readonly placeholder="Referral link load hocche…" onclick="this.select()">
@@ -632,6 +930,9 @@
           <label>Name</label>
           <div style="display:flex;gap:8px"><input id="stNameInput" placeholder="Tomar naam"><button class="btn sm" onclick="saveName()">Save</button></div>
           <p class="msg" id="nameMsg"></p>
+          <label>Phone number (mobile)</label>
+          <div style="display:flex;gap:8px"><input id="stPhoneInput" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"><button class="btn sm" onclick="savePhone()">Save</button></div>
+          <p class="msg" id="phoneMsg"></p>
           <label>Email (Gmail)</label><p id="stEmail"></p>
           <label>Device ID</label><p id="stDev"></p>
           <label>Account created</label><p id="stCreated"></p>
@@ -697,6 +998,7 @@ function saveCurrentAccount(){
   const s = getSes(); if(!s || !s.user || !s.user.id) return;
   const list = getAccounts();
   const row = { user_id: s.user.id, email: s.user.email || "", name: s.name || "",
+    phone: s.phone || "",
     avatar: s.avatar || "", access_token: s.access_token, refresh_token: s.refresh_token,
     expires_at: s.expires_at, created_at: s.user.created_at || "" };
   const i = list.findIndex(a => a.user_id === row.user_id);
@@ -717,6 +1019,7 @@ function paintIdentity(){
   $("stAvatar").innerHTML = avatarHtml(s.name, s.user.email, s.avatar, "lg");
   $("stPhotoRemove").style.display = s.avatar ? "" : "none";
   if(document.activeElement !== $("stNameInput")) $("stNameInput").value = s.name || "";
+  if(document.activeElement !== $("stPhoneInput")) $("stPhoneInput").value = s.phone || "";
   $("stEmail").textContent = s.user.email;
   renderAccounts();
 }
@@ -740,6 +1043,7 @@ function addAccount(){
   $("shell").style.display = "none"; $("authGate").style.display = "";
   $("backAcct").style.display = addAcctFrom ? "" : "none";
   $("au_email").value = ""; $("au_pass").value = "";
+  $("su_name").value = ""; $("su_phone").value = ""; $("su_pass2").value = "";
   $("authMsg").textContent = ""; authTab("signup");
 }
 function backToAccount(){
@@ -756,7 +1060,7 @@ async function switchAccount(uid){
     const { ok, j } = await authFetch("/auth/v1/token?grant_type=refresh_token", { refresh_token: a.refresh_token });
     if(ok && j.access_token && j.user){
       ns = { access_token: j.access_token, refresh_token: j.refresh_token || a.refresh_token,
-        user: j.user, name: a.name || (j.user.user_metadata||{}).name || "", avatar: a.avatar || "",
+        user: j.user, name: a.name || (j.user.user_metadata||{}).name || "", phone: a.phone || "", avatar: a.avatar || "",
         expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) };
     }
   }catch(e){ /* network: fall through to login prompt below */ }
@@ -795,6 +1099,7 @@ async function syncProfile(){
     if(!ok || !j.ok) return;
     const cur = getSes(); if(!cur || cur.user.id !== s.user.id) return;
     if(j.name) cur.name = j.name;
+    cur.phone = j.phone || "";
     cur.avatar = j.avatar || "";
     if(j.email) cur.user.email = j.email;
     setSes(cur); saveCurrentAccount(); paintIdentity();
@@ -813,6 +1118,21 @@ async function saveName(){
     saveCurrentAccount(); paintIdentity();
     msg.textContent = "✓ Naam save hoyeche."; msg.className = "msg green";
   }catch(e){ msg.textContent = "✗ Naam save holo na — internet check kore abar try koro."; msg.className = "msg red"; }
+}
+async function savePhone(){
+  let phone = $("stPhoneInput").value.replace(/[\s-]/g, "");
+  if(/^\+?8801\d{9}$/.test(phone)) phone = "0" + phone.replace(/^\+?880/, "");
+  const msg = $("phoneMsg");
+  if(!/^01\d{9}$/.test(phone)){ msg.textContent = "Mobile number thik kore dao — 11 digit, 01 diye suru (01XXXXXXXXX)."; msg.className = "msg red"; return; }
+  msg.textContent = "Save hocche…"; msg.className = "msg mut";
+  try{
+    const s = await ensureFreshSession(false);
+    const { ok, j } = await v2Call("update_profile", { phone }, s.access_token);
+    if(!ok || !j.ok) throw new Error(j.error || "save_failed");
+    const cur = getSes(); cur.phone = j.phone || phone; setSes(cur);
+    saveCurrentAccount(); paintIdentity();
+    msg.textContent = "✓ Phone number save hoyeche."; msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Phone number save holo na — internet check kore abar try koro."; msg.className = "msg red"; }
 }
 function onAvatarPick(ev){
   const f = ev.target.files && ev.target.files[0]; ev.target.value = "";
@@ -1039,9 +1359,7 @@ async function finishVerifiedAuth(j, p){
   try{
     await fnCall("register", {
       name,
-      plan_days: p && p.plan_days ? Number(p.plan_days) : 0,
-      paid_bdt: p && p.paid_bdt ? Number(p.paid_bdt) : 0,
-      payment_method: p && p.payment_method ? p.payment_method : ""
+      phone: (p && p.phone) || (user.user_metadata || {}).phone || ""
     }, j.access_token);
   }catch(e){}
   try{
@@ -1153,7 +1471,9 @@ function authTab(m){
   authMode = m;
   $("tabLogin").classList.toggle("on", m==="login"); $("tabSignup").classList.toggle("on", m==="signup");
   $("fName").style.display = m==="signup" ? "" : "none";
-  $("fPlan").style.display = m==="signup" ? "" : "none";
+  $("fPhone").style.display = m==="signup" ? "" : "none";
+  $("fPass2").style.display = m==="signup" ? "" : "none";
+  $("au_pass").autocomplete = m==="signup" ? "new-password" : "current-password";
   $("authBtn").textContent = m==="signup" ? "Create account — open the tool" : "Log in — open the tool";
 }
 async function doAuth(){
@@ -1170,17 +1490,22 @@ async function doAuthInner(){
   if(authMode === "signup"){
     const name = $("su_name").value.trim();
     if(!name){ msg.textContent = "Tomar naam ta dao."; msg.className="msg red"; return; }
+    let phone = $("su_phone").value.replace(/[\s-]/g, "");
+    if(/^\+?8801\d{9}$/.test(phone)) phone = "0" + phone.replace(/^\+?880/, "");
+    if(!/^01\d{9}$/.test(phone)){
+      msg.textContent = "Mobile number thik kore dao — 11 digit, 01 diye suru (01XXXXXXXXX).";
+      msg.className="msg red"; return;
+    }
     if(!/^[^\s@]+@gmail\.com$/.test(email)){
       msg.textContent = "Sudhu Gmail diye signup hobe (example@gmail.com).";
       msg.className="msg red"; return;
     }
-    const pending = {
-      origin: "signup", email, name,
-      plan_days: Number($("su_plan").value),
-      paid_bdt: Number($("su_paid").value || 0),
-      payment_method: $("su_pay").value
-    };
-    const { ok, j } = await authFetch("/auth/v1/signup?redirect_to=" + encodeURIComponent("https://zordexbd.github.io/app.html"), { email, password: pass, data: { name } });
+    if($("su_pass2").value !== pass){
+      msg.textContent = "Password dui ta mile nai — abar dao.";
+      msg.className="msg red"; return;
+    }
+    const pending = { origin: "signup", email, name, phone };
+    const { ok, j } = await authFetch("/auth/v1/signup?redirect_to=" + encodeURIComponent("https://zordexbd.github.io/app.html"), { email, password: pass, data: { name, phone } });
     if(!ok){
       const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
       msg.textContent = raw.includes("rate") || raw.includes("too many")
@@ -1209,7 +1534,7 @@ async function doAuthInner(){
       const raw = String(j.error_code || j.msg || j.message || j.error_description || "").toLowerCase();
       if(raw.includes("email_not_confirmed") || raw.includes("email not confirmed") || raw.includes("not confirmed")){
         const saved = loadPendingVerify(email);
-        const pending = saved || { origin: "login", email, name: "", plan_days: 0, paid_bdt: 0, payment_method: "" };
+        const pending = saved || { origin: "login", email, name: "", phone: "" };
         pending.origin = "login";
         showOtpStep(pending, "Email verify kora hoy nai — Gmail-e pathano code ta bosao.");
         // Send a fresh code automatically; the Resend button remains available
@@ -1225,6 +1550,7 @@ async function doAuthInner(){
     const prevAcct = getAccounts().find(a => a.user_id === j.user.id);
     setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user,
       name: (prevAcct && prevAcct.name) || (j.user.user_metadata||{}).name || "",
+      phone: (prevAcct && prevAcct.phone) || (j.user.user_metadata||{}).phone || "",
       avatar: (prevAcct && prevAcct.avatar) || "",
       expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
     localStorage.setItem("zx_has_account", "1");
@@ -1255,6 +1581,7 @@ let licOwnerId = null;
 let licRefreshing = false;
 function licActive(){ return !!(licState && licState.ok && licState.status === "active"); }
 function go(p){
+  document.body.dataset.page = p; if(p !== "aitools") delete document.body.dataset.tool;
   document.querySelectorAll(".page").forEach(e => e.classList.remove("on"));
   $("pg-" + p).classList.add("on");
   document.querySelectorAll(".mi[data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === p));
@@ -1535,13 +1862,13 @@ function runProfile(id){
   }
   const started = new Date(run[id]).toLocaleString("en-US");
   const html = `<!DOCTYPE html><html><head><title>ZORDEX Browser — ${esc(p.name)}</title><style>
-    body{background:#060d1f;color:#e9f2ff;font-family:'Segoe UI',Arial,sans-serif;padding:34px}
-    .logo{font-size:22px;font-weight:800;letter-spacing:6px;color:#22d3ee}.logo span{color:#e9f2ff;font-size:14px;letter-spacing:2px}
+    body{background:#070605;color:#f5efe0;font-family:'Segoe UI',Arial,sans-serif;padding:34px}
+    .logo{font-size:22px;font-weight:800;letter-spacing:6px;color:#e6c15c}.logo span{color:#f5efe0;font-size:14px;letter-spacing:2px}
     h1{font-size:30px;margin:22px 0 6px}.mut{color:#8fa3c4}
     .pill{display:inline-block;border:1px solid #22c55e;color:#22c55e;border-radius:99px;padding:4px 14px;font-weight:700;font-size:13px;margin-top:10px}
     .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
     .cell{border:1px solid #1a2c4a;border-radius:10px;padding:14px}.cell small{color:#8fa3c4;display:block;font-size:11.5px;letter-spacing:.5px;margin-bottom:5px}
-    button{background:#22d3ee;color:#04222b;border:0;font-weight:700;padding:11px 20px;border-radius:9px;cursor:pointer;margin:22px 10px 0 0;font-size:15px}
+    button{background:linear-gradient(135deg,#f5d576,#b8860b);color:#1a1205;border:0;font-weight:700;padding:11px 20px;border-radius:9px;cursor:pointer;margin:22px 10px 0 0;font-size:15px}
     button.g{background:transparent;color:#e9f2ff;border:1px solid #1a2c4a}
     @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
     </style></head><body>
@@ -1583,8 +1910,8 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } updateCreditLabels(); }
-function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = "none"); }
+function openTool(t){ document.body.dataset.tool = t; $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } updateCreditLabels(); }
+function closeTool(){ delete document.body.dataset.tool; $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
 const STYLES = ["Economics Explained","Documentary","Tutorial","Storytelling","Case Study","Listicle","News Explainer","Review","Whiteboard","Motivational"];
@@ -2565,7 +2892,7 @@ function drawThumb(img, title, W, H, color){
     ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
   } else {
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#0b1730"); g.addColorStop(1, "#000000");
+    g.addColorStop(0, "#211a0d"); g.addColorStop(1, "#000000");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     const rg = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.max(W, H) * 0.7);
     rg.addColorStop(0, "rgba(34,211,238,0.35)"); rg.addColorStop(1, "rgba(34,211,238,0)");

@@ -41,6 +41,173 @@
   #gate input{text-align:center;font-size:20px;letter-spacing:6px;margin:14px 0}
   .err{color:var(--red);font-size:13px;min-height:18px}
   @media(max-width:560px){h1{font-size:19px}.stat b{font-size:20px}}
+
+  /* ===== ZORDEX PREMIUM GLASS REDESIGN (admin) ===== */
+  :root{--bg:#060d1f;--card:rgba(13,26,52,.62);--card2:rgba(255,255,255,.04);--line:rgba(125,180,255,.16);--txt:#e9f2ff;--mut:#8fa3c4;--cyan:#22d3ee}
+  body{background:radial-gradient(900px 520px at 88% -12%,rgba(34,211,238,.14),transparent 60%),radial-gradient(820px 520px at -12% 112%,rgba(167,139,250,.10),transparent 60%),#060d1f;background-attachment:fixed;padding:20px 16px}
+  ::selection{background:#22d3ee;color:#04222b}
+  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(125,180,255,.22);border-radius:99px;border:2px solid #060d1f}::-webkit-scrollbar-track{background:transparent}
+  .logo{background:linear-gradient(92deg,#22d3ee,#818cf8 55%,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(34,211,238,.35));letter-spacing:2px}
+  .card,.stat{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012)),var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .card{padding:18px}
+  .card h2::before{content:"";display:inline-block;width:8px;height:16px;border-radius:4px;background:linear-gradient(180deg,#22d3ee,#0ea5e9);margin-right:9px;vertical-align:-2px;box-shadow:0 0 12px rgba(34,211,238,.7)}
+  .stat b{background:linear-gradient(92deg,#22d3ee,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .banner{background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(244,80,60,.08));border:1px solid rgba(251,146,60,.5);border-radius:14px;backdrop-filter:blur(8px)}
+  input,select,textarea{background:rgba(6,13,31,.55);border:1px solid var(--line);border-radius:11px;transition:border-color .15s ease,box-shadow .15s ease;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+  select option{background:#0b1730;color:var(--txt)}
+  button{background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#04222b;border-radius:10px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.35),0 0 14px -6px #22d3ee;transition:transform .15s ease,filter .15s ease}
+  button:hover{transform:translateY(-1px);filter:brightness(1.08)}
+  button.ghost{background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--txt);box-shadow:none}
+  button.ghost:hover{border-color:#22d3ee;color:#22d3ee}
+  button.red{background:linear-gradient(135deg,#f4503c,#dc2626);color:#fff}
+  button.green{background:linear-gradient(135deg,#22c55e,#16a34a);color:#04160a}
+  table th{text-transform:uppercase;font-size:11px;letter-spacing:.7px}
+  tbody tr{transition:background .12s ease}
+  tbody tr:hover{background:rgba(34,211,238,.05)}
+  .badge{border:1px solid rgba(255,255,255,.14)}
+  #gate{background:radial-gradient(700px 420px at 50% -10%,rgba(34,211,238,.16),transparent 60%),rgba(4,8,20,.96)}
+  #gate .box{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(13,26,52,.75);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(14px)}
+  #proofModal,#bonusModal{backdrop-filter:blur(6px)}
+  @media(max-width:560px){body{padding:14px 10px}.card{padding:14px}}
+
+  /* ===== ZORDEX BLACK GOLD LUXURY THEME (admin) ===== */
+  :root{
+    --bg:#070605;--card:rgba(20,18,12,.74);--card2:rgba(245,213,118,.045);
+    --line:rgba(212,175,55,.25);--txt:#f5efe0;--mut:#b8ab8a;
+    --blue:#d4af37;--cyan:#e6c15c;--green:#4ade80;--orange:#f0b64a;--red:#fb6f5c;
+  }
+  body{
+    background:
+      radial-gradient(920px 540px at 88% -12%,rgba(212,175,55,.13),transparent 62%),
+      radial-gradient(820px 540px at -12% 112%,rgba(146,96,24,.10),transparent 62%),
+      linear-gradient(180deg,#0a0907,#050505 58%,#070605);
+    background-attachment:fixed;color:var(--txt);
+  }
+  ::selection{background:#d4af37;color:#171106}
+  ::-webkit-scrollbar-thumb{background:rgba(212,175,55,.34);border:2px solid #070605}
+  h1,h2{color:#f7f0dc}
+  .logo{
+    background:linear-gradient(92deg,#fff0b8 0%,#f5d576 34%,#d4af37 62%,#9a6b08 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 13px rgba(212,175,55,.38));
+  }
+  .card,.stat{
+    background:linear-gradient(160deg,rgba(245,213,118,.055),rgba(255,255,255,.012)),var(--card);
+    border:1px solid rgba(212,175,55,.25);border-radius:16px;
+    box-shadow:0 14px 34px rgba(0,0,0,.52),inset 0 1px 0 rgba(245,213,118,.08);
+  }
+  .card h2::before{background:linear-gradient(180deg,#f5d576,#b8860b);box-shadow:0 0 13px rgba(212,175,55,.72)}
+  .stat b{
+    background:linear-gradient(92deg,#fff0b8,#d4af37 68%,#b8860b);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .banner{
+    background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(146,96,24,.07));
+    border:1px solid rgba(212,175,55,.48);color:#f3e5bd;border-radius:14px;
+  }
+  input,select,textarea{background:rgba(9,8,6,.78);border:1px solid rgba(212,175,55,.24);color:var(--txt)}
+  input::placeholder,textarea::placeholder{color:#8d8065}
+  input:focus,select:focus,textarea:focus{border-color:#d4af37;box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+  select option{background:#17130c;color:var(--txt)}
+  button{
+    background:linear-gradient(135deg,#f5d576 0%,#d4af37 52%,#b8860b 100%);
+    color:#1a1205;border:1px solid rgba(255,231,160,.34);font-weight:700;
+    box-shadow:0 8px 20px rgba(0,0,0,.46),0 0 16px -7px rgba(212,175,55,.86);
+  }
+  button.ghost{background:rgba(245,213,118,.035);border:1px solid rgba(212,175,55,.30);color:var(--txt);box-shadow:none}
+  button.ghost:hover{border-color:#d4af37;color:#f5d576}
+  button.red{background:linear-gradient(135deg,#fb6f5c,#c93a2e);color:#fff7ed;border-color:rgba(255,180,160,.28)}
+  button.green{background:linear-gradient(135deg,#4ade80,#16a34a);color:#04160a;border-color:rgba(160,255,190,.28)}
+  th{color:#cbbd96}
+  th,td{border-bottom-color:rgba(212,175,55,.16)}
+  tbody tr:hover{background:rgba(212,175,55,.055)}
+  .badge{border:1px solid rgba(245,213,118,.20)}
+  .b-active{background:rgba(74,222,128,.14);color:#86efac;border-color:rgba(74,222,128,.42)}
+  .b-pending{background:rgba(212,175,55,.15);color:#f5d576;border-color:rgba(212,175,55,.45)}
+  .b-expiring{background:rgba(240,182,74,.15);color:#fcd9a8;border-color:rgba(240,182,74,.42)}
+  .b-expired,.b-blocked{background:rgba(201,58,46,.16);color:#fca5a5;border-color:rgba(251,111,92,.42)}
+  #gate{background:radial-gradient(720px 430px at 50% -10%,rgba(212,175,55,.16),transparent 62%),rgba(3,3,3,.97)}
+  #gate .box{
+    background:linear-gradient(160deg,rgba(245,213,118,.065),rgba(255,255,255,.014)),rgba(20,18,12,.82);
+    border:1px solid rgba(212,175,55,.34);border-radius:20px;
+    box-shadow:0 26px 64px rgba(0,0,0,.62),0 0 30px -14px rgba(212,175,55,.75);
+  }
+  #proofModal,#bonusModal{background:rgba(0,0,0,.86) !important;backdrop-filter:blur(7px)}
+  #bonusModal>div{background:linear-gradient(160deg,rgba(245,213,118,.055),rgba(255,255,255,.012)),rgba(20,18,12,.92) !important;border-color:rgba(212,175,55,.34) !important;box-shadow:0 26px 64px rgba(0,0,0,.62)}
+
+
+  /* ===== ZORDEX PURPLE COSMIC THEME (admin, owner reference image) ===== */
+  :root{
+    --bg:#12061f;--card:rgba(38,16,64,.58);--card2:rgba(240,171,252,.05);
+    --line:rgba(232,121,249,.28);--txt:#ffffff;--mut:#c4b5fd;
+    --blue:#a855f7;--cyan:#e879f9;--green:#4ade80;--orange:#f0abfc;--red:#fb7185;
+  }
+  body{
+    background:
+      radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.85),transparent 60%),
+      radial-gradient(1px 1px at 34% 70%,rgba(255,255,255,.55),transparent 60%),
+      radial-gradient(1.5px 1.5px at 56% 14%,rgba(240,171,252,.8),transparent 60%),
+      radial-gradient(1px 1px at 78% 44%,rgba(255,255,255,.6),transparent 60%),
+      radial-gradient(1.5px 1.5px at 92% 82%,rgba(196,181,253,.75),transparent 60%),
+      radial-gradient(980px 560px at 90% -14%,rgba(217,70,239,.30),transparent 62%),
+      radial-gradient(880px 560px at -14% 112%,rgba(124,58,237,.34),transparent 62%),
+      radial-gradient(700px 460px at 52% 124%,rgba(168,85,247,.18),transparent 62%),
+      linear-gradient(180deg,#180830,#12061f 55%,#0d0419);
+    background-attachment:fixed;color:var(--txt);
+  }
+  ::selection{background:#d946ef;color:#ffffff}
+  ::-webkit-scrollbar-thumb{background:rgba(217,70,239,.40);border:2px solid #12061f}
+  h1,h2{color:#ffffff}
+  .logo{
+    background:linear-gradient(92deg,#fbcfe8 0%,#f0abfc 34%,#e879f9 62%,#a855f7 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 14px rgba(217,70,239,.55));
+  }
+  .card,.stat{
+    background:linear-gradient(160deg,rgba(240,171,252,.07),rgba(255,255,255,.012)),var(--card);
+    border:1px solid rgba(232,121,249,.28);border-radius:16px;
+    box-shadow:0 14px 34px rgba(5,0,18,.55),0 0 24px -14px rgba(217,70,239,.65),inset 0 1px 0 rgba(240,171,252,.10);
+  }
+  .card h2::before{background:linear-gradient(180deg,#f0abfc,#a855f7);box-shadow:0 0 13px rgba(232,121,249,.85)}
+  .stat b{
+    background:linear-gradient(92deg,#fbcfe8,#e879f9 62%,#a855f7);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .banner{
+    background:linear-gradient(135deg,rgba(217,70,239,.18),rgba(124,58,237,.07));
+    border:1px solid rgba(232,121,249,.5);color:#fae8ff;border-radius:14px;
+  }
+  input,select,textarea{background:rgba(24,8,40,.72);border:1px solid rgba(232,121,249,.28);color:var(--txt)}
+  input::placeholder,textarea::placeholder{color:#a78bca}
+  input:focus,select:focus,textarea:focus{border-color:#e879f9;box-shadow:0 0 0 3px rgba(217,70,239,.22)}
+  select option{background:#1d0b33;color:var(--txt)}
+  button{
+    background:linear-gradient(135deg,#f0abfc 0%,#e879f9 42%,#a855f7 100%);
+    color:#ffffff;border:1px solid rgba(250,208,255,.4);font-weight:700;
+    box-shadow:0 8px 20px rgba(5,0,18,.5),0 0 16px -6px rgba(217,70,239,.9);
+  }
+  button.ghost{background:rgba(240,171,252,.05);border:1px solid rgba(232,121,249,.34);color:var(--txt);box-shadow:none}
+  button.ghost:hover{border-color:#e879f9;color:#f0abfc}
+  button.red{background:linear-gradient(135deg,#fb7185,#e11d48);color:#fff1f2;border-color:rgba(255,180,200,.3)}
+  button.green{background:linear-gradient(135deg,#4ade80,#16a34a);color:#04160a;border-color:rgba(160,255,190,.28)}
+  th{color:#d8b4fe}
+  th,td{border-bottom-color:rgba(232,121,249,.18)}
+  tbody tr:hover{background:rgba(217,70,239,.07)}
+  .badge{border:1px solid rgba(240,171,252,.24)}
+  .b-active{background:rgba(74,222,128,.14);color:#86efac;border-color:rgba(74,222,128,.42)}
+  .b-pending{background:rgba(217,70,239,.16);color:#f0abfc;border-color:rgba(232,121,249,.5)}
+  .b-expiring{background:rgba(245,158,11,.15);color:#fcd9a8;border-color:rgba(245,158,11,.45)}
+  .b-expired,.b-blocked{background:rgba(225,29,72,.16);color:#fda4af;border-color:rgba(251,113,133,.45)}
+  #gate{background:radial-gradient(760px 450px at 50% -10%,rgba(217,70,239,.30),transparent 62%),radial-gradient(620px 420px at 85% 115%,rgba(124,58,237,.30),transparent 62%),rgba(13,4,25,.97)}
+  #gate .box{
+    background:linear-gradient(160deg,rgba(240,171,252,.08),rgba(255,255,255,.014)),rgba(38,16,64,.68);
+    border:1px solid rgba(232,121,249,.38);border-radius:20px;
+    box-shadow:0 26px 64px rgba(5,0,18,.65),0 0 32px -12px rgba(217,70,239,.85);
+  }
+  #proofModal,#bonusModal{background:rgba(10,2,22,.88) !important;backdrop-filter:blur(7px)}
+  #bonusModal>div{background:linear-gradient(160deg,rgba(240,171,252,.07),rgba(255,255,255,.012)),rgba(38,16,64,.92) !important;border-color:rgba(232,121,249,.38) !important;box-shadow:0 26px 64px rgba(5,0,18,.65),0 0 30px -12px rgba(217,70,239,.8)}
+
 </style>
 </head>
 <body>
@@ -405,11 +572,11 @@ const avatarImg = (name, email, avatar) => (avatar && /^data:image\/(jpeg|png|we
 /* ---------- render ---------- */
 function render(){
   const q = ($("search").value || "").toLowerCase();
-  const rows = DB.filter(l => !q || [l.customer_name,l.customer_contact,l.account_email||"",l.device_id||""].join(" ").toLowerCase().includes(q));
+  const rows = DB.filter(l => !q || [l.customer_name,l.customer_contact,l.account_email||"",l.phone||"",l.device_id||""].join(" ").toLowerCase().includes(q));
   $("tbody").innerHTML = rows.map(l => {
     const [st, cls] = stateOf(l);
     return `<tr>
-      <td>${avatarImg(l.customer_name, l.account_email, l.avatar)}<b>${esc(l.customer_name)}</b>${(l.bonus_muse_email || l.bonus_vpn_email) ? ` <span class="badge b-pending" title="${esc([l.bonus_muse_email ? "Muse: " + l.bonus_muse_email : "", l.bonus_vpn_email ? "VPN: " + l.bonus_vpn_email : ""].filter(Boolean).join(" • "))}">🎁 Muse+VPN</span>` : ""}<br><span class="mut small">${esc(l.customer_contact)}${l.notes ? "<br>"+esc(l.notes) : ""}</span></td>
+      <td>${avatarImg(l.customer_name, l.account_email, l.avatar)}<b>${esc(l.customer_name)}</b>${(l.bonus_muse_email || l.bonus_vpn_email) ? ` <span class="badge b-pending" title="${esc([l.bonus_muse_email ? "Muse: " + l.bonus_muse_email : "", l.bonus_vpn_email ? "VPN: " + l.bonus_vpn_email : ""].filter(Boolean).join(" • "))}">🎁 Muse+VPN</span>` : ""}<br><span class="mut small">${esc(l.customer_contact)}${l.phone ? "<br>📱 "+esc(l.phone) : ""}${l.notes ? "<br>"+esc(l.notes) : ""}</span></td>
       <td class="small">${l.account_email ? esc(l.account_email) : '<span class="mut">—</span>'}</td>
       <td class="small">${l.device_id ? esc(l.device_id) : '<span class="mut">not bound yet</span>'}</td>
       <td>${l.plan_days}d</td>
@@ -572,7 +739,7 @@ function renderAccounts(){
       ? "৳" + Number(a.price_bdt).toLocaleString("en-IN")
       : `<input id="aprice_${i}" type="number" min="0" placeholder="৳" value="${a.signup_paid_bdt || 0}" style="width:90px">${a.signup_paid_bdt ? `<br><span class="mut small">signup-e likheche: ৳${Number(a.signup_paid_bdt).toLocaleString("en-IN")}</span>` : ""}`;
     return `<tr>
-      <td>${avatarImg(a.name, a.email, a.avatar)}<b>${esc(a.name || "—")}</b></td>
+      <td>${avatarImg(a.name, a.email, a.avatar)}<b>${esc(a.name || "—")}</b>${a.phone ? `<br><span class="mut small">📱 ${esc(a.phone)}</span>` : ""}</td>
       <td class="small">${esc(a.email || "—")}</td>
       <td class="small">${fmt(toMs(a.created_at))}</td>
       <td><span class="badge ${cls}">${st}</span>${a.signup_plan_days ? `<br><span class="mut small">Plan: ${a.signup_plan_days} days (signup)</span>` : ""}</td>
@@ -689,7 +856,7 @@ function renderCredits(){
   const tb = $("credBody");
   if(!V2_CUSTOMERS.length){ tb.innerHTML = '<tr><td colspan="5" class="mut">Kono signup account nai.</td></tr>'; return; }
   tb.innerHTML = V2_CUSTOMERS.map((c,i) => `<tr>
-    <td>${avatarImg(c.name, c.email, c.avatar)}<b>${escH(c.name || "—")}</b><br><span class="mut small">${escH(c.email || "")}</span></td>
+    <td>${avatarImg(c.name, c.email, c.avatar)}<b>${escH(c.name || "—")}</b><br><span class="mut small">${escH(c.email || "")}${c.phone ? "<br>📱 " + escH(c.phone) : ""}</span></td>
     <td><b>${Number(c.balance).toLocaleString("en-IN")}</b> credit</td>
     <td>${escH(c.license_status)}${c.plan_days ? " · " + c.plan_days + "d" : ""}</td>
     <td>${c.expires_at ? fmtT(c.expires_at) : "—"}</td>
