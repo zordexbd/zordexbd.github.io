@@ -1122,6 +1122,8 @@
   @media(max-width:980px){.caLayout{grid-template-columns:1fr}.caPreviewPanel{position:static}.caPreviewWrap,#caCodeView{height:460px}#caList{max-height:480px}}
   @media(max-width:560px){.caHead h3{font-size:24px}.caBubble{max-width:97%}.caPreviewWrap,#caCodeView{height:400px}.caActions .btn{flex:1}}
 
+  .zxToast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:9999;background:linear-gradient(135deg,#3b1470,#21104a);border:1px solid rgba(232,121,249,.55);color:#fff;padding:13px 20px;border-radius:14px;font-size:14.5px;font-weight:700;box-shadow:0 14px 34px rgba(5,0,18,.6),0 0 22px -6px rgba(217,70,239,.9);opacity:0;pointer-events:none;transition:all .3s ease;max-width:92vw;text-align:center}
+  .zxToast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body data-page="dashboard">
@@ -1146,6 +1148,7 @@
     <label>Password</label><input id="au_pass" type="password" placeholder="At least 6 characters" autocomplete="current-password">
     <div id="fPass2"><label>Confirm password</label><input id="su_pass2" type="password" placeholder="Enter the password again" autocomplete="new-password"></div>
     <button class="btn" id="authBtn" style="width:100%;margin-top:18px" onclick="doAuth()">Create account — open the tool</button>
+    <div id="fForgot" style="display:none;text-align:right;margin-top:12px"><button class="btn ghost sm" onclick="showForgot()">Forgot password?</button></div>
    </div>
    <div id="otpStep" style="display:none">
     <h3 style="margin:4px 0 8px">Verify your Gmail</h3>
@@ -1157,6 +1160,25 @@
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
       <button class="btn ghost" id="otpResendBtn" onclick="resendOtpCode()">Resend code</button>
       <button class="btn ghost" onclick="backFromOtp()">Use a different email</button>
+    </div>
+    <p class="mut" style="font-size:13px;margin-top:14px">If you do not get the code, also check the Spam/Promotions folder in Gmail.</p>
+   </div>
+   <div id="forgotStep" style="display:none">
+    <h3 style="margin:4px 0 8px">Reset your password</h3>
+    <p class="mut" style="font-size:14px;margin:0 0 14px">Enter your Gmail — we will send a 6-digit code. Enter the code and set a new password.</p>
+    <label>Gmail</label><input id="fp_email" type="email" placeholder="you@gmail.com" autocomplete="email" onkeydown="if(event.key==='Enter')sendResetCode()">
+    <button class="btn" id="fpSendBtn" style="width:100%;margin-top:16px" onclick="sendResetCode()">Send reset code</button>
+    <div id="fpCodeWrap" style="display:none;margin-top:18px">
+      <label>6 digit code</label>
+      <input id="fp_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="letter-spacing:6px;text-align:center;font-size:22px">
+      <label>New password</label><input id="fp_pass" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+      <label>Confirm new password</label><input id="fp_pass2" type="password" placeholder="Enter the new password again" autocomplete="new-password" onkeydown="if(event.key==='Enter')doResetPassword()">
+      <button class="btn" id="fpResetBtn" style="width:100%;margin-top:16px" onclick="doResetPassword()">Set new password and open the tool</button>
+    </div>
+    <p class="msg" id="fpMsg"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn ghost" id="fpResendBtn" style="display:none" onclick="resendResetCode()">Resend code</button>
+      <button class="btn ghost" onclick="backFromForgot()">Back to log in</button>
     </div>
     <p class="mut" style="font-size:13px;margin-top:14px">If you do not get the code, also check the Spam/Promotions folder in Gmail.</p>
    </div>
@@ -2180,6 +2202,16 @@ async function fnCall(action, body, jwt){
 let authMode = localStorage.getItem("zx_has_account") ? "login" : "signup";
 let pendingVerify = null;
 let otpCooldownTimer = null;
+let forgotEmail = "";
+let fpSession = null;
+let fpCooldownTimer = null;
+let zxToastTimer = null;
+function zxToast(text){
+  const t = $("zxToast"); if(!t) return;
+  t.textContent = text; t.classList.add("on");
+  if(zxToastTimer) clearTimeout(zxToastTimer);
+  zxToastTimer = setTimeout(() => t.classList.remove("on"), 4200);
+}
 function savePendingVerify(p){
   pendingVerify = p;
   try{ sessionStorage.setItem("zx_pending_signup", JSON.stringify(p)); }catch(e){}
@@ -2215,6 +2247,7 @@ function setOtpCooldown(seconds){
 function showOtpStep(p, message){
   savePendingVerify(p);
   $("authForm").style.display = "none";
+  $("forgotStep").style.display = "none";
   $("otpStep").style.display = "";
   $("authMsg").textContent = "";
   $("otpInfo").textContent = "We sent a 6-digit code to your Gmail (" + p.email + "). Enter the code below to verify and open the tool.";
@@ -2233,6 +2266,146 @@ function backFromOtp(){
   authTab(p && p.origin === "login" ? "login" : "signup");
   if(p && p.email) $("au_email").value = p.email;
   $("au_email").focus();
+}
+function setFpCooldown(seconds){
+  const btn = $("fpResendBtn"); if(!btn) return;
+  if(fpCooldownTimer) clearInterval(fpCooldownTimer);
+  let left = seconds;
+  const paint = () => {
+    btn.disabled = left > 0;
+    btn.textContent = left > 0 ? ("Resend code (" + left + "s)") : "Resend code";
+  };
+  paint();
+  if(left <= 0) return;
+  fpCooldownTimer = setInterval(() => {
+    left--;
+    paint();
+    if(left <= 0){ clearInterval(fpCooldownTimer); fpCooldownTimer = null; }
+  }, 1000);
+}
+function showForgot(){
+  $("authForm").style.display = "none";
+  $("otpStep").style.display = "none";
+  $("forgotStep").style.display = "";
+  $("authMsg").textContent = "";
+  const cur = $("au_email").value.trim();
+  if(cur && !$("fp_email").value) $("fp_email").value = cur;
+  setTimeout(() => ($("fpCodeWrap").style.display === "none" ? $("fp_email") : $("fp_code")).focus(), 50);
+}
+function backFromForgot(){
+  if(fpCooldownTimer){ clearInterval(fpCooldownTimer); fpCooldownTimer = null; }
+  fpSession = null; forgotEmail = "";
+  $("forgotStep").style.display = "none";
+  $("authForm").style.display = "";
+  authTab("login");
+  if($("fp_email").value.trim()) $("au_email").value = $("fp_email").value.trim();
+  $("au_pass").focus();
+}
+async function sendResetCode(){
+  const email = $("fp_email").value.trim().toLowerCase();
+  const msg = $("fpMsg");
+  if(!/^[^\s@]+@gmail\.com$/.test(email)){
+    msg.textContent = "Enter your Gmail correctly (example@gmail.com).";
+    msg.className = "msg red"; return;
+  }
+  forgotEmail = email; fpSession = null;
+  const btn = $("fpSendBtn"); btn.disabled = true; btn.textContent = "Sending…";
+  msg.textContent = "Please wait…"; msg.className = "msg mut";
+  try{
+    const { ok, j } = await authFetch("/auth/v1/recover?redirect_to=" + encodeURIComponent("https://zordexbd.github.io/app.html"), { email });
+    const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
+    if(!ok && (raw.includes("rate") || raw.includes("too many"))){
+      msg.textContent = "Too many code requests — try again a little later.";
+      msg.className = "msg red";
+      $("fpResendBtn").style.display = "";
+      setFpCooldown(60);
+      return;
+    }
+    // Generic message either way: never reveal whether the account exists.
+    $("fpCodeWrap").style.display = "";
+    $("fpResendBtn").style.display = "";
+    msg.textContent = "✓ If an account exists with this Gmail, a 6-digit code has been sent — enter it below with your new password.";
+    msg.className = "msg green";
+    setFpCooldown(60);
+    setTimeout(() => $("fp_code").focus(), 50);
+  }catch(e){
+    msg.textContent = "✗ " + e.message; msg.className = "msg red";
+  }finally{
+    btn.disabled = false; btn.textContent = "Send reset code";
+  }
+}
+async function resendResetCode(){
+  if(!forgotEmail) forgotEmail = $("fp_email").value.trim().toLowerCase();
+  $("fp_email").value = forgotEmail;
+  await sendResetCode();
+}
+async function doResetPassword(){
+  const msg = $("fpMsg");
+  const email = forgotEmail || $("fp_email").value.trim().toLowerCase();
+  const code = $("fp_code").value.replace(/\D/g, "");
+  const pass = $("fp_pass").value;
+  if(!fpSession && code.length !== 6){
+    msg.textContent = "Enter the 6-digit code sent to your Gmail correctly.";
+    msg.className = "msg red"; return;
+  }
+  if(pass.length < 6){
+    msg.textContent = "The new password must be at least 6 characters.";
+    msg.className = "msg red"; return;
+  }
+  if($("fp_pass2").value !== pass){
+    msg.textContent = "The two passwords do not match — enter them again.";
+    msg.className = "msg red"; return;
+  }
+  const btn = $("fpResetBtn"); btn.disabled = true; btn.textContent = "Please wait…";
+  msg.textContent = "Please wait…"; msg.className = "msg mut";
+  try{
+    if(!fpSession){
+      const { ok, j } = await authFetch("/auth/v1/verify", { type: "recovery", email, token: code });
+      if(!ok || !j.access_token){
+        const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
+        msg.textContent = raw.includes("expired")
+          ? "The code has expired — press Resend code to get a new code."
+          : "The code does not match — check the code in Gmail and enter it again, or send a new code.";
+        msg.className = "msg red";
+        return;
+      }
+      fpSession = j;
+    }
+    const r = await fetchT(SB_URL + "/auth/v1/user", {
+      method: "PUT",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + fpSession.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({ password: pass })
+    });
+    const uj = await r.json().catch(()=>({}));
+    if(!r.ok){
+      const raw = String(uj.msg || uj.message || "").toLowerCase();
+      msg.textContent = raw.includes("weak") || raw.includes("password")
+        ? "That password is too weak — use at least 6 characters, with letters and numbers."
+        : "The password could not be changed — check your internet and press the button again.";
+      msg.className = "msg red";
+      return;
+    }
+    const user = uj.id ? uj : (fpSession.user || {});
+    const prevAcct = getAccounts().find(a => a.user_id === user.id);
+    setSes({ access_token: fpSession.access_token, refresh_token: fpSession.refresh_token, user,
+      name: (prevAcct && prevAcct.name) || (user.user_metadata||{}).name || "",
+      phone: (prevAcct && prevAcct.phone) || (user.user_metadata||{}).phone || "",
+      avatar: (prevAcct && prevAcct.avatar) || "",
+      expires_at: fpSession.expires_at || (fpSession.expires_in ? Math.floor(Date.now()/1000) + Number(fpSession.expires_in) : undefined) });
+    localStorage.setItem("zx_has_account", "1");
+    saveCurrentAccount(); $("backAcct").style.display = "none";
+    fpSession = null; forgotEmail = "";
+    if(fpCooldownTimer){ clearInterval(fpCooldownTimer); fpCooldownTimer = null; }
+    $("fp_code").value = ""; $("fp_pass").value = ""; $("fp_pass2").value = "";
+    $("forgotStep").style.display = "none";
+    $("authForm").style.display = "";
+    await enterApp();
+    zxToast("✓ Password changed — welcome back!");
+  }catch(e){
+    msg.textContent = "✗ " + e.message; msg.className = "msg red";
+  }finally{
+    btn.disabled = false; btn.textContent = "Set new password and open the tool";
+  }
 }
 async function finishVerifiedAuth(j, p){
   const user = j.user || {};
@@ -2275,6 +2448,33 @@ async function handleAuthCallback(){
     return true;
   }
   const access = q.get("access_token"), refresh = q.get("refresh_token");
+  if(access && q.get("type") === "recovery"){
+    history.replaceState(null, "", location.pathname + location.search);
+    try{
+      const r = await fetchT(SB_URL + "/auth/v1/user", {
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + access }
+      });
+      const user = await r.json().catch(()=>({}));
+      if(!r.ok || !user.id) throw new Error("user_fetch_failed");
+      forgotEmail = String(user.email || "").toLowerCase();
+      fpSession = { access_token: access, refresh_token: refresh,
+        expires_in: Number(q.get("expires_in") || 0), user };
+      $("fp_email").value = forgotEmail;
+      showForgot();
+      $("fpCodeWrap").style.display = "";
+      $("fp_code").placeholder = "Link verified — code not needed";
+      const fm = $("fpMsg");
+      fm.textContent = "✓ Link verified — set your new password below.";
+      fm.className = "msg green";
+      setTimeout(() => $("fp_pass").focus(), 50);
+      return true;
+    }catch(e){
+      $("authMsg").textContent = "The reset link may have expired — use Forgot password to get a code.";
+      $("authMsg").className = "msg red";
+      authTab("login");
+      return true;
+    }
+  }
   if(!access || q.get("type") !== "signup") return false;
   history.replaceState(null, "", location.pathname + location.search);
   try{
@@ -2349,6 +2549,12 @@ async function resendOtpCode(){
   }
 }
 function authTab(m){
+  if($("forgotStep").style.display !== "none"){
+    if(fpCooldownTimer){ clearInterval(fpCooldownTimer); fpCooldownTimer = null; }
+    fpSession = null;
+    $("forgotStep").style.display = "none";
+    $("authForm").style.display = "";
+  }
   if($("otpStep").style.display !== "none"){
     if(otpCooldownTimer){ clearInterval(otpCooldownTimer); otpCooldownTimer = null; }
     clearPendingVerify();
@@ -2360,6 +2566,7 @@ function authTab(m){
   $("fName").style.display = m==="signup" ? "" : "none";
   $("fPhone").style.display = m==="signup" ? "" : "none";
   $("fPass2").style.display = m==="signup" ? "" : "none";
+  $("fForgot").style.display = m==="login" ? "" : "none";
   $("au_pass").autocomplete = m==="signup" ? "new-password" : "current-password";
   $("authBtn").textContent = m==="signup" ? "Create account — open the tool" : "Log in — open the tool";
 }
@@ -5434,5 +5641,6 @@ function renderDashProfiles(all, run){
   }).join("");
 }
 </script>
+<div id="zxToast" class="zxToast"></div>
 </body>
 </html>
