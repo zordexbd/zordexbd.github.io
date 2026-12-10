@@ -1149,14 +1149,14 @@
    </div>
    <div id="otpStep" style="display:none">
     <h3 style="margin:4px 0 8px">Verify your Gmail</h3>
-    <p class="mut" id="otpInfo" style="font-size:14px;margin:0 0 14px">A verification email has been sent to your Gmail — enter the code if you got one, or click the confirmation link if you got a link.</p>
+    <p class="mut" id="otpInfo" style="font-size:14px;margin:0 0 14px">We sent a 6-digit code to your Gmail — enter it below to verify and open the tool.</p>
     <label>6 digit code</label>
     <input id="otp_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="letter-spacing:6px;text-align:center;font-size:22px" onkeydown="if(event.key==='Enter')verifyOtpCode()">
     <button class="btn" id="otpVerifyBtn" style="width:100%;margin-top:16px" onclick="verifyOtpCode()">Verify and open the tool</button>
     <p class="msg" id="otpMsg"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <button class="btn ghost" id="otpResendBtn" onclick="resendOtpCode()">Resend code/email</button>
-      <button class="btn ghost" onclick="backFromOtp()">Change email</button>
+      <button class="btn ghost" id="otpResendBtn" onclick="resendOtpCode()">Resend code</button>
+      <button class="btn ghost" onclick="backFromOtp()">Use a different email</button>
     </div>
     <p class="mut" style="font-size:13px;margin-top:14px">If you do not get the code, also check the Spam/Promotions folder in Gmail.</p>
    </div>
@@ -2202,7 +2202,7 @@ function setOtpCooldown(seconds){
   let left = seconds;
   const paint = () => {
     btn.disabled = left > 0;
-    btn.textContent = left > 0 ? ("Resend code/email (" + left + "s)") : "Resend code/email";
+    btn.textContent = left > 0 ? ("Resend code (" + left + "s)") : "Resend code";
   };
   paint();
   if(left <= 0) return;
@@ -2217,7 +2217,7 @@ function showOtpStep(p, message){
   $("authForm").style.display = "none";
   $("otpStep").style.display = "";
   $("authMsg").textContent = "";
-  $("otpInfo").textContent = "Your Gmail (" + p.email + ") — a verification email has been sent there. Enter the 6-digit code if you got one; if you got a confirmation link, click it to verify and open the tool.";
+  $("otpInfo").textContent = "We sent a 6-digit code to your Gmail (" + p.email + "). Enter the code below to verify and open the tool.";
   const msg = $("otpMsg");
   msg.textContent = message || "";
   msg.className = "msg " + (message ? "red" : "mut");
@@ -2341,7 +2341,7 @@ async function resendOtpCode(){
       setOtpCooldown(60);
       return;
     }
-    msg.textContent = "✓ A new verification email has been sent to your Gmail."; msg.className = "msg green";
+    msg.textContent = "✓ A new 6-digit code has been sent to your Gmail."; msg.className = "msg green";
     setOtpCooldown(60);
   }catch(e){
     msg.textContent = "✗ " + e.message; msg.className = "msg red";
