@@ -173,7 +173,6 @@
       </div>
       <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>🪙 Credit balance</h3><button class="btn sm" onclick="go('pay')">Plan / Credit</button></div>
         <p style="font-size:26px;font-weight:800;margin:6px 0"><span id="credBal">—</span> <span class="mut" style="font-size:14px;font-weight:600">credits</span></p>
-        <div id="credLog"><p class="mut" style="font-size:13.5px">Loading…</p></div>
       </div>
     </div>
 
@@ -240,12 +239,12 @@
         <div class="card"><h3>AI Tools</h3>
           <p class="mut" style="margin-bottom:16px">All AI tools live here. Pick a tool to open it — more tools will be added to this page.</p>
           <div class="toolgrid">
-            <div class="toolcard"><h4>Master Prompt</h4><p>Build a full video master prompt from a channel link, a topic, or a niche + style — 18 niches, 10 styles, Macro Finance Diaries preset included.</p><a href="#" class="acc" onclick="openTool('mp');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Master Prompt</h4><p>AI diye professional master prompt — channel link, topic, ba niche + style theke. 18 niches, 10 styles, Macro Finance Diaries preset. Free — credit kate na.</p><a href="#" class="acc" onclick="openTool('mp');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>Voice</h4><p>Premium server voice (credit katbe) ba free browser voice, ar Speech to Text. Kono API key ba Voice ID bosate hobe na.</p><a href="#" class="acc" onclick="openTool('voice');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>Image Generator</h4><p>Prompt diye image banao — Premium mode-e 4 credit/image, Free mode-e 0 credit. Square, landscape ba portrait, download shoho.</p><a href="#" class="acc" onclick="openTool('img');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>Thumbnail Generator</h4><p>Title dao, size ar quality pick koro — AI background + boro bold title text, PNG download ready. Premium 4 credit, Free 0 credit.</p><a href="#" class="acc" onclick="openTool('thumb');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>YouTube SEO</h4><p>Title, description, tags — full SEO pack. One title in — SEO title, keywords, file name, thumbnail text, description, tags, hashtags and a pinned comment out. Free — instantly works.</p><a href="#" class="acc" onclick="openTool('pack');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>Transcript</h4><p>YouTube ba Facebook video link dao — caption thakle puro transcript text akare peye jaba. Channel link dile latest video list asbe. Video/audio file upload koreo transcript hoy (Premium, credit katbe — min 5 credit). Link/channel transcript free.</p><a href="#" class="acc" onclick="openTool('transcript');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Thumbnail Generator</h4><p>Title dao — AI thumbnail text er 3 ta option + professional background baniye dibe, boro bold lekha shoho PNG download. Premium 4 credit, Free 0 credit.</p><a href="#" class="acc" onclick="openTool('thumb');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>YouTube SEO</h4><p>AI diye professional SEO pack — sudhu title dao, SEO title, keywords, description, tags, hashtags, pinned comment sob ready. Free — credit kate na.</p><a href="#" class="acc" onclick="openTool('pack');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Transcript</h4><p>YouTube ba Facebook video link dao — caption thakle puro transcript text akare peye jaba. Channel link dile latest video list asbe. Video/audio file upload koreo transcript hoy (Premium, credit katbe — min 5 credit). Link/channel transcript free, ar AI diye professional format o free.</p><a href="#" class="acc" onclick="openTool('transcript');return false"><b>Open tool →</b></a></div>
             <div class="toolcard"><h4>AI Chat</h4><p>ChatGPT-r moto AI er sathe chat — code, script, idea, prosner uttor. Plan active thakle ZORDEX server engine, na hole free engine diye chole. Chat free — credit kate na.</p><a href="#" class="acc" onclick="openTool('chat');return false"><b>Open tool →</b></a></div>
             <div class="toolcard dash"><h4 class="mut">More tools coming soon</h4><p>New AI tools will appear here as they are added — this page is the home for all of them.</p></div>
           </div>
@@ -272,6 +271,7 @@
           <select id="mp_lang"><option>English</option><option>Bangla</option><option>Banglish</option><option>Hindi</option></select>
           <button class="btn" style="margin-top:16px" onclick="mpGen()">Generate master prompt</button>
           <button class="btn ghost" style="margin-top:16px" onclick="mpPreset()">Macro Finance Diaries preset</button>
+          <p class="msg" id="mpMsg"></p>
           <label>Your master prompt</label><textarea id="mp_out" rows="16" placeholder="The generated master prompt appears here…"></textarea>
           <div style="display:flex;gap:8px;margin-top:10px">
             <button class="btn sm" onclick="copyTxt('mp_out',this)">Copy</button>
@@ -366,6 +366,12 @@
         <div class="card"><h3>Thumbnail Generator</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
           <label>Video Title</label><textarea id="th_title" rows="2" placeholder="e.g. HE LOST EVERYTHING!"></textarea>
+          <div id="thAiBox" style="display:none;margin-top:6px">
+            <label>AI thumbnail text — ekta pick koro (niche edit o korte parba)</label>
+            <div id="thOpts" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"></div>
+            <label>Thumbnail-e je lekha bosbe</label>
+            <input id="th_text" placeholder="AI option theke pick koro ba nije lekho">
+          </div>
           <div class="frow">
             <div><label>Size</label>
             <select id="th_size"><option value="1280x720" selected>YouTube 1280×720</option><option value="1080x1920">Shorts/Reels 1080×1920</option><option value="1080x1080">Square 1080×1080</option></select></div>
@@ -435,6 +441,8 @@
             <div style="display:flex;gap:8px;margin-top:10px">
               <button class="btn sm" onclick="copyTxt('tr_out',this)">Copy</button>
               <button class="btn sm ghost" onclick="dlTxt('tr_out','zordex-transcript.txt')">Download .txt</button>
+              <button class="btn sm" id="trCleanBtn" onclick="trClean()">✨ Professional format koro (free)</button>
+              <button class="btn sm ghost" id="trOrigBtn" style="display:none" onclick="trToggleOrig()">Original dekho</button>
             </div>
           </div>
           <hr style="border-color:var(--line);margin:20px 0">
@@ -1199,7 +1207,7 @@ function mpPreset(){
   $("mp_topic").value = "";
   alert("Preset bosano hoyeche: Finance & Business · Economics Explained · calm male narrator (Helio, speed 95) · off-white minimal flat vector · dark blue/black/red/green only · big numbers only · no cartoon character · max 3 elements per scene. Ekhon Generate chap dao.");
 }
-function mpGen(){
+function mpGenTemplate(){
   const m = $("mp_mode").value, niche = $("mp_niche").value, style = $("mp_style").value, lang = $("mp_lang").value;
   const src = m === "1" ? "Channel link: " + ($("mp_link").value || "—") : m === "2" ? "Topic: " + ($("mp_topic").value || "—") : "Niche + style selection";
   const preset = (niche === "Finance" && style === "Economics Explained")
@@ -1245,6 +1253,29 @@ First 2 lines = the hook again + what the viewer will learn. Chapters with times
 - No view or income promises anywhere.
 - Every number must come from a checked source.
 - If a fact cannot be verified, leave it out.`;
+}
+let _mpBusy = false;
+async function mpGen(){
+  if(_mpBusy) return;
+  const m = $("mpMsg");
+  const payload = {
+    mode: $("mp_mode").value, link: $("mp_link").value.trim(),
+    topic: $("mp_topic").value.trim(), niche: $("mp_niche").value,
+    style: $("mp_style").value, lang: $("mp_lang").value
+  };
+  _mpBusy = true;
+  m.textContent = "AI diye professional master prompt banano hocche…"; m.className = "msg mut";
+  try{
+    const j = await aiText("master_prompt", payload);
+    $("mp_out").value = j.text;
+    m.textContent = "✓ Master prompt ready (" + aiEngineName(j.engine) + " · free — credit kate nai). Copy kore ChatGPT/Claude/Gemini-te paste koro.";
+    m.className = "msg grn";
+  }catch(e){
+    mpGenTemplate();
+    m.textContent = "AI engine ekhon busy — template diye master prompt baniye dilam. Ektu pore abar Generate chaple AI version paba.";
+    m.className = "msg mut";
+  }
+  _mpBusy = false;
 }
 function copyTxt(id, btn){ const el = $(id); el.select(); if(navigator.clipboard) navigator.clipboard.writeText(el.value); if(btn){ const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(()=>btn.textContent=o, 1300); } }
 function dlTxt(id, name){ const blob = new Blob([$(id).value], {type:"text/plain"}); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
@@ -1539,11 +1570,44 @@ const TR_ERR = {
   channel_failed: "Channel theke video list ana gelo na — video link ta dile sorasori transcript hobe.",
   fetch_failed: "Link theke ana gelo na — link ta thik ache kina dekho, abar try koro."
 };
+let TR_ORIG = null, TR_CLEANED = null, TR_SHOW_ORIG = false, _trCleanBusy = false;
 function trShow(title, meta, text){
   $("trTitle").textContent = title || "";
   $("trMeta").textContent = meta || "";
   $("tr_out").value = text || "";
   $("trBox").style.display = "";
+  TR_ORIG = null; TR_CLEANED = null; TR_SHOW_ORIG = false;
+  const ob = $("trOrigBtn"); if(ob) ob.style.display = "none";
+  const cb = $("trCleanBtn"); if(cb){ cb.style.display = text ? "" : "none"; cb.disabled = false; cb.textContent = "✨ Professional format koro (free)"; }
+}
+async function trClean(){
+  if(_trCleanBusy) return;
+  const m = $("trMsg"), btn = $("trCleanBtn");
+  if(TR_CLEANED){ TR_SHOW_ORIG = false; $("tr_out").value = TR_CLEANED; $("trOrigBtn").textContent = "Original dekho"; return; }
+  const text = $("tr_out").value.trim();
+  if(!text){ m.textContent = "Age transcript ano, tarpor format koro."; m.className = "msg red"; return; }
+  _trCleanBusy = true;
+  if(btn){ btn.disabled = true; btn.textContent = "Format hocche…"; }
+  m.textContent = "AI diye professional format hocche — boro transcript hole ektu somoy lagbe…"; m.className = "msg mut";
+  try{
+    const j = await aiText("transcript_clean", { text });
+    TR_ORIG = text; TR_CLEANED = j.text; TR_SHOW_ORIG = false;
+    $("tr_out").value = j.text;
+    const ob = $("trOrigBtn"); ob.style.display = ""; ob.textContent = "Original dekho";
+    m.textContent = "✓ Professional format ready (" + aiEngineName(j.engine) + " · free). Original ta chaile pasher button-e dekho.";
+    m.className = "msg grn";
+  }catch(e){
+    m.textContent = "AI engine ekhon busy — transcript ta ager motoi ache, ektu pore abar try koro.";
+    m.className = "msg red";
+  }
+  _trCleanBusy = false;
+  if(btn){ btn.disabled = false; btn.textContent = "✨ Professional format koro (free)"; }
+}
+function trToggleOrig(){
+  if(!TR_ORIG || !TR_CLEANED) return;
+  TR_SHOW_ORIG = !TR_SHOW_ORIG;
+  $("tr_out").value = TR_SHOW_ORIG ? TR_ORIG : TR_CLEANED;
+  $("trOrigBtn").textContent = TR_SHOW_ORIG ? "Formatted dekho" : "Original dekho";
 }
 async function trGet(){
   const url = $("tr_url").value.trim(); const m = $("trMsg");
@@ -1615,16 +1679,37 @@ async function trFile(){
     else { m.textContent = "✗ Network error — abar try koro."; m.className = "msg red"; }
   }
 }
+/* ---------- Professional AI text (server engine chain) ---------- */
+/* Gemini -> Grok -> Pollinations, owner keys server-side only.
+   Free for customers — no credit deduction. Throws with .code. */
+async function aiText(task, payload){
+  const ses = await ensureFreshSession(false);
+  if(!ses || !ses.access_token){ const e = new Error("login_required"); e.code = "login_required"; throw e; }
+  const r = await fetchT(SB_URL + "/functions/v1/zordex-v2", {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "ai_text", task, payload: payload || {}, device_id: deviceId() })
+  }, 180000);
+  const j = await r.json().catch(() => ({}));
+  if(r.ok && j.ok && j.text) return j;
+  const e = new Error(j.error || ("HTTP " + r.status)); e.code = j.error || ""; throw e;
+}
+function aiEngineName(engine){
+  return engine === "gemini" ? "Gemini AI" : engine === "grok" ? "Grok AI" : "ZORDEX AI";
+}
 /* ---------- AI Chat ---------- */
 let CH_HIST = [];
 let _chBusy = false;
+let CH_LAST_ENGINE = "";
 function chEngineShow(){
   const tgl = $("chVoiceTgl"); if(tgl) tgl.checked = chVoiceAuto();
-  if(licActive()){ $("chEngine").textContent = "Engine: ZORDEX server (free — credit kate na)"; return; }
+  if(licActive()){ $("chEngine").textContent = "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — credit kate na)"; return; }
   $("chEngine").textContent = "Engine: Free (credit kate na)";
 }
 function chSetEngine(which){
-  $("chEngine").textContent = which === "server" ? "Engine: ZORDEX server (free — credit kate na)" : "Engine: Free (credit kate na)";
+  $("chEngine").textContent = which === "server"
+    ? "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — credit kate na)"
+    : "Engine: Free (credit kate na)";
 }
 function chBubble(role, text){
   const d = document.createElement("div");
@@ -1717,16 +1802,25 @@ async function chFree(){
   }
 }
 async function chServer(){
+  const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
+  // 0) Professional engine chain (Gemini -> Grok -> Pollinations)
+  try{
+    const j = await aiText("chat", { messages: msgs });
+    CH_LAST_ENGINE = aiEngineName(j.engine);
+    return j.text;
+  }catch(e){
+    if(e && (e.code === "daily_limit" || e.code === "premium_required")) throw e;
+    // engine_busy / network: fall through to the Pollinations chat fn
+  }
   const ses = await ensureFreshSession(false);
   if(!ses || !ses.access_token) throw new Error("no_session");
-  const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
   const r = await fetchT(SB_URL + "/functions/v1/zordex-chat", {
     method: "POST",
     headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" },
     body: JSON.stringify({ messages: msgs, device_id: deviceId() })
   }, 90000);
   let j = {}; try{ j = await r.json(); }catch(e){}
-  if(r.ok && j.ok && j.reply) return j.reply;
+  if(r.ok && j.ok && j.reply){ CH_LAST_ENGINE = "ZORDEX AI"; return j.reply; }
   const code = j.error || ("HTTP " + r.status);
   const e = new Error(code); e.code = code; throw e;
 }
@@ -1883,6 +1977,18 @@ function renderGal(){
 /* ---------- Thumbnail Generator ---------- */
 let TH_SESSION = [];
 let _thBusy = false;
+let TH_AI_TITLE = "", TH_BG_PROMPT = "", TH_OPTS = [];
+function thPick(i){
+  const v = TH_OPTS[i]; if(v === undefined) return;
+  $("th_text").value = v;
+  Array.prototype.forEach.call($("thOpts").children, function(b, j){
+    b.className = j === i ? "btn sm" : "btn sm ghost";
+  });
+}
+function thEngineName(engine){
+  return engine === "fal-nano-banana" ? "fal.ai Nano Banana"
+    : engine === "fal-flux-schnell" ? "fal.ai Flux" : "ZORDEX server";
+}
 /* Fetches ONE image. mode "premium" = ZORDEX server only (4 credits);
    mode "free" = anonymous free engine only (0 credits). No other engines.
    Returns {url} on success, {error: code} on Premium failure, {url:null} otherwise. */
@@ -1901,7 +2007,7 @@ async function fetchOneImage(prompt, W, H, QUAL, mode){
         body: JSON.stringify({ prompt, width: wh[0], height: wh[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId() })
       }, 120000);
       setBalance(r.headers.get("X-Zordex-Balance"));
-      if(r.ok) return { url: URL.createObjectURL(await r.blob()) };
+      if(r.ok) return { url: URL.createObjectURL(await r.blob()), engine: r.headers.get("X-Zordex-Engine") || "" };
       let ej = {}; try{ ej = await r.json(); }catch(e){}
       if(ej && ej.balance !== undefined) setBalance(ej.balance);
       return { error: serverErrCode(ej, r.status) };
@@ -2005,9 +2111,42 @@ async function thGen(){
   const QUAL = $("th_quality").value;
   const mode = $("th_mode") ? $("th_mode").value : "premium";
   const color = "#FFDD00";
-  const prompt = "YouTube thumbnail background scene for: " + title + ", dramatic, ultra high contrast, vivid colors, emotional, no text, no words, no letters";
   updateCreditLabels();
   _thBusy = true;
+  // Step 1 (new title): AI thumbnail text options + background idea.
+  // Customer picks one (editable), then Generate again for the image.
+  if(TH_AI_TITLE !== title){
+    m.textContent = "AI diye thumbnail text + background idea banano hocche…"; m.className = "msg mut";
+    try{
+      const j = await aiText("thumbnail_text", { title });
+      const d = j.data;
+      if(!d || !Array.isArray(d.options) || !d.options.length) throw new Error("bad_ai_output");
+      TH_OPTS = d.options.slice(0, 3).map(String);
+      TH_BG_PROMPT = String(d.bg_prompt || "");
+      TH_AI_TITLE = title;
+      $("thOpts").innerHTML = "";
+      TH_OPTS.forEach(function(opt, i){
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = opt;
+        b.className = i === 0 ? "btn sm" : "btn sm ghost";
+        b.onclick = function(){ thPick(i); };
+        $("thOpts").appendChild(b);
+      });
+      $("th_text").value = TH_OPTS[0];
+      $("thAiBox").style.display = "";
+      m.textContent = "✓ AI text ready (" + aiEngineName(j.engine) + " · free). Ekta text pick koro (edit o korte parba), tarpor abar Generate thumbnail chap dao.";
+      m.className = "msg grn";
+      _thBusy = false;
+      return;
+    }catch(e){
+      // AI busy: fall through and make the thumbnail the old way.
+      TH_AI_TITLE = title; TH_BG_PROMPT = ""; TH_OPTS = [];
+      $("thAiBox").style.display = "none";
+    }
+  }
+  const displayText = ($("th_text") && $("th_text").value.trim()) || title;
+  const prompt = TH_BG_PROMPT ||
+    ("YouTube thumbnail background scene for: " + title + ", dramatic, ultra high contrast, vivid colors, emotional, no text, no words, no letters");
   // Premium gate first: not active / not enough credit => clearly-labeled
   // free gradient fallback, no charge.
   if(mode === "premium"){
@@ -2015,7 +2154,7 @@ async function thGen(){
     if(V2_BALANCE === null && licActive()){ try{ await loadV2(); }catch(e){} }
     if(!licActive() || (V2_BALANCE !== null && Number(V2_BALANCE) < 4)){
       const code = !licActive() ? "premium_required" : "insufficient_credits";
-      thFinish(null, title, W, H, color);
+      thFinish(null, displayText, W, H, color);
       showCreditMsg(m, code, "");
       m.innerHTML += esc(" Tai free gradient fallback diye thumbnail baniye dilam — ei fallback-er jonno kono credit kate nai.");
       _thBusy = false;
@@ -2023,13 +2162,13 @@ async function thGen(){
     }
   }
   m.textContent = "Background image banano hocche — ektu somoy lagte pare..."; m.className = "msg mut";
-  let img = null, errCode = "";
+  let img = null, errCode = "", engine = "";
   try{
     const res = await fetchOneImage(prompt, W, H, QUAL, mode);
     if(res.error) errCode = res.error;
-    else if(res.url){ img = await thLoadImg(res.url).catch(function(){ return null; }); }
+    else if(res.url){ engine = res.engine || ""; img = await thLoadImg(res.url).catch(function(){ return null; }); }
   }catch(e){ img = null; }
-  thFinish(img, title, W, H, color);
+  thFinish(img, displayText, W, H, color);
   updateCreditLabels();
   if(errCode){
     showCreditMsg(m, errCode, "");
@@ -2041,7 +2180,7 @@ async function thGen(){
     m.className = "msg grn";
   } else {
     m.textContent = mode === "premium"
-      ? "✓ Thumbnail ready — niche Download PNG chap dao. (Premium · 4 credits keteche · Balance: " + balTxt() + ")"
+      ? "✓ Thumbnail ready — niche Download PNG chap dao. (Premium · " + thEngineName(engine) + " · 4 credits keteche · Balance: " + balTxt() + ")"
       : "✓ Thumbnail ready — niche Download PNG chap dao. (Free · 0 credit)";
     m.className = "msg grn";
   }
@@ -2060,7 +2199,7 @@ function renderThGal(){
   $("thGal").innerHTML = TH_SESSION.length ? TH_SESSION.map(u => `<div><img src="${u}" loading="lazy"><a class="btn sm" style="margin-top:4px" href="${u}" download="thumbnail.png">Download</a></div>`).join("") : '<p class="mut">No thumbnails yet.</p>';
 }
 /* ---------- YouTube SEO ---------- */
-function pkGen(){
+function pkGenTemplate(){
   const raw = $("pk_title").value.trim(); const m = $("pkMsg");
   if(!raw){ m.textContent = "Age video title lekho — sudhu title dilei puro SEO pack ready hobe."; m.className = "msg red"; return; }
   const T = raw.replace(/\s+/g, " ");
@@ -2147,6 +2286,40 @@ ${hashtags}`;
     ? "❓ " + mainKw + " নিয়ে তোমার মতামত কি? Comment-এ জানাও — আমরা প্রতিটা comment পড়ি!\n👇 নতুন হলে SUBSCRIBE করো — প্রতি সপ্তাহে এরকম নতুন ভিডিও আসে।"
     : "❓ What do you think about " + mainKw + "? Tell us in the comments — we read every single one!\n👇 New here? SUBSCRIBE for more videos like this, every week.";
   m.textContent = "✓ SEO pack ready — prottek box theke Copy koro, ba purota Download koro."; m.className = "msg grn";
+}
+let _pkBusy = false;
+async function pkGen(){
+  const raw = $("pk_title").value.trim(); const m = $("pkMsg");
+  if(!raw){ m.textContent = "Age video title lekho — sudhu title dilei puro SEO pack ready hobe."; m.className = "msg red"; return; }
+  if(_pkBusy) return;
+  _pkBusy = true;
+  m.textContent = "AI diye professional SEO pack banano hocche…"; m.className = "msg mut";
+  try{
+    const j = await aiText("seo", { title: raw });
+    const d = j.data;
+    if(!d || !d.seo_title) throw new Error("bad_ai_output");
+    const arr = v => Array.isArray(v) ? v : (v ? [String(v)] : []);
+    $("pk_seo_title").value = String(d.seo_title);
+    $("pk_seo_count").textContent = "(" + String(d.seo_title).length + " / 100 characters)";
+    $("pk_keywords").value = "Main keyword: " + (d.main_keyword || "") +
+      "\nRelated keywords:\n" + arr(d.related_keywords).map(k => "• " + k).join("\n");
+    $("pk_filename").value = String(d.filename || "");
+    $("pk_thumbtext").value = String(d.thumbnail_text || "");
+    $("pk_titles").value = arr(d.title_variations).join("\n");
+    $("pk_desc").value = String(d.description || "");
+    const tags = Array.isArray(d.tags) ? d.tags.join(", ") : String(d.tags || "");
+    $("pk_tags").value = tags;
+    $("pk_tags_count").textContent = "(" + tags.length + " / 500 characters)";
+    $("pk_hash").value = Array.isArray(d.hashtags) ? d.hashtags.join(" ") : String(d.hashtags || "");
+    $("pk_pinned").value = String(d.pinned_comment || "");
+    m.textContent = "✓ Professional SEO pack ready (" + aiEngineName(j.engine) + " · free — credit kate nai). Prottek box theke Copy koro, ba purota Download koro.";
+    m.className = "msg grn";
+  }catch(e){
+    pkGenTemplate();
+    m.textContent = "AI engine ekhon busy — template diye SEO pack baniye dilam. Ektu pore abar Generate chaple AI version paba.";
+    m.className = "msg mut";
+  }
+  _pkBusy = false;
 }
 function pkWords(T){
   const stop = ["the","a","an","of","to","in","on","for","and","or","is","are","was","were","how","why","what","with","from","this","that","it","its","his","her","their","your","you","my","we","he","she","they","be","been","will","would","can","could","about","into","over","after","before","vs","—","-"];
@@ -2257,10 +2430,6 @@ function renderCredits(j){
   const pb = $("payBal"); if(pb) pb.textContent = Number(j.balance).toLocaleString("en-IN");
   const vs = $("vsBal"); if(vs) vs.textContent = Number(j.balance).toLocaleString("en-IN");
   updateCreditLabels();
-  const log = j.log || [];
-  $("credLog").innerHTML = log.length
-    ? log.slice(0, 5).map(l => `<p class="mut" style="font-size:13px;margin:3px 0"><b style="color:${l.delta >= 0 ? "var(--green)" : "var(--red)"}">${l.delta >= 0 ? "+" : ""}${l.delta}</b> ${esc(l.reason || "")} <span style="opacity:.7">· ${new Date(l.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span></p>`).join("")
-    : '<p class="mut" style="font-size:13.5px">Ekhono kono credit nai — package kinlei credit jog hobe.</p>';
 }
 function renderPayPlans(){
   const box = $("payPlans"), sel = $("pay_plan");
