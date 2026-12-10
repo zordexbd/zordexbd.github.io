@@ -598,6 +598,13 @@
   .payNum{ display:inline-flex; align-items:center; gap:10px; margin-top:12px; padding:10px 16px; border-radius:12px;
     background:rgba(217,70,239,.12); border:1px solid rgba(232,121,249,.42); font-size:14px; }
   .payNum b{ color:#f0abfc; font-size:18px; letter-spacing:.5px; }
+  .payNumBox{ margin:4px 0 14px; padding:14px 16px; border-radius:14px;
+    background:rgba(217,70,239,.12); border:1px solid rgba(232,121,249,.42); }
+  .payNumBox .pnInst{ font-size:13.5px; color:var(--mut); margin:0 0 8px; }
+  .payNumBox .pnRow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .payNumBox .pnLabel{ font-size:14px; }
+  .payNumBox .pnNum{ color:#f0abfc; font-size:22px; font-weight:800; letter-spacing:.5px; }
+  .payNumBox .btn{ margin-left:auto; }
   /* workspace */
   .wsHead{ display:flex; align-items:center; gap:13px; flex-wrap:wrap; margin-bottom:6px; }
   .wsHead h3{ margin:0; font-size:20px; }
@@ -1075,7 +1082,7 @@
 </head>
 <body data-page="dashboard">
 
-<!-- Floating WhatsApp support (sob screen-e) -->
+<!-- Floating WhatsApp support (on every screen) -->
 <button class="waFloat" title="Support" aria-label="WhatsApp Support" onclick="waSupport()"><span class="waTip">Support</span><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14 6.9-4.8 5.9-18.4 18-18.4 43.9 0 25.9 18.9 50.9 22.6 54.4 2.8 2.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></button>
 
 <!-- ============ AUTH GATE ============ -->
@@ -1093,24 +1100,24 @@
     <div id="fPhone"><label>Phone number (mobile)</label><input id="su_phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
     <label>Gmail</label><input id="au_email" type="email" placeholder="you@gmail.com" autocomplete="email">
     <label>Password</label><input id="au_pass" type="password" placeholder="At least 6 characters" autocomplete="current-password">
-    <div id="fPass2"><label>Confirm password</label><input id="su_pass2" type="password" placeholder="Password ta abar dao" autocomplete="new-password"></div>
+    <div id="fPass2"><label>Confirm password</label><input id="su_pass2" type="password" placeholder="Enter the password again" autocomplete="new-password"></div>
     <button class="btn" id="authBtn" style="width:100%;margin-top:18px" onclick="doAuth()">Create account — open the tool</button>
    </div>
    <div id="otpStep" style="display:none">
-    <h3 style="margin:4px 0 8px">Gmail verify koro</h3>
-    <p class="mut" id="otpInfo" style="font-size:14px;margin:0 0 14px">Tomar Gmail-e verification email pathano hoyeche — code thakle code ta bosao, confirmation link thakle link-e click koro.</p>
+    <h3 style="margin:4px 0 8px">Verify your Gmail</h3>
+    <p class="mut" id="otpInfo" style="font-size:14px;margin:0 0 14px">A verification email has been sent to your Gmail — enter the code if you got one, or click the confirmation link if you got a link.</p>
     <label>6 digit code</label>
     <input id="otp_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="letter-spacing:6px;text-align:center;font-size:22px" onkeydown="if(event.key==='Enter')verifyOtpCode()">
-    <button class="btn" id="otpVerifyBtn" style="width:100%;margin-top:16px" onclick="verifyOtpCode()">Verify kore tool khulo</button>
+    <button class="btn" id="otpVerifyBtn" style="width:100%;margin-top:16px" onclick="verifyOtpCode()">Verify and open the tool</button>
     <p class="msg" id="otpMsg"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <button class="btn ghost" id="otpResendBtn" onclick="resendOtpCode()">Abar code/email pathao</button>
-      <button class="btn ghost" onclick="backFromOtp()">Email bodlao</button>
+      <button class="btn ghost" id="otpResendBtn" onclick="resendOtpCode()">Resend code/email</button>
+      <button class="btn ghost" onclick="backFromOtp()">Change email</button>
     </div>
-    <p class="mut" style="font-size:13px;margin-top:14px">Code na pele Gmail-er Spam/Promotions folder-o check koro.</p>
+    <p class="mut" style="font-size:13px;margin-top:14px">If you do not get the code, also check the Spam/Promotions folder in Gmail.</p>
    </div>
     <p class="msg" id="authMsg"></p>
-    <p class="mut" style="font-size:13.5px">Signup er por Plan / Credit page theke package kine payment pathao — admin Active korlei plan chalu hobe. This browser's Device ID: <b class="acc" id="devIdTxt"></b> — plan ei device er sathei bind thakbe.</p>
+    <p class="mut" style="font-size:13.5px">After signup, buy a package from the Plan / Credit page and send payment — your plan starts as soon as the admin activates it. This browser's Device ID: <b class="acc" id="devIdTxt"></b> — your plan stays bound to this device.</p>
   </div>
 </div>
 
@@ -1152,7 +1159,7 @@
           <p class="mut" style="font-size:13.5px">Credit Balance</p>
           <p class="credBig"><span id="credBal">—</span> <span class="mut">credits</span></p>
           <div class="credTrack"><div id="credBar"></div></div>
-          <div class="credRow"><span class="mut" id="credUsedTxt" style="font-size:13.5px">Balance load hocche…</span>
+          <div class="credRow"><span class="mut" id="credUsedTxt" style="font-size:13.5px">Loading balance…</span>
           <button class="btn sm" onclick="go('pay')">+ Recharge</button></div>
           <p id="credCalc" class="credCalc" style="display:none"></p>
         </div>
@@ -1168,7 +1175,7 @@
         <div class="card dashCard">
           <div class="dashCardHead"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><h3>Browser Profiles</h3></div>
           <p class="mut" style="font-size:13.5px"><span id="qsProf">0</span> profiles · <span id="qsRun">0</span> running · 68 countries</p>
-          <div id="dashProfiles" style="margin-top:6px"><p class="mut" style="font-size:14px">Profile load hocche…</p></div>
+          <div id="dashProfiles" style="margin-top:6px"><p class="mut" style="font-size:14px">Loading profiles…</p></div>
           <div style="margin-top:auto;padding-top:10px">
             <p class="mut" style="font-size:13px">Bonus accounts: <b id="qsBonus" style="color:var(--tx)">Locked</b></p>
             <button class="newProfLink" onclick="go('profiles')">+ New Profile</button>
@@ -1178,32 +1185,32 @@
 
       <div class="secHead"><h2><span class="spark">✦</span> AI Tool Shortcuts</h2><span>Quick access</span></div>
       <div class="shortcutGrid">
-          <button class="shortcutCard"  onclick="dashOpenTool('mp')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L15 9M15 4l.9 2.1L18 7l-2.1.9L15 10l-.9-2.1L12 7l2.1-.9L15 4zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6L19 11z"/></svg></span><span><h4>Master Prompt</h4><p>Professional master prompt — channel link, topic ba niche + style theke</p><span class="credTag">Free</span></span></button>
+          <button class="shortcutCard"  onclick="dashOpenTool('mp')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L15 9M15 4l.9 2.1L18 7l-2.1.9L15 10l-.9-2.1L12 7l2.1-.9L15 4zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6L19 11z"/></svg></span><span><h4>Master Prompt</h4><p>Professional master prompt — from a channel link, topic or niche + style</p><span class="credTag">Free</span></span></button>
           <button class="shortcutCard"  onclick="dashOpenTool('voice')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><h4>Voice Studio</h4><p>Premium Bangla/English/Hindi voice + Speech to Text</p><span class="credTag">~5 credit/min</span></span></button>
-          <button class="shortcutCard"  onclick="dashOpenTool('img')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3 3 3.5-3.5L20 17"/></svg></span><span><h4>Image Generator</h4><p>Prompt diye premium AI image banao, download shoho</p><span class="credTag">4 credit/image</span></span></button>
-          <button class="shortcutCard" onclick="dashOpenTool('vidgen')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Generate</h4><p>Prompt diye AI video — duration, resolution, model pick kore</p><span class="credTag">Shighroi asche</span></span></button>
+          <button class="shortcutCard"  onclick="dashOpenTool('img')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3 3 3.5-3.5L20 17"/></svg></span><span><h4>Image Generator</h4><p>Create premium AI images from a prompt, with download</p><span class="credTag">4 credit/image</span></span></button>
+          <button class="shortcutCard" onclick="dashOpenTool('vidgen')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Generate</h4><p>AI video from a prompt — pick duration, resolution and model</p><span class="credTag">Coming soon</span></span></button>
 
-          <button class="shortcutCard"  onclick="dashOpenTool('thumb')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15l3-3 2.5 2.5L15 12l2 3"/><circle cx="8.5" cy="9" r="1.2"/></svg></span><span><h4>Thumbnail Generator</h4><p>Title dao — AI text option + background, PNG download</p><span class="credTag">4 credit</span></span></button>
-          <button class="shortcutCard"  onclick="dashOpenTool('pack')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>YouTube SEO</h4><p>Title theke full SEO pack — tags, description, hashtags</p><span class="credTag">Free</span></span></button>
-          <button class="shortcutCard"  onclick="dashOpenTool('transcript')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span><h4>Transcript</h4><p>Video link ba file theke transcript, AI format shoho</p><span class="credTag">Free / 5 credit</span></span></button>
-          <button class="shortcutCard"  onclick="dashOpenTool('chat')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></span><span><h4>AI Chat</h4><p>ChatGPT-r moto AI chat — script, idea, prosner uttor</p><span class="credTag">Free</span></span></button>
-          <button class="shortcutCard" id="dashStudioCard" style="display:none" onclick="go('studio')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Studio</h4><p>Ek box-ei Shorts, long video ar Master Prompt — AI nije mode bujhe ney</p><span class="credTag">Credit diye</span></span></button>
+          <button class="shortcutCard"  onclick="dashOpenTool('thumb')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15l3-3 2.5 2.5L15 12l2 3"/><circle cx="8.5" cy="9" r="1.2"/></svg></span><span><h4>Thumbnail Generator</h4><p>Enter a title — AI text options + background, PNG download</p><span class="credTag">4 credit</span></span></button>
+          <button class="shortcutCard"  onclick="dashOpenTool('pack')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>YouTube SEO</h4><p>Full SEO pack from a title — tags, description, hashtags</p><span class="credTag">Free</span></span></button>
+          <button class="shortcutCard"  onclick="dashOpenTool('transcript')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span><h4>Transcript</h4><p>Transcript from a video link or file, with AI formatting</p><span class="credTag">Free / 5 credit</span></span></button>
+          <button class="shortcutCard"  onclick="dashOpenTool('chat')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></span><span><h4>AI Chat</h4><p>ChatGPT-style AI chat — scripts, ideas, answers to your questions</p><span class="credTag">Free</span></span></button>
+          <button class="shortcutCard" id="dashStudioCard" style="display:none" onclick="go('studio')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Studio</h4><p>Shorts, long videos and Master Prompt in one box — the AI picks the mode itself</p><span class="credTag">With credits</span></span></button>
       </div>
 
       <div class="cols" style="margin-top:26px">
-        <div class="card"><h3>🕘 Recent kaj</h3>
+        <div class="card"><h3>🕘 Recent work</h3>
           <p class="recentSub">💬 Recent chat</p>
-          <div id="recentChats"><p class="mut">Ekhono kono chat nai — AI Chat-e kotha bolo, ekhane dekhabe.</p></div>
+          <div id="recentChats"><p class="mut">No chats yet — chat in AI Chat and it will show up here.</p></div>
           <p class="recentSub" style="margin-top:16px">🖼️ Recent image</p>
-          <div id="recentImgs"><p class="mut">Ei session-e ekhono image banao nai.</p></div>
+          <div id="recentImgs"><p class="mut">No images created in this session yet.</p></div>
         </div>
-        <div class="card goldCard"><h3>🎁 Referral — free credit pao</h3>
-          <p class="mut">Bondhu ke invite koro — bondhu package kinle duijonei <b class="acc"><span id="refBonusTxt">100</span> credit</b> free!</p>
+        <div class="card goldCard"><h3>🎁 Referral — get free credits</h3>
+          <p class="mut">Invite a friend — when your friend buys a package, you both get <b class="acc"><span id="refBonusTxt">100</span> credit</b> free!</p>
           <div class="refRow">
-            <input id="refLink" readonly placeholder="Referral link load hocche…" onclick="this.select()">
+            <input id="refLink" readonly placeholder="Loading referral link…" onclick="this.select()">
             <button class="btn" onclick="copyRefLink(this)">Copy link</button>
           </div>
-          <p id="refStats" class="refStats mut">Join ar earning er hisab ekhane dekhabe.</p>
+          <p id="refStats" class="refStats mut">Your joins and earnings will show up here.</p>
           <p class="msg" id="refMsg"></p>
         </div>
       </div>
@@ -1272,15 +1279,15 @@
       <div id="aiHub">
         <div class="secHead" style="margin-top:2px"><h2><span class="spark">✦</span> AI Tools</h2><span>Pick a tool to open it</span></div>
         <div class="shortcutGrid">
-            <button class="shortcutCard"  onclick="dashOpenTool('mp')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L15 9M15 4l.9 2.1L18 7l-2.1.9L15 10l-.9-2.1L12 7l2.1-.9L15 4zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6L19 11z"/></svg></span><span><h4>Master Prompt</h4><p>AI diye professional master prompt — channel link, topic, ba niche + style theke. 18 niches, 10 styles, Macro Finance Diaries preset.</p><span class="credTag">Free — credit kate na</span></span></button>
-            <button class="shortcutCard"  onclick="dashOpenTool('voice')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><h4>Voice Studio</h4><p>Premium server voice (credit katbe) ba free browser voice, ar Speech to Text. Kono API key ba Voice ID bosate hobe na.</p><span class="credTag">~5 credit/min</span></span></button>
-            <button class="shortcutCard"  onclick="dashOpenTool('img')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3 3 3.5-3.5L20 17"/></svg></span><span><h4>Image Generator</h4><p>Prompt diye image banao — Premium mode-e 4 credit/image, Free mode-e 0 credit. Square, landscape ba portrait, download shoho.</p><span class="credTag">4 credit/image</span></span></button>
-            <button class="shortcutCard" onclick="dashOpenTool('vidgen')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Generate</h4><p>Prompt diye AI video banao — duration (5s/10s/15s), resolution (480p/720p/1080p) ar model pick kore, credit estimate shoho.</p><span class="credTag">Shighroi asche</span></span></button>
+            <button class="shortcutCard"  onclick="dashOpenTool('mp')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L15 9M15 4l.9 2.1L18 7l-2.1.9L15 10l-.9-2.1L12 7l2.1-.9L15 4zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6L19 11z"/></svg></span><span><h4>Master Prompt</h4><p>Professional master prompt with AI — from a channel link, topic, or niche + style. 18 niches, 10 styles, Macro Finance Diaries preset.</p><span class="credTag">Free — no credits charged</span></span></button>
+            <button class="shortcutCard"  onclick="dashOpenTool('voice')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><h4>Voice Studio</h4><p>Premium server voice (credits charged) or free browser voice, plus Speech to Text. No API key or Voice ID needed.</p><span class="credTag">~5 credit/min</span></span></button>
+            <button class="shortcutCard"  onclick="dashOpenTool('img')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3 3 3.5-3.5L20 17"/></svg></span><span><h4>Image Generator</h4><p>Create images from a prompt — 4 credits/image in Premium mode, 0 credits in Free mode. Square, landscape or portrait, with download.</p><span class="credTag">4 credit/image</span></span></button>
+            <button class="shortcutCard" onclick="dashOpenTool('vidgen')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Generate</h4><p>Create AI videos from a prompt — pick duration (5s/10s/15s), resolution (480p/720p/1080p) and model, with a credit estimate.</p><span class="credTag">Coming soon</span></span></button>
 
-            <button class="shortcutCard"  onclick="dashOpenTool('thumb')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15l3-3 2.5 2.5L15 12l2 3"/><circle cx="8.5" cy="9" r="1.2"/></svg></span><span><h4>Thumbnail Generator</h4><p>Title dao — AI thumbnail text er 3 ta option + professional background baniye dibe, boro bold lekha shoho PNG download.</p><span class="credTag">Premium 4 credit · Free 0</span></span></button>
-            <button class="shortcutCard"  onclick="dashOpenTool('pack')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>YouTube SEO</h4><p>AI diye professional SEO pack — sudhu title dao, SEO title, keywords, description, tags, hashtags, pinned comment sob ready.</p><span class="credTag">Free — credit kate na</span></span></button>
-            <button class="shortcutCard"  onclick="dashOpenTool('transcript')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span><h4>Transcript</h4><p>YouTube/Facebook link ba file upload theke transcript. Channel link dile latest video list. AI professional format free.</p><span class="credTag">Link free · file min 5 credit</span></span></button>
-            <button class="shortcutCard"  onclick="dashOpenTool('chat')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></span><span><h4>AI Chat</h4><p>ChatGPT-r moto AI chat — code, script, idea, prosner uttor. Chat history save thake, voice diyeo kotha bola jay.</p><span class="credTag">Free — credit kate na</span></span></button>
+            <button class="shortcutCard"  onclick="dashOpenTool('thumb')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15l3-3 2.5 2.5L15 12l2 3"/><circle cx="8.5" cy="9" r="1.2"/></svg></span><span><h4>Thumbnail Generator</h4><p>Enter a title — get 3 AI thumbnail text options + a professional background, with big bold text and PNG download.</p><span class="credTag">Premium 4 credit · Free 0</span></span></button>
+            <button class="shortcutCard"  onclick="dashOpenTool('pack')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>YouTube SEO</h4><p>Professional SEO pack with AI — just enter a title and get the SEO title, keywords, description, tags, hashtags and pinned comment, all ready.</p><span class="credTag">Free — no credits charged</span></span></button>
+            <button class="shortcutCard"  onclick="dashOpenTool('transcript')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><span><h4>Transcript</h4><p>Transcript from a YouTube/Facebook link or file upload. A channel link gives the latest video list. AI professional formatting is free.</p><span class="credTag">Link free · file min 5 credits</span></span></button>
+            <button class="shortcutCard"  onclick="dashOpenTool('chat')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></span><span><h4>AI Chat</h4><p>ChatGPT-style AI chat — code, scripts, ideas, answers to your questions. Chat history is saved, and you can talk by voice too.</p><span class="credTag">Free — no credits charged</span></span></button>
             <div class="shortcutCard" style="cursor:default;border-style:dashed"><span class="icoTile"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2z"/></svg></span><span><h4 class="mut">More tools coming soon</h4><p>New AI tools will appear here as they are added — this page is the home for all of them.</p></span></div>
         </div>
       </div>
@@ -1337,7 +1344,7 @@
           <label style="margin-top:16px">Script</label>
           <textarea id="vc_text" rows="5" placeholder="Enter your script here…" oninput="updateCreditLabels()"></textarea>
           <div class="vcCharCount" id="vcCharCount">0 / 1000 characters</div>
-          <p class="mut" style="font-size:13.5px">Voice admin theke set kora ache — language select korei generate koro. Bangla select korle Premium voice-e Eleven v3 model auto use hobe.</p>
+          <p class="mut" style="font-size:13.5px">The voice is set by the admin — just select a language and generate. Selecting Bangla automatically uses the Eleven v3 model for Premium voice.</p>
           <div class="vcTypeRow">
             <span class="vcTypeLbl">Voice Type</span>
             <div class="toggle">
@@ -1357,7 +1364,7 @@
               <div><label>Similarity (0–1)</label><input id="vc_sim" type="number" step="0.05" min="0" max="1" value="0.75"></div>
             </div>
           </details>
-          <p class="mut" style="font-size:13.5px;margin-top:12px">Premium voice ZORDEX server diye hoy — kono API key bosate hobe na, sudhu credit katbe. Plan active thakte hobe.</p>
+          <p class="mut" style="font-size:13.5px;margin-top:12px">Premium voice runs on the ZORDEX server — no API key needed, only credits are charged. Your plan must be active.</p>
           <p class="msg" id="vcMsg"></p>
           <label style="margin-top:14px">Audio Preview</label>
           <div class="vcPlayer">
@@ -1386,14 +1393,14 @@
                 <span class="val" id="vcPitchVal">Normal</span></span>
             </div>
           </div>
-          <p class="mut" style="font-size:12.5px;margin-top:8px">Speed/Pitch playback-e apply hoy (Free Voice-e bolার somoy-o). Premium voice generation ager motoi hobe.</p>
+          <p class="mut" style="font-size:12.5px;margin-top:8px">Speed/Pitch apply during playback (and while speaking in Free Voice). Premium voice generation works as before.</p>
           <div class="vcGenRow">
             <span class="vcEstNote">ⓘ Estimated generation: ~10-15 seconds</span>
             <button class="btn vcGenBtn" id="vcGenBtn" onclick="vcGenerate()">✨ Generate Voice</button>
           </div>
           <div class="vcStt">
           <h4>Speech to Text</h4>
-          <p class="mut" style="font-size:13.5px">Microphone diye bola free. File upload kore transcript Premium — credit katbe (min 5 credit, proti minute-e 5 credit), plan active thakte hobe.</p>
+          <p class="mut" style="font-size:13.5px">Speaking by microphone is free. File-upload transcription is Premium — credits are charged (min 5 credits, 5 credits per minute), and your plan must be active.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
             <button class="btn ghost" onclick="sttMic()">🎤 Record with microphone (free)</button>
             <label class="btn ghost" style="margin:0;cursor:pointer">Upload audio/video file<input type="file" id="stt_file" accept="audio/*,video/*" style="display:none" onchange="sttFilePick()"></label>
@@ -1418,7 +1425,7 @@
             <div class="promptTop"><span class="plabel">Prompt</span><span class="tipChip">Pro Tip: Be detailed for best results ✨</span></div>
             <div class="promptWrap">
               <textarea id="im_prompt" rows="3" placeholder="Describe the image you want to generate, e.g., a futuristic cyberpunk city at sunset with neon lights and flying cars..."></textarea>
-              <button type="button" class="micBtn" id="imMicBtn" onclick="imMic()" title="Voice diye prompt bolo" aria-label="Voice prompt">🎤</button>
+              <button type="button" class="micBtn" id="imMicBtn" onclick="imMic()" title="Say the prompt by voice" aria-label="Voice prompt">🎤</button>
             </div>
           </div>
           <div class="genControls">
@@ -1450,7 +1457,7 @@
               <div class="seg" id="imGalSeg"><button type="button" class="on" onclick="imGalFilter('all')">All</button><button type="button" onclick="imGalFilter('fav')">Favorites</button></div>
             </div>
           </div>
-          <p class="mut" style="font-size:13px">Ei session-e banano sob image ekhane thakbe — logout / page bondho hole chole jabe, abar login-e dekhabe na.</p>
+          <p class="mut" style="font-size:13px">All images created in this session stay here — they are gone after logout / closing the page and will not show on the next login.</p>
           <div class="gal" id="imGal"><p class="mut">No images yet.</p></div>
         </div>
       </div>
@@ -1466,7 +1473,7 @@
             <div class="promptTop"><span class="plabel">Prompt</span><span class="tipChip">Pro Tip: Be detailed for best results ✨</span></div>
             <div class="promptWrap">
               <textarea id="vg_prompt" rows="3" placeholder="Describe the video you want to generate, e.g., a drone shot over Dhaka city at sunset, cinematic..."></textarea>
-              <button type="button" class="micBtn" id="vgMicBtn" onclick="vgMic()" title="Voice diye prompt bolo" aria-label="Voice prompt">🎤</button>
+              <button type="button" class="micBtn" id="vgMicBtn" onclick="vgMic()" title="Say the prompt by voice" aria-label="Voice prompt">🎤</button>
             </div>
           </div>
           <div class="genControls">
@@ -1485,7 +1492,7 @@
           <div class="galHead"><h4>Gallery</h4>
             <div class="galRight"><span class="mut">Your recent generations • 0 results</span></div>
           </div>
-          <div class="gal" id="vgGal"><p class="mut">Ekhono video banao nai.</p></div>
+          <div class="gal" id="vgGal"><p class="mut">No videos created yet.</p></div>
         </div>
       </div>
       <!-- Thumbnail tool -->
@@ -1494,10 +1501,10 @@
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button></div>
           <label>Video Title</label><textarea id="th_title" rows="2" placeholder="e.g. HE LOST EVERYTHING!"></textarea>
           <div id="thAiBox" style="display:none;margin-top:6px">
-            <label>AI thumbnail text — ekta pick koro (niche edit o korte parba)</label>
+            <label>AI thumbnail text — pick one (you can also edit it below)</label>
             <div id="thOpts" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0"></div>
-            <label>Thumbnail-e je lekha bosbe</label>
-            <input id="th_text" placeholder="AI option theke pick koro ba nije lekho">
+            <label>Text that goes on the thumbnail</label>
+            <input id="th_text" placeholder="Pick an AI option or write your own">
           </div>
           <div class="selGrid">
             <div><label>Size</label>
@@ -1513,10 +1520,10 @@
           <div id="thWrap" style="display:none;margin-top:14px">
             <canvas id="thCanvas" width="1280" height="720" style="width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)"></canvas>
             <button class="btn" style="margin-top:10px" onclick="thDownload()">Download PNG</button>
-            <p class="mut" style="font-size:13px;margin-top:10px">Sudhu title dao — AI nije vebe background baniye dibe, ar title er lekha boro kore bosiye dibe.</p>
+            <p class="mut" style="font-size:13px;margin-top:10px">Just enter a title — the AI creates the background itself and places the title text big and bold.</p>
           </div>
           <h4 style="margin-top:20px">Your thumbnails</h4>
-          <p class="mut" style="font-size:13px;margin-top:-6px">Ei session-e banano thumbnail ekhane thakbe — logout / page bondho hole chole jabe.</p>
+          <p class="mut" style="font-size:13px;margin-top:-6px">Thumbnails created in this session stay here — they are gone after logout / closing the page.</p>
           <div class="gal" id="thGal"><p class="mut">No thumbnails yet.</p></div>
         </div>
       </div>
@@ -1524,27 +1531,27 @@
       <div id="tool-pack" style="display:none">
         <div class="card"><h3>YouTube SEO</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
-          <p class="mut" style="font-size:13.5px">Title, description, tags — full SEO pack. Sudhu title dao — YouTube upload er ja ja lage sob baniye dibe. Eta free — credit kate na.</p>
+          <p class="mut" style="font-size:13.5px">Title, description, tags — the full SEO pack. Just enter a title — everything you need for a YouTube upload is created for you. This is free — no credits charged.</p>
           <label>Video title</label><input id="pk_title" placeholder="e.g. How a Small Tea Stall Owner Became a Millionaire">
           <button class="btn" style="margin-top:14px" onclick="pkGen()">Generate SEO pack</button>
           <p class="msg" id="pkMsg"></p>
-          <label>SEO Title (best pick) <span class="mut" id="pk_seo_count"></span></label><textarea id="pk_seo_title" rows="2" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>SEO Title (best pick) <span class="mut" id="pk_seo_count"></span></label><textarea id="pk_seo_title" rows="2" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_seo_title',this)">Copy</button></div>
-          <label>Main keyword + related keywords</label><textarea id="pk_keywords" rows="6" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>Main keyword + related keywords</label><textarea id="pk_keywords" rows="6" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_keywords',this)">Copy</button></div>
-          <label>Video file name</label><textarea id="pk_filename" rows="3" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>Video file name</label><textarea id="pk_filename" rows="3" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_filename',this)">Copy</button></div>
-          <label>Thumbnail text</label><textarea id="pk_thumbtext" rows="2" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>Thumbnail text</label><textarea id="pk_thumbtext" rows="2" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_thumbtext',this)">Copy</button></div>
-          <label>Title variations (5)</label><textarea id="pk_titles" rows="6" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>Title variations (5)</label><textarea id="pk_titles" rows="6" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_titles',this)">Copy</button></div>
-          <label>Description</label><textarea id="pk_desc" rows="14" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>Description</label><textarea id="pk_desc" rows="14" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_desc',this)">Copy</button></div>
-          <label>Tags (comma separated) <span class="mut" id="pk_tags_count"></span></label><textarea id="pk_tags" rows="4" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>Tags (comma separated) <span class="mut" id="pk_tags_count"></span></label><textarea id="pk_tags" rows="4" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_tags',this)">Copy</button></div>
-          <label>Hashtags</label><textarea id="pk_hash" rows="2" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>Hashtags</label><textarea id="pk_hash" rows="2" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_hash',this)">Copy</button></div>
-          <label>Pinned comment</label><textarea id="pk_pinned" rows="3" placeholder="Generate chap dile ekhane asbe…"></textarea>
+          <label>Pinned comment</label><textarea id="pk_pinned" rows="3" placeholder="Press Generate and it will appear here…"></textarea>
           <div style="margin-top:6px"><button class="btn sm" onclick="copyTxt('pk_pinned',this)">Copy</button></div>
           <button class="btn" style="margin-top:16px" onclick="pkDownload()">Download full pack (.txt)</button>
         </div>
@@ -1553,8 +1560,8 @@
       <div id="tool-transcript" style="display:none">
         <div class="card"><h3>Transcript</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
-          <p class="mut" style="font-size:13.5px">YouTube video link dile caption theke transcript asbe. Channel link dile channel er latest video list asbe — ekta select korlei transcript hobe.</p>
-          <label>Video / channel link</label><input id="tr_url" placeholder="https://www.youtube.com/watch?v=... ba https://www.youtube.com/@channel">
+          <p class="mut" style="font-size:13.5px">A YouTube video link gives a transcript from its captions. A channel link gives the channel latest video list — select one to get its transcript.</p>
+          <label>Video / channel link</label><input id="tr_url" placeholder="https://www.youtube.com/watch?v=... or https://www.youtube.com/@channel">
           <button class="btn" style="margin-top:14px" onclick="trGet()">Get Transcript</button>
           <p class="msg" id="trMsg"></p>
           <div id="trChan" style="display:none">
@@ -1564,24 +1571,24 @@
           <div id="trBox" style="display:none">
             <h4 id="trTitle" style="margin-top:14px"></h4>
             <p class="mut" id="trMeta" style="font-size:13px"></p>
-            <textarea id="tr_out" rows="16" readonly placeholder="Transcript ekhane asbe…"></textarea>
+            <textarea id="tr_out" rows="16" readonly placeholder="The transcript will appear here…"></textarea>
             <div style="display:flex;gap:8px;margin-top:10px">
               <button class="btn sm" onclick="copyTxt('tr_out',this)">Copy</button>
               <button class="btn sm ghost" onclick="dlTxt('tr_out','zordex-transcript.txt')">Download .txt</button>
-              <button class="btn sm" id="trCleanBtn" onclick="trClean()">✨ Professional format koro (free)</button>
-              <button class="btn sm ghost" id="trOrigBtn" style="display:none" onclick="trToggleOrig()">Original dekho</button>
+              <button class="btn sm" id="trCleanBtn" onclick="trClean()">✨ Professional format (free)</button>
+              <button class="btn sm ghost" id="trOrigBtn" style="display:none" onclick="trToggleOrig()">View original</button>
             </div>
           </div>
           <hr style="border-color:var(--line);margin:20px 0">
-          <h4>File theke transcript</h4>
-          <p class="mut" style="font-size:13.5px">Facebook video: age video ta download kore ekhane upload korlei transcript hobe. Jekono video/audio file-i cholbe. File transcript Premium — credit katbe (min 5 credit, proti minute-e 5 credit), plan active thakte hobe. Uporer link/channel transcript free.</p>
+          <h4>Transcript from a file</h4>
+          <p class="mut" style="font-size:13.5px">Facebook video: download the video first, then upload it here to get the transcript. Any video/audio file works. File transcription is Premium — credits are charged (min 5 credits, 5 credits per minute), and your plan must be active. The link/channel transcript above is free.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
             <label class="btn ghost" style="margin:0;cursor:pointer">Upload video/audio file<input type="file" id="tr_file" accept="video/*,audio/*,.mp4,.mp3,.m4a,.wav,.webm,.mov,.ogg,.flac" style="display:none" onchange="trFilePick()"></label>
             <button class="btn" id="trFileBtn" style="display:none" onclick="trFile()">Get transcript from file</button>
           </div>
           <p class="mut" id="trCost" style="font-size:13.5px;margin-top:8px"></p>
           <p class="msg" id="trFileMsg"></p>
-          <p class="mut" style="font-size:13px;margin-top:10px">Video file thakle Voice Studio-r Speech to Text diyeo transcript korte parba.</p>
+          <p class="mut" style="font-size:13px;margin-top:10px">If you have a video file, you can also transcribe it with Speech to Text in Voice Studio.</p>
         </div>
       </div>
       <!-- AI Chat tool -->
@@ -1589,24 +1596,24 @@
         <div class="card"><h3>AI Chat</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
           <p class="mut" id="chEngine" style="font-size:13px;margin-top:10px">Engine: —</p>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px;cursor:pointer"><input type="checkbox" id="chVoiceTgl" onchange="chVoiceTglSet(this.checked)" style="width:16px;height:16px;accent-color:var(--acc)"> Auto voice (uttor pore shunabe)</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;margin-top:6px;cursor:pointer"><input type="checkbox" id="chVoiceTgl" onchange="chVoiceTglSet(this.checked)" style="width:16px;height:16px;accent-color:var(--acc)"> Auto voice (reads replies aloud)</label>
           <div class="chwrap">
             <div class="chside">
               <button class="btn newbtn" onclick="chNew()">➕ New Chat</button>
-              <div id="chConvs"><p class="mut" style="font-size:13px">Chat history load hocche…</p></div>
+              <div id="chConvs"><p class="mut" style="font-size:13px">Loading chat history…</p></div>
             </div>
             <div>
               <div id="chList" style="display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:8px 2px"></div>
-              <label>Message</label><textarea id="ch_in" rows="3" placeholder="Ekhane lekho… (Enter = send, Shift+Enter = new line)" onkeydown="chKey(event)"></textarea>
+              <label>Message</label><textarea id="ch_in" rows="3" placeholder="Write here… (Enter = send, Shift+Enter = new line)" onkeydown="chKey(event)"></textarea>
               <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
                 <button class="btn" onclick="chSend()">Send</button>
-                <button class="btn ghost" id="chMicBtn" onclick="chMic()" title="Voice diye bolo">🎤</button>
-                <button class="btn ghost" onclick="chDeleteCurrent()">🗑 Ei chat muche felo</button>
+                <button class="btn ghost" id="chMicBtn" onclick="chMic()" title="Speak by voice">🎤</button>
+                <button class="btn ghost" onclick="chDeleteCurrent()">🗑 Delete this chat</button>
               </div>
               <p class="msg" id="chMsg"></p>
             </div>
           </div>
-          <p class="mut" style="font-size:13px;margin-top:10px">ChatGPT-r motoi kotha bola jay — code, script, idea, prosner uttor sob paba. Chat history save thake — ber hoye abar asleo ager chat paba.</p>
+          <p class="mut" style="font-size:13px;margin-top:10px">Chat just like ChatGPT — code, scripts, ideas, answers to your questions, all here. Chat history is saved — leave and come back and your previous chats are still here.</p>
         </div>
       </div>
     </div>
@@ -1616,29 +1623,32 @@
       <div class="cols">
         <div class="card dashCard">
           <div class="dashCardHead"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Current plan</h3></div>
-          <div id="licBox2"><p class="mut">None — package kine payment pathao, admin Active korlei plan chalu hobe.</p></div>
+          <div id="licBox2"><p class="mut">None — buy a package and send payment; your plan starts as soon as the admin activates it.</p></div>
         </div>
         <div class="card dashCard">
           <div class="dashCardHead"><h3>Credit Balance</h3><span class="icoTile coin">◉</span></div>
           <p class="credBig"><span id="payBal">—</span> <span class="mut">credits</span></p>
-          <p class="mut" style="font-size:13.5px">Package kinle credit balance-e jog hobe — Video Studio, premium image/video/voice-e credit katbe.</p>
-          <div><span class="payNum">bKash / Nagad (Personal): <b>01955984653</b></span></div>
+          <p class="mut" style="font-size:13.5px">Buying a package adds credits to your balance — credits are charged for Video Studio and premium image/video/voice.</p>
         </div>
       </div>
-      <div class="secHead"><h2><span class="spark">✦</span> Credit package</h2><span>Package pick kore niche payment pathao</span></div>
+      <div class="secHead"><h2><span class="spark">✦</span> Credit package</h2><span>Pick a package and send payment below</span></div>
       <div id="payPlans" class="pkgGrid"><p class="mut">Loading…</p></div>
-      <p class="mut" style="margin-top:16px;font-size:14px">Age bKash/Nagad-e taka pathao, tarpor niche Transaction ID + payment er screenshot diye Send koro. Admin check kore Active korlei credit + plan chalu hobe.</p>
+      <p class="mut" style="margin-top:16px;font-size:14px">First send the money via bKash/Nagad, then enter the Transaction ID + payment screenshot below and press Send. Once the admin checks and activates it, your credits + plan start.</p>
       <div class="cols" style="margin-top:18px">
-        <div class="card"><div class="dashCardHead"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><h3>Payment pathao</h3></div>
+        <div class="card"><div class="dashCardHead"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg></span><h3>Send payment</h3></div>
+          <div class="payNumBox">
+            <p class="pnInst">Pay to this number and upload the screenshot</p>
+            <div class="pnRow"><span class="pnLabel">bKash / Nagad (Personal):</span><span class="pnNum">01955984653</span><button type="button" class="btn sm ghost" onclick="cp(this,'01955984653')">Copy</button></div>
+          </div>
           <label>Package</label><select id="pay_plan"></select>
           <label>Method</label><select id="pay_method"><option>bKash</option><option>Nagad</option></select>
-          <label>Je number theke taka pathiyecho (sender number)</label><input id="pay_sender" placeholder="01XXXXXXXXX" autocomplete="off">
+          <label>The number you sent money from (sender number)</label><input id="pay_sender" placeholder="01XXXXXXXXX" autocomplete="off">
           <label>Transaction ID (TrxID)</label><input id="pay_trx" placeholder="e.g. 9HX7K2LMNP" autocomplete="off">
-          <label>Payment er screenshot dao (must)</label>
+          <label>Upload the payment screenshot (required)</label>
           <input type="file" id="pay_proof" accept="image/*" onchange="payProofPick(this)">
           <div id="payProofBox" style="display:none;margin-top:10px">
             <img id="payProofImg" alt="Payment screenshot" style="max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line)">
-            <p class="mut" style="font-size:13px;margin-top:6px">✅ Screenshot select hoyeche — Send payment chaplei admin er kache jabe.</p>
+            <p class="mut" style="font-size:13px;margin-top:6px">✅ Screenshot selected — press Send payment and it goes to the admin.</p>
           </div>
           <button class="btn" id="payBtn" style="width:100%;margin-top:16px" onclick="paySend()">Send payment</button>
           <p class="msg" id="payMsg"></p>
@@ -1658,39 +1668,39 @@
           </div>
           <button class="btn vsNewBtn" onclick="vsClear()">＋ New Chat</button>
           <div class="vsSideTitle">Chat history</div>
-          <div id="vsConvs"><p class="mut" style="font-size:13px;padding:4px 2px">Ekhono chat nai — niche lekho, chat ekhane thakbe.</p></div>
+          <div id="vsConvs"><p class="mut" style="font-size:13px;padding:4px 2px">No chats yet — write below and your chat will stay here.</p></div>
           <div class="vsSideFoot">Balance: <b id="vsBal">—</b> credits</div>
         </div>
         <div class="vsMain">
           <div id="vsEmpty" class="vsEmpty">
             <div class="vsEmptyMascot"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10c4-6 12-8 17-4-1 6-6 10-13 10" fill="#f0abfc"/><path d="M50 14c22 0 36 17 36 41 0 23-15 35-36 35S14 78 14 55c0-24 14-41 36-41z" fill="#c084fc"/><ellipse cx="50" cy="56" rx="27" ry="23" fill="#fff7ed"/><circle class="vsEye" cx="41" cy="54" r="3.2" fill="#3b0764"/><circle class="vsEye" cx="59" cy="54" r="3.2" fill="#3b0764"/><path class="vsMouth" d="M45 63q5 5 10 0" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round"/><ellipse class="vsBlush" cx="33" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><ellipse class="vsBlush" cx="67" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><path d="M50 22l1.8 4.2L56 28l-4.2 1.8L50 34l-1.8-4.2L44 28l4.2-1.8z" fill="#fde68a"/><ellipse class="vsHandL" cx="38" cy="82" rx="6" ry="4.5" fill="#a855f7"/><ellipse class="vsHandR" cx="62" cy="82" rx="6" ry="4.5" fill="#a855f7"/><g class="vsOrbG"><circle class="vsOrb" cx="50" cy="80" r="6.5" fill="#f0abfc"/><circle class="vsOrbHi" cx="48" cy="78" r="2" fill="#fff"/></g><path class="vsSpark s1" d="M24 34l1.4 3.4L29 39l-3.6 1.6L24 44l-1.4-3.4L19 39l3.6-1.6z" fill="#fbcfe8"/><path class="vsSpark s2" d="M76 30l1.2 3L80.4 34.4 77.2 35.8 76 39l-1.2-3.2L71.6 34.4 74.8 33z" fill="#fde68a"/><path class="vsSpark s3" d="M70 66l1 2.6 2.8 1.2-2.8 1.2L70 74l-1-3-2.8-1.2 2.8-1.2z" fill="#fbcfe8"/><g class="vsLaptopG"><ellipse class="vsScreenGlow" cx="50" cy="60" rx="25" ry="19" fill="#f0abfc" opacity=".16"/><path class="vsPhones" d="M21 54C18 26 32 11 50 11c18 0 32 15 29 43" fill="none" stroke="#312e81" stroke-width="5.5" stroke-linecap="round"/><path class="vsPhonesHi" d="M21 54C18 26 32 11 50 11c18 0 32 15 29 43" fill="none" stroke="#e879f9" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><rect class="vsEarPad" x="13.5" y="45" width="12" height="21" rx="6" fill="#7c3aed" stroke="#f0abfc" stroke-width="1.6"/><rect class="vsEarPad" x="74.5" y="45" width="12" height="21" rx="6" fill="#7c3aed" stroke="#f0abfc" stroke-width="1.6"/><rect x="17.5" y="50" width="4" height="11" rx="2" fill="#f0abfc" opacity=".85"/><rect x="78.5" y="50" width="4" height="11" rx="2" fill="#f0abfc" opacity=".85"/><text class="vsNote n1" x="7" y="38" font-size="12" font-weight="800" fill="#f0abfc">♪</text><text class="vsNote n2" x="86" y="34" font-size="10" font-weight="800" fill="#fde68a">♫</text><rect x="28" y="65" width="44" height="27" rx="3.5" fill="#1e1b4b" stroke="#e879f9" stroke-width="1.8"/><rect x="31.5" y="68.5" width="37" height="20" rx="2" fill="#2e1065"/><rect class="vsCode c1" x="35" y="71.5" width="19" height="2.6" rx="1.3" fill="#f0abfc"/><rect class="vsCode c2" x="38.5" y="75.8" width="14" height="2.6" rx="1.3" fill="#6ee7b7"/><rect class="vsCode c3" x="35" y="80.1" width="23" height="2.6" rx="1.3" fill="#fde68a"/><rect class="vsCode c4" x="38.5" y="84.4" width="11" height="2.6" rx="1.3" fill="#93c5fd"/><rect class="vsCursor" x="61" y="83.6" width="2.2" height="4.4" fill="#fff"/><path d="M24 92h52l4.5 6.5h-61z" fill="#4c1d95" stroke="#e879f9" stroke-width="1.4" stroke-linejoin="round"/><rect x="38" y="94.2" width="24" height="2" rx="1" fill="#c4b5fd" opacity=".65"/><ellipse class="vsTypeHand vsTypeL" cx="39" cy="91" rx="6.2" ry="4.4" fill="#a855f7"/><ellipse class="vsTypeHand vsTypeR" cx="61" cy="91" rx="6.2" ry="4.4" fill="#a855f7"/></g><text class="vsQ" x="73" y="27" font-size="17" font-weight="800" fill="#f0abfc">?</text><text class="vsZzz" x="68" y="32" font-size="13" font-weight="800" fill="#c4b5fd">Zzz</text><g class="vsBurst"><path d="M18 22l1.6 4 4 1.6-4 1.6L18 33l-1.6-3.8-4-1.6 4-1.6z" fill="#fde68a"/><path d="M82 18l1.4 3.6 3.6 1.4-3.6 1.4L82 28l-1.4-3.6L77 23l3.6-1.4z" fill="#f9a8d4"/><path d="M50 4c1.8-2.6 6-1.4 6 1.6 0 2.4-3.4 4-6 6-2.6-2-6-3.6-6-6 0-3 4.2-4.2 6-1.6z" fill="#f472b6"/><path d="M14 52c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#f472b6"/><path d="M86 50c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#fde68a"/></g></svg></div>
-            <h2>Ki video banate chao?</h2>
+            <h2>What video do you want to make?</h2>
             <div class="vsEmptyStatus" id="vsEmptyStatus"><span class="vsConnDot"></span><span id="vsEmptyStatusText">Connected</span></div>
-            <p>Shorts er prompt, long video er script, ba Master Prompt — chat-e lekho, AI nije bujhe mode thik korbe. Dorkar hole category / duration / style jiggasa korbe.</p>
+            <p>A Shorts prompt, a long video script, or a Master Prompt — write it in the chat and the AI picks the right mode itself. If needed, it will ask for category / duration / style.</p>
             <div class="vsChips">
-              <button onclick="vsChip(this)">YouTube channel link diye similar style-e notun topic-e video banate chai</button>
-              <button onclick="vsChip(this)">30 second er ekta Shorts banate chai</button>
-              <button onclick="vsChip(this)">Thumbnail text + SEO shoho video-r plan banao</button>
-              <button onclick="vsChip(this)">Script diye 10 minute er long video banate chai</button>
+              <button onclick="vsChip(this)">I want to make a video on a new topic in a similar style from a YouTube channel link</button>
+              <button onclick="vsChip(this)">I want to make a 30-second Shorts</button>
+              <button onclick="vsChip(this)">Make a video plan with thumbnail text + SEO</button>
+              <button onclick="vsChip(this)">I want to make a 10-minute long video from a script</button>
             </div>
           </div>
           <div id="vsList" class="vsList"></div>
           <div id="vsActivity" class="vsActivity" style="display:none" aria-live="polite"><span class="vsActSpin"></span><span id="vsActText"></span><span class="vsActCaret"></span></div>
-          <div id="vsAttach" class="vsAttachChip" style="display:none"><span>📎 <b id="vsAttachName"></b></span><button onclick="vsDetach()" title="Soriye dao">✕</button></div>
+          <div id="vsAttach" class="vsAttachChip" style="display:none"><span>📎 <b id="vsAttachName"></b></span><button onclick="vsDetach()" title="Remove">✕</button></div>
           <div class="vsComposer">
             <div class="vsCompTop">
-              <label class="vsAttachBtn" title="Reference image / file attach koro">＋<input type="file" id="vs_file" accept="image/*,video/*,audio/*,.txt,.pdf,.docx" style="display:none" onchange="vsAttach()"></label>
-              <select id="vs_dur" onchange="vsEstimate()" title="Duration"><option value="auto">Duration: Auto</option><option value="5">5 second</option><option value="10">10 second</option><option value="15">15 second</option><option value="20">20 second</option><option value="300">5 minute</option><option value="600">10 minute</option><option value="900">15 minute</option></select>
+              <label class="vsAttachBtn" title="Attach a reference image / file">＋<input type="file" id="vs_file" accept="image/*,video/*,audio/*,.txt,.pdf,.docx" style="display:none" onchange="vsAttach()"></label>
+              <select id="vs_dur" onchange="vsEstimate()" title="Duration"><option value="auto">Duration: Auto</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="300">5 minute</option><option value="600">10 minute</option><option value="900">15 minute</option></select>
               <select id="vs_res" onchange="vsEstimate()" title="Resolution"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select>
               <span class="vsEst" id="vsEst"></span>
             </div>
             <div class="vsCompRow">
-              <textarea id="vs_in" rows="1" placeholder="Video niye lekho… (Enter = send, Shift+Enter = new line)" onkeydown="vsKey(event)" oninput="vsGrow(this)"></textarea>
+              <textarea id="vs_in" rows="1" placeholder="Write about your video… (Enter = send, Shift+Enter = new line)" onkeydown="vsKey(event)" oninput="vsGrow(this)"></textarea>
               <button class="vsSend" id="vsGenBtn" onclick="vsGenerate()" title="Send">↑</button>
             </div>
           </div>
           <p class="msg" id="vsMsg"></p>
-          <p class="vsFootNote">Video banano ekhono live na — shighroi asche. Ekhon chat-e script, plan, thumbnail text ar SEO baniye nite paro, credit katbe na.</p>
+          <p class="vsFootNote">Video generation is not live yet — coming soon. For now you can create scripts, plans, thumbnail text and SEO in the chat, with no credits charged.</p>
         </div>
       </div>
     </div>
@@ -1702,13 +1712,13 @@
           <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
             <span id="stAvatar"></span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <label class="btn ghost sm" style="margin:0;cursor:pointer">📷 Photo bodlao<input type="file" id="stPhoto" accept="image/*" style="display:none" onchange="onAvatarPick(event)"></label>
-              <button class="btn ghost sm" id="stPhotoRemove" onclick="removeAvatar()" style="display:none">Photo soriye dao</button>
+              <label class="btn ghost sm" style="margin:0;cursor:pointer">📷 Change photo<input type="file" id="stPhoto" accept="image/*" style="display:none" onchange="onAvatarPick(event)"></label>
+              <button class="btn ghost sm" id="stPhotoRemove" onclick="removeAvatar()" style="display:none">Remove photo</button>
             </div>
           </div>
           <p class="msg" id="avatarMsg"></p>
           <label>Name</label>
-          <div style="display:flex;gap:8px"><input id="stNameInput" placeholder="Tomar naam"><button class="btn sm" onclick="saveName()">Save</button></div>
+          <div style="display:flex;gap:8px"><input id="stNameInput" placeholder="Your name"><button class="btn sm" onclick="saveName()">Save</button></div>
           <p class="msg" id="nameMsg"></p>
           <label>Phone number (mobile)</label>
           <div style="display:flex;gap:8px"><input id="stPhoneInput" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX"><button class="btn sm" onclick="savePhone()">Save</button></div>
@@ -1719,22 +1729,22 @@
           <button class="btn ghost" style="margin-top:14px" onclick="doLogout()">Log out</button>
         </div>
         <div>
-          <div class="card"><h3>Password bodlao</h3>
-            <label>Ekhonkar password</label><input id="pwCur" type="password" autocomplete="current-password">
-            <label>Notun password</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="Kom pokkhe 6 character">
-            <label>Notun password abar dao</label><input id="pwNew2" type="password" autocomplete="new-password">
-            <button class="btn" style="margin-top:14px" onclick="changePassword()">Password bodlao</button>
+          <div class="card"><h3>Change password</h3>
+            <label>Current password</label><input id="pwCur" type="password" autocomplete="current-password">
+            <label>New password</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+            <label>Enter the new password again</label><input id="pwNew2" type="password" autocomplete="new-password">
+            <button class="btn" style="margin-top:14px" onclick="changePassword()">Change password</button>
             <p class="msg" id="pwMsg"></p>
           </div>
-          <div class="card" style="margin-top:18px"><h3>Gmail bodlao</h3>
-            <label>Notun Gmail</label><input id="emNew" type="email" placeholder="you@gmail.com">
-            <button class="btn" style="margin-top:14px" onclick="changeEmail()">Verification link pathao</button>
+          <div class="card" style="margin-top:18px"><h3>Change Gmail</h3>
+            <label>New Gmail</label><input id="emNew" type="email" placeholder="you@gmail.com">
+            <button class="btn" style="margin-top:14px" onclick="changeEmail()">Send verification link</button>
             <p class="msg" id="emMsg"></p>
           </div>
         </div>
       </div>
       <div class="card" style="margin-top:18px"><h3>Accounts</h3>
-        <p class="mut" style="font-size:13.5px">Ek browser-e ekadhik account rakha jabe.</p>
+        <p class="mut" style="font-size:13.5px">You can keep multiple accounts in one browser.</p>
         <div id="acctList"></div>
         <button class="btn" style="margin-top:14px" onclick="addAccount()">➕ Add account</button>
       </div>
@@ -1764,10 +1774,10 @@ const setSes = s => s ? localStorage.setItem("zx_session", JSON.stringify(s)) : 
 /* ---------- floating WhatsApp support ---------- */
 function waSupport(){
   const s = getSes();
-  let msg = "Assalamu alaikum, Zordex niye help lagbe.";
+  let msg = "Hello, I need help with Zordex.";
   if(s && s.user && s.user.email){
     const nm = String(s.name || "").trim();
-    msg = "Assalamu alaikum, ami " + (nm ? nm + " (" + s.user.email + ")" : s.user.email) + ". Zordex niye help lagbe.";
+    msg = "Hello, I am " + (nm ? nm + " (" + s.user.email + ")" : s.user.email) + ". I need help with Zordex.";
   }
   window.open("https://wa.me/8801955984653?text=" + encodeURIComponent(msg), "_blank");
 }
@@ -1814,7 +1824,7 @@ function renderAccounts(){
       ${a.user_id === curId ? '<span class="badge-act">Active</span>'
         : `<button class="btn sm" onclick="switchAccount('${esc(a.user_id)}')">Switch</button>`}
       <button class="btn sm ghost" onclick="removeAccount('${esc(a.user_id)}')">Remove</button>
-    </div>`).join("") || '<p class="mut" style="margin-top:10px">Kono saved account nai.</p>';
+    </div>`).join("") || '<p class="mut" style="margin-top:10px">No saved accounts.</p>';
 }
 let addAcctFrom = null;
 function addAccount(){
@@ -1852,7 +1862,7 @@ async function switchAccount(uid){
     authTab("login");
     $("au_email").value = a.email || ""; $("au_pass").value = "";
     const msg = $("authMsg");
-    msg.textContent = "Ei account er session sesh — password diye abar log in koro.";
+    msg.textContent = "The session for this account has ended — log in again with your password.";
     msg.className = "msg red";
     return;
   }
@@ -1863,7 +1873,7 @@ async function switchAccount(uid){
 function removeAccount(uid){
   const s = getSes();
   if(s && s.user && s.user.id === uid){
-    if(!confirm("Eta ekhonkar active account — browser theke soriye dile log out hoye jabe. Sure?")) return;
+    if(!confirm("This is the current active account — removing it from the browser will log you out. Sure?")) return;
     setAccounts(getAccounts().filter(a => a.user_id !== uid));
     doLogout(); return;
   }
@@ -1889,37 +1899,37 @@ async function syncProfile(){
 async function saveName(){
   const name = $("stNameInput").value.trim();
   const msg = $("nameMsg");
-  if(!name){ msg.textContent = "Naam khali rakha jabe na."; msg.className = "msg red"; return; }
-  msg.textContent = "Save hocche…"; msg.className = "msg mut";
+  if(!name){ msg.textContent = "Name cannot be empty."; msg.className = "msg red"; return; }
+  msg.textContent = "Saving…"; msg.className = "msg mut";
   try{
     const s = await ensureFreshSession(false);
     const { ok, j } = await v2Call("update_profile", { name }, s.access_token);
     if(!ok || !j.ok) throw new Error(j.error || "save_failed");
     const cur = getSes(); cur.name = j.name || name; setSes(cur);
     saveCurrentAccount(); paintIdentity();
-    msg.textContent = "✓ Naam save hoyeche."; msg.className = "msg green";
-  }catch(e){ msg.textContent = "✗ Naam save holo na — internet check kore abar try koro."; msg.className = "msg red"; }
+    msg.textContent = "✓ Name saved."; msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Name could not be saved — check your internet and try again."; msg.className = "msg red"; }
 }
 async function savePhone(){
   let phone = $("stPhoneInput").value.replace(/[\s-]/g, "");
   if(/^\+?8801\d{9}$/.test(phone)) phone = "0" + phone.replace(/^\+?880/, "");
   const msg = $("phoneMsg");
-  if(!/^01\d{9}$/.test(phone)){ msg.textContent = "Mobile number thik kore dao — 11 digit, 01 diye suru (01XXXXXXXXX)."; msg.className = "msg red"; return; }
-  msg.textContent = "Save hocche…"; msg.className = "msg mut";
+  if(!/^01\d{9}$/.test(phone)){ msg.textContent = "Enter a valid mobile number — 11 digits, starting with 01 (01XXXXXXXXX)."; msg.className = "msg red"; return; }
+  msg.textContent = "Saving…"; msg.className = "msg mut";
   try{
     const s = await ensureFreshSession(false);
     const { ok, j } = await v2Call("update_profile", { phone }, s.access_token);
     if(!ok || !j.ok) throw new Error(j.error || "save_failed");
     const cur = getSes(); cur.phone = j.phone || phone; setSes(cur);
     saveCurrentAccount(); paintIdentity();
-    msg.textContent = "✓ Phone number save hoyeche."; msg.className = "msg green";
-  }catch(e){ msg.textContent = "✗ Phone number save holo na — internet check kore abar try koro."; msg.className = "msg red"; }
+    msg.textContent = "✓ Phone number saved."; msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Phone number could not be saved — check your internet and try again."; msg.className = "msg red"; }
 }
 function onAvatarPick(ev){
   const f = ev.target.files && ev.target.files[0]; ev.target.value = "";
   if(!f) return;
   const msg = $("avatarMsg");
-  msg.textContent = "Photo ready hocche…"; msg.className = "msg mut";
+  msg.textContent = "Preparing photo…"; msg.className = "msg mut";
   const url = URL.createObjectURL(f);
   const img = new Image();
   img.onload = async () => {
@@ -1938,10 +1948,10 @@ function onAvatarPick(ev){
       if(!ok || !j.ok) throw new Error(j.error || "save_failed");
       const cur = getSes(); cur.avatar = data; setSes(cur);
       saveCurrentAccount(); paintIdentity();
-      msg.textContent = "✓ Photo save hoyeche."; msg.className = "msg green";
-    }catch(e){ msg.textContent = "✗ Photo save holo na — onno photo diye try koro."; msg.className = "msg red"; }
+      msg.textContent = "✓ Photo saved."; msg.className = "msg green";
+    }catch(e){ msg.textContent = "✗ Photo could not be saved — try another photo."; msg.className = "msg red"; }
   };
-  img.onerror = () => { URL.revokeObjectURL(url); msg.textContent = "✗ Ei file ta photo na — JPG/PNG photo dao."; msg.className = "msg red"; };
+  img.onerror = () => { URL.revokeObjectURL(url); msg.textContent = "✗ This file is not a photo — upload a JPG/PNG photo."; msg.className = "msg red"; };
   img.src = url;
 }
 async function removeAvatar(){
@@ -1952,21 +1962,21 @@ async function removeAvatar(){
     if(!ok || !j.ok) throw new Error(j.error || "save_failed");
     const cur = getSes(); cur.avatar = ""; setSes(cur);
     saveCurrentAccount(); paintIdentity();
-    msg.textContent = "✓ Photo soriye deya hoyeche."; msg.className = "msg green";
-  }catch(e){ msg.textContent = "✗ Photo sorano gelo na — abar try koro."; msg.className = "msg red"; }
+    msg.textContent = "✓ Photo removed."; msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Photo could not be removed — try again."; msg.className = "msg red"; }
 }
 async function changePassword(){
   const cur = $("pwCur").value, nw = $("pwNew").value, nw2 = $("pwNew2").value;
   const msg = $("pwMsg");
   const s = getSes(); if(!s) return;
-  if(nw.length < 6){ msg.textContent = "Notun password kom pokkhe 6 character hote hobe."; msg.className = "msg red"; return; }
-  if(nw !== nw2){ msg.textContent = "Notun password dui jaygay mile nai — abar dao."; msg.className = "msg red"; return; }
-  msg.textContent = "Check hocche…"; msg.className = "msg mut";
+  if(nw.length < 6){ msg.textContent = "The new password must be at least 6 characters."; msg.className = "msg red"; return; }
+  if(nw !== nw2){ msg.textContent = "The new passwords do not match — enter them again."; msg.className = "msg red"; return; }
+  msg.textContent = "Checking…"; msg.className = "msg mut";
   try{
     // Verify the current password by re-login first.
     const chk = await authFetch("/auth/v1/token?grant_type=password", { email: s.user.email, password: cur });
     if(!chk.ok || !chk.j.access_token){
-      msg.textContent = "Ekhonkar password mile nai — thik password dao."; msg.className = "msg red"; return;
+      msg.textContent = "The current password does not match — enter the correct password."; msg.className = "msg red"; return;
     }
     const fresh = await ensureFreshSession(false);
     const r = await fetchT(SB_URL + "/auth/v1/user", {
@@ -1977,20 +1987,20 @@ async function changePassword(){
     const j = await r.json().catch(()=>({}));
     if(!r.ok) throw new Error(j.msg || j.message || "change_failed");
     $("pwCur").value = ""; $("pwNew").value = ""; $("pwNew2").value = "";
-    msg.textContent = "✓ Password bodle geche. Porer bar notun password diye log in korba."; msg.className = "msg green";
-  }catch(e){ msg.textContent = "✗ Password bodlano gelo na — internet check kore abar try koro."; msg.className = "msg red"; }
+    msg.textContent = "✓ Password changed. Log in with the new password next time."; msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Password could not be changed — check your internet and try again."; msg.className = "msg red"; }
 }
 async function changeEmail(){
   const email = $("emNew").value.trim().toLowerCase();
   const msg = $("emMsg");
   const s = getSes(); if(!s) return;
   if(!/^[^\s@]+@gmail\.com$/.test(email)){
-    msg.textContent = "Sudhu Gmail diye hobe (example@gmail.com)."; msg.className = "msg red"; return;
+    msg.textContent = "Only Gmail is accepted (example@gmail.com)."; msg.className = "msg red"; return;
   }
   if(email === String(s.user.email || "").toLowerCase()){
-    msg.textContent = "Eta to ekhonkar Gmail-i — notun Gmail dao."; msg.className = "msg red"; return;
+    msg.textContent = "That is your current Gmail — enter a new Gmail."; msg.className = "msg red"; return;
   }
-  msg.textContent = "Link pathano hocche…"; msg.className = "msg mut";
+  msg.textContent = "Sending link…"; msg.className = "msg mut";
   try{
     const fresh = await ensureFreshSession(false);
     const r = await fetchT(SB_URL + "/auth/v1/user?redirect_to=" + encodeURIComponent("https://zordexbd.github.io/app.html"), {
@@ -2002,14 +2012,14 @@ async function changeEmail(){
     if(!r.ok){
       const raw = String(j.msg || j.message || "").toLowerCase();
       msg.textContent = raw.includes("already") || raw.includes("exists") || raw.includes("registered")
-        ? "Ei Gmail diye agei onno account ache — onno Gmail dao."
-        : "Gmail bodlano gelo na — internet check kore abar try koro.";
+        ? "Another account already uses this Gmail — enter a different Gmail."
+        : "Gmail could not be changed — check your internet and try again.";
       msg.className = "msg red"; return;
     }
     $("emNew").value = "";
-    msg.textContent = "✓ Notun Gmail-e verification link geche — click korlei email bodle jabe. Totodin ekhonkar Gmail diyei log in hobe.";
+    msg.textContent = "✓ A verification link has been sent to the new Gmail — click it and your email changes. Until then, log in with your current Gmail.";
     msg.className = "msg green";
-  }catch(e){ msg.textContent = "✗ Gmail bodlano gelo na — internet check kore abar try koro."; msg.className = "msg red"; }
+  }catch(e){ msg.textContent = "✗ Gmail could not be changed — check your internet and try again."; msg.className = "msg red"; }
 }
 
 /* Owner-controlled keys: customer API keys are no longer used anywhere.
@@ -2057,7 +2067,7 @@ async function fetchT(url, opts, ms){
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms || 15000);
   try{ return await fetch(url, { ...(opts||{}), signal: ctl.signal }); }
-  catch(e){ if(e.name === "AbortError") throw new Error("Server response asche na (timeout) — internet check kore abar try koro. Page ta Chrome browser-e khule try koro, app-er preview-te majhe majhe atke jay."); throw e; }
+  catch(e){ if(e.name === "AbortError") throw new Error("The server is not responding (timeout) — check your internet and try again. Try opening the page in the Chrome browser; it sometimes gets stuck in an app preview."); throw e; }
   finally{ clearTimeout(t); }
 }
 async function authFetch(path, body, method){
@@ -2096,7 +2106,7 @@ function setOtpCooldown(seconds){
   let left = seconds;
   const paint = () => {
     btn.disabled = left > 0;
-    btn.textContent = left > 0 ? ("Abar code/email pathao (" + left + "s)") : "Abar code/email pathao";
+    btn.textContent = left > 0 ? ("Resend code/email (" + left + "s)") : "Resend code/email";
   };
   paint();
   if(left <= 0) return;
@@ -2111,7 +2121,7 @@ function showOtpStep(p, message){
   $("authForm").style.display = "none";
   $("otpStep").style.display = "";
   $("authMsg").textContent = "";
-  $("otpInfo").textContent = "Tomar Gmail (" + p.email + ")-e verification email pathano hoyeche — 6 digit code thakle code ta bosao; confirmation link thakle link-e click korlei verify hoye tool khulbe.";
+  $("otpInfo").textContent = "Your Gmail (" + p.email + ") — a verification email has been sent there. Enter the 6-digit code if you got one; if you got a confirmation link, click it to verify and open the tool.";
   const msg = $("otpMsg");
   msg.textContent = message || "";
   msg.className = "msg " + (message ? "red" : "mut");
@@ -2164,7 +2174,7 @@ async function handleAuthCallback(){
   const err = q.get("error_description") || q.get("error");
   if(err){
     history.replaceState(null, "", location.pathname + location.search);
-    $("authMsg").textContent = "Gmail verify holo na — link er meyad sesh hote pare. Login kore notun verification email nao.";
+    $("authMsg").textContent = "Gmail could not be verified — the link may have expired. Log in to get a new verification email.";
     $("authMsg").className = "msg red";
     return true;
   }
@@ -2186,7 +2196,7 @@ async function handleAuthCallback(){
     }, p);
     return true;
   }catch(e){
-    $("authMsg").textContent = "Gmail verify hoyeche mone hocche — ekhon Log in koro.";
+    $("authMsg").textContent = "Your Gmail looks verified — log in now.";
     $("authMsg").className = "msg red";
     authTab("login");
     return true;
@@ -2195,47 +2205,47 @@ async function handleAuthCallback(){
 async function verifyOtpCode(){
   const p = pendingVerify || loadPendingVerify($("au_email").value.trim().toLowerCase());
   const msg = $("otpMsg");
-  if(!p){ msg.textContent = "Age signup/login kore code nao."; msg.className = "msg red"; return; }
+  if(!p){ msg.textContent = "Sign up / log in first to get a code."; msg.className = "msg red"; return; }
   const code = $("otp_code").value.replace(/\D/g, "");
-  if(code.length !== 6){ msg.textContent = "Gmail-e paoya 6 digit code ta thik kore bosao."; msg.className = "msg red"; return; }
-  const btn = $("otpVerifyBtn"); btn.disabled = true; btn.textContent = "Verify hocche…";
+  if(code.length !== 6){ msg.textContent = "Enter the 6-digit code sent to your Gmail correctly."; msg.className = "msg red"; return; }
+  const btn = $("otpVerifyBtn"); btn.disabled = true; btn.textContent = "Verifying…";
   msg.textContent = "Please wait…"; msg.className = "msg mut";
   try{
     const { ok, j } = await authFetch("/auth/v1/verify", { type: "signup", email: p.email, token: code });
     if(!ok || !j.access_token){
       const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
       msg.textContent = raw.includes("expired")
-        ? "Code er meyad sesh — Abar code pathao chap diye notun code nao."
-        : "Code mile nai — Gmail er code ta abar check kore bosao, na hole notun code pathao.";
+        ? "The code has expired — press Resend code to get a new code."
+        : "The code does not match — check the code in Gmail and enter it again, or send a new code.";
       msg.className = "msg red";
       return;
     }
-    msg.textContent = "✓ Gmail verify hoyeche — tool khulche…"; msg.className = "msg green";
+    msg.textContent = "✓ Gmail verified — opening the tool…"; msg.className = "msg green";
     await finishVerifiedAuth(j, p);
   }catch(e){
     msg.textContent = "✗ " + e.message; msg.className = "msg red";
   }finally{
-    btn.disabled = false; btn.textContent = "Verify kore tool khulo";
+    btn.disabled = false; btn.textContent = "Verify and open the tool";
   }
 }
 async function resendOtpCode(){
   const p = pendingVerify || loadPendingVerify($("au_email").value.trim().toLowerCase());
   const msg = $("otpMsg");
-  if(!p){ msg.textContent = "Age signup/login kore code nao."; msg.className = "msg red"; return; }
+  if(!p){ msg.textContent = "Sign up / log in first to get a code."; msg.className = "msg red"; return; }
   const btn = $("otpResendBtn"); btn.disabled = true;
-  msg.textContent = "Notun code pathano hocche…"; msg.className = "msg mut";
+  msg.textContent = "Sending a new code…"; msg.className = "msg mut";
   try{
     const { ok, j } = await authFetch("/auth/v1/resend?redirect_to=" + encodeURIComponent("https://zordexbd.github.io/app.html"), { type: "signup", email: p.email });
     if(!ok){
       const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
       msg.textContent = raw.includes("rate") || raw.includes("too many")
-        ? "Onekbar code chaoya hoyeche — ektu pore abar try koro."
-        : "Code pathano gelo na — internet check kore abar try koro.";
+        ? "Too many code requests — try again a little later."
+        : "The code could not be sent — check your internet and try again.";
       msg.className = "msg red";
       setOtpCooldown(60);
       return;
     }
-    msg.textContent = "✓ Notun verification email Gmail-e pathano hoyeche."; msg.className = "msg green";
+    msg.textContent = "✓ A new verification email has been sent to your Gmail."; msg.className = "msg green";
     setOtpCooldown(60);
   }catch(e){
     msg.textContent = "✗ " + e.message; msg.className = "msg red";
@@ -2262,7 +2272,7 @@ async function doAuth(){
   const msg = $("authMsg"); msg.textContent = "Please wait…"; msg.className = "msg mut";
   const btn = $("authBtn"); btn.disabled = true; const btnTxt = btn.textContent; btn.textContent = "Wait…";
   setTimeout(() => { btn.disabled = false; btn.textContent = btnTxt; }, 12000);
-  if(!email || pass.length < 6){ msg.textContent = "Email dao ar 6+ character er password dao."; msg.className="msg red"; btn.disabled = false; btn.textContent = btnTxt; return; }
+  if(!email || pass.length < 6){ msg.textContent = "Enter your email and a password of 6+ characters."; msg.className="msg red"; btn.disabled = false; btn.textContent = btnTxt; return; }
   try{ await doAuthInner(); }catch(e){ msg.textContent = "✗ " + e.message; msg.className = "msg red"; btn.disabled = false; btn.textContent = btnTxt; }
 }
 async function doAuthInner(){
@@ -2270,19 +2280,19 @@ async function doAuthInner(){
   const msg = $("authMsg");
   if(authMode === "signup"){
     const name = $("su_name").value.trim();
-    if(!name){ msg.textContent = "Tomar naam ta dao."; msg.className="msg red"; return; }
+    if(!name){ msg.textContent = "Enter your name."; msg.className="msg red"; return; }
     let phone = $("su_phone").value.replace(/[\s-]/g, "");
     if(/^\+?8801\d{9}$/.test(phone)) phone = "0" + phone.replace(/^\+?880/, "");
     if(!/^01\d{9}$/.test(phone)){
-      msg.textContent = "Mobile number thik kore dao — 11 digit, 01 diye suru (01XXXXXXXXX).";
+      msg.textContent = "Enter a valid mobile number — 11 digits, starting with 01 (01XXXXXXXXX).";
       msg.className="msg red"; return;
     }
     if(!/^[^\s@]+@gmail\.com$/.test(email)){
-      msg.textContent = "Sudhu Gmail diye signup hobe (example@gmail.com).";
+      msg.textContent = "Signup is only with Gmail (example@gmail.com).";
       msg.className="msg red"; return;
     }
     if($("su_pass2").value !== pass){
-      msg.textContent = "Password dui ta mile nai — abar dao.";
+      msg.textContent = "The two passwords do not match — enter them again.";
       msg.className="msg red"; return;
     }
     const pending = { origin: "signup", email, name, phone };
@@ -2290,8 +2300,8 @@ async function doAuthInner(){
     if(!ok){
       const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
       msg.textContent = raw.includes("rate") || raw.includes("too many")
-        ? "Onekbar try hoyeche — ektu pore abar signup koro."
-        : "Signup holo na: " + (j.msg || j.message || "abar try koro — ei Gmail age theke thakle Log in koro.");
+        ? "Too many attempts — try signing up again a little later."
+        : "Signup failed: " + (j.msg || j.message || "try again — if this Gmail already has an account, log in.");
       msg.className="msg red"; return;
     }
     // Supabase returns an obfuscated user with no identities when this email
@@ -2299,7 +2309,7 @@ async function doAuthInner(){
     const signupUser = j.user || j;
     if(signupUser && Array.isArray(signupUser.identities) && signupUser.identities.length === 0){
       authTab("login");
-      msg.textContent = "Ei Gmail diye agei account ache — Log in koro.";
+      msg.textContent = "An account already exists with this Gmail — log in.";
       msg.className="msg red"; return;
     }
     if(j.access_token){
@@ -2317,15 +2327,15 @@ async function doAuthInner(){
         const saved = loadPendingVerify(email);
         const pending = saved || { origin: "login", email, name: "", phone: "" };
         pending.origin = "login";
-        showOtpStep(pending, "Email verify kora hoy nai — Gmail-e pathano code ta bosao.");
+        showOtpStep(pending, "Your email is not verified — enter the code sent to your Gmail.");
         // Send a fresh code automatically; the Resend button remains available
         // after the cooldown if this attempt is rate-limited or not received.
         await resendOtpCode();
         const otpMsg = $("otpMsg");
-        otpMsg.textContent = "Email verify kora hoy nai — Gmail-e pathano code ta bosao. " + otpMsg.textContent;
+        otpMsg.textContent = "Your email is not verified — enter the code sent to your Gmail. " + otpMsg.textContent;
         return;
       }
-      msg.textContent = "Login holo na: " + (j.error_description || j.msg || j.message || "email / password mile nai.");
+      msg.textContent = "Login failed: " + (j.error_description || j.msg || j.message || "email / password do not match.");
       msg.className="msg red"; return;
     }
     const prevAcct = getAccounts().find(a => a.user_id === j.user.id);
@@ -2442,20 +2452,20 @@ function planName(d){ return d === 30 ? "1 month (30 days)" : d === 60 ? "2 mont
 function renderLicense(){
   renderExpiryAlert();
   const j = licState; let html;
-  const retryHtml = `<p class="mut" style="margin-top:10px">Server-e connect hote parlo na — internet check kore abar try koro.</p><button class="btn sm" style="margin-top:10px" onclick="refreshLicense()">Retry</button>`;
+  const retryHtml = `<p class="mut" style="margin-top:10px">Could not connect to the server — check your internet and try again.</p><button class="btn sm" style="margin-top:10px" onclick="refreshLicense()">Retry</button>`;
   if(licAuthError && !j){
-    html = `<p><b class="red">Login session expired</b></p><p class="mut" style="margin-top:8px">Plan check korte abar log in koro.</p><button class="btn sm" style="margin-top:10px" onclick="doLogout()">Log in again</button>`;
+    html = `<p><b class="red">Login session expired</b></p><p class="mut" style="margin-top:8px">Log in again to check your plan.</p><button class="btn sm" style="margin-top:10px" onclick="doLogout()">Log in again</button>`;
   } else if(licFetchError && !j){
-    html = `<p><b class="red">License status jana gelo na</b></p>${retryHtml}`;
+    html = `<p><b class="red">Could not get license status</b></p>${retryHtml}`;
   } else if(j && j.ok && j.status === "active"){
     html = `<p class="mut" style="font-size:13.5px">Premium Plan · <b class="grn">Active</b></p>
       <span class="planBadge">PRO PLAN</span>
-      <p style="font-size:15.5px">Renews <b>${esc((j.expires_at||"").slice(0,10))}</b> — <b class="acc">${esc(j.days_left)} din baki</b></p>
-      <p class="mut" style="margin-top:8px;font-size:13.5px">Plan: ${esc(planName(j.plan_days))} · Profiles, bonus accounts ar premium tools unlock ache.</p>`;
-  } else if(j && j.status === "blocked"){ html = `<p><b class="red">Account blocked</b></p><p class="mut">Admin er sathe WhatsApp-e contact koro.</p>`;
-  } else if(j && j.status === "expired"){ html = `<p><b class="red">Plan expired</b></p><p class="mut">Plan ba credit kinte Plan / Credit page-e jao.</p>`;
-  } else if(j && j.status === "device_mismatch"){ html = `<p><b class="red">Device mismatch</b></p><p class="mut">Tomar plan onno device-e bind ache. Admin ke device reset korte bolo.</p>`;
-  } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">Ekhono kono plan active hoy nai. <a href="#" onclick="go('pay');return false">Plan / Credit</a> page theke package kine payment pathao — admin Active korlei profiles ar bonus account unlock hoye jabe.</p>`;
+      <p style="font-size:15.5px">Renews <b>${esc((j.expires_at||"").slice(0,10))}</b> — <b class="acc">${esc(j.days_left)} days left</b></p>
+      <p class="mut" style="margin-top:8px;font-size:13.5px">Plan: ${esc(planName(j.plan_days))} · Profiles, bonus accounts and premium tools are unlocked.</p>`;
+  } else if(j && j.status === "blocked"){ html = `<p><b class="red">Account blocked</b></p><p class="mut">Contact the admin on WhatsApp.</p>`;
+  } else if(j && j.status === "expired"){ html = `<p><b class="red">Plan expired</b></p><p class="mut">Go to the Plan / Credit page to buy a plan or credits.</p>`;
+  } else if(j && j.status === "device_mismatch"){ html = `<p><b class="red">Device mismatch</b></p><p class="mut">Your plan is bound to another device. Ask the admin to reset your device.</p>`;
+  } else { html = `<p style="font-size:16px">No plan activated yet</p><p class="mut" style="margin-top:8px">No plan is active yet. <a href="#" onclick="go('pay');return false">Plan / Credit</a> page, buy a package and send payment — profiles and the bonus account unlock as soon as the admin activates it.</p>`;
   }
   if((licFetchError || licAuthError) && j) html += retryHtml;
   $("licBox").innerHTML = html; $("licBox2").innerHTML = html;
@@ -2463,21 +2473,21 @@ function renderLicense(){
   const unknown = !j && (licFetchError || licAuthError);
   updateCreditLabels();
   const wp = $("whoPlan");
-  if(wp) wp.textContent = active ? "Premium · " + (licState.days_left != null ? licState.days_left + " din baki" : "Active")
-    : (j && j.status === "expired") ? "Plan expired" : unknown ? "Plan check hocche…" : "Free account";
-  $("qsBonus").textContent = active ? "Unlocked" : unknown ? "Unknown — retry" : "Locked — plan active koro";
+  if(wp) wp.textContent = active ? "Premium · " + (licState.days_left != null ? licState.days_left + " days left" : "Active")
+    : (j && j.status === "expired") ? "Plan expired" : unknown ? "Checking plan…" : "Free account";
+  $("qsBonus").textContent = active ? "Unlocked" : unknown ? "Unknown — retry" : "Locked — activate a plan";
   $("qsBonus").style.color = active ? "var(--green)" : "";
   // VPN + bonus
   const b = (j && j.bonus) || {};
-  const unknownBox = `<div class="lockbox">Server-e connect hote parlo na — internet check kore abar try koro. <button class="btn sm" style="margin-left:8px" onclick="refreshLicense()">Retry</button></div>`;
+  const unknownBox = `<div class="lockbox">Could not connect to the server — check your internet and try again. <button class="btn sm" style="margin-left:8px" onclick="refreshLicense()">Retry</button></div>`;
   $("vpnBox").innerHTML = b.vpn_email
     ? credRow("Gmail", b.vpn_email) + credRow("Password", b.vpn_pass)
     : unknown ? unknownBox
-    : `<div class="lockbox">🔒 Locked. Plan / Credit theke package kine plan active koro — VPN login ekhane auto asbe.</div>`;
+    : `<div class="lockbox">🔒 Locked. Buy a package from Plan / Credit and activate your plan — your VPN login will appear here automatically.</div>`;
   $("bonusBox").innerHTML = b.claude_email
     ? credRow("Gmail", b.claude_email) + credRow("Password", b.claude_pass)
     : unknown ? unknownBox
-    : `<div class="lockbox">🔒 Locked. Plan / Credit theke package kine plan active korlei bonus account unlock hobe.</div>`;
+    : `<div class="lockbox">🔒 Locked. Buy a package from Plan / Credit and activate your plan to unlock the bonus account.</div>`;
   // A definitive inactive state clears stale running profiles. A transient
   // fetch failure does not: the last known state (if any) remains in force.
   if(!active && !licFetchError && !licAuthError){ try{ localStorage.setItem(rkey, "{}"); }catch(e){} }
@@ -2495,13 +2505,13 @@ function renderExpiryAlert(){
   const el = $("dashExpiry"); if(!el) return;
   const j = licState; let txt = "";
   if(j && j.status === "expired"){
-    txt = "⚠️ Tomar plan er meyad sesh hoye geche — renew koro";
+    txt = "⚠️ Your plan has expired — renew now";
   } else if(j && j.ok && j.status === "active"){
     const d = Number(j.days_left);
-    if(isFinite(d) && d <= 7) txt = "⚠️ Tomar plan er meyad " + d + " din baki — renew koro";
+    if(isFinite(d) && d <= 7) txt = "⚠️ Your plan expires in " + d + " days — renew now";
   }
   if(!txt){ el.style.display = "none"; el.innerHTML = ""; zxBell(); return; }
-  el.innerHTML = "<span>" + esc(txt) + "</span><button class=\"btn sm\" onclick=\"go('pay')\">Renew koro</button>";
+  el.innerHTML = "<span>" + esc(txt) + "</span><button class=\"btn sm\" onclick=\"go('pay')\">Renew</button>";
   el.style.display = "";
   zxBell();
 }
@@ -2510,7 +2520,7 @@ function renderCredCalc(){
   const bal = V2_BALANCE;
   if(bal === null || bal === undefined || !isFinite(Number(bal))){ el.style.display = "none"; el.innerHTML = ""; return; }
   const n = v => Math.floor(Number(bal) / v).toLocaleString("en-IN");
-  el.innerHTML = "Ei credit diye ~<b>" + n(4) + "</b> ta premium image, ~<b>" + n(40) + "</b> ta Shorts (8s), ba ~<b>" + n(5) + "</b> minute premium voice hobe";
+  el.innerHTML = "With these credits: ~<b>" + n(4) + "</b> premium images, ~<b>" + n(40) + "</b> Shorts (8s), or ~<b>" + n(5) + "</b> minutes of premium voice";
   el.style.display = "";
   const bar = $("credBar"), used = $("credUsedTxt");
   const pct = Math.max(0, Math.min(100, Number(bal) / 4000 * 100));
@@ -2521,8 +2531,8 @@ function renderRecentImages(){
   const box = $("recentImgs"); if(!box) return;
   const imgs = (typeof IM_SESSION !== "undefined" && Array.isArray(IM_SESSION)) ? IM_SESSION.slice(0, 6) : [];
   box.innerHTML = imgs.length
-    ? '<div class="recentImgs">' + imgs.map(x => `<img src="${esc(x.u)}" alt="${esc(x.n || "image")}" loading="lazy" title="Image Generator khulo" onclick="go('aitools');openTool('img')">`).join("") + "</div>"
-    : '<p class="mut">Ei session-e ekhono image banao nai.</p>';
+    ? '<div class="recentImgs">' + imgs.map(x => `<img src="${esc(x.u)}" alt="${esc(x.n || "image")}" loading="lazy" title="Open Image Generator" onclick="go('aitools');openTool('img')">`).join("") + "</div>"
+    : '<p class="mut">No images created in this session yet.</p>';
 }
 async function loadRecent(jwt){
   renderRecentImages();
@@ -2532,9 +2542,9 @@ async function loadRecent(jwt){
     const chats = (ok && j.ok && Array.isArray(j.chats)) ? j.chats.slice(0, 3) : [];
     box.innerHTML = chats.length
       ? chats.map(c => `<div class="recentRow" onclick="dashOpenChat('${esc(c.id)}')"><span class="t">💬 ${esc(c.title || "New chat")}</span><span class="d">${esc(chFmtDate(c.updated_at || c.created_at))}</span></div>`).join("")
-      : '<p class="mut">Ekhono kono chat nai — AI Chat-e kotha bolo, ekhane dekhabe.</p>';
+      : '<p class="mut">No chats yet — chat in AI Chat and it will show up here.</p>';
   }catch(e){
-    box.innerHTML = '<p class="mut">Ekhono kono chat nai — AI Chat-e kotha bolo, ekhane dekhabe.</p>';
+    box.innerHTML = '<p class="mut">No chats yet — chat in AI Chat and it will show up here.</p>';
   }
 }
 async function dashOpenChat(id){
@@ -2554,7 +2564,7 @@ async function loadReferral(jwt){
     $("refStats").textContent = Number(j.joined || 0).toLocaleString("en-IN") + " jon join koreche · " + Number(j.earned || 0).toLocaleString("en-IN") + " credit peyecho";
     if(msg){ msg.textContent = ""; msg.className = "msg"; }
   }catch(e){
-    if(msg){ msg.textContent = "Referral link load holo na — page refresh diye abar try koro."; msg.className = "msg red"; }
+    if(msg){ msg.textContent = "The referral link could not be loaded — refresh the page and try again."; msg.className = "msg red"; }
   }
 }
 function copyRefLink(btn){
@@ -2562,12 +2572,12 @@ function copyRefLink(btn){
   const v = inp ? inp.value.trim() : "";
   const msg = $("refMsg");
   if(!v){
-    if(msg){ msg.textContent = "Link ekhono load hoy nai — ektu pore abar try koro."; msg.className = "msg red"; }
+    if(msg){ msg.textContent = "The link has not loaded yet — try again in a moment."; msg.className = "msg red"; }
     return;
   }
   try{ inp.select(); }catch(e){}
   cp(btn, v);
-  if(msg){ msg.textContent = "Link copy hoyeche — bondhu ke pathiye dao!"; msg.className = "msg grn"; }
+  if(msg){ msg.textContent = "Link copied — send it to your friend!"; msg.className = "msg grn"; }
 }
 /* ---------- countries ---------- */
 function fillCountries(){
@@ -2591,14 +2601,14 @@ function fingerprint(seed){
 }
 function createProfile(){
   const name = $("pf_name").value.trim(); const m = $("pfMsg");
-  if(!name){ m.textContent = "Profile er ekta naam dao."; m.className="msg red"; return; }
+  if(!name){ m.textContent = "Give the profile a name."; m.className="msg red"; return; }
   const c = COUNTRIES.find(x => x.code === $("pf_country").value) || COUNTRIES[0];
   const p = { id: "p" + Date.now().toString(36), name, cc: c.code, country: c.name, tz: c.tz, locale: c.locale, currency: c.currency,
     ptype: $("pf_ptype").value, phost: $("pf_phost").value.trim(), pport: $("pf_pport").value, puser: $("pf_puser").value.trim(), ppass: $("pf_ppass").value,
     created: new Date().toISOString() };
   p.fp = fingerprint(p.id + name);
   const all = getProfiles(); all.unshift(p); setProfiles(all);
-  $("pf_name").value = ""; m.textContent = "✓ Profile banano hoyeche."; m.className="msg grn";
+  $("pf_name").value = ""; m.textContent = "✓ Profile created."; m.className="msg grn";
   renderProfiles();
 }
 function renderProfiles(){
@@ -2609,7 +2619,7 @@ function renderProfiles(){
   renderDashProfiles(all, run);
   $("ci_profile").innerHTML = '<option value="">Choose profile…</option>' + all.map(p => `<option value="${p.cc}">${esc(p.name)} — ${esc(p.country)}</option>`).join("");
   if(!all.length){ $("pfList").innerHTML = '<p class="mut">No profiles yet. Create the first one — pick a country and the fingerprint is generated automatically.</p>'; return; }
-  $("pfList").innerHTML = (locked ? `<div class="lockbox" style="margin-top:0;margin-bottom:12px">🔒 Plan active nai — profile run korte age Plan / Credit theke plan active koro.</div>` : "") + all.map(p => {
+  $("pfList").innerHTML = (locked ? `<div class="lockbox" style="margin-top:0;margin-bottom:12px">🔒 No active plan — activate a plan from Plan / Credit first to run profiles.</div>` : "") + all.map(p => {
     const r = run[p.id];
     return `<div class="prof"><div class="top"><span class="cc">${esc(p.cc)}</span><b style="font-size:16.5px">${esc(p.name)}</b>
       <span class="mut">${esc(p.country)} · ${esc(p.tz)}</span>
@@ -2639,7 +2649,7 @@ function runProfile(id){
   const p = getProfiles().find(x => x.id === id); if(!p) return;
   if(!licActive()){
     const el = $("runmsg-" + id);
-    if(el){ el.textContent = "Plan active nai — profile run korte age Plan / Credit theke plan active koro."; el.className = "msg red"; }
+    if(el){ el.textContent = "No active plan — activate a plan from Plan / Credit first to run profiles."; el.className = "msg red"; }
     return;
   }
   const run = getRunning(); if(!run[id]){ run[id] = Date.now(); localStorage.setItem(rkey, JSON.stringify(run)); }
@@ -2651,7 +2661,7 @@ function runProfile(id){
         proxy_user: p.puser || "", proxy_pass: p.ppass || "", fp: p.fp || null }));
       renderProfiles();
       return;
-    }catch(e){ /* bridge fail hole niche identity window-ei khulbe */ }
+    }catch(e){ /* if the bridge fails, the identity window below opens instead */ }
   }
   const started = new Date(run[id]).toLocaleString("en-US");
   const html = `<!DOCTYPE html><html><head><title>ZORDEX Browser — ${esc(p.name)}</title><style>
@@ -2699,8 +2709,8 @@ async function checkIP(){
     out.innerHTML = `<div class="lockbox" style="font-size:15.5px">Your IP: <b style="color:var(--tx)">${esc(j.ip)}</b> — ${esc(j.country_name)} (${esc(j.country_code)})<br>
       Expected: <b style="color:var(--tx)">${esc(cname)} (${esc(want)})</b><br><br>
       <span style="font-size:21px;font-weight:800;color:${ok ? "var(--green)" : "var(--red)"}">${ok ? "✓ MATCH" : "✗ MISMATCH"}</span>
-      <br><small>${ok ? "Ei profile launch kora safe." : "Mismatch — VPN / proxy country profile er sathe milao, nahole account risk."}</small></div>`;
-  }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
+      <br><small>${ok ? "It is safe to launch this profile." : "Mismatch — match the VPN / proxy country with the profile, or the account is at risk."}</small></div>`;
+  }catch(e){ out.innerHTML = '<p class="red">IP check failed — check your internet connection.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
 function openTool(t){ document.body.dataset.tool = t; $("aiHub").style.display = "none"; ["mp","voice","img","vidgen","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } if(t === "img" || t === "vidgen") genMicInit(); updateCreditLabels(); }
@@ -2716,7 +2726,7 @@ function mpPreset(){
   $("mp_mode").value = "3"; mpMode();
   $("mp_niche").value = "Finance"; $("mp_style").value = "Economics Explained"; $("mp_lang").value = "English";
   $("mp_topic").value = "";
-  alert("Preset bosano hoyeche: Finance & Business · Economics Explained · calm male narrator (Helio, speed 95) · off-white minimal flat vector · dark blue/black/red/green only · big numbers only · no cartoon character · max 3 elements per scene. Ekhon Generate chap dao.");
+  alert("Preset applied: Finance & Business · Economics Explained · calm male narrator (Helio, speed 95) · off-white minimal flat vector · dark blue/black/red/green only · big numbers only · no cartoon character · max 3 elements per scene. Now press Generate.");
 }
 function mpGenTemplate(){
   const m = $("mp_mode").value, niche = $("mp_niche").value, style = $("mp_style").value, lang = $("mp_lang").value;
@@ -2775,15 +2785,15 @@ async function mpGen(){
     style: $("mp_style").value, lang: $("mp_lang").value
   };
   _mpBusy = true;
-  m.textContent = "AI diye professional master prompt banano hocche…"; m.className = "msg mut";
+  m.textContent = "Creating your professional master prompt with AI…"; m.className = "msg mut";
   try{
     const j = await aiText("master_prompt", payload);
     $("mp_out").value = j.text;
-    m.textContent = "✓ Master prompt ready (" + aiEngineName(j.engine) + " · free — credit kate nai). Copy kore ChatGPT/Claude/Gemini-te paste koro.";
+    m.textContent = "✓ Master prompt ready (" + aiEngineName(j.engine) + " · free — no credits charged). Copy it and paste into ChatGPT/Claude/Gemini.";
     m.className = "msg grn";
   }catch(e){
     mpGenTemplate();
-    m.textContent = "AI engine ekhon busy — template diye master prompt baniye dilam. Ektu pore abar Generate chaple AI version paba.";
+    m.textContent = "The AI engine is busy right now — your master prompt was created from the template. Press Generate again a little later for the AI version.";
     m.className = "msg mut";
   }
   _mpBusy = false;
@@ -2824,7 +2834,7 @@ function loadVoiceSettings(){
   updateCreditLabels();
 }
 /* ---------- credits: balance / cost labels / Premium gate ---------- */
-function balTxt(){ return V2_BALANCE === null || V2_BALANCE === undefined ? "balance load hocche…" : Number(V2_BALANCE).toLocaleString("en-IN") + " credits"; }
+function balTxt(){ return V2_BALANCE === null || V2_BALANCE === undefined ? "loading balance…" : Number(V2_BALANCE).toLocaleString("en-IN") + " credits"; }
 function setBalance(v){
   if(v === null || v === undefined || v === "" || !isFinite(Number(v))) return;
   V2_BALANCE = Number(v);
@@ -2849,15 +2859,15 @@ function updateCreditLabels(){
     const mode = $("im_mode") ? $("im_mode").value : "premium";
     const n = Number(($("im_count") || {}).value || 2);
     im.innerHTML = mode === "premium"
-      ? "Premium mode: <b>4 credit/image</b> × " + n + " ta = mot <b>" + (n * 4) + " credits</b> katbe · Tomar balance: <b>" + bal + "</b>" + (licActive() ? "" : " · Plan active na thakle Premium cholbe na — Free mode use korte parba.")
-      : "Free mode: <b>0 credit</b> katbe (anonymous free engine, quality/limit thakte pare) · Tomar balance: <b>" + bal + "</b>";
+      ? "Premium mode: <b>4 credit/image</b> × " + n + " images = <b>" + (n * 4) + " credits</b> charged · Your balance: <b>" + bal + "</b>" + (licActive() ? "" : " · Premium needs an active plan — you can use Free mode.")
+      : "Free mode: <b>0 credits</b> charged (anonymous free engine, quality/limits may apply) · Your balance: <b>" + bal + "</b>";
   }
   const th = $("thCost");
   if(th){
     const mode = $("th_mode") ? $("th_mode").value : "premium";
     th.innerHTML = mode === "premium"
-      ? "Premium mode: thumbnail-e <b>4 credits</b> katbe · Tomar balance: <b>" + bal + "</b>" + (licActive() ? "" : " · Plan active na thakle Premium cholbe na — Free mode use korte parba.")
-      : "Free mode: <b>0 credit</b> katbe (anonymous free engine) · Tomar balance: <b>" + bal + "</b>";
+      ? "Premium mode: <b>4 credits</b> charged per thumbnail · Your balance: <b>" + bal + "</b>" + (licActive() ? "" : " · Premium needs an active plan — you can use Free mode.")
+      : "Free mode: <b>0 credits</b> charged (anonymous free engine) · Your balance: <b>" + bal + "</b>";
   }
   const vc = $("vcCost");
   if(vc){
@@ -2871,34 +2881,34 @@ function updateCreditLabels(){
   const st = $("sttCost");
   if(st){
     st.innerHTML = STT_DUR
-      ? "File transcript cost: ~" + Math.round(STT_DUR) + " second = <b>" + sttCost(STT_DUR) + " credits</b> · Tomar balance: <b>" + bal + "</b>"
-      : "File transcript: min <b>5 credits</b>, proti minute-e 5 credit · Tomar balance: <b>" + bal + "</b> · File select korlei exact cost ekhane dekhabe.";
+      ? "File transcript cost: ~" + Math.round(STT_DUR) + " seconds = <b>" + sttCost(STT_DUR) + " credits</b> · Your balance: <b>" + bal + "</b>"
+      : "File transcript: min <b>5 credits</b>, 5 credits per minute · Your balance: <b>" + bal + "</b> · Select a file and the exact cost shows here.";
   }
   const tr = $("trCost");
   if(tr){
     tr.innerHTML = TR_DUR
-      ? "File transcript cost: ~" + Math.round(TR_DUR) + " second = <b>" + sttCost(TR_DUR) + " credits</b> · Tomar balance: <b>" + bal + "</b>"
-      : "File transcript: min <b>5 credits</b>, proti minute-e 5 credit · Tomar balance: <b>" + bal + "</b> · File select korlei exact cost ekhane dekhabe.";
+      ? "File transcript cost: ~" + Math.round(TR_DUR) + " seconds = <b>" + sttCost(TR_DUR) + " credits</b> · Your balance: <b>" + bal + "</b>"
+      : "File transcript: min <b>5 credits</b>, 5 credits per minute · Your balance: <b>" + bal + "</b> · Select a file and the exact cost shows here.";
   }
 }
-const PLAN_MSG = "Plan active na thakle credit diye kaj hobe na. Tomar credit thakbei — plan renew/active korlei credit diye abar kaj cholbe.";
+const PLAN_MSG = "Credits cannot be used without an active plan. Your credits stay safe — renew/activate your plan and you can use them again.";
 function creditErrorInfo(code, details){
   const providerStatus = details && details.provider_status;
   if((code === "provider_error" || code === "engine_busy") && providerStatus){
     const what = details.provider_operation === "stt" ? "Transcript" : "Voice";
-    let text = what + " banano gelo na (ElevenLabs error " + providerStatus + ") — credit kata hoy nai.";
+    let text = what + " could not be created (ElevenLabs error " + providerStatus + ") — no credits were charged.";
     if(details.provider_message) text += " " + String(details.provider_message).slice(0, 240);
     return { text, pay: false };
   }
   switch(code){
-    case "insufficient_credits": return { text: "Credit kom ache — ei kajer jonno balance-e porjapto credit nai. Plan / Credit page theke package kine credit nao, tarpor abar try koro.", pay: true };
+    case "insufficient_credits": return { text: "Not enough credits — your balance does not cover this. Buy a package from the Plan / Credit page to get credits, then try again.", pay: true };
     case "premium_required":
     case "login_required": return { text: PLAN_MSG, pay: true };
-    case "owner_key_not_set": return { text: "Premium engine ekhono ready na — server setup ekhono complete hoy nai. Kono credit kate nai. Free mode use koro, ba ektu pore abar try koro.", pay: false };
-    case "voice_not_enabled": return { text: "Premium voice ekhono chalu hoy nai — kono credit kate nai. Free browser voice diye ekhono kaj korte parba.", pay: false };
-    case "engine_busy": return { text: "Engine ekhon busy ache — ektu pore abar try koro.", pay: false };
-    case "invalid_voice": return { text: "Voice setting-e somossa ache — admin ke bolo. Kono credit kate nai.", pay: false };
-    default: return { text: "Kaj ta holo na (" + (code || "error") + ") — ektu pore abar try koro.", pay: false };
+    case "owner_key_not_set": return { text: "The Premium engine is not ready yet — server setup is not complete. No credits were charged. Use Free mode, or try again a little later.", pay: false };
+    case "voice_not_enabled": return { text: "Premium voice is not enabled yet — no credits were charged. You can still work with the free browser voice.", pay: false };
+    case "engine_busy": return { text: "The engine is busy right now — try again a little later.", pay: false };
+    case "invalid_voice": return { text: "There is a problem with the voice settings — tell the admin. No credits were charged.", pay: false };
+    default: return { text: "It did not work (" + (code || "error") + ") — try again a little later.", pay: false };
   }
 }
 function showCreditMsg(el, code, prefix, details){
@@ -2957,11 +2967,11 @@ function estimateDuration(file){
 async function vcGen(){
   const m = $("vcMsg");
   const text = $("vc_text").value.trim();
-  if(!text){ m.textContent = "Age script lekho."; m.className="msg red"; return; }
+  if(!text){ m.textContent = "Write the script first."; m.className="msg red"; return; }
   const cost = ttsCost(text);
   updateCreditLabels();
   if(!(await ensurePremium(cost, m))) return;
-  m.textContent = "Premium voice banano hocche… (" + cost + " credits katbe)"; m.className="msg mut";
+  m.textContent = "Creating Premium voice… (" + cost + " credits will be charged)"; m.className="msg mut";
   try{
     const ses = await ensureFreshSession(false);
     if(!ses || !ses.access_token){ showCreditMsg(m, "login_required"); return; }
@@ -2982,11 +2992,11 @@ async function vcGen(){
     const url = URL.createObjectURL(blob);
     const au = $("vcAudio"); au.src = url; au.style.display = "none"; vcAudioReady();
     const dl = $("vcDl"); dl.href = url; dl.style.display = "";
-    m.textContent = "✓ Voice ready — play koro ba download koro. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits keteche · Balance: " + balTxt() + ")";
+    m.textContent = "✓ Voice ready — play it or download it. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits charged · Balance: " + balTxt() + ")";
     m.className="msg grn";
   }catch(e){
     if(e && e.code) showCreditMsg(m, e.code, "", e);
-    else { m.textContent = "✗ Network error — abar try koro."; m.className="msg red"; }
+    else { m.textContent = "✗ Network error — try again."; m.className="msg red"; }
   }
 }
 var VC_MODE = "el";
@@ -3005,9 +3015,9 @@ function fvMatchingVoiceIndex(vs){
 }
 function fvLoadVoices(autoPickLang){
   const sel = $("fv_voice"); if(!sel) return;
-  if(!("speechSynthesis" in window)){ sel.innerHTML = '<option value="">Ei browser-e free voice support nai</option>'; return; }
+  if(!("speechSynthesis" in window)){ sel.innerHTML = '<option value="">Free voice is not supported in this browser</option>'; return; }
   const vs = speechSynthesis.getVoices();
-  if(!vs.length) return; // voices ekhono load hoy ni — voiceschanged event-e abar call hobe
+  if(!vs.length) return; // voices not loaded yet — called again on the voiceschanged event
   FV_VOICES = vs;
   const cur = sel.value;
   sel.innerHTML = vs.map((v, i) => `<option value="${i}">${esc(v.name)} — ${esc(v.lang)}${v.default ? " (default)" : ""}</option>`).join("");
@@ -3019,8 +3029,8 @@ function fvLoadVoices(autoPickLang){
 if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = fvLoadVoices;
 function fvSpeak(){
   const m = $("fvMsg");
-  const t = $("vc_text").value.trim(); if(!t){ m.textContent = "Age script lekho."; m.className="msg red"; return; }
-  if(!("speechSynthesis" in window)){ m.textContent = "Ei browser-e free voice nai — Chrome use koro."; m.className="msg red"; return; }
+  const t = $("vc_text").value.trim(); if(!t){ m.textContent = "Write the script first."; m.className="msg red"; return; }
+  if(!("speechSynthesis" in window)){ m.textContent = "No free voice in this browser — use Chrome."; m.className="msg red"; return; }
   const u = new SpeechSynthesisUtterance(t);
   const lang = vcLang();
   u.lang = VC_LANG_LOCALES[lang];
@@ -3036,7 +3046,7 @@ function fvSpeak(){
   }
   u.rate = Number($("fv_rate").value) || 1; u.pitch = Number($("fv_pitch").value) || 1;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
-  m.textContent = "🔊 Bola hocche…"; m.className="msg mut";
+  m.textContent = "🔊 Speaking…"; m.className="msg mut";
 }
 function fvStop(){ if("speechSynthesis" in window) speechSynthesis.cancel(); }
 /* ---------- Voice Studio mockup UI helpers ---------- */
@@ -3094,49 +3104,49 @@ function vcRateChange(){
 }
 function sttMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition; const m = $("sttMsg");
-  if(!SR){ m.textContent = "Ei browser-e microphone speech recognition nai — Chrome use koro, ba audio file upload koro."; m.className="msg red"; return; }
+  if(!SR){ m.textContent = "Microphone speech recognition is not available in this browser — use Chrome, or upload an audio file."; m.className="msg red"; return; }
   const rec = new SR(); rec.lang = "en-US"; rec.interimResults = false;
-  m.textContent = "🎤 Shunchi… bolo."; m.className="msg mut";
+  m.textContent = "🎤 Listening… speak now."; m.className="msg mut";
   rec.onresult = e => { $("stt_out").value = e.results[0][0].transcript; m.textContent = "✓ Transcript ready."; m.className="msg grn"; };
-  rec.onerror = () => { m.textContent = "✗ Mic theke holo na — permission check koro."; m.className="msg red"; };
+  rec.onerror = () => { m.textContent = "✗ The mic did not work — check the permission."; m.className="msg red"; };
   rec.start();
 }
 async function sttFilePick(){
   const f = $("stt_file").files[0]; const m = $("sttMsg");
   STT_DUR = null; updateCreditLabels();
   if(!f){ $("sttFileBtn").style.display = "none"; return; }
-  m.textContent = "File er duration check hocche…"; m.className = "msg mut";
+  m.textContent = "Checking the file duration…"; m.className = "msg mut";
   STT_DUR = await estimateDuration(f);
   updateCreditLabels();
   $("sttFileBtn").style.display = "";
-  m.textContent = "File ready: " + f.name + " — cost upore dekhe Transcribe file chap dao."; m.className = "msg mut";
+  m.textContent = "File ready: " + f.name + " — check the cost above and press Transcribe file."; m.className = "msg mut";
 }
 async function sttFile(){
   const f = $("stt_file").files[0]; const m = $("sttMsg");
-  if(!f){ m.textContent = "Age audio/video file select koro."; m.className = "msg red"; return; }
+  if(!f){ m.textContent = "Select an audio/video file first."; m.className = "msg red"; return; }
   if(!STT_DUR) STT_DUR = await estimateDuration(f);
   const cost = sttCost(STT_DUR);
   updateCreditLabels();
   if(!(await ensurePremium(cost, m))) return;
-  m.textContent = "Transcribe hocche… (" + cost + " credits katbe)"; m.className = "msg mut";
+  m.textContent = "Transcribing… (" + cost + " credits will be charged)"; m.className = "msg mut";
   try{
     const j = await serverStt(f, STT_DUR);
     $("stt_out").value = j.text || "";
-    m.textContent = "✓ Transcript ready. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits keteche · Balance: " + balTxt() + ")";
+    m.textContent = "✓ Transcript ready. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits charged · Balance: " + balTxt() + ")";
     m.className = "msg grn";
   }catch(e){
     if(e && e.code) showCreditMsg(m, e.code, "", e);
-    else { m.textContent = "✗ Network error — abar try koro."; m.className = "msg red"; }
+    else { m.textContent = "✗ Network error — try again."; m.className = "msg red"; }
   }
 }
 /* ---------- Transcript ---------- */
 let TR_VIDEOS = [];
 const TR_ERR = {
-  need_video_link: "Eta channel/playlist link — ekta nirdishto video er link dao.",
-  no_captions: "Ei video te caption/subtitle nai — tai transcript ana gelo na. Video file thakle Voice Studio-r Speech to Text diye korte parba.",
-  fb_not_available: "Facebook video theke sorasori transcript ana jay na (Facebook caption dey na) — video ta download kore niche file upload koro, transcript hoye jabe.",
-  channel_failed: "Channel theke video list ana gelo na — video link ta dile sorasori transcript hobe.",
-  fetch_failed: "Link theke ana gelo na — link ta thik ache kina dekho, abar try koro."
+  need_video_link: "This is a channel/playlist link — give a link to a specific video.",
+  no_captions: "This video has no captions/subtitles — so no transcript could be fetched. If you have the video file, use Speech to Text in Voice Studio.",
+  fb_not_available: "Transcripts cannot be fetched directly from Facebook videos (Facebook provides no captions) — download the video and upload the file below to get the transcript.",
+  channel_failed: "The video list could not be fetched from the channel — give a video link for a direct transcript.",
+  fetch_failed: "Could not fetch from the link — check the link is correct and try again."
 };
 let TR_ORIG = null, TR_CLEANED = null, TR_SHOW_ORIG = false, _trCleanBusy = false;
 function trShow(title, meta, text){
@@ -3146,47 +3156,47 @@ function trShow(title, meta, text){
   $("trBox").style.display = "";
   TR_ORIG = null; TR_CLEANED = null; TR_SHOW_ORIG = false;
   const ob = $("trOrigBtn"); if(ob) ob.style.display = "none";
-  const cb = $("trCleanBtn"); if(cb){ cb.style.display = text ? "" : "none"; cb.disabled = false; cb.textContent = "✨ Professional format koro (free)"; }
+  const cb = $("trCleanBtn"); if(cb){ cb.style.display = text ? "" : "none"; cb.disabled = false; cb.textContent = "✨ Professional format (free)"; }
 }
 async function trClean(){
   if(_trCleanBusy) return;
   const m = $("trMsg"), btn = $("trCleanBtn");
-  if(TR_CLEANED){ TR_SHOW_ORIG = false; $("tr_out").value = TR_CLEANED; $("trOrigBtn").textContent = "Original dekho"; return; }
+  if(TR_CLEANED){ TR_SHOW_ORIG = false; $("tr_out").value = TR_CLEANED; $("trOrigBtn").textContent = "View original"; return; }
   const text = $("tr_out").value.trim();
-  if(!text){ m.textContent = "Age transcript ano, tarpor format koro."; m.className = "msg red"; return; }
+  if(!text){ m.textContent = "Get a transcript first, then format it."; m.className = "msg red"; return; }
   _trCleanBusy = true;
-  if(btn){ btn.disabled = true; btn.textContent = "Format hocche…"; }
-  m.textContent = "AI diye professional format hocche — boro transcript hole ektu somoy lagbe…"; m.className = "msg mut";
+  if(btn){ btn.disabled = true; btn.textContent = "Formatting…"; }
+  m.textContent = "Professional formatting with AI — a large transcript may take a little time…"; m.className = "msg mut";
   try{
     const j = await aiText("transcript_clean", { text });
     TR_ORIG = text; TR_CLEANED = j.text; TR_SHOW_ORIG = false;
     $("tr_out").value = j.text;
-    const ob = $("trOrigBtn"); ob.style.display = ""; ob.textContent = "Original dekho";
-    m.textContent = "✓ Professional format ready (" + aiEngineName(j.engine) + " · free). Original ta chaile pasher button-e dekho.";
+    const ob = $("trOrigBtn"); ob.style.display = ""; ob.textContent = "View original";
+    m.textContent = "✓ Professional format ready (" + aiEngineName(j.engine) + " · free). View the original with the button beside it if you like.";
     m.className = "msg grn";
   }catch(e){
-    m.textContent = "AI engine ekhon busy — transcript ta ager motoi ache, ektu pore abar try koro.";
+    m.textContent = "The AI engine is busy right now — your transcript is unchanged; try again a little later.";
     m.className = "msg red";
   }
   _trCleanBusy = false;
-  if(btn){ btn.disabled = false; btn.textContent = "✨ Professional format koro (free)"; }
+  if(btn){ btn.disabled = false; btn.textContent = "✨ Professional format (free)"; }
 }
 function trToggleOrig(){
   if(!TR_ORIG || !TR_CLEANED) return;
   TR_SHOW_ORIG = !TR_SHOW_ORIG;
   $("tr_out").value = TR_SHOW_ORIG ? TR_ORIG : TR_CLEANED;
-  $("trOrigBtn").textContent = TR_SHOW_ORIG ? "Formatted dekho" : "Original dekho";
+  $("trOrigBtn").textContent = TR_SHOW_ORIG ? "View formatted" : "View original";
 }
 async function trGet(){
   const url = $("tr_url").value.trim(); const m = $("trMsg");
-  if(!url){ m.textContent = "Age video ba channel link dao."; m.className = "msg red"; return; }
-  m.textContent = "Ana hocche… ektu somoy lagte pare."; m.className = "msg mut";
+  if(!url){ m.textContent = "Enter a video or channel link first."; m.className = "msg red"; return; }
+  m.textContent = "Fetching… this may take a little time."; m.className = "msg mut";
   try{
     const r = await fetchT(SB_URL + "/functions/v1/zordex-transcript", { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ url }) }, 90000);
     const j = await r.json().catch(() => ({}));
     if(j && j.ok && j.source === "channel"){
       TR_VIDEOS = j.videos || [];
-      $("trChanTitle").textContent = (j.channel_title || "Channel") + " — latest videos (ekta te click koro)";
+      $("trChanTitle").textContent = (j.channel_title || "Channel") + " — latest videos (click one)";
       const list = $("trChanList"); list.innerHTML = "";
       TR_VIDEOS.forEach(function(v, i){
         const b = document.createElement("button");
@@ -3199,10 +3209,10 @@ async function trGet(){
         list.appendChild(b);
       });
       $("trChan").style.display = ""; $("trBox").style.display = "none";
-      m.textContent = "✓ Channel er " + TR_VIDEOS.length + " ta video esheche — ekta select koro."; m.className = "msg grn";
+      m.textContent = "✓ Got " + TR_VIDEOS.length + " videos from the channel — select one."; m.className = "msg grn";
       return;
     }
-    if(!j || !j.ok){ m.textContent = TR_ERR[(j && j.error)] || "Kichu ekta vul hoyeche — abar try koro."; m.className = "msg red"; return; }
+    if(!j || !j.ok){ m.textContent = TR_ERR[(j && j.error)] || "Something went wrong — try again."; m.className = "msg red"; return; }
     $("trChan").style.display = "none";
     trShow(j.title || "", (j.words || 0) + " words" + (j.lang ? " · Language: " + j.lang : "") + (j.source ? " · Source: " + j.source : ""), j.text);
     m.textContent = "✓ Transcript ready."; m.className = "msg grn";
@@ -3219,32 +3229,32 @@ async function trFilePick(){
   const f = $("tr_file").files[0]; const m = $("trFileMsg");
   TR_DUR = null; updateCreditLabels();
   if(!f){ $("trFileBtn").style.display = "none"; return; }
-  m.textContent = "File er duration check hocche…"; m.className = "msg mut";
+  m.textContent = "Checking the file duration…"; m.className = "msg mut";
   TR_DUR = await estimateDuration(f);
   updateCreditLabels();
   $("trFileBtn").style.display = "";
-  m.textContent = "File ready: " + f.name + " — cost upore dekhe Get transcript from file chap dao."; m.className = "msg mut";
+  m.textContent = "File ready: " + f.name + " — check the cost above and press Get transcript from file."; m.className = "msg mut";
 }
 async function trFile(){
   const f = $("tr_file").files[0]; const m = $("trFileMsg");
-  if(!f){ m.textContent = "Age video/audio file select koro."; m.className = "msg red"; return; }
+  if(!f){ m.textContent = "Select a video/audio file first."; m.className = "msg red"; return; }
   if(!TR_DUR) TR_DUR = await estimateDuration(f);
   const cost = sttCost(TR_DUR);
   updateCreditLabels();
   if(!(await ensurePremium(cost, m))) return;
-  m.textContent = "Transcribe hocche… boro file hole ektu somoy lagbe. (" + cost + " credits katbe)"; m.className = "msg mut";
+  m.textContent = "Transcribing… a large file may take a little time. (" + cost + " credits will be charged)"; m.className = "msg mut";
   try{
     const j = await serverStt(f, TR_DUR);
     const text = j.text || "";
     $("trChan").style.display = "none";
     trShow(f.name, (text.trim() ? text.trim().split(/\s+/).length : 0) + " words · Source: file (Premium)", text);
-    m.textContent = "✓ Transcript ready. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits keteche · Balance: " + balTxt() + ")";
+    m.textContent = "✓ Transcript ready. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits charged · Balance: " + balTxt() + ")";
     m.className = "msg grn";
     $("trMsg").textContent = "";
     $("tr_file").value = ""; TR_DUR = null; $("trFileBtn").style.display = "none"; updateCreditLabels();
   }catch(e){
     if(e && e.code) showCreditMsg(m, e.code, "", e);
-    else { m.textContent = "✗ Network error — abar try koro."; m.className = "msg red"; }
+    else { m.textContent = "✗ Network error — try again."; m.className = "msg red"; }
   }
 }
 /* ---------- Professional AI text (server engine chain) ---------- */
@@ -3294,13 +3304,13 @@ function chFmtDate(iso){
 function chRenderConvs(){
   const box = $("chConvs"); if(!box) return;
   if(!CH_CONVS.length){
-    box.innerHTML = '<p class="mut" style="font-size:13px">Ekhono kono chat nai — New Chat diye suru koro.</p>';
+    box.innerHTML = '<p class="mut" style="font-size:13px">No chats yet — start with New Chat.</p>';
     return;
   }
   box.innerHTML = CH_CONVS.map(c =>
     `<div class="chconv${c.id === CH_CONV_ID ? " on" : ""}" onclick="chOpen('${esc(c.id)}')">
        <div class="t"><b>${esc(c.title || "New chat")}</b><small>${esc(chFmtDate(c.updated_at))}</small></div>
-       <button class="del" title="Chat muche felo" onclick="event.stopPropagation();chDelete('${esc(c.id)}')">🗑</button>
+       <button class="del" title="Delete chat" onclick="event.stopPropagation();chDelete('${esc(c.id)}')">🗑</button>
      </div>`).join("");
 }
 function chRenderHist(){
@@ -3318,7 +3328,7 @@ async function chLoadHistory(){
   if(CH_OWNER !== s.user.id){ chResetState(); CH_OWNER = s.user.id; }
   if(CH_LOADED){ chRenderConvs(); return; }
   const box = $("chConvs");
-  if(box) box.innerHTML = '<p class="mut" style="font-size:13px">Chat history load hocche…</p>';
+  if(box) box.innerHTML = '<p class="mut" style="font-size:13px">Loading chat history…</p>';
   const { ok, j } = await chApi("chat_list");
   if(!getSes() || getSes().user.id !== CH_OWNER) return; // account changed mid-load
   CH_LOADED = true;
@@ -3345,7 +3355,7 @@ function chNew(){
   const inp = $("ch_in"); if(inp) inp.focus();
 }
 async function chDelete(id){
-  if(!confirm("Ei chat ta muche felba?")) return;
+  if(!confirm("Delete this chat?")) return;
   const { ok, j } = await chApi("chat_delete", { id });
   if(!ok || !j.ok) return;
   CH_CONVS = CH_CONVS.filter(c => c.id !== id);
@@ -3382,13 +3392,13 @@ async function chSaveNow(){
 }
 function chEngineShow(){
   const tgl = $("chVoiceTgl"); if(tgl) tgl.checked = chVoiceAuto();
-  if(licActive()){ $("chEngine").textContent = "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — credit kate na)"; return; }
-  $("chEngine").textContent = "Engine: Free (credit kate na)";
+  if(licActive()){ $("chEngine").textContent = "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — no credits charged)"; return; }
+  $("chEngine").textContent = "Engine: Free (no credits charged)";
 }
 function chSetEngine(which){
   $("chEngine").textContent = which === "server"
-    ? "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — credit kate na)"
-    : "Engine: Free (credit kate na)";
+    ? "Engine: " + (CH_LAST_ENGINE || "ZORDEX AI") + " (free — no credits charged)"
+    : "Engine: Free (no credits charged)";
 }
 function chBubble(role, text){
   const d = document.createElement("div");
@@ -3399,7 +3409,7 @@ function chBubble(role, text){
   else{
     const s = document.createElement("span"); s.textContent = text; d.appendChild(s);
     const b = document.createElement("button");
-    b.type = "button"; b.textContent = "🔊"; b.title = "Uttor shono";
+    b.type = "button"; b.textContent = "🔊"; b.title = "Listen to the reply";
     b.style.cssText = "margin-left:8px;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;padding:2px 7px;vertical-align:top;color:inherit";
     b.onclick = () => chSpeakText(text);
     d.appendChild(b);
@@ -3411,8 +3421,8 @@ function chKey(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); chS
 function chVoiceAuto(){ try{ return localStorage.getItem("zx_chat_voice") === "1"; }catch(e){ return false; } }
 function chVoiceTglSet(on){ try{ localStorage.setItem("zx_chat_voice", on ? "1" : "0"); }catch(e){} }
 function chCleanSpeak(t){ return String(t || "").replace(/[*#`>]/g, "").replace(/\s+/g, " ").trim(); }
-/* Reply er bhasha script dekhe bujha: Bangla script -> bn-BD, Devanagari -> hi-IN, na hole en-US.
-   Mixed reply hole je script beshi, sei bhasha. */
+/* Reply language from the script: Bangla script -> bn-BD, Devanagari -> hi-IN, otherwise en-US.
+   For a mixed reply, the script with more characters wins. */
 function chDetectLang(text){
   const t = String(text || "");
   const bn = (t.match(/[\u0980-\u09FF]/g) || []).length;
@@ -3445,13 +3455,13 @@ function chMicReset(){ const b = $("chMicBtn"); if(b) b.textContent = "🎤"; _c
 function chMic(){
   const m = $("chMsg");
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ m.textContent = "Ei browser-e mic cholbe na — Chrome browser-e app ta khule mic use koro."; m.className = "msg red"; return; }
+  if(!SR){ m.textContent = "The mic does not work in this browser — open the app in Chrome to use the mic."; m.className = "msg red"; return; }
   if(_chRec){ try{ _chRec.stop(); }catch(e){} return; }
   let rec;
-  try{ rec = new SR(); }catch(e){ m.textContent = "Ei browser-e mic cholbe na — Chrome browser-e app ta khule mic use koro."; m.className = "msg red"; return; }
+  try{ rec = new SR(); }catch(e){ m.textContent = "The mic does not work in this browser — open the app in Chrome to use the mic."; m.className = "msg red"; return; }
   _chRec = rec;
   rec.lang = "bn-BD"; rec.continuous = false; rec.interimResults = true;
-  const b = $("chMicBtn"); if(b) b.textContent = "🔴 Shunchi...";
+  const b = $("chMicBtn"); if(b) b.textContent = "🔴 Listening...";
   let finalTxt = "";
   rec.onresult = e => {
     let interim = "";
@@ -3463,7 +3473,7 @@ function chMic(){
   };
   rec.onerror = e => {
     if(e.error === "not-allowed" || e.error === "service-not-allowed" || e.error === "no-speech" || e.error === "audio-capture"){
-      m.textContent = "Mic er permission dao, ar ektu jore bolo."; m.className = "msg red";
+      m.textContent = "Allow mic permission, and speak a little louder."; m.className = "msg red";
     }
     chMicReset();
   };
@@ -3534,11 +3544,11 @@ async function chSend(){
   if(reply == null){
     CH_HIST.pop();
     if(serverLimit){
-      m.textContent = "Ajker limit sesh (500) — kal abar hobe";
+      m.textContent = "Today limit reached (500) — try again tomorrow";
     }else if(freeErr && freeErr.freeLimit){
-      m.textContent = "Free limit sesh (protidin 100 ta reply) — kal abar hobe. Plan active thakle ZORDEX server engine diye chat cholbe.";
+      m.textContent = "Free limit reached (100 replies per day) — try again tomorrow. With an active plan, chat runs on the ZORDEX server engine.";
     }else{
-      m.textContent = "AI theke uttor ana gelo na — internet check kore abar try koro.";
+      m.textContent = "Could not get a reply from the AI — check your internet and try again.";
     }
     m.className = "msg red"; return;
   }
@@ -3588,7 +3598,7 @@ function genMicInit(){
 function promptMic(inputId, btnId, msgId){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const m = $(msgId);
-  if(!SR){ if(m){ m.textContent = "Ei browser-e voice input nai — Chrome-e try koro."; m.className = "msg red"; } return; }
+  if(!SR){ if(m){ m.textContent = "Voice input is not available in this browser — try Chrome."; m.className = "msg red"; } return; }
   const btn = $(btnId);
   const rec = new SR();
   rec.lang = "en-US"; rec.interimResults = false;
@@ -3600,7 +3610,7 @@ function promptMic(inputId, btnId, msgId){
     ta.focus();
   };
   rec.onend = function(){ if(btn) btn.classList.remove("rec"); };
-  rec.onerror = function(){ if(btn) btn.classList.remove("rec"); if(m){ m.textContent = "Voice sona gelo na — abar try koro."; m.className = "msg red"; } };
+  rec.onerror = function(){ if(btn) btn.classList.remove("rec"); if(m){ m.textContent = "Could not hear your voice — try again."; m.className = "msg red"; } };
   try{ rec.start(); }catch(e){ if(btn) btn.classList.remove("rec"); }
 }
 function imMic(){ promptMic("im_prompt", "imMicBtn", "imMsg"); }
@@ -3608,7 +3618,7 @@ function sessAdd(url, name, prompt){ IM_SESSION.unshift({ u: url, n: name, p: pr
 let _imBusy = false;
 function imCell(txt){
   const cell = document.createElement("div");
-  cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">' + (txt || "Image asche...") + '</div>';
+  cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">' + (txt || "Image coming...") + '</div>';
   $("imGrid").appendChild(cell);
   return cell;
 }
@@ -3618,8 +3628,8 @@ function imShow(cell, url, name, prompt){
 }
 async function imGen(){
   const p = $("im_prompt").value.trim(); const m = $("imMsg");
-  if(!p){ m.textContent = "Age prompt lekho."; m.className = "msg red"; return; }
-  if(_imBusy){ m.textContent = "Age ager gula sesh hok..."; m.className = "msg mut"; return; }
+  if(!p){ m.textContent = "Write a prompt first."; m.className = "msg red"; return; }
+  if(_imBusy){ m.textContent = "Let the previous ones finish first..."; m.className = "msg mut"; return; }
   const n = Number($("im_count").value || 2);
   const mode = $("im_mode") ? $("im_mode").value : "premium";
   const QUAL = $("im_quality") ? $("im_quality").value : "high";
@@ -3632,7 +3642,7 @@ async function imGen(){
     $("imResult").innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="imGrid"></div>';
     _imBusy = true;
     const mx = Math.max(wh[0], wh[1]); if(mx > 1024){ const k = 1024 / mx; wh = [Math.round(wh[0] * k), Math.round(wh[1] * k)]; }
-    m.textContent = "Premium mode: " + n + " ta image banano hocche (mot " + (n * 4) + " credits katbe)…"; m.className = "msg mut";
+    m.textContent = "Premium mode: creating " + n + " images (total " + (n * 4) + " credits will be charged)…"; m.className = "msg mut";
     let done = 0, stopCode = "";
     for(let i = 0; i < n; i++){
       const cell = imCell();
@@ -3663,31 +3673,31 @@ async function imGen(){
           t.src = ourl;
         });
         if(!okSize){
-          cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Server chhoto image diyeche — eta rakha holo na. Ektu pore abar try koro.</div>';
+          cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">The server returned a small image — it was not kept. Try again a little later.</div>';
           continue;
         }
         imShow(cell, ourl, "zordex-image.jpg", p);
         done++;
-        m.textContent = "Premium mode: " + done + "/" + n + " ta ready…"; m.className = "msg mut";
+        m.textContent = "Premium mode: " + done + "/" + n + " ready…"; m.className = "msg mut";
       }catch(e){
         if(/timeout/i.test(e.message || "")){ stopCode = "engine_busy"; cell.remove(); break; }
-        cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Image ashe ni: ' + esc(e.message).slice(0, 90) + '</div>';
+        cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Image did not arrive: ' + esc(e.message).slice(0, 90) + '</div>';
       }
     }
     _imBusy = false;
     updateCreditLabels();
     if(stopCode){
-      showCreditMsg(m, stopCode, done ? ("✓ " + done + " ta image ready hoyeche (" + (done * 4) + " credits keteche). Baki gula holo na: ") : "");
+      showCreditMsg(m, stopCode, done ? ("✓ " + done + " images ready (" + (done * 4) + " credits charged). The rest failed: ") : "");
       return;
     }
-    if(done){ m.textContent = "✓ " + done + " ta image ready (Premium · " + (done * 4) + " credits keteche · Balance: " + balTxt() + ")."; m.className = "msg grn"; }
-    else { m.textContent = "Image banano gelo na — prompt bodle ba ektu pore abar try koro."; m.className = "msg red"; }
+    if(done){ m.textContent = "✓ " + done + " images ready (Premium · " + (done * 4) + " credits charged · Balance: " + balTxt() + ")."; m.className = "msg grn"; }
+    else { m.textContent = "The image could not be created — change the prompt or try again a little later."; m.className = "msg red"; }
     return;
   }
   // --- Free mode: anonymous engine only, 0 credits ---
   $("imResult").innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="imGrid"></div>';
   _imBusy = true;
-  m.textContent = "Free mode (0 credit): 45 sec por por 1 ta kore asbe."; m.className = "msg mut";
+  m.textContent = "Free mode (0 credits): 1 image every 45 seconds."; m.className = "msg mut";
   const jobs = [];
   for(let i = 0; i < n; i++){
     const seed = Math.floor(Math.random() * 99999999);
@@ -3698,7 +3708,7 @@ async function imGen(){
   const next = function(){
     if(idx >= jobs.length){
       _imBusy = false;
-      m.textContent = doneF ? ("✓ " + doneF + " ta image ready (Free · 0 credit).") : "Free engine theke image ashe ni — ektu pore abar try koro, ba Premium mode use koro.";
+      m.textContent = doneF ? ("✓ " + doneF + " images ready (Free · 0 credits).") : "No image came from the free engine — try again a little later, or use Premium mode.";
       m.className = doneF ? "msg grn" : "msg red";
       return;
     }
@@ -3707,13 +3717,13 @@ async function imGen(){
     const t = new Image();
     t.onload = function(){
       if(t.naturalWidth < wh[0] * 0.75 || t.naturalHeight < wh[1] * 0.75){
-        reject(cell, "Server chhoto image diyeche (" + t.naturalWidth + "x" + t.naturalHeight + ", chaichilam " + wh[0] + "x" + wh[1] + ") — eta rakha holo na. Ektu pore abar try koro.");
+        reject(cell, "The server returned a small image (" + t.naturalWidth + "x" + t.naturalHeight + ", wanted " + wh[0] + "x" + wh[1] + ") — it was not kept. Try again a little later.");
         setTimeout(next, 5000); return;
       }
       imShow(cell, url, "zordex-image.jpg", p); cell.querySelector("a").target = "_blank"; doneF++;
       setTimeout(next, 46000);
     };
-    t.onerror = function(){ reject(cell, "Image ashe ni — ektu pore abar try koro."); setTimeout(next, 5000); };
+    t.onerror = function(){ reject(cell, "Image did not arrive — try again a little later."); setTimeout(next, 5000); };
     t.src = url;
   };
   next();
@@ -3740,7 +3750,7 @@ function renderGal(){
       '<p class="galCap" title="' + esc(cap) + '">' + esc(cap) + '</p>' +
       '<p class="galMeta">' + esc(imTimeAgo(x.t)) + '</p>' +
       '<a class="btn sm" href="' + esc(x.u) + '" download="' + esc(x.n || "zordex-image.jpg") + '">Download</a></div>';
-  }).join("") : '<p class="mut">' + (IM_FILTER === "fav" ? "Ekhono favorite image nai — star chap diye favorite koro." : "No images yet.") + '</p>';
+  }).join("") : '<p class="mut">' + (IM_FILTER === "fav" ? "No favorite images yet — press the star to favorite one." : "No images yet.") + '</p>';
   renderRecentImages();
 }
 /* ---------- Video Generate (UI ready, generation coming soon) ---------- */
@@ -3764,12 +3774,12 @@ function vgEstimate(){
   const el = $("vgCost"); if(!el) return;
   const sec = Number(($("vg_dur") || {}).value || 10);
   const res = ($("vg_res") || {}).value || "720";
-  el.innerHTML = "⚡ Estimated cost: <b>" + vgCost(sec, res) + " credits</b> (" + sec + "s · " + res + "p) · Tomar balance: <b>" + balTxt() + "</b>";
+  el.innerHTML = "⚡ Estimated cost: <b>" + vgCost(sec, res) + " credits</b> (" + sec + "s · " + res + "p) · Your balance: <b>" + balTxt() + "</b>";
 }
 function vgMic(){ promptMic("vg_prompt", "vgMicBtn", "vgMsg"); }
 function vgGen(){
   const m = $("vgMsg");
-  m.innerHTML = '<span class="soonNote" style="display:block;margin-top:0">🎬 Video generation ekhono live hoyni — shighroi asche. Ekhon credit katbe na, prompt ar setting ready thaklo.</span>';
+  m.innerHTML = '<span class="soonNote" style="display:block;margin-top:0">🎬 Video generation is not live yet — coming soon. No credits are charged now; your prompt and settings are ready.</span>';
   m.className = "msg";
 }
 /* ---------- Thumbnail Generator ---------- */
@@ -3902,8 +3912,8 @@ function thFinish(img, title, W, H, color){
 }
 async function thGen(){
   const title = $("th_title").value.trim(); const m = $("thMsg");
-  if(!title){ m.textContent = "Age title lekho — thumbnail-e ei lekha tai boro kore bosbe."; m.className = "msg red"; return; }
-  if(_thBusy){ m.textContent = "Age ager ta sesh hok..."; m.className = "msg mut"; return; }
+  if(!title){ m.textContent = "Write a title first — this text goes big on the thumbnail."; m.className = "msg red"; return; }
+  if(_thBusy){ m.textContent = "Let the previous one finish first..."; m.className = "msg mut"; return; }
   const wh = $("th_size").value.split("x").map(Number);
   const W = wh[0], H = wh[1];
   const QUAL = $("th_quality").value;
@@ -3914,7 +3924,7 @@ async function thGen(){
   // Step 1 (new title): AI thumbnail text options + background idea.
   // Customer picks one (editable), then Generate again for the image.
   if(TH_AI_TITLE !== title){
-    m.textContent = "AI diye thumbnail text + background idea banano hocche…"; m.className = "msg mut";
+    m.textContent = "Creating thumbnail text + background ideas with AI…"; m.className = "msg mut";
     try{
       const j = await aiText("thumbnail_text", { title });
       const d = j.data;
@@ -3932,7 +3942,7 @@ async function thGen(){
       });
       $("th_text").value = TH_OPTS[0];
       $("thAiBox").style.display = "";
-      m.textContent = "✓ AI text ready (" + aiEngineName(j.engine) + " · free). Ekta text pick koro (edit o korte parba), tarpor abar Generate thumbnail chap dao.";
+      m.textContent = "✓ AI text ready (" + aiEngineName(j.engine) + " · free). Pick a text (you can edit it too), then press Generate thumbnail again.";
       m.className = "msg grn";
       _thBusy = false;
       return;
@@ -3954,12 +3964,12 @@ async function thGen(){
       const code = !licActive() ? "premium_required" : "insufficient_credits";
       thFinish(null, displayText, W, H, color);
       showCreditMsg(m, code, "");
-      m.innerHTML += esc(" Tai free gradient fallback diye thumbnail baniye dilam — ei fallback-er jonno kono credit kate nai.");
+      m.innerHTML += esc(" So your thumbnail was made with the free gradient fallback — no credits were charged for this fallback.");
       _thBusy = false;
       return;
     }
   }
-  m.textContent = "Background image banano hocche — ektu somoy lagte pare..."; m.className = "msg mut";
+  m.textContent = "Creating the background image — this may take a little time..."; m.className = "msg mut";
   let img = null, errCode = "", engine = "";
   try{
     const res = await fetchOneImage(prompt, W, H, QUAL, mode);
@@ -3970,16 +3980,16 @@ async function thGen(){
   updateCreditLabels();
   if(errCode){
     showCreditMsg(m, errCode, "");
-    m.innerHTML += esc(" Tai free gradient fallback diye thumbnail baniye dilam — ei fallback-er jonno kono credit kate nai.");
+    m.innerHTML += esc(" So your thumbnail was made with the free gradient fallback — no credits were charged for this fallback.");
   } else if(!img){
     m.textContent = mode === "premium"
-      ? "✓ Thumbnail ready — Premium image ta load holo na bole gradient background diye baniye dilam (4 credits keteche · Balance: " + balTxt() + ")."
-      : "✓ Thumbnail ready — free engine theke chhobi ashe ni bole gradient background diye baniye dilam (0 credit).";
+      ? "✓ Thumbnail ready — the Premium image did not load, so it was made with a gradient background (4 credits charged · Balance: " + balTxt() + ")."
+      : "✓ Thumbnail ready — no image came from the free engine, so it was made with a gradient background (0 credits).";
     m.className = "msg grn";
   } else {
     m.textContent = mode === "premium"
-      ? "✓ Thumbnail ready — niche Download PNG chap dao. (Premium · " + thEngineName(engine) + " · 4 credits keteche · Balance: " + balTxt() + ")"
-      : "✓ Thumbnail ready — niche Download PNG chap dao. (Free · 0 credit)";
+      ? "✓ Thumbnail ready — press Download PNG below. (Premium · " + thEngineName(engine) + " · 4 credits charged · Balance: " + balTxt() + ")"
+      : "✓ Thumbnail ready — press Download PNG below. (Free · 0 credits)";
     m.className = "msg grn";
   }
   _thBusy = false;
@@ -3988,10 +3998,10 @@ function thDownload(){
   const m = $("thMsg");
   try{
     $("thCanvas").toBlob(function(b){
-      if(!b){ m.textContent = "Download holo na — abar Generate koro."; m.className = "msg red"; return; }
+      if(!b){ m.textContent = "Download failed — generate again."; m.className = "msg red"; return; }
       const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "thumbnail.png"; a.click();
     }, "image/png");
-  }catch(e){ m.textContent = "Download holo na — abar Generate koro."; m.className = "msg red"; }
+  }catch(e){ m.textContent = "Download failed — generate again."; m.className = "msg red"; }
 }
 function renderThGal(){
   $("thGal").innerHTML = TH_SESSION.length ? TH_SESSION.map(u => `<div><img src="${u}" loading="lazy"><a class="btn sm" style="margin-top:4px" href="${u}" download="thumbnail.png">Download</a></div>`).join("") : '<p class="mut">No thumbnails yet.</p>';
@@ -3999,9 +4009,9 @@ function renderThGal(){
 /* ---------- YouTube SEO ---------- */
 function pkGenTemplate(){
   const raw = $("pk_title").value.trim(); const m = $("pkMsg");
-  if(!raw){ m.textContent = "Age video title lekho — sudhu title dilei puro SEO pack ready hobe."; m.className = "msg red"; return; }
+  if(!raw){ m.textContent = "Write the video title first — just the title and the full SEO pack is ready."; m.className = "msg red"; return; }
   const T = raw.replace(/\s+/g, " ");
-  const bn = /[\u0980-\u09FF]/.test(T); // title-e Bengali script thakle Bangla template, naile English
+  const bn = /[\u0980-\u09FF]/.test(T); // Bangla template if the title has Bengali script, otherwise English
   const year = new Date().getFullYear();
   const cut = s => s.length > 70 ? s.slice(0, 67).trim() + "…" : s;
   const words = pkWords(T);
@@ -4032,7 +4042,7 @@ function pkGenTemplate(){
   $("pk_keywords").value = "Main keyword: " + mainKw + "\nRelated keywords:\n" + rel.slice(0, 10).map(k => "• " + k).join("\n");
   // video file name — keyword slug
   const slug = mainKw.replace(/[^a-z0-9\u0980-\u09FF]+/g, "-").replace(/^-+|-+$/g, "");
-  $("pk_filename").value = (slug || "video") + ".mp4\n(Upload er age video file er naam eta rekho — file name-e main keyword thakle YouTube bujhte pare video ta ki niye, tai SEO te help kore.)";
+  $("pk_filename").value = (slug || "video") + ".mp4\n(Keep this as the video file name before uploading — a main keyword in the file name helps YouTube understand what the video is about, which helps SEO.)";
   // thumbnail text — 3–4 most impactful (longest) words, in title order, ALL CAPS
   const impact = words.slice().sort((a, b) => b.length - a.length).slice(0, 4);
   let thumbWords = words.filter(w => impact.indexOf(w) >= 0);
@@ -4060,13 +4070,13 @@ function pkGenTemplate(){
 ${kwLine}
 
 In this video, we break down "${seoTitle}" step by step — the full story, the key facts, and the lessons you can actually use.
-[Ekhan-e tomar video-r summary 2–3 line-e lekho — ki ki cover korecho, viewer ki shikhbe.]
+[Write a 2–3 line summary of your video here — what you covered and what the viewer will learn.]
 
 ⏱ Chapters:
 00:00 Intro
-00:00 [Chapter 1 — name lekho]
-00:00 [Chapter 2 — name lekho]
-00:00 [Chapter 3 — name lekho]
+00:00 [Chapter 1 — write the name]
+00:00 [Chapter 2 — write the name]
+00:00 [Chapter 3 — write the name]
 
 📌 Watch next: [link]
 📩 Business / contact: [email]
@@ -4079,19 +4089,19 @@ ${hashtags}`;
   $("pk_tags").value = tagsStr;
   $("pk_tags_count").textContent = "(" + tagsStr.length + " / 500 characters)";
   $("pk_hash").value = hashtags;
-  // pinned comment — viewer question + subscribe CTA (title er script onujayi Bangla / English)
+  // pinned comment — viewer question + subscribe CTA (Bangla / English by title script)
   $("pk_pinned").value = bn
     ? "❓ " + mainKw + " নিয়ে তোমার মতামত কি? Comment-এ জানাও — আমরা প্রতিটা comment পড়ি!\n👇 নতুন হলে SUBSCRIBE করো — প্রতি সপ্তাহে এরকম নতুন ভিডিও আসে।"
     : "❓ What do you think about " + mainKw + "? Tell us in the comments — we read every single one!\n👇 New here? SUBSCRIBE for more videos like this, every week.";
-  m.textContent = "✓ SEO pack ready — prottek box theke Copy koro, ba purota Download koro."; m.className = "msg grn";
+  m.textContent = "✓ SEO pack ready — copy from each box, or download the whole thing."; m.className = "msg grn";
 }
 let _pkBusy = false;
 async function pkGen(){
   const raw = $("pk_title").value.trim(); const m = $("pkMsg");
-  if(!raw){ m.textContent = "Age video title lekho — sudhu title dilei puro SEO pack ready hobe."; m.className = "msg red"; return; }
+  if(!raw){ m.textContent = "Write the video title first — just the title and the full SEO pack is ready."; m.className = "msg red"; return; }
   if(_pkBusy) return;
   _pkBusy = true;
-  m.textContent = "AI diye professional SEO pack banano hocche…"; m.className = "msg mut";
+  m.textContent = "Creating your professional SEO pack with AI…"; m.className = "msg mut";
   try{
     const j = await aiText("seo", { title: raw });
     const d = j.data;
@@ -4110,11 +4120,11 @@ async function pkGen(){
     $("pk_tags_count").textContent = "(" + tags.length + " / 500 characters)";
     $("pk_hash").value = Array.isArray(d.hashtags) ? d.hashtags.join(" ") : String(d.hashtags || "");
     $("pk_pinned").value = String(d.pinned_comment || "");
-    m.textContent = "✓ Professional SEO pack ready (" + aiEngineName(j.engine) + " · free — credit kate nai). Prottek box theke Copy koro, ba purota Download koro.";
+    m.textContent = "✓ Professional SEO pack ready (" + aiEngineName(j.engine) + " · free — no credits charged). Copy from each box, or download the whole thing.";
     m.className = "msg grn";
   }catch(e){
     pkGenTemplate();
-    m.textContent = "AI engine ekhon busy — template diye SEO pack baniye dilam. Ektu pore abar Generate chaple AI version paba.";
+    m.textContent = "The AI engine is busy right now — your SEO pack was created from the template. Press Generate again a little later for the AI version.";
     m.className = "msg mut";
   }
   _pkBusy = false;
@@ -4171,7 +4181,7 @@ function pkHashtags(T){
   return hs.slice(0, 3).join(" ");
 }
 function pkDownload(){
-  if(!$("pk_seo_title").value){ $("pkMsg").textContent = "Age Generate chap dao."; $("pkMsg").className = "msg red"; return; }
+  if(!$("pk_seo_title").value){ $("pkMsg").textContent = "Press Generate first."; $("pkMsg").className = "msg red"; return; }
   const pack = "ZORDEX YOUTUBE SEO PACK\n========================\n\n--- SEO TITLE (BEST PICK) ---\n" + $("pk_seo_title").value +
     "\n\n--- KEYWORDS ---\n" + $("pk_keywords").value +
     "\n\n--- VIDEO FILE NAME ---\n" + $("pk_filename").value +
@@ -4275,7 +4285,7 @@ function renderCredits(j){
 }
 function renderPayPlans(){
   const box = $("payPlans"), sel = $("pay_plan");
-  if(!V2_PLANS.length){ box.innerHTML = '<p class="mut">Package load holo na — page refresh dao.</p>'; return; }
+  if(!V2_PLANS.length){ box.innerHTML = '<p class="mut">Packages could not be loaded — refresh the page.</p>'; return; }
   const bestKey = V2_PLANS.reduce((a, p) => Number(p.credits) > Number(a.credits) ? p : a, V2_PLANS[0]).key;
   box.innerHTML = V2_PLANS.map(p => {
     const best = p.key === bestKey;
@@ -4286,12 +4296,12 @@ function renderPayPlans(){
       <p class="pkgPrice">৳${Number(p.price_bdt).toLocaleString("en-IN")}</p>
       <p class="pkgCred">${Number(p.credits).toLocaleString("en-IN")} credits</p>
       <ul class="pkgFeat">
-        <li>${Number(p.credits).toLocaleString("en-IN")} credits balance-e jog hobe</li>
-        <li>${p.days} diner Premium plan</li>
+        <li>${Number(p.credits).toLocaleString("en-IN")} credits added to your balance</li>
+        <li>${p.days}-day Premium plan</li>
         <li>Profiles, VPN &amp; bonus unlock</li>
-        <li>Sob premium AI tool credit diye</li>
+        <li>All premium AI tools with credits</li>
       </ul>
-      <button class="btn${best ? "" : " ghost"}" onclick="payPick('${esc(p.key)}')">Ei package</button>
+      <button class="btn${best ? "" : " ghost"}" onclick="payPick('${esc(p.key)}')">Choose this package</button>
     </div>`;
   }).join("");
   sel.innerHTML = V2_PLANS.map(p => `<option value="${esc(p.key)}">${esc(p.name)} — ৳${Number(p.price_bdt).toLocaleString("en-IN")} (${Number(p.credits).toLocaleString("en-IN")} credits)</option>`).join("");
@@ -4323,7 +4333,7 @@ function renderMyPayments(rows){
   };
   if(!rows.length){
     if(badge){ badge.className = "psBadge none"; badge.textContent = "NO PAYMENT"; }
-    el.innerHTML = `<p class="mut" style="margin-top:14px">Ekhono payment koro nai — package pick kore payment pathale ekhane status dekhba.</p>${stepsHtml("none")}
+    el.innerHTML = `<p class="mut" style="margin-top:14px">No payment yet — pick a package and send payment, and the status will show here.</p>${stepsHtml("none")}
       <div class="psNote"><span class="ic">i</span><span>Verification usually takes 5-10 minutes. You will receive credits once payment is confirmed.</span></div>`;
     return;
   }
@@ -4332,8 +4342,8 @@ function renderMyPayments(rows){
   const credits = plan ? Number(plan.credits) : 0;
   const st = ["pending", "active", "rejected"].includes(p.status) ? p.status : "pending";
   if(badge){ badge.className = "psBadge " + st; badge.textContent = st.toUpperCase() + (st === "pending" ? " •" : ""); }
-  const note = st === "active" ? "Payment confirmed — credit + plan chalu hoye geche. Enjoy ZORDEX!"
-    : st === "rejected" ? "Payment ta confirm holo na — TrxID/screenshot check kore abar pathao, ba WhatsApp-e jogajog koro."
+  const note = st === "active" ? "Payment confirmed — your credits + plan are now active. Enjoy ZORDEX!"
+    : st === "rejected" ? "This payment could not be confirmed — check the TrxID/screenshot and send again, or contact us on WhatsApp."
     : "Verification usually takes 5-10 minutes. You will receive credits once payment is confirmed.";
   let html = `
     <div class="psRow"><span class="k">Order ID:</span><span class="psOrder">${zxOrderId(p)}</span></div>
@@ -4342,7 +4352,7 @@ function renderMyPayments(rows){
     <div class="psNote"><span class="ic">i</span><span>${note}</span></div>`;
   if(rows.length > 1){
     const stTxt = { pending: "⏳ Pending", active: "✅ Active", rejected: "❌ Rejected" };
-    html += `<div class="psOld"><p class="mut" style="font-size:13px;margin-bottom:4px">Ager payment gula:</p>` + rows.slice(1).map(o => {
+    html += `<div class="psOld"><p class="mut" style="font-size:13px;margin-bottom:4px">Previous payments:</p>` + rows.slice(1).map(o => {
       const op = V2_PLANS.find(x => x.key === o.plan_key);
       return `<p style="margin:6px 0;font-size:13.5px"><b>${esc(op ? op.name : o.plan_key)}</b> · ৳${Number(o.amount_bdt).toLocaleString("en-IN")} · ${esc(o.method || "")} · <span class="mut">TrxID: ${esc(o.trx_id || "")} · ${new Date(o.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span> · ${stTxt[o.status] || esc(o.status)}</p>`;
     }).join("") + `</div>`;
@@ -4357,7 +4367,7 @@ function payProofPick(inp){
   $("payProofBox").style.display = "none";
   if(!f) return;
   if(!/^image\//.test(f.type || "")){
-    m.textContent = "Screenshot hisebe ekta chobi (image) dao."; m.className = "msg red";
+    m.textContent = "Upload an image as the screenshot."; m.className = "msg red";
     inp.value = ""; return;
   }
   const url = URL.createObjectURL(f);
@@ -4382,13 +4392,13 @@ function payProofPick(inp){
       $("payProofBox").style.display = "";
       m.textContent = ""; m.className = "msg";
     }catch(e){
-      m.textContent = "Screenshot ta pora gelo na — onno ekta chobi dao."; m.className = "msg red";
+      m.textContent = "The screenshot could not be read — upload another image."; m.className = "msg red";
       inp.value = "";
     }finally{ URL.revokeObjectURL(url); }
   };
   img.onerror = () => {
     URL.revokeObjectURL(url);
-    m.textContent = "Screenshot ta pora gelo na — onno ekta chobi dao."; m.className = "msg red";
+    m.textContent = "The screenshot could not be read — upload another image."; m.className = "msg red";
     inp.value = "";
   };
   img.src = url;
@@ -4398,35 +4408,35 @@ async function paySend(){
   const plan_key = $("pay_plan").value, method = $("pay_method").value;
   const sender_number = $("pay_sender").value.trim(), trx_id = $("pay_trx").value.trim();
   if(!plan_key || !sender_number || !trx_id){
-    m.textContent = "Package, sender number ar Transaction ID — 3 tai dao."; m.className = "msg red"; return;
+    m.textContent = "Enter all 3: package, sender number and Transaction ID."; m.className = "msg red"; return;
   }
   if(!PAY_PROOF){
-    m.textContent = "Payment er screenshot must — screenshot select na korle Send hobe na."; m.className = "msg red";
+    m.textContent = "A payment screenshot is required — Send will not work without selecting one."; m.className = "msg red";
     $("pay_proof").focus(); return;
   }
-  btn.disabled = true; m.textContent = "Pathano hocche…"; m.className = "msg mut";
+  btn.disabled = true; m.textContent = "Sending…"; m.className = "msg mut";
   try{
     const jwt = await v2Jwt();
     const { ok, j } = await v2Call("submit_payment", { plan_key, method, trx_id, sender_number, proof_image: PAY_PROOF }, jwt);
     if(!ok || !j.ok) throw new Error(j.error || "fail");
-    m.textContent = "✅ Payment pathano hoyeche — admin screenshot + TrxID check kore Active korlei credit + plan chalu hobe.";
+    m.textContent = "✅ Payment sent — once the admin checks the screenshot + TrxID and activates it, your credits + plan start.";
     m.className = "msg grn";
     $("pay_trx").value = "";
     PAY_PROOF = ""; $("pay_proof").value = ""; $("payProofBox").style.display = "none";
     loadV2().catch(()=>{});
   }catch(e){
     m.textContent = e.message === "proof_required"
-      ? "Payment er screenshot must — screenshot select kore abar Send koro."
+      ? "A payment screenshot is required — select one and press Send again."
       : e.message === "proof_too_large" || e.message === "proof_invalid"
-      ? "Screenshot ta thik moto jay nai — chhoto ekta chobi diye abar try koro."
-      : "Payment pathano gelo na — internet check kore abar try koro.";
+      ? "The screenshot did not go through properly — try again with a smaller image."
+      : "The payment could not be sent — check your internet and try again.";
     m.className = "msg red";
   }finally{ btn.disabled = false; }
 }
 /* ---------- Video Studio chat ---------- */
 let VS_HIST = [], _vsBusy = false;
 let VS_CONVS = [], VS_CONV_ID = null;
-const VS_SYSTEM = "Tumi ZORDEX Video Studio assistant. Customer ekta box-e video bananor kotha likhbe. Tomar kaj: (1) Mode bujha — chhoto prompt hole Shorts (Prompt to Video), script ba long topic hole Auto Full Video (stills + stock + voice), Master Prompt hole Master Video Maker. (2) Master Prompt ba osposhto request asle chat-ei 3 ta jinis jiggasa koro: category (Business/Finance/History ityadi), duration (5/10/15 minute), style. Master Prompt-e 'nijei topic select kore full video banao' thakle nije topic sajiye plan dao. (3) Credit estimate bolo: Shorts 720p-te proti second 5 credit (8s=40), 1080p-te 8 credit/second, 480p-te ~3.33 credit/second; long video 10 minute = 250 credit (free image-e 50, nijer voice-e 200). (4) KOKHONO bolo na je video banano hoye geche ba download link dio na — video generation ekhono chalu hoy nai. Generation chaile plan ta confirm koro (mode, duration, style, estimated credit) ar bolo: 'Video generation ekhono chalu hoy nai — khub shighroi asche. Plan ta ready thaklo.' Ekhon script, plan, thumbnail text ar SEO chat-ei baniye dite paro — customer chaile baniye dao, credit katbe na. Customer er bhashay (Bangla/Banglish/English) uttor dao, chhoto ar clear kore.";
+const VS_SYSTEM = "You are the ZORDEX Video Studio assistant. The customer writes what video they want to make in one box. Your job: (1) Understand the mode — a short prompt means Shorts (Prompt to Video), a script or long topic means Auto Full Video (stills + stock + voice), a Master Prompt means Master Video Maker. (2) If a Master Prompt or unclear request comes in, ask 3 things in the chat: category (Business/Finance/History etc.), duration (5/10/15 minutes), style. If the Master Prompt says to select a topic yourself and make the full video, pick a topic yourself and give the plan. (3) State the credit estimate: Shorts at 720p cost 5 credits per second (8s=40), 1080p costs 8 credits/second, 480p ~3.33 credits/second; a 10-minute long video = 250 credits (50 with free images, 200 with your own voice). (4) NEVER say a video has been made and never give a download link — video generation is not live yet. If they ask for generation, confirm the plan (mode, duration, style, estimated credits) and say: 'Video generation is not live yet — coming very soon. Your plan is ready.' For now you can create scripts, plans, thumbnail text and SEO right in the chat — make them when the customer asks, with no credits charged. Reply in English by default, short and clear; if the customer writes in Bangla or Banglish, reply in that same language.";
 const VS_MASCOT = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10c4-6 12-8 17-4-1 6-6 10-13 10" fill="#f0abfc"/><path d="M50 14c22 0 36 17 36 41 0 23-15 35-36 35S14 78 14 55c0-24 14-41 36-41z" fill="#c084fc"/><ellipse cx="50" cy="56" rx="27" ry="23" fill="#fff7ed"/><circle class="vsEye" cx="41" cy="54" r="3.2" fill="#3b0764"/><circle class="vsEye" cx="59" cy="54" r="3.2" fill="#3b0764"/><path class="vsMouth" d="M45 63q5 5 10 0" fill="none" stroke="#3b0764" stroke-width="3" stroke-linecap="round"/><ellipse class="vsBlush" cx="33" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><ellipse class="vsBlush" cx="67" cy="63" rx="5" ry="3" fill="#f9a8d4" opacity=".75"/><path d="M50 22l1.8 4.2L56 28l-4.2 1.8L50 34l-1.8-4.2L44 28l4.2-1.8z" fill="#fde68a"/><ellipse class="vsHandL" cx="38" cy="82" rx="6" ry="4.5" fill="#a855f7"/><ellipse class="vsHandR" cx="62" cy="82" rx="6" ry="4.5" fill="#a855f7"/><g class="vsOrbG"><circle class="vsOrb" cx="50" cy="80" r="6.5" fill="#f0abfc"/><circle class="vsOrbHi" cx="48" cy="78" r="2" fill="#fff"/></g><path class="vsSpark s1" d="M24 34l1.4 3.4L29 39l-3.6 1.6L24 44l-1.4-3.4L19 39l3.6-1.6z" fill="#fbcfe8"/><path class="vsSpark s2" d="M76 30l1.2 3L80.4 34.4 77.2 35.8 76 39l-1.2-3.2L71.6 34.4 74.8 33z" fill="#fde68a"/><path class="vsSpark s3" d="M70 66l1 2.6 2.8 1.2-2.8 1.2L70 74l-1-3-2.8-1.2 2.8-1.2z" fill="#fbcfe8"/><text class="vsQ" x="73" y="27" font-size="17" font-weight="800" fill="#f0abfc">?</text><text class="vsZzz" x="68" y="32" font-size="13" font-weight="800" fill="#c4b5fd">Zzz</text><g class="vsBurst"><path d="M18 22l1.6 4 4 1.6-4 1.6L18 33l-1.6-3.8-4-1.6 4-1.6z" fill="#fde68a"/><path d="M82 18l1.4 3.6 3.6 1.4-3.6 1.4L82 28l-1.4-3.6L77 23l3.6-1.4z" fill="#f9a8d4"/><path d="M50 4c1.8-2.6 6-1.4 6 1.6 0 2.4-3.4 4-6 6-2.6-2-6-3.6-6-6 0-3 4.2-4.2 6-1.6z" fill="#f472b6"/><path d="M14 52c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#f472b6"/><path d="M86 50c1.4-2 4.6-1 4.6 1.4 0 1.9-2.6 3.1-4.6 4.6-2-1.5-4.6-2.7-4.6-4.6 0-2.4 3.2-3.4 4.6-1.4z" fill="#fde68a"/></g></svg>';
 let _vsStatusMode = "idle";
 function vsStatusSet(mode, text){
@@ -4477,12 +4487,12 @@ function vsActType(text, token){
 }
 function vsIntentSteps(text){
   const t = (text || "").toLowerCase();
-  if(/thumbnail|seo|title|tag/.test(t)) return ["Bhabchi…", "Thumbnail text banacchi…", "SEO sajacchi…"];
-  if(/script/.test(t)) return ["Bhabchi…", "Script likhchi…", "Scene plan sajacchi…"];
-  if(/youtube\.com|youtu\.be|channel/.test(t)) return ["Bhabchi…", "Channel style niye bhabchi…", "Notun topic plan sajacchi…"];
-  if(/shorts|reel|30 second|15 second/.test(t)) return ["Bhabchi…", "Shorts plan sajacchi…", "Hook likhchi…"];
-  if(/master prompt|long|minute/.test(t)) return ["Bhabchi…", "Plan sajacchi…", "Chapter sajacchi…"];
-  return ["Bhabchi…", "Plan sajacchi…", "Uttor likhchi…"];
+  if(/thumbnail|seo|title|tag/.test(t)) return ["Thinking…", "Writing thumbnail text…", "Preparing SEO…"];
+  if(/script/.test(t)) return ["Thinking…", "Writing the script…", "Planning the scenes…"];
+  if(/youtube\.com|youtu\.be|channel/.test(t)) return ["Thinking…", "Studying the channel style…", "Planning a new topic…"];
+  if(/shorts|reel|30 second|15 second/.test(t)) return ["Thinking…", "Planning your Shorts…", "Writing the hook…"];
+  if(/master prompt|long|minute/.test(t)) return ["Thinking…", "Preparing the plan…", "Planning the chapters…"];
+  return ["Thinking…", "Preparing the plan…", "Writing the reply…"];
 }
 function vsIntentStatus(text){
   const t = (text || "").toLowerCase();
@@ -4495,7 +4505,7 @@ function vsIntentStatus(text){
   return ["Thinking", "making something"];
 }
 
-/* Video Studio mascot animation state machine — ek ek somoy ek ek style */
+/* Video Studio mascot animation state machine — a different style at different times */
 const VS_STATES = ["wave","bob","look","sway","smile","toss","thinking","laptop","working","happy","sleep","error"];
 const VS_IDLE_STYLES = ["bob","look","sway","smile","toss"];
 let _vsMascotOn = false, _vsMascotState = "", _vsIdleTimer = null,
@@ -4600,9 +4610,9 @@ function vsActivityStart(steps, statusSteps){
     _vsActTimers.push(setTimeout(vsDetailNext, 2800));
   };
   _vsActTimers.push(setTimeout(vsDetailNext, 1250));
-  /* Banglish activity feed: intent steps first, then detail loop */
-  const feedTail = ["Request check korchi…", "Details miliye dekhchi…",
-                    "Plan polish korchi…"];
+  /* Activity feed: intent steps first, then detail loop */
+  const feedTail = ["Checking your request…", "Reviewing the details…",
+                    "Polishing the plan…"];
   let _vsFeedI = 0;
   const vsFeedNext = () => {
     if(token !== _vsActToken) return;
@@ -4625,7 +4635,7 @@ function vsActivityDone(ok){
     vsStatusSet(ok ? "done" : "error", ok ? "Done ✓" : "Something went wrong");
     vsMascotTransient(ok ? "happy" : "error", ok ? 1500 : 1350);
     box.classList.toggle("done", !!ok);
-    vsActType(ok ? "Hoise ✓" : "Problem hoise — abar try koro", token);
+    vsActType(ok ? "Done ✓" : "Something went wrong — try again", token);
     _vsActTimers.push(setTimeout(() => {
       if(token !== _vsActToken) return;
       box.classList.add("fade");
@@ -4679,7 +4689,7 @@ function vsChip(el){
 function vsRenderConvs(){
   const el = $("vsConvs"); if(!el) return;
   if(!VS_CONVS.length){
-    el.innerHTML = '<p class="mut" style="font-size:13px;padding:4px 2px">Ekhono chat nai — niche lekho, chat ekhane thakbe.</p>';
+    el.innerHTML = '<p class="mut" style="font-size:13px;padding:4px 2px">No chats yet — write below and your chat will stay here.</p>';
     return;
   }
   el.innerHTML = VS_CONVS.map(c =>
@@ -4689,7 +4699,7 @@ function vsRenderConvs(){
 function vsSaveConv(){
   if(!VS_HIST.length) return;
   const first = VS_HIST.find(x => x.role === "user");
-  const title = ((first && first.text) || "Notun chat").split("\n")[0].slice(0, 42);
+  const title = ((first && first.text) || "New chat").split("\n")[0].slice(0, 42);
   if(VS_CONV_ID){
     const c = VS_CONVS.find(x => x.id === VS_CONV_ID);
     if(c){ c.hist = VS_HIST.slice(); c.title = title; }
@@ -4713,13 +4723,13 @@ function vsOpenConv(id){
 function vsEstimate(){
   const dur = $("vs_dur").value, res = Number($("vs_res").value);
   const el = $("vsEst"); if(!el) return;
-  if(dur === "auto"){ el.textContent = "Duration select korle koto credit katbe ekhane dekhabe. (Shorts 720p: 5 credit/second · Long 10 minute: 250 credit)"; return; }
+  if(dur === "auto"){ el.textContent = "Select a duration and the credit cost will show here. (Shorts 720p: 5 credits/second · Long 10 minutes: 250 credits)"; return; }
   const sec = Number(dur);
   let cr;
   if(sec >= 300) cr = Math.round(sec / 600 * 250);
   else cr = Math.round(sec * (res === 1080 ? 8 : res === 720 ? 5 : 3.33));
   el.innerHTML = "Estimated cost: <b>" + cr + " credits</b> (" + (sec >= 300 ? (sec/60) + " minute long video" : sec + "s Shorts, " + res + "p") + ")" +
-    (V2_BALANCE !== null ? " · Tomar balance: <b>" + Number(V2_BALANCE).toLocaleString("en-IN") + "</b> credits" : "");
+    (V2_BALANCE !== null ? " · Your balance: <b>" + Number(V2_BALANCE).toLocaleString("en-IN") + "</b> credits" : "");
   return cr;
 }
 function vsAttach(){
@@ -4744,7 +4754,7 @@ async function vsGenerate(){
   const inp = $("vs_in"), m = $("vsMsg");
   let text = inp.value.trim();
   if(_vsBusy) return;
-  if(!text){ m.textContent = "Age lekho ki video banate chao."; m.className = "msg red"; return; }
+  if(!text){ m.textContent = "Write what video you want to make first."; m.className = "msg red"; return; }
   const dur = $("vs_dur").value, res = $("vs_res").value;
   const att = $("vs_file").files[0];
   const cr = vsEstimate();
@@ -4760,7 +4770,7 @@ async function vsGenerate(){
   // Reuse the AI Chat engine chain; it reads CH_HIST, so swap in the
   // studio history with the system primer, then restore.
   const saved = CH_HIST;
-  CH_HIST = [{ role: "user", text: VS_SYSTEM }, { role: "model", text: "Bujhlam — ami ZORDEX Video Studio assistant." }].concat(VS_HIST.slice(-18));
+  CH_HIST = [{ role: "user", text: VS_SYSTEM }, { role: "model", text: "Understood — I am the ZORDEX Video Studio assistant." }].concat(VS_HIST.slice(-18));
   let reply = null, serverLimit = false, freeErr = null;
   try{ reply = await chServer(); }catch(e){ if(e && e.code === "daily_limit") serverLimit = true; }
   if(reply == null && !serverLimit){ try{ reply = await chFree(); }catch(e){ freeErr = e; } }
@@ -4769,9 +4779,9 @@ async function vsGenerate(){
   const _vsBtn2 = $("vsGenBtn"); if(_vsBtn2) _vsBtn2.disabled = false;
   if(reply == null){
     VS_HIST.pop();
-    m.textContent = serverLimit ? "Ajker limit sesh (500) — kal abar hobe"
-      : (freeErr && freeErr.freeLimit) ? "Free limit sesh (protidin 100 ta reply) — kal abar hobe. Plan active thakle ZORDEX server engine diye cholbe."
-      : "Uttor ana gelo na — internet check kore abar try koro.";
+    m.textContent = serverLimit ? "Today limit reached (500) — try again tomorrow"
+      : (freeErr && freeErr.freeLimit) ? "Free limit reached (100 replies per day) — try again tomorrow. With an active plan, it runs on the ZORDEX server engine."
+      : "Could not get a reply — check your internet and try again.";
     m.className = "msg red"; vsActivityDone(false); return;
   }
   m.textContent = "";
@@ -4786,13 +4796,13 @@ vsConnUpdate();
 /* ---------- layout v2: topbar / search / dashboard cards ---------- */
 const PAGE_META = {
   dashboard: ["Dashboard", null],
-  profiles: ["Browser Profiles", "Country onujayi profile banao, Run kore browser khulo"],
-  vpn: ["VPN & Bonus", "Tomar VPN login ar bonus Muse AI account"],
-  checkip: ["Check IP", "VPN/proxy country profile er sathe MATCH kina dekho"],
-  aitools: ["AI Tools", "Sob AI tool ek jaygay — jeta lagbe khulo"],
-  studio: ["Video Studio", "Ek box-ei Shorts, long video ar Master Prompt"],
-  pay: ["Plan / Credit", "Package kino, credit balance dekho, payment pathao"],
-  settings: ["Settings", "Account, password ar Gmail manage koro"]
+  profiles: ["Browser Profiles", "Create a profile for a country, press Run to open its browser"],
+  vpn: ["VPN & Bonus", "Your VPN login and bonus Muse AI account"],
+  checkip: ["Check IP", "Check whether the VPN/proxy country MATCHES your profile"],
+  aitools: ["AI Tools", "All AI tools in one place — open the one you need"],
+  studio: ["Video Studio", "Shorts, long videos and Master Prompt in one box"],
+  pay: ["Plan / Credit", "Buy a package, check your credit balance, send payment"],
+  settings: ["Settings", "Manage your account, password and Gmail"]
 };
 function zxTopbar(p){
   const m = PAGE_META[p] || PAGE_META.dashboard;
@@ -4830,7 +4840,7 @@ function renderDashProfiles(all, run){
   const box = $("dashProfiles"); if(!box) return;
   all = all || getProfiles(); run = run || getRunning();
   if(!all.length){
-    box.innerHTML = '<p class="mut" style="font-size:14px;padding:8px 0">Ekhono kono profile nai — niche theke prothom ta banao.</p>';
+    box.innerHTML = '<p class="mut" style="font-size:14px;padding:8px 0">No profiles yet — create your first one below.</p>';
     return;
   }
   box.innerHTML = all.slice(0, 3).map(p => {
