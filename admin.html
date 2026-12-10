@@ -163,12 +163,19 @@ Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol 
 <!-- ============ v2: PENDING PAYMENTS (LIVE only) ============ -->
 <div class="card v2card" style="display:none">
   <h2>💳 Pending Payments — bKash/Nagad payment (v2 package)</h2>
-  <p class="mut small" style="margin-bottom:10px">Customer app theke payment pathale ekhane <b>Pending</b> asbe. bKash/Nagad-e taka + Transaction ID miliye niye <b>Active</b> chap dao — ek sathe tool active hobe, package er credit jog hobe, plan er meyad shuru hobe. Token pathate hobe na.</p>
-  <div class="twrap"><table style="min-width:820px">
-    <thead><tr><th>Customer</th><th>Package</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Sender</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
-    <tbody id="payBody"><tr><td colspan="9" class="mut">Loading…</td></tr></tbody>
+  <p class="mut small" style="margin-bottom:10px">Customer app theke payment pathale ekhane <b>Pending</b> asbe, payment er <b>screenshot</b> shoho (chobite click korle boro dekhabe). Screenshot + bKash/Nagad-e taka + Transaction ID miliye niye <b>Active</b> chap dao — ek sathe tool active hobe, package er credit jog hobe, plan er meyad shuru hobe. Token pathate hobe na.</p>
+  <div class="twrap"><table style="min-width:940px">
+    <thead><tr><th>Customer</th><th>Package</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Sender</th><th>Screenshot</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody id="payBody"><tr><td colspan="10" class="mut">Loading…</td></tr></tbody>
   </table></div>
   <p class="small" id="payMsg" style="margin-top:8px"></p>
+</div>
+<div id="proofModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:999;align-items:center;justify-content:center;padding:18px" onclick="proofClose()">
+  <div style="max-width:920px;max-height:92vh;overflow:auto;text-align:center" onclick="event.stopPropagation()">
+    <img id="proofModalImg" alt="Payment screenshot" style="max-width:100%;max-height:82vh;border-radius:12px">
+    <p id="proofModalCap" class="small" style="color:#fff;margin:10px 0"></p>
+    <button onclick="proofClose()">✕ Bondho koro</button>
+  </div>
 </div>
 
 <!-- ============ v2: CUSTOMERS & CREDITS (LIVE only) ============ -->
@@ -388,6 +395,9 @@ function daysLeft(l){
 }
 const fmt = ts => ts ? new Date(ts).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "—";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avatarImg = (name, email, avatar) => (avatar && /^data:image\/(jpeg|png|webp);base64,/.test(avatar))
+  ? `<img src="${avatar}" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px">`
+  : `<span style="display:inline-flex;width:34px;height:34px;border-radius:50%;background:#12325e;color:#7cc4ff;align-items:center;justify-content:center;font-weight:800;vertical-align:middle;margin-right:8px">${esc(String(name || email || "?").trim().charAt(0).toUpperCase() || "?")}</span>`;
 
 /* ---------- render ---------- */
 function render(){
@@ -396,7 +406,7 @@ function render(){
   $("tbody").innerHTML = rows.map(l => {
     const [st, cls] = stateOf(l);
     return `<tr>
-      <td><b>${esc(l.customer_name)}</b>${(l.bonus_muse_email || l.bonus_vpn_email) ? ` <span class="badge b-pending" title="${esc([l.bonus_muse_email ? "Muse: " + l.bonus_muse_email : "", l.bonus_vpn_email ? "VPN: " + l.bonus_vpn_email : ""].filter(Boolean).join(" • "))}">🎁 Muse+VPN</span>` : ""}<br><span class="mut small">${esc(l.customer_contact)}${l.notes ? "<br>"+esc(l.notes) : ""}</span></td>
+      <td>${avatarImg(l.customer_name, l.account_email, l.avatar)}<b>${esc(l.customer_name)}</b>${(l.bonus_muse_email || l.bonus_vpn_email) ? ` <span class="badge b-pending" title="${esc([l.bonus_muse_email ? "Muse: " + l.bonus_muse_email : "", l.bonus_vpn_email ? "VPN: " + l.bonus_vpn_email : ""].filter(Boolean).join(" • "))}">🎁 Muse+VPN</span>` : ""}<br><span class="mut small">${esc(l.customer_contact)}${l.notes ? "<br>"+esc(l.notes) : ""}</span></td>
       <td class="small">${l.account_email ? esc(l.account_email) : '<span class="mut">—</span>'}</td>
       <td><code>${esc(l.token_prefix)}-••••</code></td>
       <td class="small">${l.device_id ? esc(l.device_id) : '<span class="mut">not bound yet</span>'}</td>
@@ -545,7 +555,7 @@ function renderAccounts(){
       ? "৳" + Number(a.price_bdt).toLocaleString("en-IN")
       : `<input id="aprice_${i}" type="number" min="0" placeholder="৳" value="${a.signup_paid_bdt || $("fPrice").value || 0}" style="width:90px">${a.signup_paid_bdt ? `<br><span class="mut small">signup-e likheche: ৳${Number(a.signup_paid_bdt).toLocaleString("en-IN")}</span>` : ""}`;
     return `<tr>
-      <td><b>${esc(a.name || "—")}</b></td>
+      <td>${avatarImg(a.name, a.email, a.avatar)}<b>${esc(a.name || "—")}</b></td>
       <td class="small">${esc(a.email || "—")}</td>
       <td class="small">${fmt(toMs(a.created_at))}</td>
       <td><span class="badge ${cls}">${st}</span>${a.signup_plan_days ? `<br><span class="mut small">Plan: ${a.signup_plan_days} days (signup)</span>` : ""}</td>
@@ -632,13 +642,29 @@ function payBadge(st){
     : st === "active" ? '<span class="badge b-active">Active</span>'
     : '<span class="badge b-blocked">Rejected</span>';
 }
+function proofThumb(p, i){
+  return (p.proof_image && /^data:image\/(jpeg|jpg|png|webp);base64,/.test(p.proof_image))
+    ? `<img src="${p.proof_image}" alt="Payment screenshot" title="Boro kore dekhte click koro" onclick="proofView(${i})" style="width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,.18)">`
+    : '<span class="mut small">Screenshot nai</span>';
+}
+function proofView(i){
+  const p = V2_PAYMENTS[i]; if(!p || !p.proof_image) return;
+  $("proofModalImg").src = p.proof_image;
+  $("proofModalCap").textContent = (p.name || "") + " · " + (p.email || "") + " · ৳" + Number(p.amount_bdt).toLocaleString("en-IN") + " · " + (p.method || "") + " · TrxID " + (p.trx_id || "");
+  $("proofModal").style.display = "flex";
+}
+function proofClose(){
+  $("proofModal").style.display = "none";
+  $("proofModalImg").src = "";
+}
 function renderPayments(){
   const tb = $("payBody");
-  if(!V2_PAYMENTS.length){ tb.innerHTML = '<tr><td colspan="9" class="mut">Ekhono kono v2 payment ashe nai.</td></tr>'; return; }
+  if(!V2_PAYMENTS.length){ tb.innerHTML = '<tr><td colspan="10" class="mut">Ekhono kono v2 payment ashe nai.</td></tr>'; return; }
   tb.innerHTML = V2_PAYMENTS.map((p,i) => `<tr>
-    <td><b>${escH(p.name || "—")}</b><br><span class="mut small">${escH(p.email || "")}</span></td>
+    <td>${avatarImg(p.name, p.email, p.avatar)}<b>${escH(p.name || "—")}</b><br><span class="mut small">${escH(p.email || "")}</span></td>
     <td>${escH(p.plan_key)}</td><td>৳${Number(p.amount_bdt).toLocaleString("en-IN")}</td>
     <td>${escH(p.method || "")}</td><td>${escH(p.trx_id || "")}</td><td>${escH(p.sender_number || "")}</td>
+    <td>${proofThumb(p, i)}</td>
     <td>${fmtT(p.created_at)}</td><td>${payBadge(p.status)}</td>
     <td>${p.status === "pending" ? `<div class="acts"><button class="green" onclick="v2Approve(${i})">Active</button><button class="red" onclick="v2Reject(${i})">Reject</button></div>` : '<span class="mut small">' + fmtT(p.decided_at) + "</span>"}</td>
   </tr>`).join("");
@@ -662,7 +688,7 @@ function renderCredits(){
   const tb = $("credBody");
   if(!V2_CUSTOMERS.length){ tb.innerHTML = '<tr><td colspan="5" class="mut">Kono signup account nai.</td></tr>'; return; }
   tb.innerHTML = V2_CUSTOMERS.map((c,i) => `<tr>
-    <td><b>${escH(c.name || "—")}</b><br><span class="mut small">${escH(c.email || "")}</span></td>
+    <td>${avatarImg(c.name, c.email, c.avatar)}<b>${escH(c.name || "—")}</b><br><span class="mut small">${escH(c.email || "")}</span></td>
     <td><b>${Number(c.balance).toLocaleString("en-IN")}</b> credit</td>
     <td>${escH(c.license_status)}${c.plan_days ? " · " + c.plan_days + "d" : ""}</td>
     <td>${c.expires_at ? fmtT(c.expires_at) : "—"}</td>

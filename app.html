@@ -76,6 +76,13 @@
   .idgrid small{ color:var(--mut); display:block; font-size:11.5px; letter-spacing:.5px; }
   .gal{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
   .gal img{ width:100%; border-radius:10px; border:1px solid var(--line); }
+  .avatar{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; background:#12325e; color:#7cc4ff; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; }
+  .avatar.sm{ width:34px; height:34px; font-size:15px; }
+  .avatar.lg{ width:72px; height:72px; font-size:30px; }
+  aside .who{ display:flex; gap:10px; align-items:center; }
+  .acctrow{ display:flex; gap:12px; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:10px; }
+  .acctrow .inf{ flex:1; min-width:0; } .acctrow .inf b{ display:block; } .acctrow .inf span{ color:var(--mut); font-size:13px; word-break:break-all; }
+  .badge-act{ background:rgba(34,197,94,.14); color:var(--green); border:1px solid var(--green); border-radius:99px; padding:2px 10px; font-size:12px; font-weight:700; white-space:nowrap; }
   @media(max-width:860px){
     #shell{ grid-template-columns:1fr; }
     aside{ position:static; height:auto; flex-direction:row; flex-wrap:wrap; align-items:center; gap:4px; }
@@ -91,6 +98,7 @@
 <div id="authGate">
   <div class="logo">ZORDEX</div>
   <p class="tag">Multi-profile browser, VPN and AI Tools — one professional tool.<br>Sign up first; the full workspace opens after that.</p>
+  <div id="backAcct" style="display:none;margin-bottom:14px"><button class="btn ghost sm" onclick="backToAccount()">← Back to current account</button></div>
   <div class="toggle">
     <button id="tabLogin" onclick="authTab('login')">Log in</button>
     <button id="tabSignup" class="on" onclick="authTab('signup')">Sign up</button>
@@ -136,7 +144,7 @@
 <div id="shell">
   <aside>
     <div class="logo">ZORDEX</div>
-    <div class="who"><b id="whoName"></b><span id="whoEmail"></span></div>
+    <div class="who"><span id="whoAvatar"></span><div><b id="whoName"></b><span id="whoEmail"></span></div></div>
     <button class="mi on" data-p="dashboard" onclick="go('dashboard')">Dashboard</button>
     <button class="mi" data-p="profiles" onclick="go('profiles')">Profiles</button>
     <button class="mi" data-p="vpn" onclick="go('vpn')">VPN &amp; Bonus</button>
@@ -481,7 +489,7 @@
       <div class="card"><h3>Current plan</h3><div id="licBox2"><p class="mut">None — package kino ba token diye activate koro.</p></div></div>
       <div class="card" style="margin-top:18px"><h3>🪙 Credit package</h3>
         <p style="font-size:22px;font-weight:800;margin:6px 0">Balance: <span id="payBal">—</span> <span class="mut" style="font-size:14px;font-weight:600">credits</span></p>
-        <p class="mut">Package kinle credit balance-e jog hobe — Video Studio, premium image/video/voice-e credit katbe. Age bKash/Nagad-e taka pathao, tarpor niche Transaction ID diye Send koro. Admin check kore Active korlei credit + plan chalu hobe — token lagbe na.</p>
+        <p class="mut">Package kinle credit balance-e jog hobe — Video Studio, premium image/video/voice-e credit katbe. Age bKash/Nagad-e taka pathao, tarpor niche Transaction ID + payment er screenshot diye Send koro. Admin check kore Active korlei credit + plan chalu hobe — token lagbe na.</p>
         <p style="margin-top:10px">bKash / Nagad (Personal): <b class="acc" style="font-size:18px">01955984653</b></p>
         <div id="payPlans" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px"><p class="mut">Loading…</p></div>
       </div>
@@ -491,6 +499,12 @@
           <label>Method</label><select id="pay_method"><option>bKash</option><option>Nagad</option></select>
           <label>Je number theke taka pathiyecho (sender number)</label><input id="pay_sender" placeholder="01XXXXXXXXX" autocomplete="off">
           <label>Transaction ID (TrxID)</label><input id="pay_trx" placeholder="e.g. 9HX7K2LMNP" autocomplete="off">
+          <label>Payment er screenshot dao (must)</label>
+          <input type="file" id="pay_proof" accept="image/*" onchange="payProofPick(this)">
+          <div id="payProofBox" style="display:none;margin-top:10px">
+            <img id="payProofImg" alt="Payment screenshot" style="max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line)">
+            <p class="mut" style="font-size:13px;margin-top:6px">✅ Screenshot select hoyeche — Send payment chaplei admin er kache jabe.</p>
+          </div>
           <button class="btn" id="payBtn" style="width:100%;margin-top:16px" onclick="paySend()">Send payment</button>
           <p class="msg" id="payMsg"></p>
         </div>
@@ -533,19 +547,41 @@
     <div class="page" id="pg-settings">
       <div class="cols">
         <div class="card"><h3>Account</h3>
-          <label>Name</label><p id="stName"></p>
-          <label>Email</label><p id="stEmail"></p>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            <span id="stAvatar"></span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <label class="btn ghost sm" style="margin:0;cursor:pointer">📷 Photo bodlao<input type="file" id="stPhoto" accept="image/*" style="display:none" onchange="onAvatarPick(event)"></label>
+              <button class="btn ghost sm" id="stPhotoRemove" onclick="removeAvatar()" style="display:none">Photo soriye dao</button>
+            </div>
+          </div>
+          <p class="msg" id="avatarMsg"></p>
+          <label>Name</label>
+          <div style="display:flex;gap:8px"><input id="stNameInput" placeholder="Tomar naam"><button class="btn sm" onclick="saveName()">Save</button></div>
+          <p class="msg" id="nameMsg"></p>
+          <label>Email (Gmail)</label><p id="stEmail"></p>
           <label>Device ID (token binding)</label><p id="stDev"></p>
           <label>Account created</label><p id="stCreated"></p>
           <button class="btn ghost" style="margin-top:14px" onclick="doLogout()">Log out</button>
         </div>
-        <div class="card"><h3>Voice preferences</h3>
-          <p class="mut" style="font-size:14.5px">Ekhan e kono API key bosate hobe na. Premium voice/image ZORDEX server diye hoy — plan active thakle credit kete kaj hobe. Free mode-e credit katbe na.</p>
-          <label>Default voice model</label><select id="vp_model"><option value="eleven_multilingual_v2" selected>Eleven Multilingual v2 (best)</option><option value="eleven_v3">Eleven v3 (Bangla support)</option><option value="eleven_turbo_v2_5">Eleven Turbo v2.5 (fast)</option><option value="eleven_flash_v2_5">Eleven Flash v2.5 (fastest)</option></select>
-          <button class="btn" style="width:100%;margin-top:16px" onclick="saveVoiceSettings()">Save voice preferences</button>
-          <p class="msg" id="elMsg"></p>
-          <p class="mut" style="font-size:13.5px;margin-top:10px">Credit balance ar package: <a href="#" onclick="go('pay');return false"><b>Plan / Credit</b></a> page-e dekho.</p>
+        <div>
+          <div class="card"><h3>Password bodlao</h3>
+            <label>Ekhonkar password</label><input id="pwCur" type="password" autocomplete="current-password">
+            <label>Notun password</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="Kom pokkhe 6 character">
+            <label>Notun password abar dao</label><input id="pwNew2" type="password" autocomplete="new-password">
+            <button class="btn" style="margin-top:14px" onclick="changePassword()">Password bodlao</button>
+            <p class="msg" id="pwMsg"></p>
+          </div>
+          <div class="card" style="margin-top:18px"><h3>Gmail bodlao</h3>
+            <label>Notun Gmail</label><input id="emNew" type="email" placeholder="you@gmail.com">
+            <button class="btn" style="margin-top:14px" onclick="changeEmail()">Verification link pathao</button>
+            <p class="msg" id="emMsg"></p>
+          </div>
         </div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Accounts</h3>
+        <p class="mut" style="font-size:13.5px">Ek browser-e ekadhik account rakha jabe.</p>
+        <div id="acctList"></div>
+        <button class="btn" style="margin-top:14px" onclick="addAccount()">➕ Add account</button>
       </div>
     </div>
   </main>
@@ -570,6 +606,227 @@ function deviceId(){
 /* ---------- session ---------- */
 const getSes = () => { try{ return JSON.parse(localStorage.getItem("zx_session")); }catch(e){ return null; } };
 const setSes = s => s ? localStorage.setItem("zx_session", JSON.stringify(s)) : localStorage.removeItem("zx_session");
+/* ---------- saved accounts (multi-account switcher) ---------- */
+function getAccounts(){ try{ const a = JSON.parse(localStorage.getItem("zx_accounts")); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function setAccounts(a){ try{ localStorage.setItem("zx_accounts", JSON.stringify(a)); }catch(e){} }
+function saveCurrentAccount(){
+  const s = getSes(); if(!s || !s.user || !s.user.id) return;
+  const list = getAccounts();
+  const row = { user_id: s.user.id, email: s.user.email || "", name: s.name || "",
+    avatar: s.avatar || "", access_token: s.access_token, refresh_token: s.refresh_token,
+    expires_at: s.expires_at, created_at: s.user.created_at || "" };
+  const i = list.findIndex(a => a.user_id === row.user_id);
+  if(i >= 0) list[i] = { ...list[i], ...row }; else list.push(row);
+  setAccounts(list);
+}
+function avatarHtml(name, email, avatar, cls){
+  if(avatar && /^data:image\/(jpeg|png|webp);base64,/.test(avatar))
+    return `<img class="avatar ${cls||""}" src="${avatar}" alt="">`;
+  const ch = String(name || email || "?").trim().charAt(0).toUpperCase() || "?";
+  return `<span class="avatar ${cls||""}">${esc(ch)}</span>`;
+}
+function paintIdentity(){
+  const s = getSes(); if(!s) return;
+  $("whoAvatar").innerHTML = avatarHtml(s.name, s.user.email, s.avatar, "sm");
+  $("whoName").textContent = s.name || s.user.email;
+  $("whoEmail").textContent = s.user.email;
+  $("stAvatar").innerHTML = avatarHtml(s.name, s.user.email, s.avatar, "lg");
+  $("stPhotoRemove").style.display = s.avatar ? "" : "none";
+  if(document.activeElement !== $("stNameInput")) $("stNameInput").value = s.name || "";
+  $("stEmail").textContent = s.user.email;
+  renderAccounts();
+}
+function renderAccounts(){
+  const box = $("acctList"); if(!box) return;
+  const s = getSes(); const curId = s && s.user ? s.user.id : "";
+  const list = getAccounts();
+  box.innerHTML = list.map(a => `<div class="acctrow">
+      ${avatarHtml(a.name, a.email, a.avatar, "")}
+      <div class="inf"><b>${esc(a.name || a.email)}</b><span>${esc(a.email)}</span></div>
+      ${a.user_id === curId ? '<span class="badge-act">Active</span>'
+        : `<button class="btn sm" onclick="switchAccount('${esc(a.user_id)}')">Switch</button>`}
+      <button class="btn sm ghost" onclick="removeAccount('${esc(a.user_id)}')">Remove</button>
+    </div>`).join("") || '<p class="mut" style="margin-top:10px">Kono saved account nai.</p>';
+}
+let addAcctFrom = null;
+function addAccount(){
+  saveCurrentAccount();
+  const s = getSes();
+  addAcctFrom = s && s.user ? s.user.id : null;
+  $("shell").style.display = "none"; $("authGate").style.display = "";
+  $("backAcct").style.display = addAcctFrom ? "" : "none";
+  $("au_email").value = ""; $("au_pass").value = "";
+  $("authMsg").textContent = ""; authTab("signup");
+}
+function backToAccount(){
+  $("backAcct").style.display = "none";
+  if(getSes()){ enterApp(); go("settings"); }
+}
+async function switchAccount(uid){
+  saveCurrentAccount();
+  const a = getAccounts().find(x => x.user_id === uid); if(!a) return;
+  // Refresh the saved session; an expired refresh token means the
+  // password is needed again (login screen, email prefilled).
+  let ns = null;
+  try{
+    const { ok, j } = await authFetch("/auth/v1/token?grant_type=refresh_token", { refresh_token: a.refresh_token });
+    if(ok && j.access_token && j.user){
+      ns = { access_token: j.access_token, refresh_token: j.refresh_token || a.refresh_token,
+        user: j.user, name: a.name || (j.user.user_metadata||{}).name || "", avatar: a.avatar || "",
+        expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) };
+    }
+  }catch(e){ /* network: fall through to login prompt below */ }
+  if(!ns){
+    addAcctFrom = (getSes() && getSes().user) ? getSes().user.id : null;
+    $("shell").style.display = "none"; $("authGate").style.display = "";
+    $("backAcct").style.display = addAcctFrom ? "" : "none";
+    authTab("login");
+    $("au_email").value = a.email || ""; $("au_pass").value = "";
+    const msg = $("authMsg");
+    msg.textContent = "Ei account er session sesh — password diye abar log in koro.";
+    msg.className = "msg red";
+    return;
+  }
+  setSes(ns); saveCurrentAccount();
+  licState = null; licLastGood = null; licOwnerId = null;
+  await enterApp(); go("settings");
+}
+function removeAccount(uid){
+  const s = getSes();
+  if(s && s.user && s.user.id === uid){
+    if(!confirm("Eta ekhonkar active account — browser theke soriye dile log out hoye jabe. Sure?")) return;
+    setAccounts(getAccounts().filter(a => a.user_id !== uid));
+    doLogout(); return;
+  }
+  setAccounts(getAccounts().filter(a => a.user_id !== uid));
+  renderAccounts();
+}
+/* ---------- account edit: name / photo / password / Gmail ---------- */
+async function syncProfile(){
+  // Pull server name/avatar (admin panel shows the same), and let the
+  // server sync profiles.email from the verified JWT after a Gmail change.
+  try{
+    const s = await ensureFreshSession(false); if(!s) return;
+    const { ok, j } = await v2Call("myprofile", {}, s.access_token);
+    if(!ok || !j.ok) return;
+    const cur = getSes(); if(!cur || cur.user.id !== s.user.id) return;
+    if(j.name) cur.name = j.name;
+    cur.avatar = j.avatar || "";
+    if(j.email) cur.user.email = j.email;
+    setSes(cur); saveCurrentAccount(); paintIdentity();
+  }catch(e){}
+}
+async function saveName(){
+  const name = $("stNameInput").value.trim();
+  const msg = $("nameMsg");
+  if(!name){ msg.textContent = "Naam khali rakha jabe na."; msg.className = "msg red"; return; }
+  msg.textContent = "Save hocche…"; msg.className = "msg mut";
+  try{
+    const s = await ensureFreshSession(false);
+    const { ok, j } = await v2Call("update_profile", { name }, s.access_token);
+    if(!ok || !j.ok) throw new Error(j.error || "save_failed");
+    const cur = getSes(); cur.name = j.name || name; setSes(cur);
+    saveCurrentAccount(); paintIdentity();
+    msg.textContent = "✓ Naam save hoyeche."; msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Naam save holo na — internet check kore abar try koro."; msg.className = "msg red"; }
+}
+function onAvatarPick(ev){
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = "";
+  if(!f) return;
+  const msg = $("avatarMsg");
+  msg.textContent = "Photo ready hocche…"; msg.className = "msg mut";
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = async () => {
+    URL.revokeObjectURL(url);
+    try{
+      // Center-crop to square, resize to 128x128 JPEG (small base64).
+      const side = Math.min(img.naturalWidth, img.naturalHeight);
+      const cv = document.createElement("canvas"); cv.width = 128; cv.height = 128;
+      cv.getContext("2d").drawImage(img,
+        (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side,
+        0, 0, 128, 128);
+      let data = cv.toDataURL("image/jpeg", 0.82);
+      if(data.length > 45000) data = cv.toDataURL("image/jpeg", 0.6);
+      const s = await ensureFreshSession(false);
+      const { ok, j } = await v2Call("update_profile", { avatar: data }, s.access_token);
+      if(!ok || !j.ok) throw new Error(j.error || "save_failed");
+      const cur = getSes(); cur.avatar = data; setSes(cur);
+      saveCurrentAccount(); paintIdentity();
+      msg.textContent = "✓ Photo save hoyeche."; msg.className = "msg green";
+    }catch(e){ msg.textContent = "✗ Photo save holo na — onno photo diye try koro."; msg.className = "msg red"; }
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); msg.textContent = "✗ Ei file ta photo na — JPG/PNG photo dao."; msg.className = "msg red"; };
+  img.src = url;
+}
+async function removeAvatar(){
+  const msg = $("avatarMsg");
+  try{
+    const s = await ensureFreshSession(false);
+    const { ok, j } = await v2Call("update_profile", { avatar: "" }, s.access_token);
+    if(!ok || !j.ok) throw new Error(j.error || "save_failed");
+    const cur = getSes(); cur.avatar = ""; setSes(cur);
+    saveCurrentAccount(); paintIdentity();
+    msg.textContent = "✓ Photo soriye deya hoyeche."; msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Photo sorano gelo na — abar try koro."; msg.className = "msg red"; }
+}
+async function changePassword(){
+  const cur = $("pwCur").value, nw = $("pwNew").value, nw2 = $("pwNew2").value;
+  const msg = $("pwMsg");
+  const s = getSes(); if(!s) return;
+  if(nw.length < 6){ msg.textContent = "Notun password kom pokkhe 6 character hote hobe."; msg.className = "msg red"; return; }
+  if(nw !== nw2){ msg.textContent = "Notun password dui jaygay mile nai — abar dao."; msg.className = "msg red"; return; }
+  msg.textContent = "Check hocche…"; msg.className = "msg mut";
+  try{
+    // Verify the current password by re-login first.
+    const chk = await authFetch("/auth/v1/token?grant_type=password", { email: s.user.email, password: cur });
+    if(!chk.ok || !chk.j.access_token){
+      msg.textContent = "Ekhonkar password mile nai — thik password dao."; msg.className = "msg red"; return;
+    }
+    const fresh = await ensureFreshSession(false);
+    const r = await fetchT(SB_URL + "/auth/v1/user", {
+      method: "PUT",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + fresh.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({ password: nw })
+    });
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.msg || j.message || "change_failed");
+    $("pwCur").value = ""; $("pwNew").value = ""; $("pwNew2").value = "";
+    msg.textContent = "✓ Password bodle geche. Porer bar notun password diye log in korba."; msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Password bodlano gelo na — internet check kore abar try koro."; msg.className = "msg red"; }
+}
+async function changeEmail(){
+  const email = $("emNew").value.trim().toLowerCase();
+  const msg = $("emMsg");
+  const s = getSes(); if(!s) return;
+  if(!/^[^\s@]+@gmail\.com$/.test(email)){
+    msg.textContent = "Sudhu Gmail diye hobe (example@gmail.com)."; msg.className = "msg red"; return;
+  }
+  if(email === String(s.user.email || "").toLowerCase()){
+    msg.textContent = "Eta to ekhonkar Gmail-i — notun Gmail dao."; msg.className = "msg red"; return;
+  }
+  msg.textContent = "Link pathano hocche…"; msg.className = "msg mut";
+  try{
+    const fresh = await ensureFreshSession(false);
+    const r = await fetchT(SB_URL + "/auth/v1/user?redirect_to=" + encodeURIComponent("https://zordexbd.github.io/app.html"), {
+      method: "PUT",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + fresh.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    });
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok){
+      const raw = String(j.msg || j.message || "").toLowerCase();
+      msg.textContent = raw.includes("already") || raw.includes("exists") || raw.includes("registered")
+        ? "Ei Gmail diye agei onno account ache — onno Gmail dao."
+        : "Gmail bodlano gelo na — internet check kore abar try koro.";
+      msg.className = "msg red"; return;
+    }
+    $("emNew").value = "";
+    msg.textContent = "✓ Notun Gmail-e verification link geche — click korlei email bodle jabe. Totodin ekhonkar Gmail diyei log in hobe.";
+    msg.className = "msg green";
+  }catch(e){ msg.textContent = "✗ Gmail bodlano gelo na — internet check kore abar try koro."; msg.className = "msg red"; }
+}
+
 /* Owner-controlled keys: customer API keys are no longer used anywhere.
    On load, wipe the old image-key store entirely and drop the old voice
    key, preserving only the non-key voice/model preference. */
@@ -692,6 +949,7 @@ async function finishVerifiedAuth(j, p){
   setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user, name,
     expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
   localStorage.setItem("zx_has_account", "1");
+  saveCurrentAccount(); $("backAcct").style.display = "none";
   // Register only after the email is verified. The server upsert is safe for
   // an existing profile: empty/zero values never overwrite stored details.
   try{
@@ -872,8 +1130,13 @@ async function doAuthInner(){
       msg.textContent = "Login holo na: " + (j.error_description || j.msg || j.message || "email / password mile nai.");
       msg.className="msg red"; return;
     }
-    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name: (j.user.user_metadata||{}).name || "", expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
+    const prevAcct = getAccounts().find(a => a.user_id === j.user.id);
+    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user,
+      name: (prevAcct && prevAcct.name) || (j.user.user_metadata||{}).name || "",
+      avatar: (prevAcct && prevAcct.avatar) || "",
+      expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
     localStorage.setItem("zx_has_account", "1");
+    saveCurrentAccount(); $("backAcct").style.display = "none";
     enterApp();
   }
 }
@@ -882,6 +1145,9 @@ function doLogout(){
   TH_SESSION = []; renderThGal();
   licState = null; licLastGood = null; licFetchError = false; licAuthError = false; licOwnerId = null;
   clearPendingVerify();
+  const _out = getSes();
+  if(_out && _out.user) setAccounts(getAccounts().filter(a => a.user_id !== _out.user.id));
+  $("backAcct").style.display = "none";
   setSes(null);
   $("shell").style.display = "none"; $("authGate").style.display = "";
   authTab("login");
@@ -910,11 +1176,10 @@ async function enterApp(){
   }
   $("authGate").style.display = "none";
   const sh = $("shell"); sh.style.display = "grid";
-  $("whoName").textContent = s.name || s.user.email;
-  $("whoEmail").textContent = s.user.email;
+  saveCurrentAccount(); // migrate existing single session into the list
+  paintIdentity();
   $("devIdTxt").textContent = deviceId(); $("devId2").textContent = deviceId();
   $("devWho").textContent = (s.name || "") + " · " + s.user.email;
-  $("stName").textContent = s.name || "—"; $("stEmail").textContent = s.user.email;
   $("stDev").textContent = deviceId(); $("stCreated").textContent = s.user.created_at ? new Date(s.user.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "—";
   fillCountries(); loadVoiceSettings(); renderProfiles(); updateCreditLabels();
   // Fresh evaluation on EVERY entry, including a restored zx_session.
@@ -923,6 +1188,7 @@ async function enterApp(){
   // an active plan was incorrectly rendered as "No plan activated yet".
   await refreshLicense();
   loadV2().catch(()=>{});
+  syncProfile().catch(()=>{});
 }
 async function refreshLicense(){
   const initial = getSes(); if(!initial) return null;
@@ -1304,7 +1570,6 @@ const voicePrefs = () => { try{ return JSON.parse(localStorage.getItem("zx_voice
 function loadVoiceSettings(){
   const v = voicePrefs();
   const model = normalizeTtsModel(v.model);
-  $("vp_model").value = model;
   $("vc_model").value = model;
   let savedLang = "bn";
   try{ savedLang = localStorage.getItem("zx_voice_lang") || "bn"; }catch(e){}
@@ -1312,12 +1577,6 @@ function loadVoiceSettings(){
   if($("vc_lang")) $("vc_lang").value = savedLang;
   if(savedLang === "bn") $("vc_model").value = "eleven_v3";
   updateCreditLabels();
-}
-function saveVoiceSettings(){
-  const v = { model: normalizeTtsModel($("vp_model").value) };
-  try{ localStorage.setItem("zx_voice_prefs", JSON.stringify(v)); }catch(e){}
-  loadVoiceSettings();
-  $("elMsg").textContent = "✓ Voice preferences saved (ei device-ei)."; $("elMsg").className = "msg grn";
 }
 /* ---------- credits: balance / cost labels / Premium gate ---------- */
 function balTxt(){ return V2_BALANCE === null || V2_BALANCE === undefined ? "balance load hocche…" : Number(V2_BALANCE).toLocaleString("en-IN") + " credits"; }
@@ -2453,6 +2712,50 @@ function renderMyPayments(rows){
     return `<p style="margin:8px 0;font-size:14px"><b>${esc(plan ? plan.name : p.plan_key)}</b> · ৳${Number(p.amount_bdt).toLocaleString("en-IN")} · ${esc(p.method || "")}<br><span class="mut" style="font-size:13px">TrxID: ${esc(p.trx_id || "")} · ${new Date(p.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span><br>${stTxt[p.status] || esc(p.status)}</p>`;
   }).join("");
 }
+let PAY_PROOF = "";
+function payProofPick(inp){
+  const f = inp.files && inp.files[0];
+  const m = $("payMsg");
+  PAY_PROOF = "";
+  $("payProofBox").style.display = "none";
+  if(!f) return;
+  if(!/^image\//.test(f.type || "")){
+    m.textContent = "Screenshot hisebe ekta chobi (image) dao."; m.className = "msg red";
+    inp.value = ""; return;
+  }
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    try{
+      // Compress: max width 900px, JPEG — target ≤ ~250KB base64.
+      let w = img.naturalWidth, h = img.naturalHeight;
+      const scale = Math.min(1, 900 / Math.max(1, w));
+      w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+      let data = "";
+      for(let q = 0.82; q >= 0.4; q -= 0.14){
+        const cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        data = cv.toDataURL("image/jpeg", q);
+        if(data.length <= 250 * 1024) break;
+        w = Math.max(1, Math.round(w * 0.8)); h = Math.max(1, Math.round(h * 0.8));
+      }
+      PAY_PROOF = data;
+      $("payProofImg").src = data;
+      $("payProofBox").style.display = "";
+      m.textContent = ""; m.className = "msg";
+    }catch(e){
+      m.textContent = "Screenshot ta pora gelo na — onno ekta chobi dao."; m.className = "msg red";
+      inp.value = "";
+    }finally{ URL.revokeObjectURL(url); }
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    m.textContent = "Screenshot ta pora gelo na — onno ekta chobi dao."; m.className = "msg red";
+    inp.value = "";
+  };
+  img.src = url;
+}
 async function paySend(){
   const m = $("payMsg"), btn = $("payBtn");
   const plan_key = $("pay_plan").value, method = $("pay_method").value;
@@ -2460,17 +2763,27 @@ async function paySend(){
   if(!plan_key || !sender_number || !trx_id){
     m.textContent = "Package, sender number ar Transaction ID — 3 tai dao."; m.className = "msg red"; return;
   }
+  if(!PAY_PROOF){
+    m.textContent = "Payment er screenshot must — screenshot select na korle Send hobe na."; m.className = "msg red";
+    $("pay_proof").focus(); return;
+  }
   btn.disabled = true; m.textContent = "Pathano hocche…"; m.className = "msg mut";
   try{
     const jwt = await v2Jwt();
-    const { ok, j } = await v2Call("submit_payment", { plan_key, method, trx_id, sender_number }, jwt);
+    const { ok, j } = await v2Call("submit_payment", { plan_key, method, trx_id, sender_number, proof_image: PAY_PROOF }, jwt);
     if(!ok || !j.ok) throw new Error(j.error || "fail");
-    m.textContent = "✅ Payment pathano hoyeche — admin check kore Active korlei credit + plan chalu hobe.";
+    m.textContent = "✅ Payment pathano hoyeche — admin screenshot + TrxID check kore Active korlei credit + plan chalu hobe.";
     m.className = "msg grn";
     $("pay_trx").value = "";
+    PAY_PROOF = ""; $("pay_proof").value = ""; $("payProofBox").style.display = "none";
     loadV2().catch(()=>{});
   }catch(e){
-    m.textContent = "Payment pathano gelo na — internet check kore abar try koro."; m.className = "msg red";
+    m.textContent = e.message === "proof_required"
+      ? "Payment er screenshot must — screenshot select kore abar Send koro."
+      : e.message === "proof_too_large" || e.message === "proof_invalid"
+      ? "Screenshot ta thik moto jay nai — chhoto ekta chobi diye abar try koro."
+      : "Payment pathano gelo na — internet check kore abar try koro.";
+    m.className = "msg red";
   }finally{ btn.disabled = false; }
 }
 /* ---------- Video Studio chat ---------- */
