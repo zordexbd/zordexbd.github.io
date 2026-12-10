@@ -96,8 +96,9 @@
     <button id="tabSignup" class="on" onclick="authTab('signup')">Sign up</button>
   </div>
   <div class="card">
+   <div id="authForm">
     <div id="fName"><label>Your name</label><input id="su_name" placeholder="Your name" autocomplete="name"></div>
-    <label>Email</label><input id="au_email" type="email" placeholder="you@example.com" autocomplete="email">
+    <label>Gmail</label><input id="au_email" type="email" placeholder="you@gmail.com" autocomplete="email">
     <label>Password</label><input id="au_pass" type="password" placeholder="At least 6 characters" autocomplete="current-password">
     
     <div id="fPlan">
@@ -112,6 +113,20 @@
       <label>Amount paid (BDT)</label><input id="su_paid" type="number" min="0" placeholder="0">
     </div>
     <button class="btn" id="authBtn" style="width:100%;margin-top:18px" onclick="doAuth()">Create account — open the tool</button>
+   </div>
+   <div id="otpStep" style="display:none">
+    <h3 style="margin:4px 0 8px">Gmail verify koro</h3>
+    <p class="mut" id="otpInfo" style="font-size:14px;margin:0 0 14px">Tomar Gmail-e verification email pathano hoyeche — code thakle code ta bosao, confirmation link thakle link-e click koro.</p>
+    <label>6 digit code</label>
+    <input id="otp_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" style="letter-spacing:6px;text-align:center;font-size:22px" onkeydown="if(event.key==='Enter')verifyOtpCode()">
+    <button class="btn" id="otpVerifyBtn" style="width:100%;margin-top:16px" onclick="verifyOtpCode()">Verify kore tool khulo</button>
+    <p class="msg" id="otpMsg"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn ghost" id="otpResendBtn" onclick="resendOtpCode()">Abar code/email pathao</button>
+      <button class="btn ghost" onclick="backFromOtp()">Email bodlao</button>
+    </div>
+    <p class="mut" style="font-size:13px;margin-top:14px">Code na pele Gmail-er Spam/Promotions folder-o check koro.</p>
+   </div>
     <p class="msg" id="authMsg"></p>
     <p class="mut" style="font-size:13.5px">After signup, activate your plan with the token from the admin (MB-XXXX-XXXX-XXXX). This browser's Device ID: <b class="acc" id="devIdTxt"></b> — your token binds to it.</p>
   </div>
@@ -127,7 +142,9 @@
     <button class="mi" data-p="vpn" onclick="go('vpn')">VPN &amp; Bonus</button>
     <button class="mi" data-p="checkip" onclick="go('checkip')">Check IP</button>
     <button class="mi" data-p="aitools" onclick="go('aitools')">AI Tools</button>
+    <button class="mi" data-p="studio" id="miStudio" style="display:none" onclick="go('studio')">🎬 Video Studio</button>
     <button class="mi" data-p="token" onclick="go('token')">Token &amp; Plans</button>
+    <button class="mi" data-p="pay" onclick="go('pay')">🪙 Credits / Payment</button>
     <button class="mi" data-p="settings" onclick="go('settings')">Settings</button>
     <button class="mi out" onclick="doLogout()">Log out</button>
   </aside>
@@ -154,6 +171,10 @@
             <button class="btn sm ghost" onclick="go('aitools')">AI Tools</button>
           </div>
         </div>
+      </div>
+      <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>🪙 Credit balance</h3><button class="btn sm" onclick="go('pay')">Package kino / Payment</button></div>
+        <p style="font-size:26px;font-weight:800;margin:6px 0"><span id="credBal">—</span> <span class="mut" style="font-size:14px;font-weight:600">credits</span></p>
+        <div id="credLog"><p class="mut" style="font-size:13.5px">Loading…</p></div>
       </div>
       <div class="card" style="margin-top:18px"><h3>Buy a plan — WhatsApp</h3>
         <p class="mut">Pick a plan and tap Buy — WhatsApp opens with the plan message ready to send. The admin replies with your token; paste it in <a href="#" onclick="go('token');return false">Token &amp; Plans</a> to activate. WhatsApp: <a href="https://wa.me/8801955984653" target="_blank" rel="noopener"><b>01955984653</b></a></p>
@@ -225,12 +246,12 @@
           <p class="mut" style="margin-bottom:16px">All AI tools live here. Pick a tool to open it — more tools will be added to this page.</p>
           <div class="toolgrid">
             <div class="toolcard"><h4>Master Prompt</h4><p>Build a full video master prompt from a channel link, a topic, or a niche + style — 18 niches, 10 styles, Macro Finance Diaries preset included.</p><a href="#" class="acc" onclick="openTool('mp');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>Voice</h4><p>Text to Speech with ElevenLabs or the free browser voice, Voice Clone via your ElevenLabs Voice ID, and Speech to Text.</p><a href="#" class="acc" onclick="openTool('voice');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>Image Generator</h4><p>Type a prompt and generate an image — thumbnail backgrounds, video scenes, product ideas. Square, landscape or portrait, saved to your account with download.</p><a href="#" class="acc" onclick="openTool('img');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>Thumbnail Generator</h4><p>Type your thumbnail title, pick size, quality and text color — AI background + big bold title text composited for you, ready to download as PNG.</p><a href="#" class="acc" onclick="openTool('thumb');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>YouTube SEO</h4><p>Title, description, tags — full SEO pack. One title in — SEO title, keywords, file name, thumbnail text, description, tags, hashtags and a pinned comment out. No API key needed, works instantly.</p><a href="#" class="acc" onclick="openTool('pack');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>Transcript</h4><p>YouTube ba Facebook video link dao — caption thakle puro transcript text akare peye jaba. Channel link dile latest video list asbe. Video/audio file upload koreo transcript hoy (ElevenLabs key lage).</p><a href="#" class="acc" onclick="openTool('transcript');return false"><b>Open tool →</b></a></div>
-            <div class="toolcard"><h4>AI Chat</h4><p>ChatGPT-r moto AI er sathe chat — code, script, idea, prosner uttor. Nijer Gemini key thakle seta diye, na thakle free engine diye chole.</p><a href="#" class="acc" onclick="openTool('chat');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Voice</h4><p>Premium server voice (credit katbe) ba free browser voice, nijer clone kora Voice ID, ar Speech to Text. Kono API key bosate hobe na.</p><a href="#" class="acc" onclick="openTool('voice');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Image Generator</h4><p>Prompt diye image banao — Premium mode-e 4 credit/image, Free mode-e 0 credit. Square, landscape ba portrait, download shoho.</p><a href="#" class="acc" onclick="openTool('img');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Thumbnail Generator</h4><p>Title dao, size ar quality pick koro — AI background + boro bold title text, PNG download ready. Premium 4 credit, Free 0 credit.</p><a href="#" class="acc" onclick="openTool('thumb');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>YouTube SEO</h4><p>Title, description, tags — full SEO pack. One title in — SEO title, keywords, file name, thumbnail text, description, tags, hashtags and a pinned comment out. Free — instantly works.</p><a href="#" class="acc" onclick="openTool('pack');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>Transcript</h4><p>YouTube ba Facebook video link dao — caption thakle puro transcript text akare peye jaba. Channel link dile latest video list asbe. Video/audio file upload koreo transcript hoy (Premium, credit katbe — min 5 credit). Link/channel transcript free.</p><a href="#" class="acc" onclick="openTool('transcript');return false"><b>Open tool →</b></a></div>
+            <div class="toolcard"><h4>AI Chat</h4><p>ChatGPT-r moto AI er sathe chat — code, script, idea, prosner uttor. Plan active thakle ZORDEX server engine, na hole free engine diye chole. Chat free — credit kate na.</p><a href="#" class="acc" onclick="openTool('chat');return false"><b>Open tool →</b></a></div>
             <div class="toolcard dash"><h4 class="mut">More tools coming soon</h4><p>New AI tools will appear here as they are added — this page is the home for all of them.</p></div>
           </div>
         </div>
@@ -267,30 +288,31 @@
       <div id="tool-voice" style="display:none">
         <div class="card"><h3>Voice Studio</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
-          <label>Script</label><textarea id="vc_text" rows="5" placeholder="Write or paste your script…"></textarea>
+          <label>Script</label><textarea id="vc_text" rows="5" placeholder="Write or paste your script…" oninput="updateCreditLabels()"></textarea>
           <div class="toggle" style="margin-top:16px">
-            <button id="vmEl" class="on" onclick="vcMode('el')">ElevenLabs voice</button>
+            <button id="vmEl" class="on" onclick="vcMode('el')">Premium voice (credit)</button>
             <button id="vmFree" onclick="vcMode('free')">Free browser voice</button>
           </div>
           <div id="vcPanelEl">
-          <h4 style="margin-top:6px">Text to Speech — ElevenLabs</h4>
+          <h4 style="margin-top:6px">Text to Speech — Premium voice (server)</h4>
           <div class="frow">
             <div><label>Voice</label><select id="vc_preset"><option value="21m00Tcm4TlvDq8ikWAM">Rachel</option><option value="pNInz6obpgDQGcFmaJgB">Adam</option><option value="EXAVITQu4vr4xnSDxMaL">Bella</option><option value="ErXwobaYiN019PkySvjV">Antoni</option><option value="MF3mGyEYCl7XYWbV9V6O">Elli</option><option value="TxGEqnHWrfWFTfGW9XjX">Josh</option><option value="VR6AewLTigWG4xSOukaG">Arnold</option><option value="yoZ06aMxZJJ28mfd3POQ">Sam</option><option value="AZnzlk1XvdvUeBnXmlld">Domi</option></select></div>
             <div><label>Model</label><select id="vc_model"><option value="eleven_v4">Eleven v4</option><option value="eleven_v3">Eleven v3</option><option value="eleven_turbo_v2_5">Turbo v2.5</option></select></div>
           </div>
-          <label>Custom Voice ID (optional — eta dile preset er bodle eta-i use hobe)</label><input id="vc_voice" placeholder="Voice ID from ElevenLabs → Voices">
+          <label>Custom Voice ID (optional — eta dile preset er bodle eta-i use hobe)</label><input id="vc_voice" placeholder="Clone kora voice er Voice ID">
           <div class="frow">
             <div><label>Stability (0–1)</label><input id="vc_stab" type="number" step="0.05" min="0" max="1" value="0.5"></div>
             <div><label>Similarity (0–1)</label><input id="vc_sim" type="number" step="0.05" min="0" max="1" value="0.75"></div>
           </div>
-          <p class="mut" style="font-size:13.5px;margin-top:10px">Uses the ElevenLabs API key saved in Settings — it never leaves your device except to ElevenLabs.</p>
+          <p class="mut" id="vcCost" style="font-size:13.5px;margin-top:10px"></p>
+          <p class="mut" style="font-size:13.5px">Premium voice ZORDEX server diye hoy — kono API key bosate hobe na, sudhu credit katbe. Plan active thakte hobe.</p>
           <button class="btn" style="margin-top:10px" onclick="vcGen()">Generate voice</button>
           <p class="msg" id="vcMsg"></p>
           <audio id="vcAudio" controls style="width:100%;display:none"></audio>
           <a id="vcDl" class="btn sm ghost" style="display:none;margin-top:8px" download="zordex-voice.mp3">Download.mp3</a>
           <hr style="border-color:var(--line);margin:20px 0">
           <h4>Voice Clone</h4>
-          <p class="mut" style="font-size:14.5px">Clone your voice inside ElevenLabs Voice Lab (their site does the training — no fake training here). Then paste the cloned Voice ID into the Custom Voice ID field above and generate.</p>
+          <p class="mut" style="font-size:14.5px">Nijer voice clone korte chaile ElevenLabs Voice Lab-e clone kore sei Voice ID ta uporer Custom Voice ID field-e bosao, tarpor Premium voice diye generate koro (credit katbe).</p>
           </div>
           <div id="vcPanelFree" style="display:none">
           <h4 style="margin-top:6px">Free Browser Voice</h4>
@@ -306,10 +328,13 @@
           </div>
           <hr style="border-color:var(--line);margin:20px 0">
           <h4>Speech to Text</h4>
+          <p class="mut" style="font-size:13.5px">Microphone diye bola free. File upload kore transcript Premium — credit katbe (min 5 credit, proti minute-e 5 credit), plan active thakte hobe.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-            <button class="btn ghost" onclick="sttMic()">🎤 Record with microphone</button>
-            <label class="btn ghost" style="margin:0;cursor:pointer">Upload audio file<input type="file" id="stt_file" accept="audio/*" style="display:none" onchange="sttFile()"></label>
+            <button class="btn ghost" onclick="sttMic()">🎤 Record with microphone (free)</button>
+            <label class="btn ghost" style="margin:0;cursor:pointer">Upload audio/video file<input type="file" id="stt_file" accept="audio/*,video/*" style="display:none" onchange="sttFilePick()"></label>
+            <button class="btn" id="sttFileBtn" style="display:none" onclick="sttFile()">Transcribe file</button>
           </div>
+          <p class="mut" id="sttCost" style="font-size:13.5px;margin-top:8px"></p>
           <p class="msg" id="sttMsg"></p>
           <textarea id="stt_out" rows="4" placeholder="Transcript appears here…"></textarea>
           <p class="mut" style="font-size:13.5px;margin-top:12px">Monetization safety: your own cloned voice + your own script + your own analysis + visual value is the safest combination for YouTube. Avoid generic robotic voices on monetized videos.</p>
@@ -323,14 +348,16 @@
           <div class="frow">
             <div><label>Shape</label>
             <select id="im_shape"><option value="1280x1280">Square (1280×1280)</option><option value="1920x1080">Landscape (1920×1080)</option><option value="1080x1920">Portrait (1080×1920)</option></select></div>
+            <div><label>Mode</label>
+            <select id="im_mode" onchange="updateCreditLabels()"><option value="premium" selected>Premium — 4 credit/image</option><option value="free">Free — 0 credit</option></select></div>
             <div><label>Koyta image (ek prompt-e)</label>
-            <select id="im_count"><option value="2">2 ta image</option><option value="3">3 ta image</option><option value="4" selected>4 ta image</option></select></div>
+            <select id="im_count" onchange="updateCreditLabels()"><option value="2">2 ta image</option><option value="3">3 ta image</option><option value="4" selected>4 ta image</option></select></div>
             <div><label>Quality</label>
             <select id="im_quality"><option value="high" selected>720p — HD quality (best)</option><option value="std">Standard — fast</option></select></div>
           </div>
-          <button class="btn" style="margin-top:14px" onclick="imGen()">Generate</button>
+          <p class="mut" id="imCost" style="font-size:13.5px;margin-top:12px"></p>
+          <button class="btn" style="margin-top:8px" onclick="imGen()">Generate</button>
           <p class="msg" id="imMsg"></p>
-          <p class="mut" id="imPremNote" style="font-size:13px;display:none">Premium customer der jonno key chara-i image hoy — Token &amp; Plans theke plan active koro; onnora Settings-e nijer key bosao.</p>
           <div id="imResult"></div>
           <h4 style="margin-top:20px">Your images</h4>
           <p class="mut" style="font-size:13px;margin-top:-6px">Ei session-e banano sob image ekhane thakbe — tools theke ekbare ber hoye gele (logout / page bondho) sob chole jabe, abar login-e dekhabe na.</p>
@@ -347,8 +374,11 @@
             <select id="th_size"><option value="1280x720" selected>YouTube 1280×720</option><option value="1080x1920">Shorts/Reels 1080×1920</option><option value="1080x1080">Square 1080×1080</option></select></div>
             <div><label>Quality</label>
             <select id="th_quality"><option value="high" selected>720p — HD quality (best)</option><option value="std">Standard — fast</option></select></div>
+            <div><label>Mode</label>
+            <select id="th_mode" onchange="updateCreditLabels()"><option value="premium" selected>Premium — 4 credit</option><option value="free">Free — 0 credit</option></select></div>
           </div>
-          <button class="btn" style="margin-top:14px" onclick="thGen()">Generate thumbnail</button>
+          <p class="mut" id="thCost" style="font-size:13.5px;margin-top:12px"></p>
+          <button class="btn" style="margin-top:8px" onclick="thGen()">Generate thumbnail</button>
           <p class="msg" id="thMsg"></p>
           <div id="thWrap" style="display:none;margin-top:14px">
             <canvas id="thCanvas" width="1280" height="720" style="width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)"></canvas>
@@ -364,7 +394,7 @@
       <div id="tool-pack" style="display:none">
         <div class="card"><h3>YouTube SEO</h3>
           <button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button>
-          <p class="mut" style="font-size:13.5px">Title, description, tags — full SEO pack. Sudhu title dao — YouTube upload er ja ja lage sob baniye dibe. Kono API key lage na.</p>
+          <p class="mut" style="font-size:13.5px">Title, description, tags — full SEO pack. Sudhu title dao — YouTube upload er ja ja lage sob baniye dibe. Eta free — credit kate na.</p>
           <label>Video title</label><input id="pk_title" placeholder="e.g. How a Small Tea Stall Owner Became a Millionaire">
           <button class="btn" style="margin-top:14px" onclick="pkGen()">Generate SEO pack</button>
           <p class="msg" id="pkMsg"></p>
@@ -412,10 +442,12 @@
           </div>
           <hr style="border-color:var(--line);margin:20px 0">
           <h4>File theke transcript</h4>
-          <p class="mut" style="font-size:13.5px">Facebook video: age video ta download kore ekhane upload korlei transcript hobe. Jekono video/audio file-i cholbe (ElevenLabs Scribe diye hoy — Settings-e ElevenLabs key lage).</p>
+          <p class="mut" style="font-size:13.5px">Facebook video: age video ta download kore ekhane upload korlei transcript hobe. Jekono video/audio file-i cholbe. File transcript Premium — credit katbe (min 5 credit, proti minute-e 5 credit), plan active thakte hobe. Uporer link/channel transcript free.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-            <label class="btn ghost" style="margin:0;cursor:pointer">Upload video/audio file<input type="file" id="tr_file" accept="video/*,audio/*,.mp4,.mp3,.m4a,.wav,.webm,.mov,.ogg,.flac" style="display:none" onchange="trFile()"></label>
+            <label class="btn ghost" style="margin:0;cursor:pointer">Upload video/audio file<input type="file" id="tr_file" accept="video/*,audio/*,.mp4,.mp3,.m4a,.wav,.webm,.mov,.ogg,.flac" style="display:none" onchange="trFilePick()"></label>
+            <button class="btn" id="trFileBtn" style="display:none" onclick="trFile()">Get transcript from file</button>
           </div>
+          <p class="mut" id="trCost" style="font-size:13.5px;margin-top:8px"></p>
           <p class="msg" id="trFileMsg"></p>
           <p class="mut" style="font-size:13px;margin-top:10px">Video file thakle Voice Studio-r Speech to Text diyeo transcript korte parba.</p>
         </div>
@@ -462,6 +494,48 @@
       </div>
     </div>
 
+
+    <!-- CREDITS / PAYMENT (v2) -->
+    <div class="page" id="pg-pay">
+      <div class="card"><h3>🪙 Credit package</h3>
+        <p class="mut">Package kinle credit balance-e jog hobe — Video Studio, premium image/video/voice-e credit katbe. Age bKash/Nagad-e taka pathao, tarpor niche Transaction ID diye Send koro. Admin check kore Active korlei credit + plan chalu hobe — token lagbe na.</p>
+        <p style="margin-top:10px">bKash / Nagad (Personal): <b class="acc" style="font-size:18px">01955984653</b></p>
+        <div id="payPlans" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px"><p class="mut">Loading…</p></div>
+      </div>
+      <div class="cols" style="margin-top:18px">
+        <div class="card"><h3>Payment pathao</h3>
+          <label>Package</label><select id="pay_plan"></select>
+          <label>Method</label><select id="pay_method"><option>bKash</option><option>Nagad</option></select>
+          <label>Je number theke taka pathiyecho (sender number)</label><input id="pay_sender" placeholder="01XXXXXXXXX" autocomplete="off">
+          <label>Transaction ID (TrxID)</label><input id="pay_trx" placeholder="e.g. 9HX7K2LMNP" autocomplete="off">
+          <button class="btn" id="payBtn" style="width:100%;margin-top:16px" onclick="paySend()">Send payment</button>
+          <p class="msg" id="payMsg"></p>
+        </div>
+        <div class="card"><h3>Amar payment status</h3><div id="payMine"><p class="mut">Loading…</p></div></div>
+      </div>
+    </div>
+
+    <!-- VIDEO STUDIO (v2, gated) -->
+    <div class="page" id="pg-studio">
+      <div class="card">
+        <h3>🎬 ZORDEX Video Studio</h3>
+        <p class="mut" style="font-size:13.5px">Ekta box-ei sob — Shorts er prompt, long video er script, ba Master Prompt lekho. AI nije bujhe mode thik korbe, dorkar hole category / duration / style jiggasa korbe. Balance: <b id="vsBal">—</b> credits</p>
+        <div id="vsList" style="display:flex;flex-direction:column;gap:10px;max-height:440px;overflow-y:auto;padding:10px 2px"></div>
+        <div id="vsAttach" style="display:none;margin:6px 0"><span class="mut" style="font-size:13px">📎 <b id="vsAttachName"></b></span> <button class="btn sm ghost" onclick="vsDetach()">✕</button></div>
+        <label>Ki video banate chao?</label>
+        <textarea id="vs_in" rows="4" placeholder="Ekhane lekho… jemon: 'biral douracche' (Shorts) ba 'Dhakar itihas niye 10 minute er video banao' ba Master Prompt paste koro" onkeydown="vsKey(event)"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
+          <label class="btn ghost" style="margin:0;cursor:pointer">📎 Attach<input type="file" id="vs_file" accept="image/*,video/*,audio/*,.txt,.pdf,.docx" style="display:none" onchange="vsAttach()"></label>
+          <select id="vs_dur" onchange="vsEstimate()" style="width:auto"><option value="auto">Duration: Auto</option><option value="5">5 second</option><option value="10">10 second</option><option value="15">15 second</option><option value="20">20 second</option><option value="300">5 minute</option><option value="600">10 minute</option><option value="900">15 minute</option></select>
+          <select id="vs_res" onchange="vsEstimate()" style="width:auto"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select>
+          <button class="btn ghost" onclick="vsClear()">Clear</button>
+          <button class="btn" id="vsGenBtn" onclick="vsGenerate()" style="margin-left:auto">Generate</button>
+        </div>
+        <p class="mut" id="vsEst" style="font-size:13.5px;margin-top:8px"></p>
+        <p class="msg" id="vsMsg"></p>
+      </div>
+    </div>
+
     <!-- SETTINGS -->
     <div class="page" id="pg-settings">
       <div class="cols">
@@ -472,27 +546,13 @@
           <label>Account created</label><p id="stCreated"></p>
           <button class="btn ghost" style="margin-top:14px" onclick="doLogout()">Log out</button>
         </div>
-        <div class="card"><h3>ElevenLabs — Voice settings</h3>
-          <p class="mut" style="font-size:14.5px">Your own ElevenLabs API key powers the Voice tool. Get it from ElevenLabs → Developers → API Keys. It is stored only in this browser on your device — never in the page, never shared. Leave the key field empty to keep the saved key.</p>
-          <label>API key <span id="keyState">(none saved)</span><span id="elPill" style="display:none;background:rgba(34,197,94,.14);color:var(--green);border:1px solid var(--green);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700;margin-left:8px">● ACTIVE</span></label>
-          <div style="display:flex;gap:8px"><input id="el_key" type="password" placeholder="sk_..." style="flex:1"><button class="btn ghost sm" onclick="const i=document.getElementById('el_key');i.type=i.type==='password'?'text':'password'">Show</button></div>
-          <label>Voice ID</label><input id="el_voice" placeholder="Voice ID from ElevenLabs → Voices">
-          <label>Model</label><input id="el_model" value="eleven_v4">
-          <button class="btn" style="width:100%;margin-top:16px" onclick="saveVoiceSettings()">Save voice settings</button>
+        <div class="card"><h3>Voice preferences</h3>
+          <p class="mut" style="font-size:14.5px">Ekhan e kono API key bosate hobe na. Premium voice/image ZORDEX server diye hoy — plan active thakle credit kete kaj hobe. Free mode-e credit katbe na.</p>
+          <label>Default custom Voice ID (optional)</label><input id="vp_voice" placeholder="Clone kora voice er Voice ID">
+          <label>Default voice model</label><input id="vp_model" value="eleven_v4">
+          <button class="btn" style="width:100%;margin-top:16px" onclick="saveVoiceSettings()">Save voice preferences</button>
           <p class="msg" id="elMsg"></p>
-          <hr style="border-color:var(--line);margin:18px 0">
-          <h3 style="font-size:16px">Image Generator — Google Gemini key (free, best quality)</h3>
-          <p class="mut" style="font-size:13.5px">Free anonymous image service er quality kharap + limit ache. <b style="color:var(--tx)">aistudio.google.com</b> theke nijer FREE API key niye ekhane bosao — tahole Gemini diye clear, high-quality image asbe, wait o lagbe na. Key sudhu ei device-ei thake.</p>
-          <label>Google AI Studio API key <span id="gkeyPill" style="display:none;background:rgba(34,197,94,.14);color:var(--green);border:1px solid var(--green);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700;margin-left:8px">● ACTIVE</span><span id="gkeyBad" style="display:none;background:rgba(244,80,60,.12);color:var(--red);border:1px solid var(--red);border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700;margin-left:8px">✗ KEY VUL</span></label>
-          <div style="display:flex;gap:8px"><input id="im_gkey" placeholder="AIza..." style="flex:1"><button class="btn sm" onclick="saveImgKeys()">Save</button></div>
-          <label>Gemini image model (playground-e je model select ache, seta)</label>
-          <div style="display:flex;gap:8px"><input id="im_model" placeholder="gemini-2.5-flash-image" style="flex:1"></div>
-<label>Pollinations token (optional — key na thakle)</label>
-          <div style="display:flex;gap:8px"><input id="im_tok" placeholder="(khali rakhle free mode)" style="flex:1"><button class="btn sm" onclick="saveImgKeys()">Save</button></div>
-          <label>Hugging Face token (free backup — Gemini quota sesh hole)</label>
-          <div style="display:flex;gap:8px"><input id="im_hf" placeholder="hf_..." style="flex:1"><button class="btn sm" onclick="saveImgKeys()">Save</button></div>
-          <p class="mut" style="font-size:13px">huggingface.co → Settings → Access Tokens → New token (free). FLUX model diye valo quality image dey.</p>
-<p class="msg" id="imTokMsg"></p>
+          <p class="mut" style="font-size:13.5px;margin-top:10px">Credit balance ar package: <a href="#" onclick="go('pay');return false"><b>Credits / Payment</b></a> page-e dekho.</p>
         </div>
       </div>
     </div>
@@ -519,6 +579,19 @@ function deviceId(){
 /* ---------- session ---------- */
 const getSes = () => { try{ return JSON.parse(localStorage.getItem("zx_session")); }catch(e){ return null; } };
 const setSes = s => s ? localStorage.setItem("zx_session", JSON.stringify(s)) : localStorage.removeItem("zx_session");
+/* Owner-controlled keys: customer API keys are no longer used anywhere.
+   On load, wipe the old image-key store entirely and drop the old voice
+   key, preserving only the non-key voice/model preference. */
+(function migrateCustomerKeys(){
+  try{ localStorage.removeItem("zx_img"); }catch(e){}
+  try{
+    const old = JSON.parse(localStorage.getItem("zx_el") || "null");
+    if(old && (old.voice || old.model) && !localStorage.getItem("zx_voice_prefs")){
+      localStorage.setItem("zx_voice_prefs", JSON.stringify({ voice: old.voice || "", model: old.model || "" }));
+    }
+    localStorage.removeItem("zx_el");
+  }catch(e){ try{ localStorage.removeItem("zx_el"); }catch(e2){} }
+})();
 function sessionExp(s){
   if(s && s.expires_at) return Number(s.expires_at);
   try{
@@ -557,7 +630,7 @@ async function fetchT(url, opts, ms){
 async function authFetch(path, body, method){
   const r = await fetchT(SB_URL + path, { method: method || "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(()=>({}));
-  return { ok: r.ok, j };
+  return { ok: r.ok, status: r.status, j };
 }
 async function fnCall(action, body, jwt){
   const r = await fetchT(FN, { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + (jwt || SB_KEY), "Content-Type": "application/json" }, body: JSON.stringify({ action, ...(body||{}) }) });
@@ -566,7 +639,176 @@ async function fnCall(action, body, jwt){
 }
 /* ---------- auth gate ---------- */
 let authMode = localStorage.getItem("zx_has_account") ? "login" : "signup";
+let pendingVerify = null;
+let otpCooldownTimer = null;
+function savePendingVerify(p){
+  pendingVerify = p;
+  try{ sessionStorage.setItem("zx_pending_signup", JSON.stringify(p)); }catch(e){}
+}
+function loadPendingVerify(email){
+  if(pendingVerify && pendingVerify.email === email) return pendingVerify;
+  try{
+    const p = JSON.parse(sessionStorage.getItem("zx_pending_signup") || "null");
+    if(p && p.email === email){ pendingVerify = p; return p; }
+  }catch(e){}
+  return null;
+}
+function clearPendingVerify(){
+  pendingVerify = null;
+  try{ sessionStorage.removeItem("zx_pending_signup"); }catch(e){}
+}
+function setOtpCooldown(seconds){
+  const btn = $("otpResendBtn"); if(!btn) return;
+  if(otpCooldownTimer) clearInterval(otpCooldownTimer);
+  let left = seconds;
+  const paint = () => {
+    btn.disabled = left > 0;
+    btn.textContent = left > 0 ? ("Abar code/email pathao (" + left + "s)") : "Abar code/email pathao";
+  };
+  paint();
+  if(left <= 0) return;
+  otpCooldownTimer = setInterval(() => {
+    left--;
+    paint();
+    if(left <= 0){ clearInterval(otpCooldownTimer); otpCooldownTimer = null; }
+  }, 1000);
+}
+function showOtpStep(p, message){
+  savePendingVerify(p);
+  $("authForm").style.display = "none";
+  $("otpStep").style.display = "";
+  $("authMsg").textContent = "";
+  $("otpInfo").textContent = "Tomar Gmail (" + p.email + ")-e verification email pathano hoyeche — 6 digit code thakle code ta bosao; confirmation link thakle link-e click korlei verify hoye tool khulbe.";
+  const msg = $("otpMsg");
+  msg.textContent = message || "";
+  msg.className = "msg " + (message ? "red" : "mut");
+  $("otp_code").value = "";
+  setTimeout(() => $("otp_code").focus(), 50);
+}
+function backFromOtp(){
+  if(otpCooldownTimer){ clearInterval(otpCooldownTimer); otpCooldownTimer = null; }
+  const p = pendingVerify;
+  clearPendingVerify();
+  $("otpStep").style.display = "none";
+  $("authForm").style.display = "";
+  authTab(p && p.origin === "login" ? "login" : "signup");
+  if(p && p.email) $("au_email").value = p.email;
+  $("au_email").focus();
+}
+async function finishVerifiedAuth(j, p){
+  const user = j.user || {};
+  const name = (p && p.name) || (user.user_metadata || {}).name || "";
+  setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user, name,
+    expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
+  localStorage.setItem("zx_has_account", "1");
+  // Register only after the email is verified. The server upsert is safe for
+  // an existing profile: empty/zero values never overwrite stored details.
+  try{
+    await fnCall("register", {
+      name,
+      plan_days: p && p.plan_days ? Number(p.plan_days) : 0,
+      paid_bdt: p && p.paid_bdt ? Number(p.paid_bdt) : 0,
+      payment_method: p && p.payment_method ? p.payment_method : ""
+    }, j.access_token);
+  }catch(e){}
+  clearPendingVerify();
+  if(otpCooldownTimer){ clearInterval(otpCooldownTimer); otpCooldownTimer = null; }
+  $("otpStep").style.display = "none";
+  $("authForm").style.display = "";
+  enterApp();
+}
+async function handleAuthCallback(){
+  const raw = String(location.hash || "").replace(/^#/, "");
+  if(!raw) return false;
+  const q = new URLSearchParams(raw);
+  const err = q.get("error_description") || q.get("error");
+  if(err){
+    history.replaceState(null, "", location.pathname + location.search);
+    $("authMsg").textContent = "Gmail verify holo na — link er meyad sesh hote pare. Login kore notun verification email nao.";
+    $("authMsg").className = "msg red";
+    return true;
+  }
+  const access = q.get("access_token"), refresh = q.get("refresh_token");
+  if(!access || q.get("type") !== "signup") return false;
+  history.replaceState(null, "", location.pathname + location.search);
+  try{
+    const r = await fetchT(SB_URL + "/auth/v1/user", {
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + access }
+    });
+    const user = await r.json().catch(()=>({}));
+    if(!r.ok || !user.id) throw new Error("user_fetch_failed");
+    const p = loadPendingVerify(String(user.email || "").toLowerCase());
+    await finishVerifiedAuth({
+      access_token: access,
+      refresh_token: refresh,
+      expires_in: Number(q.get("expires_in") || 0),
+      user
+    }, p);
+    return true;
+  }catch(e){
+    $("authMsg").textContent = "Gmail verify hoyeche mone hocche — ekhon Log in koro.";
+    $("authMsg").className = "msg red";
+    authTab("login");
+    return true;
+  }
+}
+async function verifyOtpCode(){
+  const p = pendingVerify || loadPendingVerify($("au_email").value.trim().toLowerCase());
+  const msg = $("otpMsg");
+  if(!p){ msg.textContent = "Age signup/login kore code nao."; msg.className = "msg red"; return; }
+  const code = $("otp_code").value.replace(/\D/g, "");
+  if(code.length !== 6){ msg.textContent = "Gmail-e paoya 6 digit code ta thik kore bosao."; msg.className = "msg red"; return; }
+  const btn = $("otpVerifyBtn"); btn.disabled = true; btn.textContent = "Verify hocche…";
+  msg.textContent = "Please wait…"; msg.className = "msg mut";
+  try{
+    const { ok, j } = await authFetch("/auth/v1/verify", { type: "signup", email: p.email, token: code });
+    if(!ok || !j.access_token){
+      const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
+      msg.textContent = raw.includes("expired")
+        ? "Code er meyad sesh — Abar code pathao chap diye notun code nao."
+        : "Code mile nai — Gmail er code ta abar check kore bosao, na hole notun code pathao.";
+      msg.className = "msg red";
+      return;
+    }
+    msg.textContent = "✓ Gmail verify hoyeche — tool khulche…"; msg.className = "msg green";
+    await finishVerifiedAuth(j, p);
+  }catch(e){
+    msg.textContent = "✗ " + e.message; msg.className = "msg red";
+  }finally{
+    btn.disabled = false; btn.textContent = "Verify kore tool khulo";
+  }
+}
+async function resendOtpCode(){
+  const p = pendingVerify || loadPendingVerify($("au_email").value.trim().toLowerCase());
+  const msg = $("otpMsg");
+  if(!p){ msg.textContent = "Age signup/login kore code nao."; msg.className = "msg red"; return; }
+  const btn = $("otpResendBtn"); btn.disabled = true;
+  msg.textContent = "Notun code pathano hocche…"; msg.className = "msg mut";
+  try{
+    const { ok, j } = await authFetch("/auth/v1/resend?redirect_to=" + encodeURIComponent("https://zordexbd.github.io/app.html"), { type: "signup", email: p.email });
+    if(!ok){
+      const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
+      msg.textContent = raw.includes("rate") || raw.includes("too many")
+        ? "Onekbar code chaoya hoyeche — ektu pore abar try koro."
+        : "Code pathano gelo na — internet check kore abar try koro.";
+      msg.className = "msg red";
+      setOtpCooldown(60);
+      return;
+    }
+    msg.textContent = "✓ Notun verification email Gmail-e pathano hoyeche."; msg.className = "msg green";
+    setOtpCooldown(60);
+  }catch(e){
+    msg.textContent = "✗ " + e.message; msg.className = "msg red";
+    setOtpCooldown(60);
+  }
+}
 function authTab(m){
+  if($("otpStep").style.display !== "none"){
+    if(otpCooldownTimer){ clearInterval(otpCooldownTimer); otpCooldownTimer = null; }
+    clearPendingVerify();
+    $("otpStep").style.display = "none";
+    $("authForm").style.display = "";
+  }
   authMode = m;
   $("tabLogin").classList.toggle("on", m==="login"); $("tabSignup").classList.toggle("on", m==="signup");
   $("fName").style.display = m==="signup" ? "" : "none";
@@ -582,23 +824,65 @@ async function doAuth(){
   try{ await doAuthInner(); }catch(e){ msg.textContent = "✗ " + e.message; msg.className = "msg red"; btn.disabled = false; btn.textContent = btnTxt; }
 }
 async function doAuthInner(){
-  const email = $("au_email").value.trim(), pass = $("au_pass").value;
+  const email = $("au_email").value.trim().toLowerCase(), pass = $("au_pass").value;
   const msg = $("authMsg");
   if(authMode === "signup"){
     const name = $("su_name").value.trim();
     if(!name){ msg.textContent = "Tomar naam ta dao."; msg.className="msg red"; return; }
-    const { ok, j } = await authFetch("/auth/v1/signup", { email, password: pass, data: { name } });
-    if(!ok || !j.access_token){ msg.textContent = "Signup holo na: " + esc(j.msg || j.message || "abar try koro — ei email age theke thakle Log in koro."); msg.className="msg red"; return; }
-    setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name, expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
-    localStorage.setItem("zx_has_account", "1");
-    const plan = Number($("su_plan").value);
-    fnCall("register", { name, plan_days: plan, paid_bdt: Number($("su_paid").value || 0), payment_method: $("su_pay").value }, j.access_token)
-      .then(() => setTimeout(refreshLicense, 600));
-    enterApp();
+    if(!/^[^\s@]+@gmail\.com$/.test(email)){
+      msg.textContent = "Sudhu Gmail diye signup hobe (example@gmail.com).";
+      msg.className="msg red"; return;
+    }
+    const pending = {
+      origin: "signup", email, name,
+      plan_days: Number($("su_plan").value),
+      paid_bdt: Number($("su_paid").value || 0),
+      payment_method: $("su_pay").value
+    };
+    const { ok, j } = await authFetch("/auth/v1/signup?redirect_to=" + encodeURIComponent("https://zordexbd.github.io/app.html"), { email, password: pass, data: { name } });
+    if(!ok){
+      const raw = String(j.msg || j.message || j.error_description || "").toLowerCase();
+      msg.textContent = raw.includes("rate") || raw.includes("too many")
+        ? "Onekbar try hoyeche — ektu pore abar signup koro."
+        : "Signup holo na: " + (j.msg || j.message || "abar try koro — ei Gmail age theke thakle Log in koro.");
+      msg.className="msg red"; return;
+    }
+    // Supabase returns an obfuscated user with no identities when this email
+    // already has a confirmed account; no verification code is sent then.
+    const signupUser = j.user || j;
+    if(signupUser && Array.isArray(signupUser.identities) && signupUser.identities.length === 0){
+      authTab("login");
+      msg.textContent = "Ei Gmail diye agei account ache — Log in koro.";
+      msg.className="msg red"; return;
+    }
+    if(j.access_token){
+      // Safety fallback only if server autoconfirm is ever turned back on.
+      await finishVerifiedAuth(j, pending);
+      return;
+    }
+    showOtpStep(pending);
+    setOtpCooldown(60);
   } else {
     const { ok, j } = await authFetch("/auth/v1/token?grant_type=password", { email, password: pass });
-    if(!ok || !j.access_token){ msg.textContent = "Login holo na: " + esc(j.error_description || "email / password mile nai."); msg.className="msg red"; return; }
+    if(!ok || !j.access_token){
+      const raw = String(j.error_code || j.msg || j.message || j.error_description || "").toLowerCase();
+      if(raw.includes("email_not_confirmed") || raw.includes("email not confirmed") || raw.includes("not confirmed")){
+        const saved = loadPendingVerify(email);
+        const pending = saved || { origin: "login", email, name: "", plan_days: 0, paid_bdt: 0, payment_method: "" };
+        pending.origin = "login";
+        showOtpStep(pending, "Email verify kora hoy nai — Gmail-e pathano code ta bosao.");
+        // Send a fresh code automatically; the Resend button remains available
+        // after the cooldown if this attempt is rate-limited or not received.
+        await resendOtpCode();
+        const otpMsg = $("otpMsg");
+        otpMsg.textContent = "Email verify kora hoy nai — Gmail-e pathano code ta bosao. " + otpMsg.textContent;
+        return;
+      }
+      msg.textContent = "Login holo na: " + (j.error_description || j.msg || j.message || "email / password mile nai.");
+      msg.className="msg red"; return;
+    }
     setSes({ access_token: j.access_token, refresh_token: j.refresh_token, user: j.user, name: (j.user.user_metadata||{}).name || "", expires_at: j.expires_at || (j.expires_in ? Math.floor(Date.now()/1000) + Number(j.expires_in) : undefined) });
+    localStorage.setItem("zx_has_account", "1");
     enterApp();
   }
 }
@@ -606,12 +890,14 @@ function doLogout(){
   IM_SESSION = []; const ir = $("imResult"); if(ir) ir.innerHTML = ""; renderGal();
   TH_SESSION = []; renderThGal();
   licState = null; licLastGood = null; licFetchError = false; licAuthError = false; licOwnerId = null;
+  clearPendingVerify();
   setSes(null);
   $("shell").style.display = "none"; $("authGate").style.display = "";
   authTab("login");
 }
 /* ---------- app ---------- */
 let licState = null;
+let V2_BALANCE = null;
 let licLastGood = null;
 let licFetchError = false;
 let licAuthError = false;
@@ -639,12 +925,13 @@ async function enterApp(){
   $("devWho").textContent = (s.name || "") + " · " + s.user.email;
   $("stName").textContent = s.name || "—"; $("stEmail").textContent = s.user.email;
   $("stDev").textContent = deviceId(); $("stCreated").textContent = s.user.created_at ? new Date(s.user.created_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "—";
-  fillCountries(); renderPlans(); loadVoiceSettings(); loadImgKeys(); renderProfiles();
+  fillCountries(); renderPlans(); loadVoiceSettings(); renderProfiles(); updateCreditLabels();
   // Fresh evaluation on EVERY entry, including a restored zx_session.
   // refreshLicense first renews an expired Supabase access token with the
   // stored refresh_token; without that, mylicense returns unauthorized and
   // an active plan was incorrectly rendered as "No plan activated yet".
   await refreshLicense();
+  loadV2().catch(()=>{});
 }
 async function refreshLicense(){
   const initial = getSes(); if(!initial) return null;
@@ -711,7 +998,7 @@ function renderLicense(){
   $("licBox").innerHTML = html; $("licBox2").innerHTML = html;
   const active = licActive();
   const unknown = !j && (licFetchError || licAuthError);
-  const pn = $("imPremNote"); if(pn) pn.style.display = active ? "none" : "";
+  updateCreditLabels();
   $("qsBonus").textContent = active ? "Unlocked" : unknown ? "Unknown — retry" : "Locked — activate a token";
   $("qsBonus").style.color = active ? "var(--green)" : "";
   // VPN + bonus
@@ -925,7 +1212,7 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check holo na — internet connection check koro.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(); if(t === "chat") chEngineShow(); }
+function openTool(t){ $("aiHub").style.display = "none"; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(); if(t === "chat") chEngineShow(); updateCreditLabels(); }
 function closeTool(){ $("aiHub").style.display = ""; ["mp","voice","img","thumb","pack","transcript","chat"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
@@ -990,98 +1277,175 @@ First 2 lines = the hook again + what the viewer will learn. Chapters with times
 function copyTxt(id, btn){ const el = $(id); el.select(); if(navigator.clipboard) navigator.clipboard.writeText(el.value); if(btn){ const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(()=>btn.textContent=o, 1300); } }
 function dlTxt(id, name){ const blob = new Blob([$(id).value], {type:"text/plain"}); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
 /* ---------- Voice Studio ---------- */
-const elGet = () => { try{ return JSON.parse(localStorage.getItem("zx_el")) || {}; }catch(e){ return {}; } };
+const voicePrefs = () => { try{ return JSON.parse(localStorage.getItem("zx_voice_prefs")) || {}; }catch(e){ return {}; } };
 function loadVoiceSettings(){
-  const v = elGet();
-  $("keyState").textContent = v.key ? "(saved on this device)" : "(none saved)";
-  if(v.key){ verifyEleven(v.key).then(function(ok){ setPill("elPill", null, ok ? "ok" : "none"); }); }
-  if(v.voice) $("el_voice").value = v.voice; if(v.model) $("el_model").value = v.model;
+  const v = voicePrefs();
+  if(v.voice) $("vp_voice").value = v.voice;
+  if(v.model) $("vp_model").value = v.model;
   if(v.voice){
     const pre = $("vc_preset");
     if(pre && [...pre.options].some(o => o.value === v.voice)){ pre.value = v.voice; $("vc_voice").value = ""; }
     else $("vc_voice").value = v.voice;
   }
   if(v.model && [...$("vc_model").options].some(o => o.value === v.model)) $("vc_model").value = v.model;
-}
-async function verifyGemini(key){
-  try{ const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + encodeURIComponent(key)); return r.ok; }catch(e){ return false; }
-}
-async function verifyEleven(key){
-  try{ const r = await fetch("https://api.elevenlabs.io/v1/user", { headers: { "xi-api-key": key } }); return r.ok; }catch(e){ return false; }
-}
-function setPill(okId, badId, state){
-  const ok = $(okId), bad = badId ? $(badId) : null;
-  if(ok) ok.style.display = state === "ok" ? "" : "none";
-  if(bad) bad.style.display = state === "bad" ? "" : "none";
-}
-function saveImgKeys(){
-  const g = $("im_gkey").value.trim(), t = $("im_tok").value.trim();
-  const cur = imgStore();
-  if(g) cur.gemini = g;
-  cur.token = t;
-  const hf = $("im_hf").value.trim(); if(hf) cur.hf = hf;
-  const md = $("im_model").value.trim(); if(md) cur.model = md;
-  localStorage.setItem("zx_img", JSON.stringify(cur));
-  const back = imgStore();
-  if(back.gemini){
-    $("imTokMsg").textContent = "Save hoyeche \u2014 key check hocche...";
-    $("imTokMsg").className = "msg mut";
-    $("im_gkey").value = ""; $("im_gkey").placeholder = "\u2713 Key saved ache \u2014 notun key paste korle bodle jabe";
-    verifyGemini(back.gemini).then(function(ok){
-      setPill("gkeyPill", "gkeyBad", ok ? "ok" : "bad");
-      $("imTokMsg").textContent = ok ? "\u2713 Saved + ACTIVE \u2014 key kaj korche, ekhon image hobe." : "\u2717 Key save hoyeche kintu kaj korche na \u2014 key ta vul, AI Studio theke thik ta copy koro.";
-      $("imTokMsg").className = ok ? "msg grn" : "msg red";
-    });
-  } else if(back.token || back.hf){
-    $("imTokMsg").textContent = "\u2713 Save hoyeche (Pollinations / Hugging Face token).";
-    $("imTokMsg").className = "msg grn";
-  } else {
-    $("imTokMsg").textContent = "Key box khali chilo \u2014 age key paste kore tarpor Save dao.";
-    $("imTokMsg").className = "msg red";
-  }
-}
-function loadImgKeys(){
-  const st = imgStore();
-  if(st.gemini){ $("im_gkey").placeholder = "\u2713 Key saved ache (..." + st.gemini.slice(-4) + ") \u2014 notun key paste korle bodle jabe";
-    verifyGemini(st.gemini).then(function(ok){ setPill("gkeyPill", "gkeyBad", ok ? "ok" : "bad"); }); }
-  if(st.token){ $("im_tok").value = st.token; }
-  if(st.hf){ $("im_hf").value = st.hf; }
-  if(st.model){ $("im_model").value = st.model; }
+  updateCreditLabels();
 }
 function saveVoiceSettings(){
-  const v = elGet();
-  const k = $("el_key").value.trim(); if(k) v.key = k;
-  v.voice = $("el_voice").value.trim(); v.model = $("el_model").value.trim() || "eleven_v4";
-  localStorage.setItem("zx_el", JSON.stringify(v));
-  $("el_key").value = ""; loadVoiceSettings();
-  $("elMsg").textContent = "✓ Voice settings saved (ei device-ei)."; $("elMsg").className = "msg grn";
-  if(v.key){ verifyEleven(v.key).then(function(ok){ setPill("elPill", null, ok ? "ok" : "none");
-    $("elMsg").textContent = ok ? "\u2713 Saved + ACTIVE \u2014 ElevenLabs key kaj korche." : "Key save hoyeche kintu ElevenLabs accept korche na \u2014 key check koro.";
-    $("elMsg").className = ok ? "msg grn" : "msg red"; }); }
+  const v = { voice: $("vp_voice").value.trim(), model: $("vp_model").value.trim() || "eleven_v4" };
+  try{ localStorage.setItem("zx_voice_prefs", JSON.stringify(v)); }catch(e){}
+  loadVoiceSettings();
+  $("elMsg").textContent = "✓ Voice preferences saved (ei device-ei)."; $("elMsg").className = "msg grn";
+}
+/* ---------- credits: balance / cost labels / Premium gate ---------- */
+function balTxt(){ return V2_BALANCE === null || V2_BALANCE === undefined ? "balance load hocche…" : Number(V2_BALANCE).toLocaleString("en-IN") + " credits"; }
+function setBalance(v){
+  if(v === null || v === undefined || v === "" || !isFinite(Number(v))) return;
+  V2_BALANCE = Number(v);
+  const cb = $("credBal"); if(cb) cb.textContent = Number(V2_BALANCE).toLocaleString("en-IN");
+  const vs = $("vsBal"); if(vs) vs.textContent = Number(V2_BALANCE).toLocaleString("en-IN");
+  updateCreditLabels();
+  try{ vsEstimate(); }catch(e){}
+}
+function ttsCost(text){ return Math.max(1, Math.ceil(String(text || "").trim().length / 150)); }
+function sttCost(sec){ return Math.max(5, Math.ceil((Number(sec) || 60) / 60 * 5)); }
+let STT_DUR = null, TR_DUR = null;
+function updateCreditLabels(){
+  const bal = balTxt();
+  const im = $("imCost");
+  if(im){
+    const mode = $("im_mode") ? $("im_mode").value : "premium";
+    const n = Number(($("im_count") || {}).value || 4);
+    im.innerHTML = mode === "premium"
+      ? "Premium mode: <b>4 credit/image</b> × " + n + " ta = mot <b>" + (n * 4) + " credits</b> katbe · Tomar balance: <b>" + bal + "</b>" + (licActive() ? "" : " · Plan active na thakle Premium cholbe na — Free mode use korte parba.")
+      : "Free mode: <b>0 credit</b> katbe (anonymous free engine, quality/limit thakte pare) · Tomar balance: <b>" + bal + "</b>";
+  }
+  const th = $("thCost");
+  if(th){
+    const mode = $("th_mode") ? $("th_mode").value : "premium";
+    th.innerHTML = mode === "premium"
+      ? "Premium mode: thumbnail-e <b>4 credits</b> katbe · Tomar balance: <b>" + bal + "</b>" + (licActive() ? "" : " · Plan active na thakle Premium cholbe na — Free mode use korte parba.")
+      : "Free mode: <b>0 credit</b> katbe (anonymous free engine) · Tomar balance: <b>" + bal + "</b>";
+  }
+  const vc = $("vcCost");
+  if(vc){
+    const len = ($("vc_text") ? $("vc_text").value.trim().length : 0);
+    vc.innerHTML = "Premium voice cost: script " + len + " character = <b>" + ttsCost($("vc_text") ? $("vc_text").value : "") + " credits</b> (proti 150 character-e 1 credit, min 1) · Tomar balance: <b>" + bal + "</b>";
+  }
+  const st = $("sttCost");
+  if(st){
+    st.innerHTML = STT_DUR
+      ? "File transcript cost: ~" + Math.round(STT_DUR) + " second = <b>" + sttCost(STT_DUR) + " credits</b> · Tomar balance: <b>" + bal + "</b>"
+      : "File transcript: min <b>5 credits</b>, proti minute-e 5 credit · Tomar balance: <b>" + bal + "</b> · File select korlei exact cost ekhane dekhabe.";
+  }
+  const tr = $("trCost");
+  if(tr){
+    tr.innerHTML = TR_DUR
+      ? "File transcript cost: ~" + Math.round(TR_DUR) + " second = <b>" + sttCost(TR_DUR) + " credits</b> · Tomar balance: <b>" + bal + "</b>"
+      : "File transcript: min <b>5 credits</b>, proti minute-e 5 credit · Tomar balance: <b>" + bal + "</b> · File select korlei exact cost ekhane dekhabe.";
+  }
+}
+const PLAN_MSG = "Plan active na thakle credit diye kaj hobe na. Tomar credit thakbei — plan renew/active korlei credit diye abar kaj cholbe.";
+function creditErrorInfo(code){
+  switch(code){
+    case "insufficient_credits": return { text: "Credit kom ache — ei kajer jonno balance-e porjapto credit nai. Credits / Payment page theke package kine credit nao, tarpor abar try koro.", pay: true };
+    case "premium_required":
+    case "login_required": return { text: PLAN_MSG, pay: true };
+    case "owner_key_not_set": return { text: "Premium engine ekhono ready na — server setup ekhono complete hoy nai. Kono credit kate nai. Free mode use koro, ba ektu pore abar try koro.", pay: false };
+    case "voice_not_enabled": return { text: "Premium voice ekhono chalu hoy nai — kono credit kate nai. Free browser voice diye ekhono kaj korte parba.", pay: false };
+    case "engine_busy": return { text: "Engine ekhon busy ache — ektu pore abar try koro.", pay: false };
+    case "invalid_voice": return { text: "Voice ID ta thik na — preset voice select koro, ba Custom Voice ID ta check koro.", pay: false };
+    default: return { text: "Kaj ta holo na (" + (code || "error") + ") — ektu pore abar try koro.", pay: false };
+  }
+}
+function showCreditMsg(el, code, prefix){
+  const info = creditErrorInfo(code);
+  el.innerHTML = esc((prefix || "") + info.text) + (info.pay ? ' <button class="btn sm" style="margin-left:8px" onclick="go(\'pay\')">Credits / Payment</button>' : "");
+  el.className = "msg red";
+}
+async function ensurePremium(minCost, msgEl){
+  if(!licActive()){
+    try{ await refreshLicense(); }catch(e){}
+  }
+  if(!licActive()){ showCreditMsg(msgEl, "premium_required"); return false; }
+  if(V2_BALANCE === null){ try{ await loadV2(); }catch(e){} }
+  if(V2_BALANCE !== null && Number(V2_BALANCE) < minCost){ showCreditMsg(msgEl, "insufficient_credits"); return false; }
+  return true;
+}
+function serverErrCode(j, status){ return (j && (j.error || j.code || j.status)) || ("HTTP " + status); }
+async function serverStt(file, durationSeconds){
+  const ses = await ensureFreshSession(false);
+  if(!ses || !ses.access_token){ const e = new Error("login_required"); e.code = "login_required"; throw e; }
+  const fd = new FormData();
+  fd.append("action", "stt");
+  fd.append("file", file);
+  fd.append("duration_seconds", String(Math.max(1, Math.round(durationSeconds || 60))));
+  fd.append("device_id", deviceId());
+  const r = await fetchT(SB_URL + "/functions/v1/zordex-v2", {
+    method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token },
+    body: fd
+  }, 180000);
+  const j = await r.json().catch(() => ({}));
+  if(j && j.balance !== undefined) setBalance(j.balance);
+  if(!r.ok || !j.ok){ const code = serverErrCode(j, r.status); const e = new Error(code); e.code = code; throw e; }
+  return j;
+}
+function estimateDuration(file){
+  return new Promise(function(res){
+    let done = false;
+    const finish = v => { if(!done){ done = true; try{ URL.revokeObjectURL(url); }catch(e){} res(isFinite(v) && v > 0 ? v : 60); } };
+    const url = URL.createObjectURL(file);
+    const isVideo = /^video\//.test(file.type || "") || /\.(mp4|mov|webm|mkv|avi)$/i.test(file.name || "");
+    const el = document.createElement(isVideo ? "video" : "audio");
+    el.preload = "metadata";
+    el.onloadedmetadata = () => finish(el.duration);
+    el.onerror = () => finish(60);
+    setTimeout(() => finish(60), 4000);
+    el.src = url;
+  });
 }
 async function vcGen(){
-  const v = elGet(); const m = $("vcMsg");
-  const key = v.key, custom = $("vc_voice").value.trim(), voice = custom || $("vc_preset").value || v.voice, text = $("vc_text").value.trim();
-  if(!key){ m.textContent = "Age Settings theke ElevenLabs API key save koro."; m.className="msg red"; return; }
+  const m = $("vcMsg");
+  const v = voicePrefs();
+  const custom = $("vc_voice").value.trim(), voice = custom || $("vc_preset").value || v.voice, text = $("vc_text").value.trim();
   if(!voice || !text){ m.textContent = "Script ar Voice — 2 tai dao."; m.className="msg red"; return; }
-  m.textContent = "Voice banano hocche…"; m.className="msg mut";
+  const cost = ttsCost(text);
+  updateCreditLabels();
+  if(!(await ensurePremium(cost, m))) return;
+  m.textContent = "Premium voice banano hocche… (" + cost + " credits katbe)"; m.className="msg mut";
   try{
-    const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + voice, { method:"POST",
-      headers:{ "xi-api-key": key, "Content-Type":"application/json" },
-      body: JSON.stringify({ text, model_id: $("vc_model").value, voice_settings: { stability: Number($("vc_stab").value), similarity_boost: Number($("vc_sim").value) } }) });
-    if(!r.ok){ const map = {401:"API key vul — Settings-e thik key dao.",402:"ElevenLabs credits sesh.",422:"Voice ID vul.",429:"Rate limit — ektu pore abar try koro."};
-      m.textContent = "✗ " + (map[r.status] || ("Error " + r.status)); m.className="msg red"; return; }
-    const blob = await r.blob(); const url = URL.createObjectURL(blob);
+    const ses = await ensureFreshSession(false);
+    if(!ses || !ses.access_token){ showCreditMsg(m, "login_required"); return; }
+    const r = await fetchT(SB_URL + "/functions/v1/zordex-v2", {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "tts", text, voice_id: voice, model: $("vc_model").value,
+        settings: { stability: Number($("vc_stab").value), similarity_boost: Number($("vc_sim").value) },
+        device_id: deviceId() })
+    }, 180000);
+    const j = await r.json().catch(() => ({}));
+    if(j && j.balance !== undefined) setBalance(j.balance);
+    if(!r.ok || !j.ok || !j.audio_base64){ showCreditMsg(m, serverErrCode(j, r.status)); return; }
+    const bin = atob(j.audio_base64);
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: j.content_type || "audio/mpeg" });
+    const url = URL.createObjectURL(blob);
     const au = $("vcAudio"); au.src = url; au.style.display = "";
     const dl = $("vcDl"); dl.href = url; dl.style.display = "";
-    m.textContent = "✓ Voice ready — play koro ba download koro."; m.className="msg grn";
-  }catch(e){ m.textContent = "✗ Network error — abar try koro."; m.className="msg red"; }
+    m.textContent = "✓ Voice ready — play koro ba download koro. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits keteche · Balance: " + balTxt() + ")";
+    m.className="msg grn";
+  }catch(e){
+    if(e && e.code) showCreditMsg(m, e.code);
+    else { m.textContent = "✗ Network error — abar try koro."; m.className="msg red"; }
+  }
 }
 function vcMode(m){
   $("vmEl").classList.toggle("on", m === "el"); $("vmFree").classList.toggle("on", m === "free");
   $("vcPanelEl").style.display = m === "el" ? "" : "none";
   $("vcPanelFree").style.display = m === "free" ? "" : "none";
   if(m === "free") fvLoadVoices();
+  updateCreditLabels();
 }
 let FV_VOICES = [];
 function fvLoadVoices(){
@@ -1117,18 +1481,33 @@ function sttMic(){
   rec.onerror = () => { m.textContent = "✗ Mic theke holo na — permission check koro."; m.className="msg red"; };
   rec.start();
 }
+async function sttFilePick(){
+  const f = $("stt_file").files[0]; const m = $("sttMsg");
+  STT_DUR = null; updateCreditLabels();
+  if(!f){ $("sttFileBtn").style.display = "none"; return; }
+  m.textContent = "File er duration check hocche…"; m.className = "msg mut";
+  STT_DUR = await estimateDuration(f);
+  updateCreditLabels();
+  $("sttFileBtn").style.display = "";
+  m.textContent = "File ready: " + f.name + " — cost upore dekhe Transcribe file chap dao."; m.className = "msg mut";
+}
 async function sttFile(){
-  const f = $("stt_file").files[0]; const m = $("sttMsg"); const v = elGet();
-  if(!f) return;
-  if(!v.key){ m.textContent = "File transcription-er jonno Settings-e ElevenLabs API key lagbe."; m.className="msg red"; return; }
-  m.textContent = "Transcribe hocche…"; m.className="msg mut";
-  const fd = new FormData(); fd.append("file", f); fd.append("model_id", "scribe_v1");
+  const f = $("stt_file").files[0]; const m = $("sttMsg");
+  if(!f){ m.textContent = "Age audio/video file select koro."; m.className = "msg red"; return; }
+  if(!STT_DUR) STT_DUR = await estimateDuration(f);
+  const cost = sttCost(STT_DUR);
+  updateCreditLabels();
+  if(!(await ensurePremium(cost, m))) return;
+  m.textContent = "Transcribe hocche… (" + cost + " credits katbe)"; m.className = "msg mut";
   try{
-    const r = await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method:"POST", headers:{ "xi-api-key": v.key }, body: fd });
-    const j = await r.json();
-    if(!r.ok){ m.textContent = "✗ Holo na (" + r.status + ") — key/credits check koro."; m.className="msg red"; return; }
-    $("stt_out").value = j.text || ""; m.textContent = "✓ Transcript ready."; m.className="msg grn";
-  }catch(e){ m.textContent = "✗ Network error."; m.className="msg red"; }
+    const j = await serverStt(f, STT_DUR);
+    $("stt_out").value = j.text || "";
+    m.textContent = "✓ Transcript ready. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits keteche · Balance: " + balTxt() + ")";
+    m.className = "msg grn";
+  }catch(e){
+    if(e && e.code) showCreditMsg(m, e.code);
+    else { m.textContent = "✗ Network error — abar try koro."; m.className = "msg red"; }
+  }
 }
 /* ---------- Transcript ---------- */
 let TR_VIDEOS = [];
@@ -1183,36 +1562,48 @@ function trPick(i){
   $("tr_url").value = "https://www.youtube.com/watch?v=" + v.id;
   trGet();
 }
+async function trFilePick(){
+  const f = $("tr_file").files[0]; const m = $("trFileMsg");
+  TR_DUR = null; updateCreditLabels();
+  if(!f){ $("trFileBtn").style.display = "none"; return; }
+  m.textContent = "File er duration check hocche…"; m.className = "msg mut";
+  TR_DUR = await estimateDuration(f);
+  updateCreditLabels();
+  $("trFileBtn").style.display = "";
+  m.textContent = "File ready: " + f.name + " — cost upore dekhe Get transcript from file chap dao."; m.className = "msg mut";
+}
 async function trFile(){
-  const f = $("tr_file").files[0]; const m = $("trFileMsg"); const v = elGet();
-  if(!f) return;
-  if(!v.key){ m.textContent = "File theke transcript korte Settings-e ElevenLabs key bosao."; m.className = "msg red"; $("tr_file").value = ""; return; }
-  m.textContent = "Transcribe hocche… boro file hole ektu somoy lagbe."; m.className = "msg mut";
-  const fd = new FormData(); fd.append("file", f); fd.append("model_id", "scribe_v1");
+  const f = $("tr_file").files[0]; const m = $("trFileMsg");
+  if(!f){ m.textContent = "Age video/audio file select koro."; m.className = "msg red"; return; }
+  if(!TR_DUR) TR_DUR = await estimateDuration(f);
+  const cost = sttCost(TR_DUR);
+  updateCreditLabels();
+  if(!(await ensurePremium(cost, m))) return;
+  m.textContent = "Transcribe hocche… boro file hole ektu somoy lagbe. (" + cost + " credits katbe)"; m.className = "msg mut";
   try{
-    const r = await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": v.key }, body: fd });
-    const j = await r.json();
-    if(!r.ok){ m.textContent = "✗ Holo na (" + r.status + ") — key/credits check koro."; m.className = "msg red"; return; }
+    const j = await serverStt(f, TR_DUR);
     const text = j.text || "";
     $("trChan").style.display = "none";
-    trShow(f.name, (text.trim() ? text.trim().split(/\s+/).length : 0) + " words · Source: file (ElevenLabs Scribe)", text);
-    m.textContent = "✓ Transcript ready."; m.className = "msg grn";
+    trShow(f.name, (text.trim() ? text.trim().split(/\s+/).length : 0) + " words · Source: file (Premium)", text);
+    m.textContent = "✓ Transcript ready. (" + (j.credits_charged !== undefined ? j.credits_charged : cost) + " credits keteche · Balance: " + balTxt() + ")";
+    m.className = "msg grn";
     $("trMsg").textContent = "";
-  }catch(e){ m.textContent = "✗ Network error."; m.className = "msg red"; }
-  $("tr_file").value = "";
+    $("tr_file").value = ""; TR_DUR = null; $("trFileBtn").style.display = "none"; updateCreditLabels();
+  }catch(e){
+    if(e && e.code) showCreditMsg(m, e.code);
+    else { m.textContent = "✗ Network error — abar try koro."; m.className = "msg red"; }
+  }
 }
 /* ---------- AI Chat ---------- */
 let CH_HIST = [];
 let _chBusy = false;
 function chEngineShow(){
   const tgl = $("chVoiceTgl"); if(tgl) tgl.checked = chVoiceAuto();
-  const st = imgStore();
-  const ses = getSes();
-  if(ses && ses.access_token && licState && licState.ok && licState.status === "active"){ $("chEngine").textContent = "Engine: ZORDEX (unlimited)"; return; }
-  $("chEngine").textContent = st.gemini ? "Engine: Gemini (tomar key)" : st.token ? "Engine: Pollinations (tomar key)" : "Engine: Free";
+  if(licActive()){ $("chEngine").textContent = "Engine: ZORDEX server (free — credit kate na)"; return; }
+  $("chEngine").textContent = "Engine: Free (credit kate na)";
 }
 function chSetEngine(which){
-  $("chEngine").textContent = which === "server" ? "Engine: ZORDEX (unlimited)" : which === "gemini" ? "Engine: Gemini (tomar key)" : which === "pollkey" ? "Engine: Pollinations (tomar key)" : "Engine: Free";
+  $("chEngine").textContent = which === "server" ? "Engine: ZORDEX server (free — credit kate na)" : "Engine: Free (credit kate na)";
 }
 function chBubble(role, text){
   const d = document.createElement("div");
@@ -1283,44 +1674,8 @@ function chMic(){
   };
   try{ rec.start(); }catch(e){ chMicReset(); }
 }
-async function chGemini(key){
-  const contents = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "model", parts: [{ text: h.text }] }));
-  const models = ["gemini-2.0-flash", "gemini-2.5-flash"];
-  let lastErr = null;
-  for(const model of models){
-    try{
-      const r = await fetchT("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents }) }, 60000);
-      const j = await r.json().catch(() => ({}));
-      if(!r.ok) throw new Error((j.error && j.error.message) || ("HTTP " + r.status));
-      const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
-      const text = parts.map(p => p.text || "").join("").trim();
-      if(text) return text;
-      throw new Error("Empty reply");
-    }catch(e){ lastErr = e; }
-  }
-  throw lastErr || new Error("Gemini fail");
-}
 function chLimitErr(){ const e = new Error("FREE_LIMIT"); e.freeLimit = true; return e; }
 function chIsLimit(status, bodyText){ return status === 402 || (bodyText || "").includes("Free limit reached"); }
-async function chPollKey(token){
-  const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
-  const hdr = { "Content-Type": "application/json", "Authorization": "Bearer " + token };
-  try{
-    const r = await fetchT("https://gen.pollinations.ai/v1/chat/completions", { method: "POST", headers: hdr, body: JSON.stringify({ model: "openai", messages: msgs }) }, 60000);
-    const j = await r.json().catch(() => ({}));
-    if(r.ok){
-      const t = ((((j.choices || [])[0] || {}).message || {}).content || "").trim();
-      if(t) return t;
-    }
-    throw new Error("HTTP " + r.status);
-  }catch(e){
-    const r2 = await fetchT("https://text.pollinations.ai/", { method: "POST", headers: hdr, body: JSON.stringify({ messages: msgs, model: "openai" }) }, 60000);
-    const t2 = (await r2.text()).trim();
-    if(!r2.ok) throw new Error("HTTP " + r2.status);
-    if(!t2) throw new Error("Empty reply");
-    return t2;
-  }
-}
 async function chFree(){
   const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
   try{
@@ -1341,7 +1696,7 @@ async function chFree(){
   }
 }
 async function chServer(){
-  const ses = getSes();
+  const ses = await ensureFreshSession(false);
   if(!ses || !ses.access_token) throw new Error("no_session");
   const msgs = CH_HIST.slice(-20).map(h => ({ role: h.role === "user" ? "user" : "assistant", content: h.text }));
   const r = await fetchT(SB_URL + "/functions/v1/zordex-chat", {
@@ -1361,12 +1716,10 @@ async function chSend(){
   chBubble("user", text); CH_HIST.push({ role: "user", text });
   _chBusy = true; m.textContent = "AI likhche…"; m.className = "msg mut";
   let reply = null, used = "", freeErr = null, serverLimit = false;
-  const st = imgStore();
-  // --- 0) Server chat (Premium — owner er key, unlimited) ---
+  // --- 0) Server chat (free for active plan) ---
   try{ reply = await chServer(); used = "server"; }
   catch(e){ if(e && e.code === "daily_limit") serverLimit = true; }
-  if(reply == null && !serverLimit && st.gemini){ try{ reply = await chGemini(st.gemini); used = "gemini"; }catch(e){} }
-  if(reply == null && !serverLimit && st.token){ try{ reply = await chPollKey(st.token); used = "pollkey"; }catch(e){} }
+  // --- 1) Anonymous free engine ---
   if(reply == null && !serverLimit){ try{ reply = await chFree(); used = "free"; }catch(e){ freeErr = e; } }
   _chBusy = false;
   if(reply == null){
@@ -1374,9 +1727,9 @@ async function chSend(){
     if(serverLimit){
       m.textContent = "Ajker limit sesh (500) — kal abar hobe";
     }else if(freeErr && freeErr.freeLimit){
-      m.textContent = "Free limit sesh (protidin 100 ta reply) — Settings-e Pollinations key ba Gemini key bosale ar limit thakbe na.";
+      m.textContent = "Free limit sesh (protidin 100 ta reply) — kal abar hobe. Plan active thakle ZORDEX server engine diye chat cholbe.";
     }else{
-      m.textContent = "AI theke uttor ana gelo na — internet check kore abar try koro." + ((st.gemini || st.token) ? "" : " Settings-e Gemini key bosale aro valo uttor paba.");
+      m.textContent = "AI theke uttor ana gelo na — internet check kore abar try koro.";
     }
     m.className = "msg red"; return;
   }
@@ -1390,7 +1743,6 @@ async function chSend(){
 let IM_SESSION = [];
 try{ localStorage.removeItem("zx_gallery"); }catch(e){}
 function sessAdd(url, name){ IM_SESSION.unshift({ u: url, n: name }); renderGal(); }
-function imgStore(){ try{ return JSON.parse(localStorage.getItem("zx_img") || "{}"); }catch(e){ return {}; } }
 let _imBusy = false;
 function imCell(txt){
   const cell = document.createElement("div");
@@ -1407,43 +1759,44 @@ async function imGen(){
   if(!p){ m.textContent = "Age prompt lekho."; m.className = "msg red"; return; }
   if(_imBusy){ m.textContent = "Age ager gula sesh hok..."; m.className = "msg mut"; return; }
   const n = Number($("im_count").value || 4);
+  const mode = $("im_mode") ? $("im_mode").value : "premium";
   const QUAL = $("im_quality") ? $("im_quality").value : "high";
-  const aspect = $("im_shape").value === "1920x1080" ? "16:9" : $("im_shape").value === "1080x1920" ? "9:16" : "1:1";
   const q = p + ", ultra detailed, tack sharp focus, frozen moment, no motion blur, high quality, crisp, 8k";
-  $("imResult").innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="imGrid"></div>';
-  _imBusy = true;
-  const st = imgStore();
-  let fallNote = "";
-  // --- 0) Shared server engine (Premium — owner er key, customer er key lage na) ---
-  const ses0 = getSes();
-  if(licState && licState.ok && licState.status === "active" && ses0 && ses0.access_token){
-    m.textContent = "Premium shared engine diye " + n + " ta image banano hocche..."; m.className = "msg mut";
-    let whS = $("im_shape").value.split("x").map(Number);
-    if(QUAL !== "high"){ whS = [Math.round(whS[0] / 2), Math.round(whS[1] / 2)]; }
-    const mxS = Math.max(whS[0], whS[1]); if(mxS > 1024){ const kS = 1024 / mxS; whS = [Math.round(whS[0] * kS), Math.round(whS[1] * kS)]; }
-    let doneS = 0, stopS = "";
+  updateCreditLabels();
+  let wh = $("im_shape").value.split("x").map(Number);
+  if(QUAL !== "high"){ wh = [Math.round(wh[0] / 2), Math.round(wh[1] / 2)]; }
+  if(mode === "premium"){
+    if(!(await ensurePremium(4, m))) return;
+    $("imResult").innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="imGrid"></div>';
+    _imBusy = true;
+    const mx = Math.max(wh[0], wh[1]); if(mx > 1024){ const k = 1024 / mx; wh = [Math.round(wh[0] * k), Math.round(wh[1] * k)]; }
+    m.textContent = "Premium mode: " + n + " ta image banano hocche (mot " + (n * 4) + " credits katbe)…"; m.className = "msg mut";
+    let done = 0, stopCode = "";
     for(let i = 0; i < n; i++){
       const cell = imCell();
       try{
+        const ses = await ensureFreshSession(false);
+        if(!ses || !ses.access_token){ stopCode = "login_required"; cell.remove(); break; }
         const r = await fetchT(SB_URL + "/functions/v1/zordex-image", {
           method: "POST",
-          headers: { apikey: SB_KEY, Authorization: "Bearer " + ses0.access_token, "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: q, width: whS[0], height: whS[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId() })
+          headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: q, width: wh[0], height: wh[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId() })
         }, 120000);
+        setBalance(r.headers.get("X-Zordex-Balance"));
         if(!r.ok){
           let ej = {}; try{ ej = await r.json(); }catch(e){}
-          const code = ej.error || "";
-          if(code === "daily_limit"){ stopS = "limit"; cell.remove(); break; }
-          if(code === "owner_key_not_set"){ stopS = "nokey"; cell.remove(); break; }
-          if(code === "engine_busy"){ stopS = "busy"; cell.remove(); break; }
-          if(code === "premium_required" || code === "login_required"){ stopS = "premium"; cell.remove(); break; }
-          throw new Error(code || ("HTTP " + r.status));
+          if(ej && ej.balance !== undefined) setBalance(ej.balance);
+          const code = serverErrCode(ej, r.status);
+          if(["insufficient_credits","premium_required","login_required","owner_key_not_set","engine_busy"].indexOf(code) >= 0){
+            stopCode = code; cell.remove(); break;
+          }
+          throw new Error(code);
         }
         const blob = await r.blob();
         const ourl = URL.createObjectURL(blob);
         const okSize = await new Promise(function(res){
           const t = new Image();
-          t.onload = function(){ res(!(t.naturalWidth < whS[0] * 0.75 || t.naturalHeight < whS[1] * 0.75)); };
+          t.onload = function(){ res(!(t.naturalWidth < wh[0] * 0.75 || t.naturalHeight < wh[1] * 0.75)); };
           t.onerror = function(){ res(true); };
           t.src = ourl;
         });
@@ -1452,126 +1805,54 @@ async function imGen(){
           continue;
         }
         imShow(cell, ourl, "zordex-image.jpg");
-        doneS++;
+        done++;
+        m.textContent = "Premium mode: " + done + "/" + n + " ta ready…"; m.className = "msg mut";
       }catch(e){
-        if(/timeout/i.test(e.message || "")){ stopS = "busy"; cell.remove(); break; }
+        if(/timeout/i.test(e.message || "")){ stopCode = "engine_busy"; cell.remove(); break; }
         cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Image ashe ni: ' + esc(e.message).slice(0, 90) + '</div>';
       }
     }
-    if(doneS){ m.textContent = "✓ " + doneS + " ta image ready (Premium shared)."; m.className = "msg grn"; _imBusy = false; return; }
-    if(stopS === "limit"){ m.textContent = "Ajker limit sesh (20 ta) — kal abar hobe, naile Settings-e nijer key bosao"; m.className = "msg red"; _imBusy = false; return; }
-    if(stopS === "nokey") fallNote = "Shared Premium engine ekhono ready na — owner server-e key set kore nai. Nijer key diye try hocche. ";
-    else if(stopS === "busy") fallNote = "Shared Premium engine busy — nijer key diye try hocche. ";
-    $("imGrid").innerHTML = "";
-    if(fallNote){ m.textContent = fallNote + "Backup engine diye banachhi..."; m.className = "msg mut"; }
-  }
-  // --- 1) Gemini ---
-  if(st.gemini){
-    m.textContent = "Gemini diye " + n + " ta image banano hocche..."; m.className = "msg mut";
-    const models = [];
-    [st.model, "gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"].forEach(function(x){ if(x && models.indexOf(x) < 0) models.push(x); });
-    let done = 0, quota = false, workModel = null;
-    const tryOne = async function(model){
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(st.gemini), {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: q }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect, imageSize: "1K" } } })
-      });
-      let j = await r.json();
-      if(!r.ok && !/quota/i.test(JSON.stringify(j))){
-        const r2 = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(st.gemini), {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: q }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect } } })
-        });
-        j = await r2.json();
-        if(r2.ok){ const p2 = (((j.candidates || [])[0] || {}).content || {}).parts.find(x => x.inlineData); if(p2) return "data:" + p2.inlineData.mimeType + ";base64," + p2.inlineData.data; }
-      }
-      if(!r.ok){ const em = (j.error && j.error.message) || ("HTTP " + r.status); if(/quota/i.test(em) || r.status === 429) quota = true; throw new Error(em); }
-      const part = (((j.candidates || [])[0] || {}).content || {}).parts.find(x => x.inlineData);
-      if(!part) throw new Error("Image ashe ni \u2014 prompt ta bodle try koro.");
-      return "data:" + part.inlineData.mimeType + ";base64," + part.inlineData.data;
-    };
-    for(let i = 0; i < n; i++){
-      const cell = imCell();
-      try{
-        let url = null;
-        if(workModel){ url = await tryOne(workModel); }
-        else{
-          let lastErr = null;
-          for(const md of models){ try{ url = await tryOne(md); workModel = md; break; }catch(e2){ lastErr = e2; } }
-          if(!url) throw lastErr || new Error("kon model-ei holo na");
-        }
-        imShow(cell, url, "zordex-image.png");
-        done++;
-      }catch(e){ cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Image ashe ni: ' + esc(e.message).slice(0, 90) + '</div>'; if(quota && !workModel) break; }
+    _imBusy = false;
+    updateCreditLabels();
+    if(stopCode){
+      showCreditMsg(m, stopCode, done ? ("✓ " + done + " ta image ready hoyeche (" + (done * 4) + " credits keteche). Baki gula holo na: ") : "");
+      return;
     }
-    if(done){ m.textContent = "\u2713 " + done + " ta image ready (Gemini)."; m.className = "msg grn"; _imBusy = false; return; }
-    if(quota){ fallNote = "Gemini key thik ache, kintu Google free quota-te IMAGE dey na (billing lage) \u2014 tai backup cholche. "; m.textContent = fallNote + "Backup engine diye banachhi..."; m.className = "msg mut"; $("imGrid").innerHTML = ""; }
+    if(done){ m.textContent = "✓ " + done + " ta image ready (Premium · " + (done * 4) + " credits keteche · Balance: " + balTxt() + ")."; m.className = "msg grn"; }
+    else { m.textContent = "Image banano gelo na — prompt bodle ba ektu pore abar try koro."; m.className = "msg red"; }
+    return;
   }
-  // --- 2) Hugging Face FLUX ---
-  if(st.hf){
-    m.textContent = "Hugging Face FLUX diye " + n + " ta banano hocche..."; m.className = "msg mut";
-    const wh = QUAL === "high" ? (aspect === "16:9" ? [1536, 864] : aspect === "9:16" ? [864, 1536] : [1280, 1280]) : (aspect === "16:9" ? [1344, 768] : aspect === "9:16" ? [768, 1344] : [1024, 1024]);
-    let done = 0, hfModel = QUAL === "high" ? "black-forest-labs/FLUX.1-dev" : "black-forest-labs/FLUX.1-schnell";
-    for(let i = 0; i < n; i++){
-      const cell = imCell();
-      try{
-        let r = await fetch("https://router.huggingface.co/hf-inference/models/" + hfModel, {
-          method: "POST", headers: { "Authorization": "Bearer " + st.hf, "Content-Type": "application/json" },
-          body: JSON.stringify({ inputs: q, parameters: { width: wh[0], height: wh[1], num_inference_steps: hfModel.endsWith("dev") ? 28 : 4, guidance_scale: 3.5 } })
-        });
-        if(!r.ok && hfModel.endsWith("dev")){ hfModel = "black-forest-labs/FLUX.1-schnell";
-          r = await fetch("https://router.huggingface.co/hf-inference/models/" + hfModel, {
-            method: "POST", headers: { "Authorization": "Bearer " + st.hf, "Content-Type": "application/json" },
-            body: JSON.stringify({ inputs: q, parameters: { width: wh[0], height: wh[1] } })
-          });
-        }
-        if(!r.ok){ let em = "HTTP " + r.status; try{ const j = await r.json(); em = (j.error && (j.error.message || j.error)) || em; }catch(e){} throw new Error(String(em).slice(0, 90)); }
-        const blob = await r.blob();
-        imShow(cell, URL.createObjectURL(blob), "zordex-image.jpg");
-        done++;
-      }catch(e){ cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">Image ashe ni: ' + esc(e.message) + '</div>'; }
-    }
-    if(done){ m.textContent = "\u2713 " + done + " ta image ready (FLUX)."; m.className = "msg grn"; _imBusy = false; return; }
-    fallNote += "HF thekeo holo na. "; m.textContent = fallNote + " \u2014 free mode-e try korchi..."; m.className = "msg mut"; $("imGrid").innerHTML = "";
-  }
-  // --- 3) Pollinations (key mode = fetch + Bearer, naile free img) ---
-  m.textContent = fallNote + (st.token ? "Pollinations KEY mode: key diye banano hocche (ei engine er max 1024px)." : "Free mode: 45 sec por por 1 ta kore asbe."); m.className = "msg mut";
-  let wh2 = $("im_shape").value.split("x").map(Number); if(QUAL !== "high"){ wh2 = [Math.round(wh2[0] / 2), Math.round(wh2[1] / 2)]; }
-  if(st.token){ const mx = Math.max(wh2[0], wh2[1]); if(mx > 1024){ const k = 1024 / mx; wh2 = [Math.round(wh2[0] * k), Math.round(wh2[1] * k)]; } }
+  // --- Free mode: anonymous engine only, 0 credits ---
+  $("imResult").innerHTML = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="imGrid"></div>';
+  _imBusy = true;
+  m.textContent = "Free mode (0 credit): 45 sec por por 1 ta kore asbe."; m.className = "msg mut";
   const jobs = [];
   for(let i = 0; i < n; i++){
     const seed = Math.floor(Math.random() * 99999999);
-    jobs.push(st.token
-      ? "https://gen.pollinations.ai/image/" + encodeURIComponent(q) + "?model=flux&width=" + wh2[0] + "&height=" + wh2[1] + "&seed=" + seed + "&nologo=true"
-      : "https://image.pollinations.ai/prompt/" + encodeURIComponent(q) + "?width=" + wh2[0] + "&height=" + wh2[1] + "&seed=" + seed + "&nologo=true&model=flux&enhance=true");
+    jobs.push("https://image.pollinations.ai/prompt/" + encodeURIComponent(q) + "?width=" + wh[0] + "&height=" + wh[1] + "&seed=" + seed + "&nologo=true&model=flux&enhance=true");
   }
-  let idx = 0;
+  let idx = 0, doneF = 0;
   const reject = function(cell, txt){ cell.innerHTML = '<div class="lockbox" style="text-align:center;padding:26px 10px">' + txt + '</div>'; };
   const next = function(){
-    if(idx >= jobs.length){ _imBusy = false; m.textContent = "\u2713 Sob sesh."; m.className = "msg grn"; return; }
+    if(idx >= jobs.length){
+      _imBusy = false;
+      m.textContent = doneF ? ("✓ " + doneF + " ta image ready (Free · 0 credit).") : "Free engine theke image ashe ni — ektu pore abar try koro, ba Premium mode use koro.";
+      m.className = doneF ? "msg grn" : "msg red";
+      return;
+    }
     const url = jobs[idx++];
     const cell = imCell();
-    const pace = st.token ? 2000 : 46000;
-    const checkShow = function(src){
-      const t = new Image();
-      t.onload = function(){
-        if(t.naturalWidth < wh2[0] * 0.75 || t.naturalHeight < wh2[1] * 0.75){
-          reject(cell, "Server chhoto image diyeche (" + t.naturalWidth + "x" + t.naturalHeight + ", chaichilam " + wh2[0] + "x" + wh2[1] + ") \u2014 eta rakha holo na. Ektu pore abar try koro.");
-          setTimeout(next, 5000); return;
-        }
-        imShow(cell, src, "zordex-image.jpg"); cell.querySelector("a").target = "_blank"; setTimeout(next, pace);
-      };
-      t.onerror = function(){ reject(cell, "Image ashe ni \u2014 ektu pore abar try koro."); setTimeout(next, 5000); };
-      t.src = src;
+    const t = new Image();
+    t.onload = function(){
+      if(t.naturalWidth < wh[0] * 0.75 || t.naturalHeight < wh[1] * 0.75){
+        reject(cell, "Server chhoto image diyeche (" + t.naturalWidth + "x" + t.naturalHeight + ", chaichilam " + wh[0] + "x" + wh[1] + ") — eta rakha holo na. Ektu pore abar try koro.");
+        setTimeout(next, 5000); return;
+      }
+      imShow(cell, url, "zordex-image.jpg"); cell.querySelector("a").target = "_blank"; doneF++;
+      setTimeout(next, 46000);
     };
-    if(st.token){
-      fetch(url, { headers: { "Authorization": "Bearer " + st.token } })
-        .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.blob(); })
-        .then(function(bl){ checkShow(URL.createObjectURL(bl)); })
-        .catch(function(e){ reject(cell, "Key mode error: " + e.message + " \u2014 key ta thik ache kina dekho (Settings)."); setTimeout(next, 5000); });
-    } else {
-      checkShow(url);
-    }
+    t.onerror = function(){ reject(cell, "Image ashe ni — ektu pore abar try koro."); setTimeout(next, 5000); };
+    t.src = url;
   };
   next();
 }
@@ -1581,84 +1862,34 @@ function renderGal(){
 /* ---------- Thumbnail Generator ---------- */
 let TH_SESSION = [];
 let _thBusy = false;
-/* Fetches ONE image through the same engine chain as imGen():
-   Shared (Premium) → Gemini → Hugging Face → Pollinations.
-   Returns {url} on success, {limit:true} on shared daily-limit, {url:null} if all engines fail. */
-async function fetchOneImage(prompt, W, H, QUAL){
-  const st = imgStore();
-  const aspect = W > H ? "16:9" : H > W ? "9:16" : "1:1";
-  // --- 0) Shared server engine (Premium) ---
-  const ses0 = getSes();
-  if(licState && licState.ok && licState.status === "active" && ses0 && ses0.access_token){
-    let whS = [W, H];
-    if(QUAL !== "high"){ whS = [Math.round(whS[0] / 2), Math.round(whS[1] / 2)]; }
-    const mxS = Math.max(whS[0], whS[1]); if(mxS > 1024){ const kS = 1024 / mxS; whS = [Math.round(whS[0] * kS), Math.round(whS[1] * kS)]; }
+/* Fetches ONE image. mode "premium" = ZORDEX server only (4 credits);
+   mode "free" = anonymous free engine only (0 credits). No other engines.
+   Returns {url} on success, {error: code} on Premium failure, {url:null} otherwise. */
+async function fetchOneImage(prompt, W, H, QUAL, mode){
+  let wh = [W, H];
+  if(QUAL !== "high"){ wh = [Math.round(wh[0] / 2), Math.round(wh[1] / 2)]; }
+  if(mode === "premium"){
+    if(!licActive()) return { error: "premium_required" };
+    const mx = Math.max(wh[0], wh[1]); if(mx > 1024){ const k = 1024 / mx; wh = [Math.round(wh[0] * k), Math.round(wh[1] * k)]; }
     try{
+      const ses = await ensureFreshSession(false);
+      if(!ses || !ses.access_token) return { error: "login_required" };
       const r = await fetchT(SB_URL + "/functions/v1/zordex-image", {
         method: "POST",
-        headers: { apikey: SB_KEY, Authorization: "Bearer " + ses0.access_token, "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt, width: whS[0], height: whS[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId() })
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + ses.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, width: wh[0], height: wh[1], seed: Math.floor(Math.random() * 99999999), device_id: deviceId() })
       }, 120000);
+      setBalance(r.headers.get("X-Zordex-Balance"));
       if(r.ok) return { url: URL.createObjectURL(await r.blob()) };
       let ej = {}; try{ ej = await r.json(); }catch(e){}
-      if((ej.error || "") === "daily_limit") return { limit: true };
-    }catch(e){ /* fall through to own-key engines */ }
+      if(ej && ej.balance !== undefined) setBalance(ej.balance);
+      return { error: serverErrCode(ej, r.status) };
+    }catch(e){
+      return { error: /timeout/i.test(e.message || "") ? "engine_busy" : "engine_busy" };
+    }
   }
-  // --- 1) Gemini ---
-  if(st.gemini){
-    const models = [];
-    [st.model, "gemini-2.5-flash-image", "gemini-2.0-flash-preview-image-generation"].forEach(function(x){ if(x && models.indexOf(x) < 0) models.push(x); });
-    const tryOne = async function(model){
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(st.gemini), {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect, imageSize: "1K" } } })
-      });
-      let j = await r.json();
-      if(!r.ok && !/quota/i.test(JSON.stringify(j))){
-        const r2 = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(st.gemini), {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: aspect } } })
-        });
-        j = await r2.json();
-        if(r2.ok){ const p2 = (((j.candidates || [])[0] || {}).content || {}).parts.find(x => x.inlineData); if(p2) return "data:" + p2.inlineData.mimeType + ";base64," + p2.inlineData.data; }
-      }
-      if(!r.ok) throw new Error((j.error && j.error.message) || ("HTTP " + r.status));
-      const part = (((j.candidates || [])[0] || {}).content || {}).parts.find(x => x.inlineData);
-      if(!part) throw new Error("no image");
-      return "data:" + part.inlineData.mimeType + ";base64," + part.inlineData.data;
-    };
-    for(const md of models){ try{ return { url: await tryOne(md) }; }catch(e){} }
-  }
-  // --- 2) Hugging Face FLUX ---
-  if(st.hf){
-    const wh = QUAL === "high" ? (aspect === "16:9" ? [1536, 864] : aspect === "9:16" ? [864, 1536] : [1280, 1280]) : (aspect === "16:9" ? [1344, 768] : aspect === "9:16" ? [768, 1344] : [1024, 1024]);
-    let hfModel = QUAL === "high" ? "black-forest-labs/FLUX.1-dev" : "black-forest-labs/FLUX.1-schnell";
-    try{
-      let r = await fetch("https://router.huggingface.co/hf-inference/models/" + hfModel, {
-        method: "POST", headers: { "Authorization": "Bearer " + st.hf, "Content-Type": "application/json" },
-        body: JSON.stringify({ inputs: prompt, parameters: { width: wh[0], height: wh[1], num_inference_steps: hfModel.endsWith("dev") ? 28 : 4, guidance_scale: 3.5 } })
-      });
-      if(!r.ok && hfModel.endsWith("dev")){ hfModel = "black-forest-labs/FLUX.1-schnell";
-        r = await fetch("https://router.huggingface.co/hf-inference/models/" + hfModel, {
-          method: "POST", headers: { "Authorization": "Bearer " + st.hf, "Content-Type": "application/json" },
-          body: JSON.stringify({ inputs: prompt, parameters: { width: wh[0], height: wh[1] } })
-        });
-      }
-      if(r.ok) return { url: URL.createObjectURL(await r.blob()) };
-    }catch(e){ /* fall through */ }
-  }
-  // --- 3) Pollinations (key mode = fetch + Bearer, naile free URL) ---
-  let wh2 = [W, H]; if(QUAL !== "high"){ wh2 = [Math.round(wh2[0] / 2), Math.round(wh2[1] / 2)]; }
   const seed = Math.floor(Math.random() * 99999999);
-  if(st.token){
-    const mx = Math.max(wh2[0], wh2[1]); if(mx > 1024){ const k = 1024 / mx; wh2 = [Math.round(wh2[0] * k), Math.round(wh2[1] * k)]; }
-    try{
-      const r = await fetch("https://gen.pollinations.ai/image/" + encodeURIComponent(prompt) + "?model=flux&width=" + wh2[0] + "&height=" + wh2[1] + "&seed=" + seed + "&nologo=true", { headers: { "Authorization": "Bearer " + st.token } });
-      if(r.ok) return { url: URL.createObjectURL(await r.blob()) };
-    }catch(e){ /* fall through */ }
-    return { url: null };
-  }
-  return { url: "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=" + wh2[0] + "&height=" + wh2[1] + "&seed=" + seed + "&nologo=true&model=flux&enhance=true" };
+  return { url: "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=" + wh[0] + "&height=" + wh[1] + "&seed=" + seed + "&nologo=true&model=flux&enhance=true" };
 }
 function thLoadImg(url){
   return new Promise(function(res, rej){
@@ -1736,32 +1967,63 @@ function drawThumb(img, title, W, H, color){
   lines.forEach(function(ln, i){ const yy = y0 + i * lh; ctx.strokeText(ln, x0, yy); ctx.fillText(ln, x0, yy); });
   ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
 }
-async function thGen(){
-  const title = $("th_title").value.trim(); const m = $("thMsg");
-  if(!title){ m.textContent = "Age title lekho — thumbnail-e ei lekha tai boro kore bosbe."; m.className = "msg red"; return; }
-  if(_thBusy){ m.textContent = "Age ager ta sesh hok..."; m.className = "msg mut"; return; }
-  _thBusy = true;
-  const wh = $("th_size").value.split("x").map(Number);
-  const W = wh[0], H = wh[1];
-  const QUAL = $("th_quality").value;
-  const color = "#FFDD00";
-  const prompt = "YouTube thumbnail background scene for: " + title + ", dramatic, ultra high contrast, vivid colors, emotional, no text, no words, no letters";
-  m.textContent = "Background image banano hocche — ektu somoy lagte pare..."; m.className = "msg mut";
-  let img = null, noImg = false;
-  try{
-    const res = await fetchOneImage(prompt, W, H, QUAL);
-    if(res.limit){ m.textContent = "Ajker limit sesh (20 ta) — kal abar hobe, naile Settings-e nijer key bosao"; m.className = "msg red"; _thBusy = false; return; }
-    if(res.url){ img = await thLoadImg(res.url).catch(function(){ return null; }); }
-    if(!img) noImg = true;
-  }catch(e){ noImg = true; }
+function thFinish(img, title, W, H, color){
   drawThumb(img, title, W, H, color);
   $("thWrap").style.display = "";
   try{
     TH_SESSION.unshift($("thCanvas").toDataURL("image/png"));
     renderThGal();
   }catch(e){ /* tainted canvas — preview still shows */ }
-  m.textContent = noImg ? "✓ Thumbnail ready — image engine theke chhobi ashe ni bole gradient background diye baniye dilam." : "✓ Thumbnail ready — niche Download PNG chap dao.";
-  m.className = "msg grn";
+}
+async function thGen(){
+  const title = $("th_title").value.trim(); const m = $("thMsg");
+  if(!title){ m.textContent = "Age title lekho — thumbnail-e ei lekha tai boro kore bosbe."; m.className = "msg red"; return; }
+  if(_thBusy){ m.textContent = "Age ager ta sesh hok..."; m.className = "msg mut"; return; }
+  const wh = $("th_size").value.split("x").map(Number);
+  const W = wh[0], H = wh[1];
+  const QUAL = $("th_quality").value;
+  const mode = $("th_mode") ? $("th_mode").value : "premium";
+  const color = "#FFDD00";
+  const prompt = "YouTube thumbnail background scene for: " + title + ", dramatic, ultra high contrast, vivid colors, emotional, no text, no words, no letters";
+  updateCreditLabels();
+  _thBusy = true;
+  // Premium gate first: not active / not enough credit => clearly-labeled
+  // free gradient fallback, no charge.
+  if(mode === "premium"){
+    if(!licActive()){ try{ await refreshLicense(); }catch(e){} }
+    if(V2_BALANCE === null && licActive()){ try{ await loadV2(); }catch(e){} }
+    if(!licActive() || (V2_BALANCE !== null && Number(V2_BALANCE) < 4)){
+      const code = !licActive() ? "premium_required" : "insufficient_credits";
+      thFinish(null, title, W, H, color);
+      showCreditMsg(m, code, "");
+      m.innerHTML += esc(" Tai free gradient fallback diye thumbnail baniye dilam — ei fallback-er jonno kono credit kate nai.");
+      _thBusy = false;
+      return;
+    }
+  }
+  m.textContent = "Background image banano hocche — ektu somoy lagte pare..."; m.className = "msg mut";
+  let img = null, errCode = "";
+  try{
+    const res = await fetchOneImage(prompt, W, H, QUAL, mode);
+    if(res.error) errCode = res.error;
+    else if(res.url){ img = await thLoadImg(res.url).catch(function(){ return null; }); }
+  }catch(e){ img = null; }
+  thFinish(img, title, W, H, color);
+  updateCreditLabels();
+  if(errCode){
+    showCreditMsg(m, errCode, "");
+    m.innerHTML += esc(" Tai free gradient fallback diye thumbnail baniye dilam — ei fallback-er jonno kono credit kate nai.");
+  } else if(!img){
+    m.textContent = mode === "premium"
+      ? "✓ Thumbnail ready — Premium image ta load holo na bole gradient background diye baniye dilam (4 credits keteche · Balance: " + balTxt() + ")."
+      : "✓ Thumbnail ready — free engine theke chhobi ashe ni bole gradient background diye baniye dilam (0 credit).";
+    m.className = "msg grn";
+  } else {
+    m.textContent = mode === "premium"
+      ? "✓ Thumbnail ready — niche Download PNG chap dao. (Premium · 4 credits keteche · Balance: " + balTxt() + ")"
+      : "✓ Thumbnail ready — niche Download PNG chap dao. (Free · 0 credit)";
+    m.className = "msg grn";
+  }
   _thBusy = false;
 }
 function thDownload(){
@@ -1934,7 +2196,157 @@ function pkDownload(){
 $("devIdTxt").textContent = deviceId();
 authTab(authMode);
 renderGal();
-if(getSes()) enterApp();
+updateCreditLabels();
+handleAuthCallback().then(done => { if(!done && getSes()) enterApp(); });
+
+/* ================= v2: credits / payment / Video Studio ================= */
+const FN2 = SB_URL + "/functions/v1/zordex-v2";
+let V2_PLANS = [];
+async function v2Call(action, body, jwt){
+  const r = await fetchT(FN2, { method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + (jwt || SB_KEY), "Content-Type": "application/json" },
+    body: JSON.stringify({ action, ...(body||{}) }) });
+  const j = await r.json().catch(()=>({}));
+  return { ok: r.ok, j };
+}
+async function v2Jwt(){
+  const s = await ensureFreshSession(false);
+  return s ? s.access_token : null;
+}
+async function loadV2(){
+  const jwt = await v2Jwt();
+  const cfg = await v2Call("myconfig", {}, jwt);
+  if(cfg.ok && cfg.j.ok){
+    V2_PLANS = cfg.j.plans || [];
+    $("miStudio").style.display = cfg.j.video_studio ? "" : "none";
+    renderPayPlans();
+  }
+  if(jwt){
+    const cr = await v2Call("mycredits", {}, jwt);
+    if(cr.ok && cr.j.ok){ V2_BALANCE = cr.j.balance; renderCredits(cr.j); }
+    const mp = await v2Call("mypayments", {}, jwt);
+    if(mp.ok && mp.j.ok) renderMyPayments(mp.j.payments || []);
+  }
+  vsEstimate();
+  updateCreditLabels();
+}
+function renderCredits(j){
+  V2_BALANCE = Number(j.balance);
+  $("credBal").textContent = Number(j.balance).toLocaleString("en-IN");
+  const vs = $("vsBal"); if(vs) vs.textContent = Number(j.balance).toLocaleString("en-IN");
+  updateCreditLabels();
+  const log = j.log || [];
+  $("credLog").innerHTML = log.length
+    ? log.slice(0, 5).map(l => `<p class="mut" style="font-size:13px;margin:3px 0"><b style="color:${l.delta >= 0 ? "var(--green)" : "var(--red)"}">${l.delta >= 0 ? "+" : ""}${l.delta}</b> ${esc(l.reason || "")} <span style="opacity:.7">· ${new Date(l.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span></p>`).join("")
+    : '<p class="mut" style="font-size:13.5px">Ekhono kono credit nai — package kinlei credit jog hobe.</p>';
+}
+function renderPayPlans(){
+  const box = $("payPlans"), sel = $("pay_plan");
+  if(!V2_PLANS.length){ box.innerHTML = '<p class="mut">Package load holo na — page refresh dao.</p>'; return; }
+  box.innerHTML = V2_PLANS.map(p => `
+    <div style="border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)">
+      <p style="font-weight:800">${esc(p.name)}</p>
+      <p style="font-size:24px;font-weight:800;margin:6px 0">৳${Number(p.price_bdt).toLocaleString("en-IN")}</p>
+      <p class="mut" style="font-size:13.5px">${Number(p.credits).toLocaleString("en-IN")} credits · ${p.days} din</p>
+      <button class="btn sm" style="margin-top:10px" onclick="payPick('${esc(p.key)}')">Ei package</button>
+    </div>`).join("");
+  sel.innerHTML = V2_PLANS.map(p => `<option value="${esc(p.key)}">${esc(p.name)} — ৳${Number(p.price_bdt).toLocaleString("en-IN")} (${Number(p.credits).toLocaleString("en-IN")} credits)</option>`).join("");
+}
+function payPick(key){ $("pay_plan").value = key; $("pay_sender").focus(); window.scrollTo(0, document.body.scrollHeight); }
+function renderMyPayments(rows){
+  const el = $("payMine");
+  if(!rows.length){ el.innerHTML = '<p class="mut">Ekhono kono payment pathao nai.</p>'; return; }
+  const stTxt = { pending: "⏳ Pending — admin check korche", active: "✅ Active — credit + plan chalu", rejected: "❌ Rejected — WhatsApp-e jogajog koro" };
+  el.innerHTML = rows.map(p => {
+    const plan = V2_PLANS.find(x => x.key === p.plan_key);
+    return `<p style="margin:8px 0;font-size:14px"><b>${esc(plan ? plan.name : p.plan_key)}</b> · ৳${Number(p.amount_bdt).toLocaleString("en-IN")} · ${esc(p.method || "")}<br><span class="mut" style="font-size:13px">TrxID: ${esc(p.trx_id || "")} · ${new Date(p.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short"})}</span><br>${stTxt[p.status] || esc(p.status)}</p>`;
+  }).join("");
+}
+async function paySend(){
+  const m = $("payMsg"), btn = $("payBtn");
+  const plan_key = $("pay_plan").value, method = $("pay_method").value;
+  const sender_number = $("pay_sender").value.trim(), trx_id = $("pay_trx").value.trim();
+  if(!plan_key || !sender_number || !trx_id){
+    m.textContent = "Package, sender number ar Transaction ID — 3 tai dao."; m.className = "msg red"; return;
+  }
+  btn.disabled = true; m.textContent = "Pathano hocche…"; m.className = "msg mut";
+  try{
+    const jwt = await v2Jwt();
+    const { ok, j } = await v2Call("submit_payment", { plan_key, method, trx_id, sender_number }, jwt);
+    if(!ok || !j.ok) throw new Error(j.error || "fail");
+    m.textContent = "✅ Payment pathano hoyeche — admin check kore Active korlei credit + plan chalu hobe.";
+    m.className = "msg grn";
+    $("pay_trx").value = "";
+    loadV2().catch(()=>{});
+  }catch(e){
+    m.textContent = "Payment pathano gelo na — internet check kore abar try koro."; m.className = "msg red";
+  }finally{ btn.disabled = false; }
+}
+/* ---------- Video Studio chat ---------- */
+let VS_HIST = [], _vsBusy = false;
+const VS_SYSTEM = "Tumi ZORDEX Video Studio assistant. Customer ekta box-e video bananor kotha likhbe. Tomar kaj: (1) Mode bujha — chhoto prompt hole Shorts (Prompt to Video), script ba long topic hole Auto Full Video (stills + stock + voice), Master Prompt hole Master Video Maker. (2) Master Prompt ba osposhto request asle chat-ei 3 ta jinis jiggasa koro: category (Business/Finance/History ityadi), duration (5/10/15 minute), style. Master Prompt-e 'nijei topic select kore full video banao' thakle nije topic sajiye plan dao. (3) Credit estimate bolo: Shorts 720p-te proti second 5 credit (8s=40), 1080p-te 8 credit/second, 480p-te ~3.33 credit/second; long video 10 minute = 250 credit (free image-e 50, nijer voice-e 200). (4) KOKHONO bolo na je video banano hoye geche ba download link dio na — video generation ekhono chalu hoy nai. Generation chaile plan ta confirm koro (mode, duration, style, estimated credit) ar bolo: 'Video generation ekhono chalu hoy nai — khub shighroi asche. Plan ta ready thaklo.' Customer er bhashay (Bangla/Banglish/English) uttor dao, chhoto ar clear kore.";
+function vsBubble(role, text){
+  const d = document.createElement("div");
+  d.style.cssText = role === "user"
+    ? "align-self:flex-end;background:var(--acc);color:var(--accD);padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;word-break:break-word;font-size:14.5px"
+    : "align-self:flex-start;background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:12px;max-width:85%;white-space:pre-wrap;word-break:break-word;font-size:14.5px";
+  d.textContent = text;
+  const list = $("vsList"); list.appendChild(d); list.scrollTop = list.scrollHeight;
+}
+function vsEstimate(){
+  const dur = $("vs_dur").value, res = Number($("vs_res").value);
+  const el = $("vsEst"); if(!el) return;
+  if(dur === "auto"){ el.textContent = "Duration select korle koto credit katbe ekhane dekhabe. (Shorts 720p: 5 credit/second · Long 10 minute: 250 credit)"; return; }
+  const sec = Number(dur);
+  let cr;
+  if(sec >= 300) cr = Math.round(sec / 600 * 250);
+  else cr = Math.round(sec * (res === 1080 ? 8 : res === 720 ? 5 : 3.33));
+  el.innerHTML = "Estimated cost: <b>" + cr + " credits</b> (" + (sec >= 300 ? (sec/60) + " minute long video" : sec + "s Shorts, " + res + "p") + ")" +
+    (V2_BALANCE !== null ? " · Tomar balance: <b>" + Number(V2_BALANCE).toLocaleString("en-IN") + "</b> credits" : "");
+  return cr;
+}
+function vsAttach(){
+  const f = $("vs_file").files[0];
+  if(f){ $("vsAttachName").textContent = f.name + " (" + (f.size/1048576).toFixed(1) + " MB)"; $("vsAttach").style.display = ""; }
+}
+function vsDetach(){ $("vs_file").value = ""; $("vsAttach").style.display = "none"; }
+function vsClear(){ VS_HIST = []; $("vsList").innerHTML = ""; $("vsMsg").textContent = ""; }
+function vsKey(e){ if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); vsGenerate(); } }
+async function vsGenerate(){
+  const inp = $("vs_in"), m = $("vsMsg");
+  let text = inp.value.trim();
+  if(_vsBusy) return;
+  if(!text){ m.textContent = "Age lekho ki video banate chao."; m.className = "msg red"; return; }
+  const dur = $("vs_dur").value, res = $("vs_res").value;
+  const att = $("vs_file").files[0];
+  const cr = vsEstimate();
+  let shown = text;
+  if(att) shown += "\n📎 " + att.name;
+  if(dur !== "auto") shown += "\n⏱ " + (Number(dur) >= 300 ? (Number(dur)/60) + " minute" : dur + "s") + " · " + res + "p" + (cr ? " · ~" + cr + " credits" : "");
+  inp.value = "";
+  vsBubble("user", shown);
+  VS_HIST.push({ role: "user", text: shown });
+  _vsBusy = true; m.textContent = "Studio bhabche…"; m.className = "msg mut";
+  // Reuse the AI Chat engine chain; it reads CH_HIST, so swap in the
+  // studio history with the system primer, then restore.
+  const saved = CH_HIST;
+  CH_HIST = [{ role: "user", text: VS_SYSTEM }, { role: "model", text: "Bujhlam — ami ZORDEX Video Studio assistant." }].concat(VS_HIST.slice(-18));
+  let reply = null, serverLimit = false, freeErr = null;
+  try{ reply = await chServer(); }catch(e){ if(e && e.code === "daily_limit") serverLimit = true; }
+  if(reply == null && !serverLimit){ try{ reply = await chFree(); }catch(e){ freeErr = e; } }
+  CH_HIST = saved;
+  _vsBusy = false;
+  if(reply == null){
+    VS_HIST.pop();
+    m.textContent = serverLimit ? "Ajker limit sesh (500) — kal abar hobe"
+      : (freeErr && freeErr.freeLimit) ? "Free limit sesh (protidin 100 ta reply) — kal abar hobe. Plan active thakle ZORDEX server engine diye cholbe."
+      : "Uttor ana gelo na — internet check kore abar try koro.";
+    m.className = "msg red"; return;
+  }
+  m.textContent = "";
+  VS_HIST.push({ role: "model", text: reply });
+  vsBubble("ai", reply);
+}
 </script>
 </body>
 </html>

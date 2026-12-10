@@ -24,6 +24,7 @@
   button.ghost{background:var(--card2);border:1px solid var(--line)}
   button.red{background:var(--red)} button.green{background:var(--green)}
   button:active{transform:scale(.98)}
+  button:disabled{opacity:.55;cursor:wait}
   .once{background:#0f2e1a;border:1px solid var(--green);border-radius:10px;padding:12px;margin-top:12px;display:none}
   .once code{font-size:18px;font-weight:700;letter-spacing:1px;color:#86efac;display:block;margin:6px 0;word-break:break-all}
   .twrap{overflow-x:auto}
@@ -158,6 +159,56 @@ Demo customer gula <b>DEMO</b> diye mark kora; dam (price) placeholder — asol 
   </div>
 </div>
 
+
+<!-- ============ v2: PENDING PAYMENTS (LIVE only) ============ -->
+<div class="card v2card" style="display:none">
+  <h2>💳 Pending Payments — bKash/Nagad payment (v2 package)</h2>
+  <p class="mut small" style="margin-bottom:10px">Customer app theke payment pathale ekhane <b>Pending</b> asbe. bKash/Nagad-e taka + Transaction ID miliye niye <b>Active</b> chap dao — ek sathe tool active hobe, package er credit jog hobe, plan er meyad shuru hobe. Token pathate hobe na.</p>
+  <div class="twrap"><table style="min-width:820px">
+    <thead><tr><th>Customer</th><th>Package</th><th>Amount</th><th>Method</th><th>Transaction ID</th><th>Sender</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody id="payBody"><tr><td colspan="9" class="mut">Loading…</td></tr></tbody>
+  </table></div>
+  <p class="small" id="payMsg" style="margin-top:8px"></p>
+</div>
+
+<!-- ============ v2: CUSTOMERS & CREDITS (LIVE only) ============ -->
+<div class="card v2card" style="display:none">
+  <h2>🪙 Customers &amp; Credits</h2>
+  <div class="twrap"><table style="min-width:760px">
+    <thead><tr><th>Customer</th><th>Credit Balance</th><th>Plan</th><th>Expires</th><th>Credit add / deduct</th></tr></thead>
+    <tbody id="credBody"><tr><td colspan="5" class="mut">Loading…</td></tr></tbody>
+  </table></div>
+  <p class="small" id="credMsg" style="margin-top:8px"></p>
+</div>
+
+<!-- ============ v2: PLANS BUILDER (LIVE only) ============ -->
+<div class="card v2card" style="display:none">
+  <h2>📦 Plans — v2 package (dam / credit / din)</h2>
+  <div id="plansBox"><p class="mut small">Loading…</p></div>
+  <p class="small" id="plansMsg" style="margin-top:8px"></p>
+</div>
+
+<!-- ============ v2: MODEL CONTROL + KEY STATUS + STUDIO (LIVE only) ============ -->
+<div class="card v2card" style="display:none">
+  <h2>🎛️ Model Control — customer kon model dekhbe</h2>
+  <div id="modelsBox"><p class="mut small">Loading…</p></div>
+  <div class="rowbtns"><button class="green" onclick="v2SaveModels()">Save Model Control</button></div>
+  <p class="small" id="modelsMsg" style="margin-top:8px"></p>
+  <hr style="border-color:var(--line);margin:16px 0">
+  <h2>🔑 API Key bosano — owner key management</h2>
+  <p class="mut small" style="margin-bottom:6px">🔒 Key ekhane bosale server-e lukano thakbe — panel-eo dekhabe na, customer-o dekhbe na.</p>
+  <p class="mut small" style="margin-bottom:10px">Je key ta bosate chao, tar pasher box-e key paste kore <b>Save key</b> chap dao. Save hole box sathe sathe khali hoye jabe — key ar kothao dekhabe na, sudhu <b>bosano ache / nai</b> badge ta dekhabe. Ager key bodlate chaile notun key bosiye abar Save korlei hobe.</p>
+  <div id="keysBox"><p class="mut small">Loading…</p></div>
+  <p class="small" id="keysMsg" style="margin-top:8px"></p>
+  <hr style="border-color:var(--line);margin:16px 0">
+  <h2>🎬 Video Studio switch</h2>
+  <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--txt)"><input type="checkbox" id="studioOn" style="width:auto"> Video Studio sob customer er jonno chalu koro</label>
+  <label>Test allowlist — ei email gula switch off thakleo Video Studio dekhbe (proti line-e ekta email)</label>
+  <textarea id="studioAllow" rows="3" placeholder="tomar@email.com"></textarea>
+  <div class="rowbtns"><button class="green" onclick="v2SaveStudio()">Save Video Studio setting</button></div>
+  <p class="small" id="studioMsg" style="margin-top:8px"></p>
+</div>
+
 <!-- ============ CUSTOMERS ============ -->
 <div class="card">
   <h2>👥 Customers</h2>
@@ -216,12 +267,14 @@ async function refreshLive(){
   try{ liveStats = await apiAdmin("stats"); }catch(e){ liveStats = null; }
   render();
   refreshAccounts().catch(()=>{});
+  refreshV2().catch(()=>{});
 }
 function applyModeUI(){
   const live = liveMode();
   $("modeBadge").style.display = live ? "" : "none";
   $("backDemoBtn").style.display = live ? "" : "none";
   $("accountsCard").style.display = live ? "" : "none";
+  document.querySelectorAll(".v2card").forEach(e => e.style.display = live ? "" : "none");
   $("modeBanner").innerHTML = live
     ? "🟢 <b>LIVE MODE</b> — panel ekhon Supabase server er sathe connected. Sob customer/token asol data; token server-e hash hoye thake."
     : "⚠️ <b>DEMO MODE</b> — data sudhu ei browser er <b>localStorage</b>-e thake, kono server nai. Real customer der jonno <b>⚙️ Server Settings</b>-e Supabase URL + ADMIN_SECRET bosao.";
@@ -528,6 +581,184 @@ function copyOnceAcct(){ navigator.clipboard.writeText(lastTokenAcct).then(()=>a
 applyModeUI();
 render();
 if(liveMode()){ refreshLive().catch(e => { $("setMsg").textContent = "⚠️ LIVE connect fail: " + e.message; }); }
+
+/* ============ v2: credits / payments / config (zordex-v2 fn) ============ */
+async function apiV2(admin_action, extra){
+  const s = getSettings();
+  const r = await fetch(s.url.replace(/\/+$/,"") + "/functions/v1/zordex-v2", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-admin-secret": (s.secret || "").trim() },
+    body: JSON.stringify(Object.assign({ action: "admin", admin_action }, extra || {})),
+  });
+  const data = await r.json().catch(() => ({}));
+  if(!r.ok || data.ok === false) throw new Error(data.error || ("HTTP " + r.status));
+  return data;
+}
+const escH = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtT = v => v ? new Date(v).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}) : "—";
+let V2_PAYMENTS = [], V2_CUSTOMERS = [], V2_PLANS = [], V2_MODELS = null;
+async function refreshV2(){
+  if(!liveMode()) return;
+  const [pay, cust, plans, cfg, keys] = await Promise.all([
+    apiV2("list_payments"), apiV2("list_customers_credits"),
+    apiV2("list_plans"), apiV2("get_config"), apiV2("key_status"),
+  ]);
+  V2_PAYMENTS = pay.payments || []; V2_CUSTOMERS = cust.customers || [];
+  V2_PLANS = plans.plans || [];
+  V2_MODELS = (cfg.config || {}).model_visibility || {};
+  renderPayments(); renderCredits(); renderPlansV2(); renderModels(); renderKeys(keys.keys || {});
+  $("studioOn").checked = !!(cfg.config || {}).video_studio_enabled;
+  $("studioAllow").value = (((cfg.config || {}).video_studio_allowlist) || []).join("\n");
+}
+function payBadge(st){
+  return st === "pending" ? '<span class="badge b-pending">Pending</span>'
+    : st === "active" ? '<span class="badge b-active">Active</span>'
+    : '<span class="badge b-blocked">Rejected</span>';
+}
+function renderPayments(){
+  const tb = $("payBody");
+  if(!V2_PAYMENTS.length){ tb.innerHTML = '<tr><td colspan="9" class="mut">Ekhono kono v2 payment ashe nai.</td></tr>'; return; }
+  tb.innerHTML = V2_PAYMENTS.map((p,i) => `<tr>
+    <td><b>${escH(p.name || "—")}</b><br><span class="mut small">${escH(p.email || "")}</span></td>
+    <td>${escH(p.plan_key)}</td><td>৳${Number(p.amount_bdt).toLocaleString("en-IN")}</td>
+    <td>${escH(p.method || "")}</td><td>${escH(p.trx_id || "")}</td><td>${escH(p.sender_number || "")}</td>
+    <td>${fmtT(p.created_at)}</td><td>${payBadge(p.status)}</td>
+    <td>${p.status === "pending" ? `<div class="acts"><button class="green" onclick="v2Approve(${i})">Active</button><button class="red" onclick="v2Reject(${i})">Reject</button></div>` : '<span class="mut small">' + fmtT(p.decided_at) + "</span>"}</td>
+  </tr>`).join("");
+}
+async function v2Approve(i){
+  const p = V2_PAYMENTS[i]; if(!p) return;
+  if(!confirm(p.name + " (" + p.email + ") — ৳" + p.amount_bdt + " " + p.method + " TrxID " + p.trx_id + "\nTaka peye thakle Active koro. Credit + plan ek sathe chalu hobe.")) return;
+  try{
+    const d = await apiV2("approve_payment", { payment_id: p.id });
+    $("payMsg").textContent = "✅ Active hoyeche — " + d.credits_added + " credit jog hoyeche, balance ekhon " + d.balance + " credit.";
+    await refreshV2(); refreshLive().catch(()=>{});
+  }catch(e){ $("payMsg").textContent = "❌ " + e.message; }
+}
+async function v2Reject(i){
+  const p = V2_PAYMENTS[i]; if(!p) return;
+  if(!confirm("Ei payment ta Reject korba? Customer credit/plan pabe na.")) return;
+  try{ await apiV2("reject_payment", { payment_id: p.id }); $("payMsg").textContent = "Payment reject kora hoyeche."; await refreshV2(); }
+  catch(e){ $("payMsg").textContent = "❌ " + e.message; }
+}
+function renderCredits(){
+  const tb = $("credBody");
+  if(!V2_CUSTOMERS.length){ tb.innerHTML = '<tr><td colspan="5" class="mut">Kono signup account nai.</td></tr>'; return; }
+  tb.innerHTML = V2_CUSTOMERS.map((c,i) => `<tr>
+    <td><b>${escH(c.name || "—")}</b><br><span class="mut small">${escH(c.email || "")}</span></td>
+    <td><b>${Number(c.balance).toLocaleString("en-IN")}</b> credit</td>
+    <td>${escH(c.license_status)}${c.plan_days ? " · " + c.plan_days + "d" : ""}</td>
+    <td>${c.expires_at ? fmtT(c.expires_at) : "—"}</td>
+    <td><div style="display:flex;gap:5px;flex-wrap:wrap">
+      <input id="crAmt_${i}" type="number" placeholder="credit" style="width:90px">
+      <input id="crWhy_${i}" placeholder="karon (reason)" style="width:130px">
+      <button class="green" onclick="v2Adjust(${i},1)">+ Add</button>
+      <button class="red" onclick="v2Adjust(${i},-1)">− Deduct</button>
+    </div></td></tr>`).join("");
+}
+async function v2Adjust(i, sign){
+  const c = V2_CUSTOMERS[i]; if(!c) return;
+  const amt = Math.abs(Math.floor(Number($("crAmt_" + i).value || 0)));
+  if(!amt){ $("credMsg").textContent = "Age credit er poriman lekho."; return; }
+  try{
+    const d = await apiV2("adjust_credits", { user_id: c.user_id, delta: sign * amt, reason: $("crWhy_" + i).value.trim() || (sign > 0 ? "admin add" : "admin deduct") });
+    $("credMsg").textContent = "✅ " + (c.email || "") + " — balance ekhon " + d.balance + " credit.";
+    await refreshV2();
+  }catch(e){ $("credMsg").textContent = "❌ " + (e.message === "insufficient_credits" ? "Balance er cheye beshi kata jabe na." : e.message); }
+}
+function renderPlansV2(){
+  $("plansBox").innerHTML = V2_PLANS.map((p,i) => `
+    <div class="grid" style="align-items:end;margin-bottom:8px">
+      <div><label>Package</label><input value="${escH(p.name)}" id="plName_${i}"></div>
+      <div><label>Price ৳</label><input type="number" min="0" value="${p.price_bdt}" id="plPrice_${i}"></div>
+      <div><label>Credits</label><input type="number" min="0" value="${p.credits}" id="plCred_${i}"></div>
+      <div><label>Days</label><input type="number" min="1" value="${p.days}" id="plDays_${i}"></div>
+      <div><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="plOn_${i}" style="width:auto" ${p.active ? "checked" : ""}> Active</label></div>
+      <div><button class="green" onclick="v2SavePlan(${i})">Save</button></div>
+    </div>`).join("") || '<p class="mut small">Kono plan nai.</p>';
+}
+async function v2SavePlan(i){
+  const p = V2_PLANS[i]; if(!p) return;
+  try{
+    await apiV2("save_plan", { key: p.key, name: $("plName_" + i).value,
+      price_bdt: Number($("plPrice_" + i).value), credits: Number($("plCred_" + i).value),
+      days: Number($("plDays_" + i).value), active: $("plOn_" + i).checked });
+    $("plansMsg").textContent = "✅ " + p.key + " save hoyeche — customer app-e notun dam/credit dekhabe.";
+    await refreshV2();
+  }catch(e){ $("plansMsg").textContent = "❌ " + e.message; }
+}
+function renderModels(){
+  const groups = [["video","🎬 Video model"],["image","🖼️ Image model"],["voice","🎙️ Voice model"]];
+  $("modelsBox").innerHTML = groups.map(([g,label]) => `
+    <p style="margin:10px 0 4px"><b>${label}</b></p>` +
+    ((V2_MODELS[g] || []).map((m,j) => `
+      <label style="display:inline-flex;gap:6px;align-items:center;margin:4px 14px 4px 0;font-size:13.5px;color:var(--txt)">
+        <input type="checkbox" id="mdl_${g}_${j}" style="width:auto" ${m.visible ? "checked" : ""}> ${escH(m.name)}
+      </label>`).join("") || '<span class="mut small">—</span>')
+  ).join("");
+}
+async function v2SaveModels(){
+  const out = {};
+  for(const g of ["video","image","voice"]){
+    out[g] = (V2_MODELS[g] || []).map((m,j) => ({ key: m.key, name: m.name, visible: $("mdl_" + g + "_" + j).checked }));
+  }
+  try{
+    await apiV2("save_config", { key: "model_visibility", value: out });
+    V2_MODELS = out;
+    $("modelsMsg").textContent = "✅ Model control save hoyeche.";
+  }catch(e){ $("modelsMsg").textContent = "❌ " + e.message; }
+}
+/* Owner key management: key sudhu Save er somoy server-e jay (set_api_key);
+   panel-e kokhono prefill/render/localStorage hobe na — sudhu bosano ache/nai badge. */
+const KEY_ROWS = [["FAL_KEY","fal.ai (Veo / Nano Banana)"],["ELEVENLABS_KEY","ElevenLabs voice"],
+  ["GROK_KEYS","Grok chat"],["POLLINATIONS_KEY","Pollinations (image/chat)"],
+  ["GEMINI_KEY","Google Gemini"],["MUSE_KEY","Muse chat"]];
+function keyBadge(set){
+  return set ? '<span class="badge b-active">● bosano ache</span>'
+             : '<span class="badge b-blocked">○ bosano nai</span>';
+}
+function renderKeys(keys){
+  $("keysBox").innerHTML = KEY_ROWS.map(([k,label]) => `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0">
+      <div style="min-width:230px"><b>${k}</b> <span class="mut small">${label}</span><br>
+        <span id="keyBadge_${k}">${keyBadge(!!keys[k])}</span></div>
+      <input id="keyIn_${k}" type="password" autocomplete="off" spellcheck="false"
+        placeholder="Notun key ekhane paste koro" style="flex:1;min-width:200px;width:auto"
+        onkeydown="if(event.key==='Enter')v2SaveKey('${k}')">
+      <button class="green" id="keyBtn_${k}" onclick="v2SaveKey('${k}')">Save key</button>
+    </div>`).join("");
+}
+async function v2SaveKey(name){
+  const inp = $("keyIn_" + name), btn = $("keyBtn_" + name), msg = $("keysMsg");
+  if(!inp || !btn || btn.disabled) return;
+  const value = inp.value.trim();
+  inp.value = ""; // jekono attempt er porei box khali — key screen-e thakbe na
+  if(!value){ msg.textContent = "❌ Age " + name + " er box-e key ta paste koro, tarpor Save key chap dao."; inp.focus(); return; }
+  btn.disabled = true; inp.disabled = true; btn.textContent = "Save hocche…";
+  msg.textContent = name + " save hocche…";
+  try{
+    await apiV2("set_api_key", { name, value });
+    msg.textContent = "✅ " + name + " save hoyeche — server-e lukano ache, panel-eo dekhabe na, customer-o dekhbe na.";
+    try{ // badge gula refresh (input gula na chhuye, jate onno box er lekha na hare)
+      const ks = await apiV2("key_status");
+      for(const [k] of KEY_ROWS){ const b = $("keyBadge_" + k); if(b) b.innerHTML = keyBadge(!!(ks.keys || {})[k]); }
+    }catch(e){ msg.textContent += " (Badge refresh hoy nai — page reload dile notun status dekhabe.)"; }
+  }catch(e){
+    msg.textContent = "❌ " + name + " save hoy nai: " + e.message + " — key ta abar paste kore Save key chap dao.";
+  }finally{
+    btn.disabled = false; inp.disabled = false; btn.textContent = "Save key"; inp.value = "";
+  }
+}
+async function v2SaveStudio(){
+  const allow = $("studioAllow").value.split("\n").map(x => x.trim()).filter(Boolean);
+  try{
+    await apiV2("save_config", { key: "video_studio_enabled", value: $("studioOn").checked });
+    await apiV2("save_config", { key: "video_studio_allowlist", value: allow });
+    $("studioMsg").textContent = $("studioOn").checked
+      ? "✅ Video Studio sob customer er jonno CHALU."
+      : "✅ Video Studio bondho — sudhu allowlist er " + allow.length + " ta email dekhbe.";
+  }catch(e){ $("studioMsg").textContent = "❌ " + e.message; }
+}
 </script>
 </body>
 </html>
