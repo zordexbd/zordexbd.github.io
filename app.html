@@ -1124,6 +1124,62 @@
 
   .zxToast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:9999;background:linear-gradient(135deg,#3b1470,#21104a);border:1px solid rgba(232,121,249,.55);color:#fff;padding:13px 20px;border-radius:14px;font-size:14.5px;font-weight:700;box-shadow:0 14px 34px rgba(5,0,18,.6),0 0 22px -6px rgba(217,70,239,.9);opacity:0;pointer-events:none;transition:all .3s ease;max-width:92vw;text-align:center}
   .zxToast.on{opacity:1;transform:translate(-50%,0)}
+  /* ===== Manager Studio (Social Media Manager) ===== */
+  body[data-page="manager"]{ --acc:#f0abfc; --acc2:#a855f7; }
+  .mgrNav{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
+  .mgrNav button{ background:rgba(255,255,255,.04); color:var(--tx); border:1px solid var(--line2);
+    border-radius:99px; padding:9px 16px; font-size:14px; font-weight:700; cursor:pointer; }
+  .mgrNav button.on{ background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#1e1040; border-color:transparent; }
+  .mgrNav .mgrUploadBtn{ margin-left:auto; }
+  .mgrStats{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px; }
+  .mgrStat b{ font-size:30px; display:block; margin:4px 0 2px; }
+  .mgrStat small{ color:var(--mut); font-size:13px; }
+  .mgrGrid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:18px; }
+  .mgrGrid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:18px; }
+  .mgrChip{ display:inline-block; border-radius:99px; padding:2px 10px; font-size:12px; font-weight:700;
+    border:1px solid var(--line2); margin:2px 4px 2px 0; white-space:nowrap; }
+  .mgrChip.pub{ color:#86efac; border-color:rgba(34,197,94,.55); background:rgba(34,197,94,.12); }
+  .mgrChip.fail{ color:#fca5a5; border-color:rgba(239,68,68,.55); background:rgba(239,68,68,.12); }
+  .mgrChip.wait{ color:#fcd34d; border-color:rgba(245,158,11,.55); background:rgba(245,158,11,.12); }
+  .mgrPost{ display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .mgrPost:last-child{ border-bottom:0; }
+  .mgrPostMain{ flex:1; min-width:220px; }
+  .mgrPostMain b{ font-size:15.5px; }
+  .mgrMeta{ color:var(--mut); font-size:13px; margin-top:2px; }
+  .mgrNums{ display:flex; gap:16px; font-size:13.5px; color:var(--mut); }
+  .mgrNums b{ color:var(--tx); font-size:15px; }
+  .mgrBar{ height:10px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; margin:6px 0 12px; }
+  .mgrBar i{ display:block; height:100%; border-radius:99px;
+    background:linear-gradient(90deg,var(--acc),var(--acc2)); }
+  .mgrCal{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .mgrCalHead{ text-align:center; color:var(--mut); font-size:12.5px; font-weight:700; padding:4px 0; }
+  .mgrDay{ min-height:86px; border:1px solid var(--line); border-radius:12px; padding:8px;
+    background:rgba(255,255,255,.02); font-size:12px; overflow:hidden; }
+  .mgrDay.today{ border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset; }
+  .mgrDay .dnum{ font-weight:800; font-size:13px; margin-bottom:4px; }
+  .mgrDay .ev{ display:block; border-radius:7px; padding:2px 6px; margin:3px 0; font-size:11.5px;
+    background:rgba(168,85,247,.18); border:1px solid rgba(240,171,252,.35);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mgrDay .ev.pub{ background:rgba(34,197,94,.15); border-color:rgba(34,197,94,.45); }
+  .mgrAcct{ text-align:left; }
+  .mgrAcct .plat{ font-size:17px; font-weight:800; margin-bottom:4px; }
+  .mgrSetup{ border:1px solid rgba(245,158,11,.5); background:rgba(245,158,11,.10);
+    border-radius:14px; padding:16px 18px; margin-bottom:18px; font-size:14.5px; }
+  .mgrPlatPick{ display:flex; gap:10px; flex-wrap:wrap; margin:6px 0 4px; }
+  .mgrPlatPick label{ display:flex; gap:8px; align-items:center; margin:0; color:var(--tx);
+    border:1px solid var(--line2); border-radius:12px; padding:10px 14px; cursor:pointer; font-size:14.5px; }
+  .mgrPlatPick input{ width:auto; }
+  .mgrPlatPick label.off{ opacity:.45; cursor:not-allowed; }
+  .mgrTrend{ display:flex; align-items:flex-end; gap:5px; height:130px; margin-top:14px; }
+  .mgrTrend .col{ flex:1; display:flex; flex-direction:column; align-items:center; gap:5px; min-width:0; }
+  .mgrTrend .bar{ width:100%; max-width:34px; border-radius:7px 7px 3px 3px; min-height:3px;
+    background:linear-gradient(180deg,var(--acc),var(--acc2)); }
+  .mgrTrend small{ color:var(--mut); font-size:10.5px; }
+  .mgrLog{ font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .mgrLog:last-child{ border-bottom:0; }
+  @media(max-width:1000px){ .mgrStats{ grid-template-columns:1fr 1fr; } .mgrGrid3{ grid-template-columns:1fr; } }
+  @media(max-width:760px){ .mgrGrid2{ grid-template-columns:1fr; } .mgrDay{ min-height:64px; padding:5px; }
+    .mgrNav .mgrUploadBtn{ margin-left:0; } }
 </style>
 </head>
 <body data-page="dashboard">
@@ -1198,6 +1254,7 @@
     <button class="mi" data-p="checkip" onclick="go('checkip')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg><span>Check IP</span></button>
     <button class="mi" data-p="aitools" onclick="go('aitools')"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2z"/></svg><span>AI Tools</span></button>
     <button class="mi" data-p="studio" id="miStudio" style="display:none" onclick="go('studio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg><span>Video Studio</span></button>
+    <button class="mi" data-p="manager" onclick="go('manager')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span>Manager Studio</span></button>
     <button class="mi" data-p="pay" onclick="go('pay')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg><span>Plan / Credit</span></button>
     <div class="sideDiv"></div>
     <button class="mi" data-p="settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>Settings</span></button>
@@ -1262,6 +1319,7 @@
           <button class="shortcutCard"  onclick="dashOpenTool('chat')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></span><span><h4>AI Chat</h4><p>ChatGPT-style AI chat — scripts, ideas, answers to your questions</p><span class="credTag">Free</span></span></button>
           <button class="shortcutCard" onclick="dashOpenTool('code')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span><span><h4>Code Assistant</h4><p>Describe a website, app or game — AI builds it with live preview and download</p><span class="credTag">Free</span></span></button>
           <button class="shortcutCard" id="dashStudioCard" style="display:none" onclick="go('studio')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Studio</h4><p>Shorts, long videos and Master Prompt in one box — the AI picks the mode itself</p><span class="credTag">With credits</span></span></button>
+          <button class="shortcutCard" onclick="go('manager')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>Manager Studio</h4><p>One upload to Facebook Reels, Instagram Reels and YouTube Shorts — with schedule and analytics</p><span class="credTag">2 credit / platform</span></span></button>
       </div>
 
       <div class="cols" style="margin-top:26px">
@@ -1819,6 +1877,104 @@
           </div>
           <p class="msg" id="vsMsg"></p>
           <p class="vsFootNote">Video generation is not live yet — coming soon. For now you can create scripts, plans, thumbnail text and SEO in the chat, with no credits charged.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGER STUDIO -->
+    <div class="page" id="pg-manager">
+      <div class="mgrNav" id="mgrNav">
+        <button data-mgr="dashboard" class="on" onclick="mgrTab('dashboard')">Dashboard</button>
+        <button data-mgr="posts" onclick="mgrTab('posts')">Posts</button>
+        <button data-mgr="calendar" onclick="mgrTab('calendar')">Calendar</button>
+        <button data-mgr="analytics" onclick="mgrTab('analytics')">Analytics</button>
+        <button data-mgr="besttime" onclick="mgrTab('besttime')">Best Time</button>
+        <button data-mgr="accounts" onclick="mgrTab('accounts')">Accounts</button>
+        <button class="btn sm mgrUploadBtn" onclick="mgrTab('upload')">＋ Upload</button>
+      </div>
+      <div id="mgrSetup" class="mgrSetup" style="display:none"></div>
+      <p class="msg" id="mgrMsg"></p>
+
+      <div id="mgr-dashboard">
+        <div class="mgrStats">
+          <div class="card mgrStat"><small>Total Views (3 Platforms)</small><b id="mgrStViews">—</b><small id="mgrStPub">No published posts yet</small></div>
+          <div class="card mgrStat"><small>Connected Accounts</small><b id="mgrStAccts">—</b><small>Facebook · Instagram · YouTube</small></div>
+          <div class="card mgrStat"><small>Active Storage</small><b id="mgrStStorage">—</b><small>Videos waiting to publish</small></div>
+          <div class="card mgrStat"><small>Auto-Deleted Saved</small><b id="mgrStSaved">—</b><small>Auto-freed after publish</small></div>
+        </div>
+        <div class="card" style="margin-bottom:18px"><h3>Peak View Windows by Platform</h3>
+          <div class="mgrGrid3" id="mgrPeak" style="margin:0"><p class="mut">Publish a few videos and your best posting windows will appear here.</p></div>
+        </div>
+        <div class="card"><h3>Recent Videos</h3><div id="mgrRecent"><p class="mut">Loading…</p></div></div>
+      </div>
+
+      <div id="mgr-posts" style="display:none">
+        <div class="card"><h3>Posts</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+            <button class="btn sm ghost" onclick="mgrLoad(true)">↻ Refresh</button>
+            <button class="btn sm ghost" onclick="mgrSync(this)">Sync Views</button>
+          </div>
+          <div id="mgrPostList"><p class="mut">Loading…</p></div>
+        </div>
+        <div class="card" style="margin-top:18px"><h3>Activity Logs</h3><div id="mgrLogs"><p class="mut">No activity yet.</p></div></div>
+      </div>
+
+      <div id="mgr-calendar" style="display:none">
+        <div class="card"><h3>Content Calendar</h3>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
+            <button class="btn sm ghost" onclick="mgrCalMove(-1)">‹ Prev</button>
+            <b id="mgrCalTitle"></b>
+            <button class="btn sm ghost" onclick="mgrCalMove(1)">Next ›</button>
+          </div>
+          <div class="mgrCal" id="mgrCal"></div>
+          <p class="mut" style="font-size:13px;margin-top:12px">Purple = scheduled · Green = published</p>
+        </div>
+      </div>
+
+      <div id="mgr-analytics" style="display:none">
+        <div class="mgrStats">
+          <div class="card mgrStat"><small>Total Views</small><b id="mgrAnViews">—</b><small>All 3 platforms</small></div>
+          <div class="card mgrStat"><small>Total Likes</small><b id="mgrAnLikes">—</b><small>All 3 platforms</small></div>
+          <div class="card mgrStat"><small>Comments</small><b id="mgrAnComments">—</b><small>Audience replies</small></div>
+          <div class="card mgrStat"><small>Published</small><b id="mgrAnPub">—</b><small id="mgrAnSched">0 scheduled</small></div>
+        </div>
+        <div class="mgrGrid2">
+          <div class="card"><h3>Views — Last 14 Days</h3><div class="mgrTrend" id="mgrTrend"></div></div>
+          <div class="card"><h3>Platform Reach Share</h3><div id="mgrShare"><p class="mut">No views yet.</p></div></div>
+        </div>
+        <div class="card"><h3>Top Performing Videos</h3><div id="mgrTop"><p class="mut">No published videos yet.</p></div></div>
+      </div>
+
+      <div id="mgr-besttime" style="display:none">
+        <div class="card"><h3>Best Time to Post</h3>
+          <p class="mut">Calculated from your own published videos — the day and hour that brought the most average views on each platform.</p>
+          <div class="mgrGrid3" id="mgrBest" style="margin:16px 0 0"></div>
+        </div>
+      </div>
+
+      <div id="mgr-accounts" style="display:none">
+        <div id="mgrChoose"></div>
+        <div class="mgrGrid3" id="mgrAccts"><p class="mut">Loading…</p></div>
+        <p class="mut" style="font-size:13.5px">Connect once — then every upload can go to Facebook Reels, Instagram Reels and YouTube Shorts in one click. Connecting, calendar and analytics are free; publishing costs 2 credits per platform, charged only when a post goes live.</p>
+      </div>
+
+      <div id="mgr-upload" style="display:none">
+        <div class="card"><h3>Upload New Video</h3>
+          <label>Video file (MP4 recommended, max 500 MB)</label>
+          <input type="file" id="mgrFile" accept="video/*">
+          <label>Title</label>
+          <input id="mgrTitle" placeholder="Video title">
+          <label>Caption + hashtags</label>
+          <textarea id="mgrCaption" rows="4" placeholder="Write your caption… #shorts #reels"></textarea>
+          <label>Publish to (2 credits per platform, only on success)</label>
+          <div class="mgrPlatPick" id="mgrPlatPick"></div>
+          <label>Schedule (optional — leave empty to publish now)</label>
+          <input type="datetime-local" id="mgrWhen">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+            <button class="btn" id="mgrPubBtn" onclick="mgrUpload(false)">Publish Now</button>
+            <button class="btn ghost" id="mgrSchBtn" onclick="mgrUpload(true)">Schedule Post</button>
+          </div>
+          <p class="msg" id="mgrUpMsg"></p>
         </div>
       </div>
     </div>
@@ -2686,6 +2842,7 @@ function go(p){
   zxTopbar(p);
   if(p === "aitools"){ closeTool(); }
   if(p === "studio"){ vsConnUpdate(); vsMascotEnter(); } else { vsMascotLeave(); }
+  if(p === "manager" && !MGR.loaded) mgrLoad(false);
   window.scrollTo(0, 0);
 }
 async function enterApp(){
@@ -2710,6 +2867,7 @@ async function enterApp(){
   await refreshLicense();
   loadV2().catch(()=>{});
   syncProfile().catch(()=>{});
+  mgrHandleReturn().catch(()=>{});
 }
 async function refreshLicense(){
   const initial = getSes(); if(!initial) return null;
@@ -3006,19 +3164,53 @@ function runProfile(id){
 }
 function stopProfile(id){ const run = getRunning(); delete run[id]; localStorage.setItem(rkey, JSON.stringify(run)); renderProfiles(); }
 /* ---------- Check IP ---------- */
+/* Fallback chain of free IP APIs — one service rate-limiting or blocking
+   must not break Check IP. Normalized: {ip, country, countryCode, city,
+   region, timezone, isp}. Throws only if every service fails. */
+async function fetchIPInfo(){
+  const providers = [
+    { url: "https://ipapi.co/json/",
+      map: j => (j && !j.error) ? { ip: j.ip, country: j.country_name, countryCode: j.country_code, city: j.city, region: j.region, timezone: j.timezone, isp: j.org } : null },
+    { url: "https://ipwho.is/",
+      map: j => (j && j.success !== false) ? { ip: j.ip, country: j.country, countryCode: j.country_code, city: j.city, region: j.region, timezone: j.timezone && j.timezone.id, isp: j.connection && j.connection.isp } : null },
+    { url: "https://freeipapi.com/api/json",
+      map: j => j ? { ip: j.ipAddress, country: j.countryName, countryCode: j.countryCode, city: j.cityName, region: j.regionName, timezone: j.timeZones && j.timeZones[0], isp: "" } : null },
+    { url: "https://ipinfo.io/json",
+      map: j => j ? { ip: j.ip, country: (COUNTRIES.find(c => c.code === j.country) || {}).name || j.country, countryCode: j.country, city: j.city, region: j.region, timezone: j.timezone, isp: j.org } : null }
+  ];
+  for(const p of providers){
+    try{
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 6000);
+      let r;
+      try{ r = await fetch(p.url, { signal: ctl.signal }); }
+      finally{ clearTimeout(timer); }
+      if(!r.ok) continue;
+      const info = p.map(await r.json());
+      if(info && info.ip && info.countryCode){
+        info.countryCode = String(info.countryCode).toUpperCase();
+        info.country = info.country || info.countryCode;
+        return info;
+      }
+    }catch(e){ /* try next provider */ }
+  }
+  throw new Error("all IP services unreachable");
+}
 async function checkIP(){
   const out = $("ciOut");
   const want = $("ci_profile").value || $("ci_country").value;
   out.innerHTML = '<p class="mut">Checking your IP…</p>';
   try{
-    const r = await fetch("https://ipapi.co/json/"); const j = await r.json();
-    const ok = j.country_code === want;
+    const j = await fetchIPInfo();
+    const ok = j.countryCode === want;
     const cname = (COUNTRIES.find(c => c.code === want) || {}).name || want;
-    out.innerHTML = `<div class="lockbox" style="font-size:15.5px">Your IP: <b style="color:var(--tx)">${esc(j.ip)}</b> — ${esc(j.country_name)} (${esc(j.country_code)})<br>
+    const place = [j.city, j.region, j.timezone].filter(Boolean).join(" · ");
+    out.innerHTML = `<div class="lockbox" style="font-size:15.5px">Your IP: <b style="color:var(--tx)">${esc(j.ip)}</b> — ${esc(j.country)} (${esc(j.countryCode)})<br>
+      ${place ? `<small>${esc(place)}${j.isp ? " · " + esc(j.isp) : ""}</small><br>` : ""}
       Expected: <b style="color:var(--tx)">${esc(cname)} (${esc(want)})</b><br><br>
       <span style="font-size:21px;font-weight:800;color:${ok ? "var(--green)" : "var(--red)"}">${ok ? "✓ MATCH" : "✗ MISMATCH"}</span>
       <br><small>${ok ? "It is safe to launch this profile." : "Mismatch — match the VPN / proxy country with the profile, or the account is at risk."}</small></div>`;
-  }catch(e){ out.innerHTML = '<p class="red">IP check failed — check your internet connection.</p>'; }
+  }catch(e){ out.innerHTML = '<p class="red">IP check failed — every IP service was unreachable. Check your internet / VPN connection, then press Check IP again.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
 function openTool(t){ if(t !== "chat") chStopSpeak(); document.body.dataset.tool = t; $("aiHub").style.display = "none"; ["mp","voice","img","vidgen","thumb","pack","transcript","chat","code"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } if(t === "img" || t === "vidgen") genMicInit(); updateCreditLabels(); }
@@ -5584,6 +5776,352 @@ async function vsGenerate(){
 
 vsConnUpdate();
 
+/* ================= Manager Studio (Social Media Manager) ================= */
+const MGR_FN = SB_URL + "/functions/v1/zordex-manager";
+const MGR_PLATS = { fb: "Facebook Reels", ig: "Instagram Reels", yt: "YouTube Shorts" };
+const MGR_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+let MGR = { loaded: false, setup: { meta: false, yt: false }, accounts: [], posts: [],
+  analytics: null, tab: "dashboard", calOffset: 0, chooseState: null };
+async function mgrCall(action, body) {
+  const s = await ensureFreshSession(false);
+  const r = await fetchT(MGR_FN, { method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + (s ? s.access_token : SB_KEY),
+      "Content-Type": "application/json" },
+    body: JSON.stringify({ action, ...(body || {}) }) });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok, j };
+}
+function mgrAcct(p) { return MGR.accounts.find(a => a.platform === p) || null; }
+function mgrFmtBytes(n) {
+  n = Number(n || 0);
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  if (n < 1073741824) return (n / 1048576).toFixed(1) + " MB";
+  return (n / 1073741824).toFixed(2) + " GB";
+}
+function mgrNum(n) { return Number(n || 0).toLocaleString("en-IN"); }
+function mgrWhen(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return isNaN(d) ? "" : d.toLocaleString("en-US",
+    { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+}
+function mgrTab(t) {
+  MGR.tab = t;
+  document.querySelectorAll("#mgrNav button[data-mgr]").forEach(b =>
+    b.classList.toggle("on", b.dataset.mgr === t));
+  ["dashboard", "posts", "calendar", "analytics", "besttime", "accounts", "upload"]
+    .forEach(x => { const el = $("mgr-" + x); if (el) el.style.display = x === t ? "" : "none"; });
+  if (!MGR.loaded) mgrLoad(false);
+}
+async function mgrLoad(force) {
+  const msg = $("mgrMsg");
+  try {
+    const [st, lp, an, lg] = await Promise.all([
+      mgrCall("status"), mgrCall("list_posts"), mgrCall("analytics"), mgrCall("logs")]);
+    if (st.j && st.j.ok) { MGR.setup = st.j.setup || MGR.setup; MGR.accounts = st.j.accounts || []; }
+    if (lp.j && lp.j.ok) MGR.posts = lp.j.posts || [];
+    if (an.j && an.j.ok) MGR.analytics = an.j.analytics;
+    MGR.loaded = true;
+    mgrRenderAll(lg.j && lg.j.ok ? lg.j.logs : []);
+    if (msg) msg.textContent = "";
+  } catch (e) {
+    if (msg) { msg.textContent = "Manager Studio could not load — check your internet and refresh."; msg.className = "msg red"; }
+  }
+}
+function mgrSetupBanner() {
+  const box = $("mgrSetup");
+  const missing = [];
+  if (!MGR.setup.meta) missing.push("Facebook / Instagram");
+  if (!MGR.setup.yt) missing.push("YouTube");
+  if (!missing.length) { box.style.display = "none"; return; }
+  box.style.display = "";
+  box.innerHTML = "⚙️ <b>Setup needed</b> — " + esc(missing.join(" and ")) +
+    " connection is being set up by the owner. You can explore Manager Studio now; connecting accounts will open as soon as setup is complete.";
+}
+function mgrChip(p, info) {
+  const name = { fb: "FB", ig: "IG", yt: "YT" }[p];
+  if (!info) return "";
+  if (info.status === "published")
+    return `<a class="mgrChip pub" href="${esc(info.url || "#")}" target="_blank" rel="noopener">${name} ✓ Live</a>`;
+  if (info.status === "failed")
+    return `<span class="mgrChip fail" title="${esc(info.error || "")}">${name} ✕ Failed</span>`;
+  if (info.status === "publishing") return `<span class="mgrChip wait">${name} … Publishing</span>`;
+  return `<span class="mgrChip wait">${name} Queued</span>`;
+}
+function mgrPostRow(post, compact) {
+  const m = post.metrics || {};
+  const views = ["fb", "ig", "yt"].reduce((s, p) => s + Number(m[p]?.views || 0), 0);
+  const likes = ["fb", "ig", "yt"].reduce((s, p) => s + Number(m[p]?.likes || 0), 0);
+  const comments = ["fb", "ig", "yt"].reduce((s, p) => s + Number(m[p]?.comments || 0), 0);
+  const chips = ["fb", "ig", "yt"].map(p => mgrChip(p, (post.platforms || {})[p])).join("");
+  const failed = ["fb", "ig", "yt"].filter(p => (post.platforms || {})[p]?.status === "failed");
+  const when = post.status === "scheduled"
+    ? "Scheduled " + mgrWhen(post.scheduled_at)
+    : post.published_at ? "Published " + mgrWhen(post.published_at)
+    : "Created " + mgrWhen(post.created_at);
+  const err = failed.map(p => (post.platforms[p].error || "")).filter(Boolean)[0];
+  return `<div class="mgrPost"><div class="mgrPostMain">
+    <b>${esc(post.title || post.file_name || "Untitled video")}</b>
+    <div class="mgrMeta">${esc(when)} · ${esc(post.status)}${post.cleaned ? " · file cleaned" : ""}</div>
+    <div style="margin-top:5px">${chips}</div>
+    ${err ? `<div class="mgrMeta" style="color:#fca5a5">${esc(err)}</div>` : ""}
+    </div>
+    <div class="mgrNums"><span>👁 <b>${mgrNum(views)}</b></span><span>♥ <b>${mgrNum(likes)}</b></span><span>💬 <b>${mgrNum(comments)}</b></span></div>
+    ${compact ? "" : `<div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${failed.length && !post.cleaned ? `<button class="btn sm" onclick="mgrRetry('${post.id}')">Retry</button>` : ""}
+      ${post.status === "scheduled" && !post.cleaned ? `<button class="btn sm" onclick="mgrRetry('${post.id}')">Publish now</button>` : ""}
+      <button class="btn sm ghost" onclick="mgrDelete('${post.id}')">Delete</button></div>`}
+    </div>`;
+}
+function mgrBestCard(p) {
+  const b = MGR.analytics?.best_time?.[p];
+  if (!b) return `<div class="card mgrAcct"><div class="plat">${MGR_PLATS[p]}</div>
+    <p class="mut">No data yet — publish a few videos first.</p></div>`;
+  const hour = ((b.hour + 6) % 24); // UTC -> Dhaka display
+  const h12 = (hour % 12 === 0 ? 12 : hour % 12) + ":00 " + (hour < 12 ? "AM" : "PM");
+  return `<div class="card mgrAcct"><div class="plat">${MGR_PLATS[p]}</div>
+    <b style="font-size:22px">${MGR_DAYS[b.dow]} · ${h12}</b>
+    <p class="mut" style="margin-top:4px">Avg views: ${mgrNum(b.avg)} · from ${b.n} post${b.n > 1 ? "s" : ""} (Dhaka time)</p></div>`;
+}
+function mgrRenderAll(logs) {
+  mgrSetupBanner();
+  const a = MGR.analytics || { totals: {}, per_platform: {}, storage_bytes: 0, saved_bytes: 0, trend: [], top: [] };
+  const t = a.totals || {};
+  $("mgrStViews").textContent = mgrNum(t.views);
+  $("mgrStPub").textContent = (t.published || 0) + " published platform posts" +
+    (t.scheduled ? " · " + t.scheduled + " scheduled" : "");
+  $("mgrStAccts").textContent = MGR.accounts.length + " / 3";
+  $("mgrStStorage").textContent = mgrFmtBytes(a.storage_bytes);
+  $("mgrStSaved").textContent = mgrFmtBytes(a.saved_bytes);
+  $("mgrPeak").innerHTML = ["fb", "ig", "yt"].map(mgrBestCard).join("");
+  $("mgrBest").innerHTML = ["fb", "ig", "yt"].map(mgrBestCard).join("");
+  const recent = MGR.posts.slice(0, 5);
+  $("mgrRecent").innerHTML = recent.length
+    ? recent.map(p => mgrPostRow(p, true)).join("")
+    : '<p class="mut">No videos yet — press <b>＋ Upload</b> to publish your first Reel / Shorts.</p>';
+  $("mgrPostList").innerHTML = MGR.posts.length
+    ? MGR.posts.map(p => mgrPostRow(p, false)).join("")
+    : '<p class="mut">No posts yet.</p>';
+  $("mgrLogs").innerHTML = (logs && logs.length)
+    ? logs.map(l => `<div class="mgrLog"><span class="${l.level === "error" ? "red" : "grn"}">${l.level === "error" ? "✕" : "✓"}</span>
+        ${esc(l.message || "")} <span class="mut">· ${esc(mgrWhen(l.created_at))}</span></div>`).join("")
+    : '<p class="mut">No activity yet.</p>';
+  // analytics
+  $("mgrAnViews").textContent = mgrNum(t.views);
+  $("mgrAnLikes").textContent = mgrNum(t.likes);
+  $("mgrAnComments").textContent = mgrNum(t.comments);
+  $("mgrAnPub").textContent = mgrNum(t.published);
+  $("mgrAnSched").textContent = (t.scheduled || 0) + " scheduled";
+  const trend = a.trend || [];
+  const maxV = Math.max(1, ...trend.map(x => x.views));
+  $("mgrTrend").innerHTML = trend.length ? trend.map(x =>
+    `<div class="col"><div class="bar" style="height:${Math.max(3, Math.round(x.views / maxV * 100))}px" title="${esc(x.date)}: ${mgrNum(x.views)} views"></div><small>${esc(x.date.slice(5))}</small></div>`).join("")
+    : '<p class="mut">No data yet.</p>';
+  const totalViews = Math.max(1, t.views || 0);
+  $("mgrShare").innerHTML = ["fb", "ig", "yt"].map(p => {
+    const pp = (a.per_platform || {})[p] || { views: 0, posts: 0 };
+    const pct = Math.round((pp.views || 0) / totalViews * 100);
+    return `<div><b>${MGR_PLATS[p]}</b> <span class="mut">${mgrNum(pp.views)} views · ${pct}% · ${pp.posts} posts</span>
+      <div class="mgrBar"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+  $("mgrTop").innerHTML = (a.top && a.top.length)
+    ? a.top.map((x, i) => `<div class="mgrPost"><div class="mgrPostMain">
+        <b>#${i + 1} ${esc(x.title || "Untitled")}</b>
+        <div class="mgrMeta">${esc(mgrWhen(x.published_at))}</div></div>
+        <div class="mgrNums"><span>👁 <b>${mgrNum(x.views)}</b></span><span>♥ <b>${mgrNum(x.likes)}</b></span></div></div>`).join("")
+    : '<p class="mut">No published videos yet.</p>';
+  mgrRenderAccounts();
+  mgrRenderPlatPick();
+  mgrRenderCal();
+}
+function mgrRenderAccounts() {
+  const cards = [
+    { p: "fb", connect: "meta", ready: MGR.setup.meta,
+      desc: "Facebook Pages API — Reels publishing + views" },
+    { p: "ig", connect: "meta", ready: MGR.setup.meta,
+      desc: "Instagram API — Reels publishing + insights (via your Facebook Page)" },
+    { p: "yt", connect: "yt", ready: MGR.setup.yt,
+      desc: "YouTube Data API — Shorts upload + views sync" },
+  ];
+  $("mgrAccts").innerHTML = cards.map(c => {
+    const acct = mgrAcct(c.p);
+    if (acct) return `<div class="card mgrAcct"><div class="plat">${MGR_PLATS[c.p]}</div>
+      <span class="mgrChip pub">● Connected</span>
+      <p style="margin:8px 0 2px"><b>${esc(acct.account_name || acct.account_id || "")}</b></p>
+      <p class="mut" style="font-size:13px">${esc(c.desc)}</p>
+      <button class="btn sm ghost" style="margin-top:12px" onclick="mgrDisconnect('${c.p}')">Disconnect</button></div>`;
+    return `<div class="card mgrAcct"><div class="plat">${MGR_PLATS[c.p]}</div>
+      <span class="mgrChip wait">○ Not connected</span>
+      <p class="mut" style="font-size:13.5px;margin-top:8px">${esc(c.desc)}</p>
+      ${c.ready
+        ? `<button class="btn sm" style="margin-top:12px" onclick="mgrConnect('${c.connect}', this)">Connect</button>`
+        : `<button class="btn sm locked" style="margin-top:12px" disabled>Setup needed</button>`}
+      </div>`;
+  }).join("");
+}
+function mgrRenderPlatPick() {
+  $("mgrPlatPick").innerHTML = ["fb", "ig", "yt"].map(p => {
+    const acct = mgrAcct(p);
+    return `<label class="${acct ? "" : "off"}">
+      <input type="checkbox" id="mgrPick_${p}" ${acct ? "checked" : "disabled"}>
+      ${MGR_PLATS[p]}${acct ? "" : " (not connected)"}</label>`;
+  }).join("");
+}
+function mgrRenderCal() {
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth() + MGR.calOffset, 1);
+  const year = base.getFullYear(), month = base.getMonth();
+  $("mgrCalTitle").textContent = base.toLocaleString("en-US", { month: "long", year: "numeric" });
+  const firstDow = new Date(year, month, 1).getDay();
+  const days = new Date(year, month + 1, 0).getDate();
+  const byDay = {};
+  MGR.posts.forEach(post => {
+    const iso = post.status === "scheduled" ? post.scheduled_at : post.published_at;
+    if (!iso) return;
+    const d = new Date(iso);
+    if (d.getFullYear() === year && d.getMonth() === month) {
+      (byDay[d.getDate()] = byDay[d.getDate()] || []).push(post);
+    }
+  });
+  let html = MGR_DAYS.map(d => `<div class="mgrCalHead">${d}</div>`).join("");
+  for (let i = 0; i < firstDow; i++) html += '<div class="mgrDay" style="opacity:.25"></div>';
+  for (let d = 1; d <= days; d++) {
+    const today = d === now.getDate() && month === now.getMonth() && year === now.getFullYear();
+    const evs = (byDay[d] || []).map(post =>
+      `<span class="ev ${post.status === "scheduled" ? "" : "pub"}" title="${esc(post.title || "")}">${esc(post.title || "Video")}</span>`).join("");
+    html += `<div class="mgrDay${today ? " today" : ""}"><div class="dnum">${d}</div>${evs}</div>`;
+  }
+  $("mgrCal").innerHTML = html;
+}
+function mgrCalMove(n) { MGR.calOffset += n; mgrRenderCal(); }
+async function mgrConnect(platform, btn) {
+  if (btn) btn.disabled = true;
+  const { j } = await mgrCall("connect_url", { platform });
+  if (j && j.ok && j.url) { window.location.href = j.url; return; }
+  if (btn) btn.disabled = false;
+  const msg = $("mgrMsg");
+  msg.textContent = j && j.error === "setup_needed"
+    ? "Setup needed — the owner is still connecting this app. Please try again later."
+    : "Could not start the connection — try again.";
+  msg.className = "msg red";
+}
+async function mgrDisconnect(p) {
+  if (!confirm("Disconnect " + MGR_PLATS[p] + "?")) return;
+  await mgrCall("disconnect", { platform: p });
+  mgrLoad(true);
+}
+async function mgrSync(btn) {
+  if (btn) { btn.disabled = true; btn.textContent = "Syncing…"; }
+  await mgrCall("sync_views");
+  if (btn) { btn.disabled = false; btn.textContent = "Sync Views"; }
+  mgrLoad(true);
+}
+async function mgrRetry(id) {
+  const msg = $("mgrMsg");
+  msg.textContent = "Publishing… this can take a minute."; msg.className = "msg";
+  const { j } = await mgrCall("publish_now", { post_id: id });
+  msg.textContent = j && j.ok ? "✓ Published." :
+    "Publish problem: " + mgrErrText(j);
+  msg.className = "msg " + (j && j.ok ? "grn" : "red");
+  mgrLoad(true); loadV2().catch(() => {});
+}
+async function mgrDelete(id) {
+  if (!confirm("Delete this post record and its stored video?")) return;
+  await mgrCall("delete_post", { post_id: id });
+  mgrLoad(true);
+}
+function mgrErrText(j) {
+  const e = (j && j.error) || "unknown_error";
+  if (e === "no_active_plan") return "an active plan is required to publish — buy a package from Plan / Credit.";
+  if (e === "insufficient_credits") return "not enough credits (need " + (j.needed || "") + ", balance " + (j.balance ?? "") + ").";
+  if (e === "setup_needed") return "setup needed — the owner is still connecting this app.";
+  return e;
+}
+async function mgrUpload(schedule) {
+  const msg = $("mgrUpMsg");
+  const file = $("mgrFile").files[0];
+  const title = $("mgrTitle").value.trim();
+  const caption = $("mgrCaption").value.trim();
+  const platforms = ["fb", "ig", "yt"].filter(p => $("mgrPick_" + p) && $("mgrPick_" + p).checked);
+  const when = $("mgrWhen").value;
+  const fail = (t) => { msg.textContent = t; msg.className = "msg red"; };
+  if (!file) return fail("Choose a video file first.");
+  if (file.size > 500 * 1024 * 1024) return fail("Video is too large — max 500 MB.");
+  if (!title) return fail("Write a title.");
+  if (!platforms.length) return fail("Select at least one connected platform (Accounts tab).");
+  if (schedule && !when) return fail("Pick a date and time for the schedule.");
+  const btns = [$("mgrPubBtn"), $("mgrSchBtn")];
+  btns.forEach(b => { if (b) b.disabled = true; });
+  try {
+    msg.textContent = "Preparing upload…"; msg.className = "msg";
+    const up = await mgrCall("upload_url", { file_name: file.name, file_size: file.size });
+    if (!up.j || !up.j.ok) throw new Error(mgrErrText(up.j));
+    msg.textContent = "Uploading video (" + mgrFmtBytes(file.size) + ")…";
+    const put = await fetch(up.j.signed_url, { method: "PUT",
+      headers: { "Content-Type": file.type || "video/mp4", "x-upsert": "true" }, body: file });
+    if (!put.ok) throw new Error("video upload failed (" + put.status + ")");
+    msg.textContent = schedule ? "Scheduling…" : "Publishing to " + platforms.length +
+      " platform(s)… this can take a minute.";
+    const { j } = await mgrCall("create_post", {
+      title, caption, video_path: up.j.path, file_name: file.name, file_size: file.size,
+      platforms, scheduled_at: schedule && when ? new Date(when).toISOString() : null });
+    if (j && j.ok) {
+      msg.textContent = schedule ? "✓ Scheduled — it will publish automatically."
+        : "✓ Published! Credits were charged only for platforms that went live.";
+      msg.className = "msg grn";
+      $("mgrFile").value = ""; $("mgrTitle").value = ""; $("mgrCaption").value = ""; $("mgrWhen").value = "";
+    } else {
+      msg.textContent = "Post saved, but publishing had a problem: " + mgrErrText(j) +
+        " — see the Posts tab to retry.";
+      msg.className = "msg red";
+    }
+  } catch (e) {
+    fail("Upload problem: " + (e.message || e));
+  }
+  btns.forEach(b => { if (b) b.disabled = false; });
+  mgrLoad(true); loadV2().catch(() => {});
+}
+async function mgrHandleReturn() {
+  const q = new URLSearchParams(window.location.search);
+  const m = q.get("manager");
+  if (!m) return;
+  history.replaceState(null, "", window.location.pathname);
+  go("manager");
+  const msg = $("mgrMsg");
+  if (m === "connected") {
+    msg.textContent = "✓ Account connected successfully."; msg.className = "msg grn";
+    mgrTab("accounts"); mgrLoad(true);
+  } else if (m === "choose" && q.get("state")) {
+    mgrTab("accounts");
+    const { j } = await mgrCall("pending_choices", { state: q.get("state") });
+    if (j && j.ok && j.choices.length) {
+      MGR.chooseState = q.get("state");
+      $("mgrChoose").innerHTML = `<div class="card" style="margin-bottom:18px"><h3>Choose your Facebook Page</h3>
+        <p class="mut">You manage more than one Page — pick the one Manager Studio should post to.</p>` +
+        j.choices.map(c => `<div class="mgrPost"><div class="mgrPostMain"><b>${esc(c.name)}</b>
+          <div class="mgrMeta">${c.instagram ? "Instagram: @" + esc(c.instagram) : "No Instagram linked"}</div></div>
+          <button class="btn sm" onclick="mgrChoosePage('${esc(c.page_id)}')">Use this Page</button></div>`).join("") +
+        `</div>`;
+    }
+    mgrLoad(true);
+  } else if (m === "error") {
+    msg.textContent = "Connection failed — please try connecting again from the Accounts tab.";
+    msg.className = "msg red";
+    mgrTab("accounts"); mgrLoad(true);
+  }
+}
+async function mgrChoosePage(pageId) {
+  const { j } = await mgrCall("select_account", { state: MGR.chooseState, page_id: pageId });
+  if (j && j.ok) {
+    $("mgrChoose").innerHTML = "";
+    const msg = $("mgrMsg");
+    msg.textContent = "✓ Page connected successfully."; msg.className = "msg grn";
+  }
+  mgrLoad(true);
+}
+
+
 /* ---------- layout v2: topbar / search / dashboard cards ---------- */
 const PAGE_META = {
   dashboard: ["Dashboard", null],
@@ -5592,6 +6130,7 @@ const PAGE_META = {
   checkip: ["Check IP", "Check whether the VPN/proxy country MATCHES your profile"],
   aitools: ["AI Tools", "All AI tools in one place — open the one you need"],
   studio: ["Video Studio", "Shorts, long videos and Master Prompt in one box"],
+  manager: ["Manager Studio", "Publish Reels and Shorts to Facebook, Instagram and YouTube — schedule, analytics, best time"],
   pay: ["Plan / Credit", "Buy a package, check your credit balance, send payment"],
   settings: ["Settings", "Manage your account, password and Gmail"]
 };

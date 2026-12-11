@@ -360,7 +360,9 @@ Demo customers are marked <b>DEMO</b>; prices are placeholders — set the real 
   • <b>GROQ_KEY / OPENROUTER_KEY</b> = free chat/code backup (runs after Gemini, before Grok — get keys from console.groq.com and openrouter.ai)<br>
   • <b>FAL_KEY</b> = Thumbnail / Premium image background (fal.ai), later Video Studio video<br>
   • <b>ELEVENLABS_KEY</b> = Premium voice + file transcript<br>
-  • <b>POLLINATIONS_KEY</b> = last backup engine (runs if the engines above are missing or busy)</p>
+  • <b>POLLINATIONS_KEY</b> = last backup engine (runs if the engines above are missing or busy)<br>
+  • <b>META_APP_ID / META_APP_SECRET</b> = Manager Studio Facebook + Instagram connect (create an app at developers.facebook.com → App ID + App Secret; add the redirect URI shown in Manager Studio setup)<br>
+  • <b>GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET</b> = Manager Studio YouTube connect (Google Cloud Console → APIs &amp; Services → Credentials → OAuth client ID, enable YouTube Data API v3)</p>
   <div id="keysBox"><p class="mut small">Loading…</p></div>
   <p class="small" id="keysMsg" style="margin-top:8px"></p>
   <hr style="border-color:var(--line);margin:16px 0">
@@ -925,7 +927,10 @@ async function v2SaveModels(){
 const KEY_ROWS = [["FAL_KEY","fal.ai (Veo / Nano Banana)"],["ELEVENLABS_KEY","ElevenLabs voice"],
   ["GEMINI_KEY","Google Gemini"],["GROQ_KEY","Groq chat/code (free)"],
   ["OPENROUTER_KEY","OpenRouter chat/code (free models)"],["GROK_KEYS","Grok chat"],
-  ["POLLINATIONS_KEY","Pollinations (image/chat)"],["MUSE_KEY","Muse chat"]];
+  ["POLLINATIONS_KEY","Pollinations (image/chat)"],["MUSE_KEY","Muse chat"],
+  ["META_APP_ID","Meta App ID (Manager Studio FB/IG)"],["META_APP_SECRET","Meta App Secret (Manager Studio)"],
+  ["GOOGLE_CLIENT_ID","Google OAuth Client ID (Manager Studio YouTube)"],
+  ["GOOGLE_CLIENT_SECRET","Google OAuth Client Secret (Manager Studio)"]];
 function keyBadge(set){
   return set ? '<span class="badge b-active">● Set</span>'
              : '<span class="badge b-blocked">○ Not set</span>';
