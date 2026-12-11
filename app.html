@@ -1162,6 +1162,10 @@
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .mgrDay .ev.pub{ background:rgba(34,197,94,.15); border-color:rgba(34,197,94,.45); }
   .mgrAcct{ text-align:left; }
+  .mgrAcctHead{ display:flex; gap:12px; align-items:center; }
+  .mgrAcctHead img{ width:52px; height:52px; border-radius:50%; object-fit:cover;
+    border:2px solid var(--acc); flex:none; }
+  .mgrAcctHead .fol{ font-size:24px; font-weight:800; line-height:1.1; }
   .mgrAcct .plat{ font-size:17px; font-weight:800; margin-bottom:4px; }
   .mgrSetup{ border:1px solid rgba(245,158,11,.5); background:rgba(245,158,11,.10);
     border-radius:14px; padding:16px 18px; margin-bottom:18px; font-size:14.5px; }
@@ -1902,6 +1906,10 @@
           <div class="card mgrStat"><small>Active Storage</small><b id="mgrStStorage">—</b><small>Videos waiting to publish</small></div>
           <div class="card mgrStat"><small>Auto-Deleted Saved</small><b id="mgrStSaved">—</b><small>Auto-freed after publish</small></div>
         </div>
+        <div class="card" style="margin-bottom:18px"><h3>Connected Accounts</h3>
+          <div class="mgrGrid3" id="mgrDashAccts" style="margin:0"><p class="mut">Loading…</p></div></div>
+        <div class="card" style="margin-bottom:18px"><h3>Recent Posts on Your Accounts</h3>
+          <div id="mgrPagePosts"><p class="mut">Loading…</p></div></div>
         <div class="card" style="margin-bottom:18px"><h3>Peak View Windows by Platform</h3>
           <div class="mgrGrid3" id="mgrPeak" style="margin:0"><p class="mut">Publish a few videos and your best posting windows will appear here.</p></div>
         </div>
@@ -5787,7 +5795,7 @@ const MGR_FN = SB_URL + "/functions/v1/zordex-manager";
 const MGR_PLATS = { fb: "Facebook Reels", ig: "Instagram Reels", yt: "YouTube Shorts" };
 const MGR_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 let MGR = { loaded: false, setup: { meta: false, yt: false }, accounts: [], posts: [],
-  analytics: null, tab: "dashboard", calOffset: 0, chooseState: null };
+  analytics: null, pageInfo: {}, tab: "dashboard", calOffset: 0, chooseState: null };
 async function mgrCall(action, body) {
   const s = await ensureFreshSession(false);
   const r = await fetchT(MGR_FN, { method: "POST",
@@ -5823,11 +5831,13 @@ function mgrTab(t) {
 async function mgrLoad(force) {
   const msg = $("mgrMsg");
   try {
-    const [st, lp, an, lg] = await Promise.all([
-      mgrCall("status"), mgrCall("list_posts"), mgrCall("analytics"), mgrCall("logs")]);
+    const [st, lp, an, lg, pi] = await Promise.all([
+      mgrCall("status"), mgrCall("list_posts"), mgrCall("analytics"), mgrCall("logs"),
+      mgrCall("page_info", { refresh: !!force })]);
     if (st.j && st.j.ok) { MGR.setup = st.j.setup || MGR.setup; MGR.accounts = st.j.accounts || []; }
     if (lp.j && lp.j.ok) MGR.posts = lp.j.posts || [];
     if (an.j && an.j.ok) MGR.analytics = an.j.analytics;
+    if (pi.j && pi.j.ok) MGR.pageInfo = pi.j.accounts || {};
     MGR.loaded = true;
     mgrRenderAll(lg.j && lg.j.ok ? lg.j.logs : []);
     if (msg) msg.textContent = "";
@@ -5890,6 +5900,43 @@ function mgrBestCard(p) {
     <b style="font-size:22px">${MGR_DAYS[b.dow]} · ${h12}</b>
     <p class="mut" style="margin-top:4px">Avg views: ${mgrNum(b.avg)} · from ${b.n} post${b.n > 1 ? "s" : ""} (Dhaka time)</p></div>`;
 }
+function mgrRenderDashAccounts() {
+  const box = $("mgrDashAccts"), pbox = $("mgrPagePosts");
+  if (!box) return;
+  if (!MGR.accounts.length) {
+    box.innerHTML = '<p class="mut">No account connected yet — go to <b>Accounts</b> and press Connect. Your Page name, followers and old posts will show here.</p>';
+    if (pbox) pbox.innerHTML = '<p class="mut">Connect an account to see its recent posts here.</p>';
+    return;
+  }
+  box.innerHTML = MGR.accounts.map(a => {
+    const info = MGR.pageInfo[a.platform] || a.account_info || {};
+    const folLabel = a.platform === "yt" ? "subscribers" : "followers";
+    return `<div class="card mgrAcct"><div class="mgrAcctHead">
+      ${info.picture ? `<img src="${esc(info.picture)}" alt="">` : ""}
+      <div><div class="plat">${esc(info.name || a.account_name || MGR_PLATS[a.platform])}</div>
+      <span class="mgrChip pub">● ${MGR_PLATS[a.platform]}</span></div></div>
+      <div class="fol" style="margin-top:10px">${info.followers != null ? mgrNum(info.followers) : "—"}</div>
+      <small class="mut">${folLabel}${info.media_count != null ? " · " + mgrNum(info.media_count) + (a.platform === "yt" ? " videos" : " posts") : ""}</small>
+      ${info.error ? `<p class="mut" style="color:#fca5a5;font-size:13px;margin-top:6px">Could not refresh: ${esc(info.error)}</p>` : ""}
+      ${info.link ? `<p style="margin-top:8px"><a href="${esc(info.link)}" target="_blank" rel="noopener">Open account ↗</a></p>` : ""}
+      </div>`;
+  }).join("");
+  const all = [];
+  MGR.accounts.forEach(a => {
+    const info = MGR.pageInfo[a.platform] || a.account_info || {};
+    (info.posts || []).forEach(post => all.push({ ...post, platform: a.platform }));
+  });
+  all.sort((x, y) => String(y.created_time || "").localeCompare(String(x.created_time || "")));
+  if (pbox) pbox.innerHTML = all.length ? all.slice(0, 10).map(post => `
+    <div class="mgrPost"><div class="mgrPostMain">
+      <b>${esc((post.text || "(no caption)").slice(0, 140))}</b>
+      <div class="mgrMeta">${MGR_PLATS[post.platform]} · ${esc(mgrWhen(post.created_time))}
+      ${post.url ? ` · <a href="${esc(post.url)}" target="_blank" rel="noopener">View post ↗</a>` : ""}</div></div>
+      <div class="mgrNums">${post.views != null ? `<span>👁 <b>${mgrNum(post.views)}</b></span>` : ""}
+      <span>♥ <b>${mgrNum(post.likes)}</b></span><span>💬 <b>${mgrNum(post.comments)}</b></span>
+      ${post.shares ? `<span>↗ <b>${mgrNum(post.shares)}</b></span>` : ""}</div></div>`).join("")
+    : '<p class="mut">No old posts found on the connected account yet — or Facebook did not share them. Press Refresh in Posts to try again.</p>';
+}
 function mgrRenderAll(logs) {
   mgrSetupBanner();
   const a = MGR.analytics || { totals: {}, per_platform: {}, storage_bytes: 0, saved_bytes: 0, trend: [], top: [] };
@@ -5937,6 +5984,7 @@ function mgrRenderAll(logs) {
         <div class="mgrMeta">${esc(mgrWhen(x.published_at))}</div></div>
         <div class="mgrNums"><span>👁 <b>${mgrNum(x.views)}</b></span><span>♥ <b>${mgrNum(x.likes)}</b></span></div></div>`).join("")
     : '<p class="mut">No published videos yet.</p>';
+  mgrRenderDashAccounts();
   mgrRenderAccounts();
   mgrRenderPlatPick();
   mgrRenderCal();
