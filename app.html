@@ -1595,6 +1595,145 @@
     .mgrStat b{font-size:20px !important}.pkgPrice{font-size:24px !important}
     .notifPanel{width:calc(100vw - 16px) !important}
   }
+
+  /* ===== ZORDEX LANDING COLOR + LOGO, lighter soft purple (owner: color aro lite; layout unchanged) ===== */
+  :root{
+    --bg:#22104a; --panel:#2f1858; --panel2:#281450; --in:#25124a;
+    --line:rgba(167,139,250,.38); --line2:rgba(167,139,250,.38);
+    --tx:#ffffff; --mut:#dcd0f7;
+    --acc:#a855f7; --acc2:#7c3aed; --accD:#ffffff;
+    --glass:rgba(47,24,88,.88);
+    --green:#4ade80; --red:#fb7185; --wa:#7c3aed;
+  }
+  body{
+    background:
+      radial-gradient(760px 460px at 92% -10%,rgba(139,92,246,.30),transparent 62%),
+      radial-gradient(680px 440px at -12% 108%,rgba(124,58,237,.26),transparent 62%),
+      linear-gradient(180deg,#2c165c,#22104a 52%,#1b0d3d);
+    background-attachment:fixed; color:var(--tx);
+  }
+  body[data-page="aitools"],body[data-page="studio"],body[data-page="pay"],body[data-page="manager"]{ --acc:#a855f7; --acc2:#7c3aed; --accD:#ffffff; }
+  /* tool accents kept subtle */
+  body[data-tool="voice"]{ --acc:#34d399; --acc2:#10b981; --accD:#ffffff; }
+  body[data-tool="img"],body[data-tool="thumb"]{ --acc:#fb923c; --acc2:#f97316; --accD:#ffffff; }
+  ::selection{ background:#7c3aed; color:#fff; }
+  ::-webkit-scrollbar-thumb{ background:rgba(167,139,250,.55); border:2px solid #22104a; }
+  h1,h2,h3,h4{ color:#fff; font-weight:800; }
+  .card,.toolcard,.prof,.planrow,.acctrow,.chside,.lockbox,.cred,.recentRow,.idgrid .cell,.plans3 .p,.shortcutCard,.agentCard,.mgrCard,.dashCard{
+    background:linear-gradient(160deg,rgba(192,132,252,.10),rgba(255,255,255,.02)),#2f1858;
+    border:1px solid rgba(167,139,250,.38); border-radius:16px;
+    box-shadow:0 14px 34px rgba(10,2,32,.42),inset 0 1px 0 rgba(221,214,254,.12);
+  }
+  .toolcard:hover,.prof:hover,.planrow:hover,.acctrow:hover,.recentRow:hover,.shortcutCard:hover{
+    border-color:rgba(168,85,247,.72);
+    box-shadow:0 16px 38px rgba(5,0,18,.5),0 0 22px -8px rgba(124,58,237,.8);
+  }
+  .btn{
+    background:linear-gradient(135deg,#7c3aed,#a855f7);
+    color:#fff; border:1px solid rgba(196,181,253,.35); border-radius:14px;
+    box-shadow:0 9px 22px rgba(5,0,18,.45),0 0 16px -7px rgba(124,58,237,.9);
+  }
+  .btn:hover{ filter:brightness(1.09); }
+  .btn.ghost{ background:rgba(139,92,246,.12); border:1px solid rgba(167,139,250,.45); color:var(--tx); box-shadow:none; }
+  .btn.ghost:hover{ border-color:#a855f7; color:#e9d5ff; }
+  .btn.red{ background:linear-gradient(135deg,#fb7185,#e11d48); color:#fff1f2; }
+  .btn.wa{ background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff; }
+  .btn.locked{ background:rgba(124,58,237,.05); color:var(--mut); border:1px dashed rgba(139,92,246,.38); }
+  input,select,textarea{ background:#25124a; border:1px solid rgba(167,139,250,.38); color:var(--tx); border-radius:12px; }
+  input::placeholder,textarea::placeholder{ color:#b7a6e0; }
+  input:focus,select:focus,textarea:focus{ border-color:#a855f7; box-shadow:0 0 0 3px rgba(124,58,237,.25); }
+  select option{ background:#2f1858; color:var(--tx); }
+  fieldset{ border-color:rgba(167,139,250,.38); background:rgba(139,92,246,.07); }
+  hr{ border-top-color:rgba(167,139,250,.32) !important; }
+  aside{
+    background:linear-gradient(180deg,rgba(47,24,88,.96),rgba(34,16,74,.98));
+    border-right:1px solid rgba(167,139,250,.38);
+    box-shadow:12px 0 34px rgba(5,0,18,.4);
+  }
+  /* Landing logo: italic bold white "Zordex", purple Z */
+  aside .logo,#authGate .logo,.mobBrand b{
+    background:none; -webkit-background-clip:initial; background-clip:initial;
+    color:#ffffff; font-style:italic; font-weight:800; letter-spacing:.2px;
+    filter:none; text-transform:none;
+  }
+  aside .logo::first-letter,#authGate .logo::first-letter,.mobBrand b::first-letter{
+    color:#a855f7;
+  }
+  .brandSub{ color:#dcd0f7; }
+  .hexlogo{
+    background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff;
+    border:1px solid rgba(196,181,253,.4); border-radius:13px;
+    box-shadow:0 8px 20px rgba(5,0,18,.45),0 0 16px -7px rgba(124,58,237,.9);
+  }
+  .mi{ color:#ede9fe; }
+  .mi:hover{ background:rgba(124,58,237,.14); color:#fff; }
+  .mi.on{
+    background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff;
+    box-shadow:0 9px 24px rgba(5,0,18,.5),0 0 18px -6px rgba(124,58,237,.95);
+  }
+  .mobNav{ background:rgba(40,20,80,.96); border:1px solid rgba(167,139,250,.42); }
+  .mobNav button.on{ background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff; }
+  .avatar{
+    background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff;
+    box-shadow:0 0 0 2px #a855f7,0 5px 16px rgba(5,0,18,.5);
+  }
+  .toggle button{ background:rgba(139,92,246,.12); border-color:rgba(167,139,250,.38); color:var(--tx); }
+  .toggle button.on{
+    background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff;
+    border-color:rgba(196,181,253,.4); box-shadow:0 9px 22px rgba(5,0,18,.45);
+  }
+  .cc,.credTag,.planBadge,.badge,.pill{
+    background:rgba(124,58,237,.20); color:#e9d5ff;
+    border:1px solid rgba(168,85,247,.45); border-radius:999px;
+  }
+  .stat-grid b,#credBal,#payBal,#vsBal,.credBig{
+    background:linear-gradient(92deg,#e9d5ff,#c084fc 58%,#a855f7);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .bannerAnnounce{
+    background:linear-gradient(135deg,rgba(124,58,237,.24),rgba(76,29,149,.12));
+    border:1px solid rgba(168,85,247,.5);
+  }
+  .goldCard{ --acc:#a855f7; --acc2:#7c3aed; --accD:#fff; border-color:rgba(168,85,247,.52); }
+  .chconv:hover{ background:rgba(124,58,237,.12); }
+  .chconv.on{ background:rgba(124,58,237,.20); border-color:#a855f7; }
+  #chList>div[style*="flex-end"]{
+    background:linear-gradient(135deg,#7c3aed,#a855f7) !important; color:#fff !important;
+  }
+  #chList>div[style*="flex-start"]{
+    background:#2f1858 !important; border:1px solid rgba(167,139,250,.38) !important; color:var(--tx) !important;
+  }
+  /* Landing WhatsApp: purple rounded-square */
+  .waFloat{
+    background:linear-gradient(135deg,#7c3aed,#a855f7); border-radius:16px;
+    box-shadow:0 10px 24px rgba(5,0,18,.55),0 0 18px -7px rgba(124,58,237,.95);
+  }
+  .waFloat .waTip{ background:#2f1858; color:#fff; border-color:rgba(167,139,250,.45); }
+  .supFloat{ background:linear-gradient(135deg,#7c3aed,#a855f7); }
+
+  /* File attach: compact chip, contained previews (no big default box / overflow) */
+  input[type="file"]{ max-width:100%; min-width:0; font-size:13px; padding:7px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; }
+  input[type="file"]::file-selector-button{ background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff; border:0; border-radius:99px; padding:7px 14px; margin-right:10px; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+  input[type="file"]::file-selector-button:hover{ filter:brightness(1.12); }
+  #payProofBox{ max-width:100%; overflow:hidden; }
+  #payProofImg{ width:auto !important; max-width:100%; max-height:160px; object-fit:contain; border-radius:12px; }
+  .mgrFileChip{ display:flex; gap:12px; align-items:center; max-width:100%; margin-top:10px; padding:10px 12px; background:var(--panel2); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .mgrFileChip video{ width:56px; height:72px; flex:none; object-fit:cover; border-radius:9px; background:#000; }
+  .mgrFileChip .mfInf{ flex:1; min-width:0; }
+  .mgrFileChip .mfName{ display:block; font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mgrFileChip .mfSize{ display:block; color:var(--mut); font-size:12.5px; margin-top:2px; }
+  .vedFileLine{ max-width:100%; min-width:0; overflow:hidden; }
+  .vedFileLine > *{ min-width:0; max-width:100%; }
+  .vedFileLine span,.vedFileLine b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .vsAttachChip{ max-width:calc(100% - 8px); box-sizing:border-box; }
+  .vsAttachChip > span{ min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .vsAttachChip b{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #mp_fileinfo{ max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #vedOutImg{ width:auto; max-width:100%; max-height:320px; object-fit:contain; }
+  .gal img,.galCard img{ max-height:260px; object-fit:cover; }
+  #thCanvas{ max-height:360px; object-fit:contain; }
+  .supPanel{ background:linear-gradient(165deg,#341c66,#22104a); border-color:rgba(167,139,250,.45); }
+  .mobMoreCard{ background:linear-gradient(170deg,#3a2070,#22104a); border-top-color:rgba(167,139,250,.5); }
 </style>
 </head>
 <body data-page="dashboard">
@@ -1626,7 +1765,7 @@
 
 <!-- ============ AUTH GATE ============ -->
 <div id="authGate">
-  <div class="logo">ZORDEX</div>
+  <div class="logo">Zordex</div>
   <p class="tag">Multi-profile browser, VPN and AI Tools — one professional tool.<br>Sign up first; the full workspace opens after that.</p>
   <div id="backAcct" style="display:none;margin-bottom:14px"><button class="btn ghost sm" onclick="backToAccount()">← Back to current account</button></div>
   <div class="toggle">
@@ -1683,7 +1822,7 @@
 <!-- ============ APP SHELL ============ -->
 <div id="shell">
   <aside>
-    <div class="brand"><div class="hexlogo">✦</div><div><div class="logo">ZORDEX</div><div class="brandSub">AI TOOLS</div></div></div>
+    <div class="brand"><div class="hexlogo">✦</div><div><div class="logo">Zordex</div><div class="brandSub">AI TOOLS</div></div></div>
     <nav class="sidenav">
     <button class="mi on" data-p="dashboard" onclick="go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Dashboard</span></button>
     <button class="mi" data-p="profiles" onclick="go('profiles')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>Browser Profiles</span></button>
@@ -1702,7 +1841,7 @@
   </aside>
   <main>
     <header id="topbar">
-      <div class="mobBrand"><div class="hexlogo">✦</div><b>ZORDEX</b></div>
+      <div class="mobBrand"><div class="hexlogo">✦</div><b>Zordex</b></div>
       <div class="tbTitle"><h1 id="pgTitle">Dashboard</h1><p id="pgSub">Welcome back — here's your ZORDEX overview</p></div>
       <div class="tbRight">
         <div class="tbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="globalSearch" placeholder="Search tools, profiles..." oninput="zxSearch(this.value)"></div>
@@ -2566,7 +2705,7 @@
               <div class="vedResult" id="vedResult">
                 <h3>✅ Your edited video</h3>
                 <video id="vedOutVideo" controls playsinline></video>
-                <img id="vedOutImg" alt="Edited GIF" style="display:none;max-width:100%;border-radius:12px">
+                <img id="vedOutImg" alt="Edited GIF" style="display:none;width:auto;max-width:100%;max-height:320px;object-fit:contain;border-radius:12px">
                 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
                   <a class="btn" id="vedDownload" href="#" download="zordex-edited-video.mp4">⬇ Download MP4</a>
                   <span class="mut" id="vedOutInfo" style="font-size:13.5px"></span>
@@ -2619,7 +2758,7 @@
           <label>Upload the payment screenshot (required)</label>
           <input type="file" id="pay_proof" accept="image/*" onchange="payProofPick(this)">
           <div id="payProofBox" style="display:none;margin-top:10px">
-            <img id="payProofImg" alt="Payment screenshot" style="max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line)">
+            <img id="payProofImg" alt="Payment screenshot" style="width:auto;max-width:100%;max-height:160px;object-fit:contain;border-radius:12px;border:1px solid var(--line)">
             <p class="mut" style="font-size:13px;margin-top:6px">✅ Screenshot selected — press Send payment and it goes to the admin.</p>
           </div>
           <button class="btn" id="payBtn" style="width:100%;margin-top:16px" onclick="paySend()">Send payment</button>
@@ -2768,7 +2907,8 @@
       <div id="mgr-upload" style="display:none">
         <div class="card"><h3>Upload New Video</h3>
           <label>Video file (MP4 recommended, max 500 MB)</label>
-          <input type="file" id="mgrFile" accept="video/*">
+          <input type="file" id="mgrFile" accept="video/*" onchange="mgrFilePick(this)">
+          <div class="mgrFileChip" id="mgrFileChip" style="display:none"><video id="mgrFilePrev" muted playsinline preload="metadata"></video><span class="mfInf"><span class="mfName" id="mgrFileName"></span><span class="mfSize" id="mgrFileSize"></span></span></div>
           <label>Title</label>
           <input id="mgrTitle" placeholder="Video title">
           <label>Caption + hashtags</label>
@@ -7141,6 +7281,19 @@ function mgrErrText(j) {
   if (e === "setup_needed") return "setup needed — the owner is still connecting this app.";
   return e;
 }
+let MGR_FILE_URL = "";
+function mgrFilePick(inp) {
+  const chip = $("mgrFileChip"), prev = $("mgrFilePrev");
+  const f = inp && inp.files && inp.files[0];
+  if (MGR_FILE_URL) { URL.revokeObjectURL(MGR_FILE_URL); MGR_FILE_URL = ""; }
+  if (!f) { chip.style.display = "none"; prev.removeAttribute("src"); return; }
+  $("mgrFileName").textContent = f.name;
+  $("mgrFileName").title = f.name;
+  $("mgrFileSize").textContent = (f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(f.size / 1024)) + " KB") + " · ready to publish";
+  MGR_FILE_URL = URL.createObjectURL(f);
+  prev.src = MGR_FILE_URL;
+  chip.style.display = "flex";
+}
 async function mgrUpload(schedule) {
   const msg = $("mgrUpMsg");
   const file = $("mgrFile").files[0];
@@ -7173,7 +7326,7 @@ async function mgrUpload(schedule) {
       msg.textContent = schedule ? "✓ Scheduled — it will publish automatically."
         : "✓ Published! Credits were charged only for platforms that went live.";
       msg.className = "msg grn";
-      $("mgrFile").value = ""; $("mgrTitle").value = ""; $("mgrCaption").value = ""; $("mgrWhen").value = "";
+      $("mgrFile").value = ""; mgrFilePick($("mgrFile")); $("mgrTitle").value = ""; $("mgrCaption").value = ""; $("mgrWhen").value = "";
     } else {
       msg.textContent = "Post saved, but publishing had a problem: " + mgrErrText(j) +
         " — see the Posts tab to retry.";
