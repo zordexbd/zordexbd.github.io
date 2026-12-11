@@ -1145,6 +1145,78 @@
 
   .zxToast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:9999;background:linear-gradient(135deg,#3b1470,#21104a);border:1px solid rgba(232,121,249,.55);color:#fff;padding:13px 20px;border-radius:14px;font-size:14.5px;font-weight:700;box-shadow:0 14px 34px rgba(5,0,18,.6),0 0 22px -6px rgba(217,70,239,.9);opacity:0;pointer-events:none;transition:all .3s ease;max-width:92vw;text-align:center}
   .zxToast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ===== Zordex Chat (social) ===== */
+  .socBadge{ margin-left:auto; background:linear-gradient(135deg,#a855f7,#ec4899); color:#fff;
+    border-radius:99px; font-size:11.5px; font-weight:800; padding:1px 8px; }
+  .socWrap{ display:grid; grid-template-columns:340px 1fr; gap:16px; height:calc(100vh - 190px); min-height:520px; }
+  .socList{ display:flex; flex-direction:column; overflow:hidden; padding:0; }
+  .socListHead{ display:flex; align-items:center; gap:8px; padding:16px; border-bottom:1px solid var(--line); }
+  .socListHead h3{ margin:0; flex:1; }
+  .socConvs{ overflow-y:auto; flex:1; }
+  .socConv{ display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:none;
+    border:0; border-bottom:1px solid rgba(168,85,247,.14); padding:13px 16px; cursor:pointer; color:var(--tx); }
+  .socConv:hover{ background:rgba(168,85,247,.08); }
+  .socConv.on{ background:rgba(168,85,247,.16); }
+  .socAvaWrap{ position:relative; flex:none; }
+  .socDot{ position:absolute; right:0; bottom:0; width:12px; height:12px; border-radius:50%;
+    background:#22c55e; border:2px solid #14082e; }
+  .socConvMain{ flex:1; min-width:0; }
+  .socConvMain b{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:15px; }
+  .socConvMain small{ display:block; color:var(--mut); white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; font-size:13px; margin-top:2px; }
+  .socConvMeta{ text-align:right; flex:none; }
+  .socConvMeta small{ color:var(--mut); font-size:11.5px; display:block; margin-bottom:4px; }
+  .socUnread{ background:linear-gradient(135deg,#a855f7,#ec4899); color:#fff; border-radius:99px;
+    font-size:11px; font-weight:800; padding:1px 7px; }
+  .socChat{ display:flex; flex-direction:column; overflow:hidden; padding:0; }
+  .socChatHead{ display:flex; align-items:center; gap:12px; padding:13px 16px; border-bottom:1px solid var(--line); }
+  .socChatHead b{ font-size:16px; display:block; }
+  .socChatHead small{ color:var(--mut); font-size:12.5px; display:block; }
+  .socMsgs{ flex:1; overflow-y:auto; padding:18px 16px; display:flex; flex-direction:column; gap:8px;
+    background:radial-gradient(600px 300px at 80% -10%, rgba(217,70,239,.12), transparent), rgba(255,255,255,.015); }
+  .socRow{ display:flex; }
+  .socRow.me{ justify-content:flex-end; }
+  .socBubble{ max-width:72%; padding:9px 13px; border-radius:16px; font-size:14.5px; line-height:1.5;
+    background:rgba(255,255,255,.07); border:1px solid rgba(168,85,247,.25); border-bottom-left-radius:5px;
+    word-break:break-word; white-space:pre-wrap; }
+  .socRow.me .socBubble{ background:linear-gradient(135deg,rgba(168,85,247,.55),rgba(217,70,239,.45));
+    border-color:rgba(240,171,252,.5); border-bottom-left-radius:16px; border-bottom-right-radius:5px; }
+  .socBubble .socSender{ font-size:12px; font-weight:800; color:#f0abfc; display:block; margin-bottom:2px; }
+  .socBubble img.socImg{ max-width:100%; border-radius:11px; display:block; margin-bottom:4px; cursor:pointer; }
+  .socBubble audio{ width:230px; max-width:100%; display:block; }
+  .socMeta{ font-size:11px; color:rgba(255,255,255,.65); text-align:right; margin-top:3px; }
+  .socSeen{ color:#7dd3fc; font-weight:800; }
+  .socDel{ background:none; border:0; color:rgba(255,255,255,.55); cursor:pointer; font-size:12px; padding:0 0 0 7px; }
+  .socTyping{ padding:6px 16px; color:#f0abfc; font-size:13px; min-height:30px; }
+  .socComposer{ display:flex; gap:8px; align-items:flex-end; padding:12px; border-top:1px solid var(--line); }
+  .socComposer textarea{ flex:1; resize:none; max-height:120px; border-radius:20px; }
+  .socIconBtn{ flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line2, var(--line));
+    background:rgba(168,85,247,.12); color:var(--tx); font-size:19px; cursor:pointer; }
+  .socIconBtn.rec{ background:#dc2626; color:#fff; animation:socPulse 1s infinite; }
+  @keyframes socPulse{ 50%{ opacity:.55; } }
+  .socSend{ flex:none; height:44px; border-radius:22px; padding:0 20px; }
+  .socEmoji{ display:none; flex-wrap:wrap; gap:2px; padding:10px 14px; border-top:1px solid var(--line); }
+  .socEmoji.on{ display:flex; }
+  .socEmoji button{ background:none; border:0; font-size:23px; cursor:pointer; padding:4px; border-radius:8px; }
+  .socEmoji button:hover{ background:rgba(168,85,247,.18); }
+  .socEmpty{ text-align:center; color:var(--mut); padding:46px 22px; line-height:1.7; }
+  .socBack{ display:none; }
+  .socModalBack{ position:fixed; inset:0; z-index:9998; background:rgba(8,2,24,.78);
+    display:flex; align-items:flex-start; justify-content:center; padding:34px 14px; overflow-y:auto; }
+  .socModal{ width:100%; max-width:520px; }
+  .socUser{ display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:none;
+    border:0; border-bottom:1px solid rgba(168,85,247,.14); padding:11px 6px; cursor:pointer; color:var(--tx); }
+  .socUser:hover{ background:rgba(168,85,247,.08); }
+  .socUser input{ width:auto; flex:none; }
+  @media(max-width:860px){
+    .socWrap{ grid-template-columns:1fr; height:calc(100vh - 210px); }
+    .socWrap.chatOpen .socList{ display:none; }
+    .socWrap:not(.chatOpen) .socChat{ display:none; }
+    .socBack{ display:inline-flex; }
+    .socBubble{ max-width:85%; }
+  }
+
   /* ===== Manager Studio (Social Media Manager) ===== */
   body[data-page="manager"]{ --acc:#f0abfc; --acc2:#a855f7; }
   .mgrNav{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
@@ -1308,12 +1380,61 @@
   @media(max-width:980px){ .vedGrid{ grid-template-columns:1fr; } }
   @media(max-width:760px){ .mgrGrid2{ grid-template-columns:1fr; } .mgrDay{ min-height:64px; padding:5px; }
     .mgrNav .mgrUploadBtn{ margin-left:0; } }
+
+  /* Customer Support Agent */
+  .supFloat{ position:fixed; right:18px; bottom:86px; width:56px; height:56px; border-radius:50%; border:2px solid rgba(232,121,249,.65); background:linear-gradient(150deg,#3b0764,#7c3aed); cursor:pointer; z-index:901; padding:3px; box-shadow:0 7px 20px rgba(5,0,18,.6),0 0 18px -6px rgba(217,70,239,.9); transition:transform .15s ease; }
+  .supFloat:hover{ transform:scale(1.08); }
+  .supFloat .vsMascotImg{ width:100%; height:100%; }
+  .supFloat .supTip{ position:absolute; right:66px; top:50%; transform:translateY(-50%); background:#1d0b33; color:#fff; border:1px solid rgba(232,121,249,.36); padding:6px 10px; border-radius:8px; font-size:13px; font-weight:600; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s ease; }
+  .supFloat:hover .supTip{ opacity:1; }
+  .supPanel{ position:fixed; right:18px; bottom:152px; width:min(380px,calc(100vw - 24px)); max-height:min(560px,calc(100vh - 180px)); display:none; flex-direction:column; z-index:902; border-radius:18px; overflow:hidden; background:linear-gradient(165deg,#22083f,#150826); border:1px solid rgba(232,121,249,.4); box-shadow:0 18px 48px rgba(0,0,0,.65),0 0 28px -10px rgba(217,70,239,.8); }
+  .supPanel.open{ display:flex; }
+  .supHead{ display:flex; align-items:center; gap:10px; padding:12px 14px; background:linear-gradient(120deg,rgba(124,58,237,.45),rgba(217,70,239,.22)); border-bottom:1px solid rgba(232,121,249,.3); }
+  .supHead .supAva{ width:40px; height:40px; flex:none; border-radius:50%; overflow:hidden; }
+  .supHead b{ color:#fff; font-size:15px; display:block; }
+  .supHead small{ color:#d8b4fe; font-size:12px; }
+  .supClose{ margin-left:auto; background:transparent; border:0; color:#fff; font-size:20px; cursor:pointer; padding:4px 8px; }
+  .supMsgs{ flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:9px; min-height:180px; }
+  .supMsg{ max-width:86%; padding:9px 12px; border-radius:14px; font-size:14px; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+  .supMsg.bot{ align-self:flex-start; background:rgba(124,58,237,.22); color:#f3e8ff; border:1px solid rgba(167,139,250,.35); border-bottom-left-radius:4px; }
+  .supMsg.me{ align-self:flex-end; background:linear-gradient(120deg,#7c3aed,#c026d3); color:#fff; border-bottom-right-radius:4px; }
+  .supWaBtn{ align-self:flex-start; background:#25D366; color:#062b16; border:0; border-radius:10px; padding:9px 14px; font-weight:700; font-size:13.5px; cursor:pointer; }
+  .supChips{ display:flex; flex-wrap:wrap; gap:7px; padding:0 14px 10px; }
+  .supChip{ background:rgba(217,70,239,.14); color:#f0abfc; border:1px solid rgba(232,121,249,.45); border-radius:999px; padding:7px 12px; font-size:13px; font-weight:600; cursor:pointer; }
+  .supChip:hover{ background:rgba(217,70,239,.3); }
+  .supForm{ display:flex; gap:8px; padding:12px 14px; border-top:1px solid rgba(232,121,249,.3); }
+  .supForm input{ flex:1; min-width:0; background:rgba(255,255,255,.06); border:1px solid rgba(167,139,250,.4); border-radius:12px; color:#fff; padding:11px 13px; font-size:14px; outline:none; }
+  .supForm button{ background:linear-gradient(120deg,#7c3aed,#c026d3); color:#fff; border:0; border-radius:12px; padding:0 18px; font-weight:700; cursor:pointer; }
+  .supForm button:disabled{ opacity:.55; cursor:wait; }
+  @media(max-width:640px){ .supFloat{ right:14px; bottom:78px; width:52px; height:52px; } .supPanel{ right:12px; bottom:140px; } }
 </style>
 </head>
 <body data-page="dashboard">
 
 <!-- Floating WhatsApp support (on every screen) -->
 <button class="waFloat" title="Support" aria-label="WhatsApp Support" onclick="waSupport()"><span class="waTip">Support</span><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14 6.9-4.8 5.9-18.4 18-18.4 43.9 0 25.9 18.9 50.9 22.6 54.4 2.8 2.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg></button>
+
+
+<!-- Customer Support Agent (floating mascot chat) -->
+<button class="supFloat" title="Support Agent" aria-label="Customer Support Agent" onclick="supToggle()"><span class="supTip">Support Agent</span><span class="vsMascotImg" role="img" aria-label="Zordex support mascot" style="display:block"></span></button>
+<div class="supPanel" id="supPanel" role="dialog" aria-label="Zordex Customer Support">
+  <div class="supHead">
+    <span class="supAva"><span class="vsMascotImg" style="display:block;width:100%;height:100%"></span></span>
+    <span><b>Zordex Support Agent</b><small>● Online — Bangla / English</small></span>
+    <button class="supClose" aria-label="Close support" onclick="supClose()">✕</button>
+  </div>
+  <div class="supMsgs" id="supMsgs"></div>
+  <div class="supChips">
+    <button class="supChip" onclick="supChip(this.textContent)">Dam koto?</button>
+    <button class="supChip" onclick="supChip(this.textContent)">Kivabe kinbo?</button>
+    <button class="supChip" onclick="supChip(this.textContent)">Payment kivabe?</button>
+    <button class="supChip" onclick="supChip(this.textContent)">Login problem</button>
+  </div>
+  <div class="supForm">
+    <input id="supIn" placeholder="Apnar prosno likhun…" autocomplete="off" onkeydown="if(event.key==='Enter')supSend()">
+    <button id="supSendBtn" onclick="supSend()">Send</button>
+  </div>
+</div>
 
 <!-- ============ AUTH GATE ============ -->
 <div id="authGate">
@@ -1383,10 +1504,11 @@
     <button class="mi" data-p="aitools" onclick="go('aitools')"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2z"/></svg><span>AI Tools</span></button>
     <button class="mi" data-p="studio" id="miStudio" style="display:none" onclick="go('studio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg><span>Video Studio</span></button>
     <button class="mi" data-p="manager" onclick="go('manager')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span>Manager Studio</span></button>
+    <button class="mi" data-p="social" onclick="go('social')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Zordex Chat</span><span class="socBadge" id="socBadge" style="display:none"></span></button>
     <button class="mi" data-p="pay" onclick="go('pay')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg><span>Plan / Credit</span></button>
     <div class="sideDiv"></div>
     <button class="mi" data-p="settings" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>Settings</span></button>
-    <button class="mi" onclick="waSupport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg><span>Help &amp; Support</span></button>
+    <button class="mi" onclick="supOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg><span>Help &amp; Support</span></button>
     <button class="mi out" onclick="doLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg><span>Log out</span></button>
     </nav>
     <div class="who usercard"><span id="whoAvatar"></span><div class="whoTxt"><b id="whoName"></b><span id="whoPlan">Free account</span><span id="whoEmail"></span></div></div>
@@ -1397,7 +1519,7 @@
       <div class="tbRight">
         <div class="tbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="globalSearch" placeholder="Search tools, profiles..." oninput="zxSearch(this.value)"></div>
         <button class="tbIcon" title="Notifications" aria-label="Notifications" onclick="go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-1.7 3h15.4L18 16z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="tbDot" id="tbDot" style="display:none"></span></button>
-        <button class="tbIcon" title="Help &amp; Support" aria-label="Help and Support" onclick="waSupport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></button>
+        <button class="tbIcon" title="Help &amp; Support" aria-label="Help and Support" onclick="supOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></button>
       </div>
     </header>
     <!-- DASHBOARD -->
@@ -1461,6 +1583,7 @@
           <button class="shortcutCard" onclick="dashOpenTool('code')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span><span><h4>Code Assistant</h4><p>Describe a website, app or game — AI builds it with live preview and download</p><span class="credTag">Free</span></span></button>
           <button class="shortcutCard" id="dashStudioCard" style="display:none" onclick="go('studio')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Studio</h4><p>Shorts, long videos and Master Prompt in one box — the AI picks the mode itself</p><span class="credTag">With credits</span></span></button>
           <button class="shortcutCard" onclick="go('manager')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>Manager Studio</h4><p>One upload to Facebook Reels, Instagram Reels and YouTube Shorts — with schedule and analytics</p><span class="credTag">2 credit / platform</span></span></button>
+          <button class="shortcutCard" onclick="go('social')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span><h4>Zordex Chat</h4><p>Chat with other Zordex users — group, photo, voice, file</p><span class="credTag">Free</span></span></button>
           <button class="shortcutCard" onclick="dashOpenTool('ved')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8L20 19M8.5 16.2L20 5"/></svg></span><span><h4>Video Editing</h4><p>Trim, speed, size, text, music and merge — download MP4</p><span class="credTag">Free export · active plan</span></span></button>
       </div>
 
@@ -2468,6 +2591,58 @@
       </div>
     </div>
 
+
+    <!-- ZORDEX CHAT -->
+    <div class="page" id="pg-social">
+      <div class="socWrap" id="socWrap">
+        <div class="card socList">
+          <div class="socListHead"><h3>💬 Chats</h3>
+            <button class="btn sm" onclick="socNewOpen()">＋ New</button></div>
+          <div class="socConvs" id="socConvs"><div class="socEmpty">Loading…</div></div>
+        </div>
+        <div class="card socChat">
+          <div class="socChatHead" id="socChatHead">
+            <button class="btn sm ghost socBack" onclick="socBack()">‹</button>
+            <div style="flex:1;min-width:0"><b>Zordex Chat</b>
+            <small>Select a chat, or tap ＋ New to start one</small></div>
+          </div>
+          <div class="socMsgs" id="socMsgs">
+            <div class="socEmpty">👋 Zordex Chat-e shagotom!<br>
+            Bondhu ba group-er sathe chat korun — photo, voice, file-o pathano jabe.<br>
+            <small>Free for all Zordex accounts · messages refresh every few seconds</small></div>
+          </div>
+          <div class="socTyping" id="socTyping"></div>
+          <div class="socEmoji" id="socEmoji"></div>
+          <div class="socComposer" id="socComposer" style="display:none">
+            <button class="socIconBtn" title="Emoji" onclick="socEmojiToggle()">😀</button>
+            <button class="socIconBtn" title="Photo / file" onclick="document.getElementById('socFile').click()">📎</button>
+            <input type="file" id="socFile" style="display:none" onchange="socAttach(event)">
+            <textarea id="socInput" rows="1" placeholder="Message likhun…"
+              oninput="socTypingPing()" onkeydown="socKey(event)"></textarea>
+            <button class="socIconBtn" id="socMic" title="Voice message" onclick="socVoice()">🎤</button>
+            <button class="btn socSend" id="socSendBtn" onclick="socSend()">Send ➤</button>
+          </div>
+        </div>
+      </div>
+      <div id="socModalBack" class="socModalBack" style="display:none"
+        onclick="if(event.target===this)socNewClose()">
+        <div class="card socModal">
+          <h3 style="margin-top:0">New chat / group
+            <button class="btn sm ghost" style="float:right" onclick="socNewClose()">✕</button></h3>
+          <input id="socSearch" placeholder="Search Zordex users by name or Gmail…"
+            oninput="socSearchUsers(this.value)">
+          <p class="mut" style="font-size:13px;margin:12px 0 4px">Tap a person to chat 1-to-1,
+            or tick 2+ people, write a group name and create a group.</p>
+          <div id="socUsers" style="max-height:320px;overflow-y:auto"><p class="mut">Loading…</p></div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <input id="socGroupName" placeholder="Group name (e.g. My Students)" style="flex:1;min-width:180px">
+            <button class="btn" onclick="socCreateGroup()">Create group</button>
+          </div>
+          <p class="msg" id="socNewMsg"></p>
+        </div>
+      </div>
+    </div>
+
     <!-- SETTINGS -->
     <div class="page" id="pg-settings">
       <div class="cols">
@@ -3332,6 +3507,7 @@ function go(p){
   if(p === "aitools"){ closeTool(); }
   if(p === "studio"){ vsConnUpdate(); vsMascotEnter(); } else { vsMascotLeave(); }
   if(p === "manager" && !MGR.loaded) mgrLoad(false);
+  if(p === "social") socEnter(); else socLeave();
   if(p === "dashboard" && Date.now() - AGENT.at > 300000) agentRefresh(false).catch(()=>{});
   window.scrollTo(0, 0);
 }
@@ -3359,6 +3535,7 @@ async function enterApp(){
   agentRefresh(false).catch(()=>{});
   syncProfile().catch(()=>{});
   mgrHandleReturn().catch(()=>{});
+  socInit().catch(()=>{});
 }
 async function refreshLicense(){
   const initial = getSes(); if(!initial) return null;
@@ -6880,6 +7057,309 @@ async function mgrChoosePage(pageId) {
 }
 
 
+/* ================= Zordex Chat (social) ================= */
+const SOC_FN = SB_URL + "/functions/v1/zordex-social";
+let SOC = { convs: [], activeId: null, msgs: [], members: [], poll: null,
+  hb: null, typingAt: 0, rec: null, recChunks: [], loaded: false, users: [] };
+async function socCall(action, body) {
+  const s = await ensureFreshSession(false);
+  const r = await fetchT(SOC_FN, { method: "POST",
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + (s ? s.access_token : SB_KEY),
+      "Content-Type": "application/json" },
+    body: JSON.stringify({ action, ...(body || {}) }) });
+  const j = await r.json().catch(() => ({}));
+  return { ok: r.ok, j };
+}
+function socMyEmail(){ const s = getSes(); return s && s.user ? String(s.user.email||"").toLowerCase() : ""; }
+function socBadgeSet(n){
+  const b = $("socBadge"); if(!b) return;
+  b.style.display = n > 0 ? "" : "none"; b.textContent = n > 99 ? "99+" : String(n);
+}
+async function socInit(){
+  try{ const { j } = await socCall("me"); if(j && j.ok) socBadgeSet(j.unread || 0); }catch(e){}
+  if(SOC.hb) clearInterval(SOC.hb);
+  SOC.hb = setInterval(async () => {
+    if(!getSes()) return;
+    try{ const { j } = await socCall("me"); if(j && j.ok) socBadgeSet(j.unread || 0); }catch(e){}
+  }, 30000);
+}
+function socEnter(){
+  socLoadConvs().catch(()=>{});
+  if(SOC.poll) clearInterval(SOC.poll);
+  SOC.poll = setInterval(() => { socPoll().catch(()=>{}); }, 3000);
+}
+function socLeave(){ if(SOC.poll){ clearInterval(SOC.poll); SOC.poll = null; } }
+async function socPoll(){
+  if(document.body.dataset.page !== "social") return;
+  await socLoadConvs(true);
+  if(SOC.activeId) await socLoadMsgs(true);
+}
+function socTime(iso){
+  if(!iso) return "";
+  const d = new Date(iso), now = new Date();
+  if(d.toDateString() === now.toDateString())
+    return d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  const y = new Date(now); y.setDate(now.getDate()-1);
+  if(d.toDateString() === y.toDateString()) return "Yesterday";
+  return d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+}
+function socConvTitle(c){
+  if(c.type === "group") return c.name || "Group";
+  return (c.other && (c.other.name || c.other.email)) || "Chat";
+}
+function socConvAva(c){
+  if(c.type === "group")
+    return `<span class="avatar">👥</span>`;
+  const o = c.other || {};
+  return avatarHtml(o.name, o.email, o.avatar, "");
+}
+function socPreview(c){
+  if(c.typing && c.typing.length) return "typing…";
+  const m = c.last_message;
+  if(!m) return "No messages yet — say hello 👋";
+  if(m.deleted) return "🚫 Message deleted";
+  const mine = m.sender_email === socMyEmail();
+  const pre = mine ? "You: " : (c.type === "group" ? "" : "");
+  if(m.type === "image") return pre + "📷 Photo";
+  if(m.type === "voice") return pre + "🎤 Voice message";
+  if(m.type === "file") return pre + "📎 File";
+  return pre + (m.body || "");
+}
+async function socLoadConvs(quiet){
+  const { j } = await socCall("list_conversations");
+  if(!j || !j.ok){
+    if(!quiet) $("socConvs").innerHTML =
+      `<div class="socEmpty">Chat load holo na — internet check kore abar try korun.</div>`;
+    return;
+  }
+  SOC.convs = j.conversations || []; SOC.loaded = true;
+  socBadgeSet(j.unread || 0);
+  socRenderConvs();
+  if(SOC.activeId) socRenderHead();
+}
+function socRenderConvs(){
+  const box = $("socConvs"); if(!box) return;
+  if(!SOC.convs.length){
+    box.innerHTML = `<div class="socEmpty">Ekhono kono chat nai.<br>
+      <b>＋ New</b> chap diye bondhu ba group banan.</div>`;
+    return;
+  }
+  box.innerHTML = SOC.convs.map(c => `
+    <button class="socConv ${c.id===SOC.activeId?"on":""}" onclick="socOpen('${c.id}')">
+      <span class="socAvaWrap">${socConvAva(c)}${c.type==="dm" && c.other && c.other.online ? '<span class="socDot"></span>' : ""}</span>
+      <span class="socConvMain"><b>${esc(socConvTitle(c))}</b>
+      <small>${esc(socPreview(c))}</small></span>
+      <span class="socConvMeta"><small>${esc(socTime(c.last_at))}</small>
+      ${c.unread ? `<span class="socUnread">${c.unread}</span>` : ""}</span>
+    </button>`).join("");
+}
+function socActive(){ return SOC.convs.find(c => c.id === SOC.activeId) || null; }
+function socRenderHead(){
+  const c = socActive(); const head = $("socChatHead"); if(!head) return;
+  if(!c) return;
+  let sub;
+  if(c.typing && c.typing.length) sub = esc(c.typing.join(", ")) + " typing…";
+  else if(c.type === "group")
+    sub = c.members.length + " members · " +
+      c.members.filter(m=>m.online).length + " online";
+  else sub = c.other && c.other.online ? "● Online" :
+    (c.other && c.other.last_seen ? "Last seen " + socTime(c.other.last_seen) : "Offline");
+  head.innerHTML = `
+    <button class="btn sm ghost socBack" onclick="socBack()">‹</button>
+    <span class="socAvaWrap">${socConvAva(c)}${c.type==="dm" && c.other && c.other.online ? '<span class="socDot"></span>' : ""}</span>
+    <div style="flex:1;min-width:0"><b>${esc(socConvTitle(c))}</b><small>${sub}</small></div>`;
+}
+async function socOpen(id){
+  SOC.activeId = id;
+  $("socWrap").classList.add("chatOpen");
+  $("socComposer").style.display = "";
+  socRenderConvs(); socRenderHead();
+  $("socMsgs").innerHTML = `<div class="socEmpty">Loading…</div>`;
+  await socLoadMsgs(false);
+  socCall("mark_read", { conv_id: id }).then(() => socLoadConvs(true)).catch(()=>{});
+  const inp = $("socInput"); if(inp && window.innerWidth > 860) inp.focus();
+}
+function socBack(){
+  SOC.activeId = null;
+  $("socWrap").classList.remove("chatOpen");
+  socRenderConvs();
+}
+async function socLoadMsgs(quiet){
+  if(!SOC.activeId) return;
+  const id = SOC.activeId;
+  const { j } = await socCall("list_messages", { conv_id: id, limit: 60 });
+  if(!j || !j.ok || SOC.activeId !== id) return;
+  SOC.msgs = j.messages || []; SOC.members = j.members || [];
+  const t = $("socTyping");
+  if(t) t.textContent = j.typing && j.typing.length ? j.typing.join(", ") + " typing…" : "";
+  socRenderMsgs(quiet);
+  if(!quiet || SOC.msgs.some(m => m.sender_email !== socMyEmail()))
+    socCall("mark_read", { conv_id: id }).catch(()=>{});
+}
+function socSeen(m){
+  const others = SOC.members.filter(x => x.email !== socMyEmail());
+  if(!others.length) return "";
+  const seen = others.some(x => x.last_read_at &&
+    new Date(x.last_read_at) >= new Date(m.created_at));
+  return seen ? ' <span class="socSeen">✓✓</span>' : " ✓";
+}
+function socRenderMsgs(keepScroll){
+  const box = $("socMsgs"); if(!box) return;
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 160;
+  const c = socActive();
+  if(!SOC.msgs.length){
+    box.innerHTML = `<div class="socEmpty">👋 Prothom message pathan!</div>`;
+    return;
+  }
+  box.innerHTML = SOC.msgs.map(m => {
+    const me = m.sender_email === socMyEmail();
+    let inner = "";
+    if(!me && c && c.type === "group")
+      inner += `<span class="socSender">${esc(m.sender_name || m.sender_email)}</span>`;
+    if(m.deleted) inner += `<i style="color:var(--mut)">🚫 This message was deleted</i>`;
+    else if(m.type === "image" && m.media_url)
+      inner += `<img class="socImg" src="${esc(m.media_url)}" alt="photo"
+        onclick="window.open(this.src,'_blank')">` + (m.body ? esc(m.body) : "");
+    else if(m.type === "voice" && m.media_url)
+      inner += `<audio controls preload="metadata" src="${esc(m.media_url)}"></audio>`;
+    else if(m.type === "file" && m.media_url)
+      inner += `📎 <a href="${esc(m.media_url)}" target="_blank" rel="noopener"
+        style="color:#f0abfc">${esc(m.media_name || "Download file")}</a>`;
+    else inner += esc(m.body || "");
+    inner += `<div class="socMeta">${esc(socTime(m.created_at))}${me && !m.deleted ? socSeen(m) : ""}${
+      me && !m.deleted ? `<button class="socDel" title="Delete" onclick="socDelete('${m.id}')">🗑</button>` : ""}</div>`;
+    return `<div class="socRow ${me?"me":""}"><div class="socBubble">${inner}</div></div>`;
+  }).join("");
+  if(!keepScroll || nearBottom) box.scrollTop = box.scrollHeight;
+}
+async function socDelete(id){
+  if(!confirm("Delete this message?")) return;
+  const { j } = await socCall("delete_message", { id });
+  if(j && j.ok){ await socLoadMsgs(true); socLoadConvs(true); }
+}
+function socKey(e){
+  if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); socSend(); }
+}
+function socTypingPing(){
+  if(!SOC.activeId) return;
+  if(Date.now() - SOC.typingAt < 2500) return;
+  SOC.typingAt = Date.now();
+  socCall("typing", { conv_id: SOC.activeId }).catch(()=>{});
+}
+async function socSend(){
+  const inp = $("socInput"); const text = inp.value.trim();
+  if(!text || !SOC.activeId) return;
+  inp.value = "";
+  const { j } = await socCall("send_message",
+    { conv_id: SOC.activeId, type: "text", body: text });
+  if(j && j.ok){ await socLoadMsgs(false); socLoadConvs(true); }
+  else { inp.value = text; alert("Message pathano gelo na — abar try korun."); }
+}
+async function socUploadAndSend(file, type){
+  if(file.size > 25 * 1024 * 1024){ alert("File boro — max 25 MB."); return; }
+  const up = await socCall("upload_url", { file_name: file.name, file_size: file.size });
+  if(!up.j || !up.j.ok){ alert("Upload shuru holo na — abar try korun."); return; }
+  const put = await fetch(up.j.signed_url, { method: "PUT",
+    headers: { "Content-Type": file.type || "application/octet-stream", "x-upsert": "true" },
+    body: file });
+  if(!put.ok){ alert("Upload fail holo (" + put.status + ") — abar try korun."); return; }
+  const { j } = await socCall("send_message", { conv_id: SOC.activeId, type,
+    media_path: up.j.path, media_name: file.name });
+  if(j && j.ok){ await socLoadMsgs(false); socLoadConvs(true); }
+  else alert("Message pathano gelo na — abar try korun.");
+}
+async function socAttach(ev){
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = "";
+  if(!file || !SOC.activeId) return;
+  const type = file.type.startsWith("image/") ? "image" :
+    file.type.startsWith("audio/") ? "voice" : "file";
+  await socUploadAndSend(file, type);
+}
+async function socVoice(){
+  const btn = $("socMic");
+  if(SOC.rec && SOC.rec.state === "recording"){ SOC.rec.stop(); return; }
+  if(!navigator.mediaDevices || !window.MediaRecorder){
+    alert("Ei browser-e voice record hobe na — 📎 diye audio file pathan."); return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    SOC.recChunks = [];
+    SOC.rec = new MediaRecorder(stream);
+    SOC.rec.ondataavailable = e => { if(e.data.size) SOC.recChunks.push(e.data); };
+    SOC.rec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      btn.classList.remove("rec"); btn.textContent = "🎤";
+      const blob = new Blob(SOC.recChunks, { type: SOC.rec.mimeType || "audio/webm" });
+      if(blob.size < 800) return;
+      const ext = (SOC.rec.mimeType || "").includes("mp4") ? "m4a" : "webm";
+      await socUploadAndSend(new File([blob], "voice." + ext, { type: blob.type }), "voice");
+    };
+    SOC.rec.start();
+    btn.classList.add("rec"); btn.textContent = "⏹";
+    setTimeout(() => { if(SOC.rec && SOC.rec.state === "recording") SOC.rec.stop(); }, 120000);
+  }catch(e){ alert("Microphone permission lagbe voice message-er jonno."); }
+}
+function socEmojiToggle(){
+  const box = $("socEmoji");
+  if(!box.innerHTML){
+    const list = "😀 😂 🥰 😍 😎 🤔 😢 😭 😡 👍 👏 🙏 ❤️ 🔥 🎉 ✅ ❌ ⭐ 💯 🙌 😴 🤝 💪 🌙 ☀️ 🍕 ☕ 🎁 📚 💻 📱".split(" ");
+    box.innerHTML = list.map(e =>
+      `<button onclick="socEmojiAdd('${e}')">${e}</button>`).join("");
+  }
+  box.classList.toggle("on");
+}
+function socEmojiAdd(e){
+  const inp = $("socInput"); inp.value += e; inp.focus(); socTypingPing();
+}
+async function socNewOpen(){
+  $("socModalBack").style.display = "";
+  $("socNewMsg").textContent = "";
+  await socSearchUsers("");
+}
+function socNewClose(){ $("socModalBack").style.display = "none"; }
+let socSearchTimer = null;
+function socSearchUsers(q){
+  clearTimeout(socSearchTimer);
+  socSearchTimer = setTimeout(async () => {
+    const { j } = await socCall("list_users", { q });
+    SOC.users = (j && j.users) || [];
+    const box = $("socUsers");
+    if(!SOC.users.length){
+      box.innerHTML = `<p class="mut">Kono Zordex user pawa gelo na.</p>`; return;
+    }
+    box.innerHTML = SOC.users.map(u => `
+      <div class="socUser">
+        <input type="checkbox" class="socPick" value="${esc(u.email)}">
+        <span class="socAvaWrap">${avatarHtml(u.name, u.email, u.avatar, "")}${
+          u.online ? '<span class="socDot"></span>' : ""}</span>
+        <span style="flex:1;min-width:0" onclick="socStartDm('${esc(u.email)}')">
+          <b style="display:block">${esc(u.name || u.email)}</b>
+          <small style="color:var(--mut)">${esc(u.email)}${u.online ? " · ● Online" : ""}</small>
+        </span>
+        <button class="btn sm ghost" onclick="socStartDm('${esc(u.email)}')">Chat</button>
+      </div>`).join("");
+  }, q ? 350 : 0);
+}
+async function socStartDm(email){
+  const { j } = await socCall("start_dm", { email });
+  if(j && j.ok){ socNewClose(); await socLoadConvs(true); socOpen(j.conv_id); }
+  else $("socNewMsg").textContent = "Chat shuru holo na — abar try korun.";
+}
+async function socCreateGroup(){
+  const name = $("socGroupName").value.trim();
+  const emails = [...document.querySelectorAll(".socPick:checked")].map(x => x.value);
+  const msg = $("socNewMsg");
+  if(!name){ msg.textContent = "Group-er naam likhun."; return; }
+  if(emails.length < 1){ msg.textContent = "Ontoto 1 jon member tick korun."; return; }
+  const { j } = await socCall("create_group", { name, emails });
+  if(j && j.ok){
+    $("socGroupName").value = ""; socNewClose();
+    await socLoadConvs(true); socOpen(j.conv_id);
+  } else msg.textContent = "Group banano gelo na — abar try korun.";
+}
+
+
 /* ---------- layout v2: topbar / search / dashboard cards ---------- */
 const PAGE_META = {
   dashboard: ["Dashboard", null],
@@ -6889,6 +7369,7 @@ const PAGE_META = {
   aitools: ["AI Tools", "All AI tools in one place — open the one you need"],
   studio: ["Video Studio", "Shorts, long videos and Master Prompt in one box"],
   manager: ["Manager Studio", "Publish Reels and Shorts to Facebook, Instagram and YouTube — schedule, analytics, best time"],
+  social: ["Zordex Chat", "Chat with Zordex users — group, photo, voice and file, free"],
   pay: ["Plan / Credit", "Buy a package, check your credit balance, send payment"],
   settings: ["Settings", "Manage your account, password and Gmail"]
 };
@@ -8052,6 +8533,88 @@ async function vedExport(){
     VED.busy = false;
     btn.disabled = false;
     $("vedCancelBtn").style.display = "none";
+  }
+}
+
+
+/* ---------- Customer Support Agent ---------- */
+let SUP_HIST = []; let _supBusy = false; let _supGreeted = false;
+const SUP_SYSTEM = `You are the ZORDEX Customer Support Agent inside the Zordex app. Answer ONLY about Zordex, briefly and helpfully, in the customer's language (Bangla script -> Bangla, Banglish -> Banglish, English -> English). Never invent features or prices. Never promise income, views, or results. If unsure, or for payment/refund/account-specific problems, say so honestly and end your reply with the exact token [[WHATSAPP]] so a WhatsApp button appears.
+ZORDEX FACTS:
+- Packages (30 days): 3000 taka = 1500 credits; 3500 taka = 2000 credits; 5000 taka = 4000 credits. No free trial.
+- Buying: sign up first (Gmail only, 6-digit code sent to Gmail), then Plan / Credit page -> choose package -> pay by bKash/Nagad to 01955984653 -> submit sender number, TrxID and payment screenshot (screenshot is mandatory) -> admin checks and taps Active, usually 5-10 minutes. Auto-activation is not possible on a personal bKash number.
+- Login: use the Gmail and password from signup. Forgot password: on login screen tap "Forgot password?", a 6-digit code goes to the Gmail, set a new password. Signup code not arriving: check spam, wait, use Resend code.
+- Credits: premium image/thumbnail 4 credits; premium voice about 5 credits/minute; speech-to-text 5 credits/minute; Manager Studio post 2 credits per platform (only when post goes live); AI chat, SEO, Master Prompt, Code Assistant are free. Active plan is required to spend credits; credits stay after plan expiry. Customers see only the balance.
+- Browser Profiles: 68 countries, per-profile fingerprint/proxy. Profile Run works only in the PC and Android app, not on the web link (web only saves profiles). Check IP on web shows real internet/VPN IP; to check a profile proxy IP, open the profile in PC/Android app and check inside it. No active plan = profiles cannot run.
+- Manager Studio: connect Facebook Page / Instagram / YouTube in Manager Studio -> Accounts (Connect -> first option -> Continue -> select Page -> Save), then 1-click post/schedule Reels and Shorts, calendar, analytics, best time. TikTok is not included.
+- Video Editing: AI Tools -> Video Editing, CapCut-style manual editor (trim, text, sticker, audio, effects, filters, captions, export). Auto caption costs 5 credits/minute.
+- Video Studio / Video Generate: chat is available; full video generation is being set up and is not live yet - do not promise a date.
+- Refund or payment not activated: escalate to WhatsApp 01955984653 with [[WHATSAPP]].
+- Never ask for password, OTP, API key, or card details.`;
+function supToggle(){ const p=$("supPanel"); if(p.classList.contains("open")) supClose(); else supOpen(); }
+function supOpen(){
+  $("supPanel").classList.add("open");
+  if(!_supGreeted){ _supGreeted=true;
+    supAdd("bot","Assalamu alaikum! Ami Zordex Support Agent. Dam, payment, login ba jekono prosno korun — Bangla ba English-ei hobe.");
+  }
+  setTimeout(()=>{ const i=$("supIn"); if(i) i.focus(); },60);
+}
+function supClose(){ $("supPanel").classList.remove("open"); }
+function supAdd(who,text){
+  const box=$("supMsgs"); const d=document.createElement("div");
+  d.className="supMsg "+(who==="me"?"me":"bot"); d.textContent=text; box.appendChild(d);
+  box.scrollTop=box.scrollHeight; return d;
+}
+function supWaBtn(question){
+  const box=$("supMsgs"); const b=document.createElement("button");
+  b.className="supWaBtn"; b.textContent="💬 WhatsApp-e kotha bolun (01955984653)";
+  b.onclick=()=>{
+    const ses=getSes(); let who="";
+    if(ses && ses.user && ses.user.email) who=" Ami "+(ses.name?ses.name+" ":"")+"("+ses.user.email+").";
+    const msg="Hello, Zordex support lagbe."+who+" Amar prosno: "+question;
+    window.open("https://wa.me/8801955984653?text="+encodeURIComponent(msg),"_blank");
+  };
+  box.appendChild(b); box.scrollTop=box.scrollHeight;
+}
+function supLocal(q){
+  const t=q.toLowerCase();
+  if(/dam|price|koto taka|package/.test(t)) return "Package 3 ta (30 din):\n• ৳3,000 = 1,500 credit\n• ৳3,500 = 2,000 credit\n• ৳5,000 = 4,000 credit\nFree trial nai.";
+  if(/kinbo|kinte|buy|order/.test(t)) return "Kenar niyom:\n1. Age Gmail diye sign up korun (Gmail-e 6-digit code asbe)\n2. Plan / Credit page-e package select korun\n3. bKash/Nagad-e payment kore screenshot shoho submit korun\n4. Admin check kore Active kore dibe (sadharonoto 5-10 minute)";
+  if(/payment|bkash|nagad|trx|pay/.test(t)) return "Payment bKash/Nagad number: 01955984653\nPlan / Credit page-e package select kore ei number-e payment korun, tarpor sender number + TrxID + payment screenshot submit korun. Screenshot obosshoi lagbe. Admin check kore Active kore dibe.";
+  if(/login|password|code as|otp|sign ?up|account khul/.test(t)) return "Login problem hole:\n• Sign up kora Gmail + password diye login korun\n• Password vule gele login screen-e \"Forgot password?\" chap din — Gmail-e 6-digit code asbe, notun password set korun\n• Sign up code na ele spam folder check kore Resend code chap din";
+  if(/refund|taka ferot|active ho|activate ho/.test(t)) return "Payment/refund er bisoyta admin-ke WhatsApp-e bolte hobe, uni check kore diben.";
+  return null;
+}
+function supChip(q){ $("supIn").value=q; supSend(); }
+async function supSend(){
+  if(_supBusy) return;
+  const inp=$("supIn"); const q=inp.value.trim(); if(!q) return;
+  inp.value=""; supAdd("me",q); SUP_HIST.push({role:"user",content:q});
+  const escalate=/refund|taka ferot|active ho|activate ho|payment.*(hoyni|hoy ni|aseni|problem)|scam|fraud/i.test(q);
+  const local=supLocal(q);
+  if(local && !getSes()){
+    supAdd("bot",local); SUP_HIST.push({role:"assistant",content:local});
+    if(escalate) supWaBtn(q);
+    return;
+  }
+  _supBusy=true; $("supSendBtn").disabled=true;
+  const wait=supAdd("bot","…");
+  try{
+    const msgs=[{role:"user",content:SUP_SYSTEM},{role:"assistant",content:"Bujhlam, ami sudhu Zordex er sothik tottho diye customer er vasay uttor dibo."}].concat(SUP_HIST.slice(-12));
+    const j=await aiText("chat",{messages:msgs});
+    let ans=String(j.text||"").trim();
+    const wa=ans.includes("[[WHATSAPP]]")||escalate;
+    ans=ans.replace(/\[\[WHATSAPP\]\]/g,"").trim();
+    wait.textContent=ans||"Dukkhitto, bujhte parini. WhatsApp-e bolun, admin help korben.";
+    SUP_HIST.push({role:"assistant",content:wait.textContent});
+    if(wa||!ans) supWaBtn(q);
+  }catch(e){
+    if(local){ wait.textContent=local; SUP_HIST.push({role:"assistant",content:local}); }
+    else wait.textContent="Dukkhitto, ekhon AI support busy ache. WhatsApp-e prosnota pathan, admin uttor diben.";
+    supWaBtn(q);
+  }finally{
+    _supBusy=false; $("supSendBtn").disabled=false;
+    const box=$("supMsgs"); box.scrollTop=box.scrollHeight;
   }
 }
 
