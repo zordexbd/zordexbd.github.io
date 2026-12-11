@@ -1493,6 +1493,129 @@
     .mobMoreGrid button{min-height:56px;border-radius:15px;border:1px solid rgba(232,121,249,.35);background:rgba(217,70,239,.10);color:#f5d0fe;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;text-align:left;padding:12px 14px}
     .mobMoreGrid button:active{background:rgba(217,70,239,.28)}
   }
+
+  /* ===== Mobile compact scale-down (owner: size boro, ate na) ===== */
+  @media(max-width:820px){
+    html,body{max-width:100%;overflow-x:hidden}
+    body{font-size:14px;line-height:1.45}
+    *,*::before,*::after{box-sizing:border-box}
+    img,video,canvas,iframe{max-width:100%}
+    main{width:100%;max-width:100%;padding:10px 10px 82px !important}
+    h1{font-size:18px !important;line-height:1.25}
+    h2{font-size:17px !important;line-height:1.3}
+    h3{font-size:15.5px !important;line-height:1.3}
+    h4{font-size:14px !important;line-height:1.35}
+    p,small,label{line-height:1.45}
+    .card,.toolcard,.prof,.planrow,.acctrow,.lockbox,.cred,.recentRow{padding:14px !important;border-radius:14px;max-width:100%}
+    .card h3{margin-bottom:6px}
+    .btn{min-height:42px;padding:9px 14px;font-size:14px;border-radius:10px}
+    .btn.sm{min-height:36px;padding:7px 11px;font-size:13px}
+    input,select,textarea{font-size:15px;padding:9px 11px;border-radius:10px;max-width:100%}
+    label{font-size:13px;margin:10px 0 5px}
+    /* top bar 52px, no right-side cut-off */
+    #topbar{height:52px;min-height:52px;margin-bottom:10px;padding:4px 0;gap:7px}
+    .mobBrand{gap:6px}.mobBrand .hexlogo{width:28px;height:28px;font-size:12px}
+    .mobBrand b{font-size:13px;letter-spacing:1.5px}
+    .tbTitle h1{font-size:16px !important}
+    .tbRight{gap:6px;flex:none}
+    .tbIcon{width:36px;height:36px;border-radius:10px;font-size:15px}
+    .tbIcon svg{width:17px;height:17px}
+    .mobAvatar .avatar{width:34px;height:34px}
+    .tbDot{min-width:17px;height:17px;font-size:10px;top:-6px;right:-6px}
+    .notifPanel{right:-44px;top:46px;width:calc(100vw - 20px)}
+    .notifHead{padding:11px 13px 8px;font-size:14px}
+    .notifItem{padding:9px;gap:9px}.notifTxt,.notifTxt b{font-size:13.5px}
+    .notifIco{width:32px;height:32px;font-size:16px;border-radius:9px}
+    /* agent card compact */
+    .agentCard{margin-bottom:12px}
+    .agentHead{gap:9px;flex-wrap:nowrap}
+    .agentMascot{width:44px;height:44px;padding:2px}
+    .agentHead h3{font-size:16px !important}
+    .agentHead p,.agentHead small{font-size:12.5px !important;line-height:1.4}
+    .agentLive{font-size:11px}
+    .agentList{gap:8px;margin-top:10px}
+    .agentItem{gap:8px;padding:11px;border-radius:12px}
+    .agentItem .txt{flex:1 1 calc(100% - 40px);min-width:0;font-size:14px;line-height:1.45}
+    .agentItem .txt small{font-size:12px}
+    .agentItem .btn{min-height:42px;flex:1;padding:8px 12px}
+    .agentX{width:28px;height:28px;font-size:13px}
+    .dashBanner{padding:11px 12px;margin-bottom:12px;font-size:13.5px;border-radius:13px}
+    /* credit / plan / profile cards */
+    .dashTop{gap:10px}
+    .dashCardHead{gap:8px;margin-bottom:2px}
+    .dashCardHead h3{font-size:15px !important}
+    .icoTile{width:32px;height:32px;border-radius:9px}.icoTile svg{width:16px;height:16px}
+    .shortcutCard .icoTile{width:36px;height:36px;border-radius:10px}
+    .shortcutCard .icoTile svg{width:18px;height:18px}
+    .credBig{font-size:30px;margin:4px 0 0}.credBig .mut{font-size:13px}
+    .credTrack{height:6px;margin:9px 0 8px}
+    .credCalc{font-size:12.5px;margin-top:5px;line-height:1.5}
+    .planBadge{padding:6px 16px;font-size:12.5px;margin:6px 0 8px;border-radius:9px}
+    .dashProfRow{gap:8px;padding:7px 0}.dashProfRow b{font-size:13.5px}
+    .dashProfRow small{font-size:11.5px}.dashProfRow .pIco{width:28px;height:28px}
+    .secHead{margin:18px 0 10px}.secHead h2{font-size:16px !important}.secHead span{font-size:12px}
+    /* tools grid smaller */
+    .shortcutGrid{gap:9px}
+    .shortcutCard{gap:8px;padding:12px 11px;min-height:0;border-radius:13px}
+    .shortcutCard h4{font-size:13.5px !important;margin:0 0 3px}
+    .shortcutCard p{font-size:11.5px;line-height:1.4}
+    .shortcutCard .credTag{margin-top:6px;font-size:10.5px;padding:2px 7px}
+    .toolcard h4{font-size:15px !important}.toolcard p{font-size:13px;margin-bottom:8px}
+    .pkgGrid{gap:12px}.pkgCard{padding:16px 14px;border-radius:15px}
+    .pkgPrice{font-size:28px}.pkgCred{font-size:15px}.pkgFeat{font-size:13px;gap:6px;margin:11px 0 14px}
+    .mgrStats,.mgrGrid3,.mgrGrid2{gap:10px;margin-bottom:12px}
+    .mgrStat b{font-size:23px}.mgrNav{margin-bottom:12px}
+    .mgrNav button{min-height:38px;padding:8px 13px;font-size:13px}
+    .mgrPost{gap:10px;padding:11px 0}.mgrThumb{width:58px;height:58px}
+    .recentRow{padding:9px 11px;margin-bottom:6px}.recentRow .t{font-size:13.5px}
+    .sysPill{margin-top:16px}.sysPill span{font-size:12px;padding:6px 12px}
+    /* bottom nav 58px */
+    .mobNav{left:8px;right:8px;height:58px;padding:4px;gap:3px;border-radius:18px;bottom:calc(8px + env(safe-area-inset-bottom))}
+    .mobNav button{min-height:0;height:100%;font-size:10px;gap:2px;border-radius:13px;padding:2px 0}
+    .mobNav button .mi-ico{font-size:20px}
+    .mobBadge{top:2px;min-width:16px;height:16px;font-size:10px}
+    .mobMoreCard{padding:14px 12px calc(14px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+    .mobMoreCard h3{margin-bottom:10px}
+    .mobMoreGrid{gap:8px}.mobMoreGrid button{min-height:46px;font-size:13.5px;padding:10px 12px;border-radius:12px}
+    /* float buttons 48px, clear of content edge */
+    .waFloat{width:48px;height:48px;right:12px;bottom:74px !important}
+    .waFloat svg{width:25px;height:25px}
+    .supFloat{width:48px;height:48px;right:12px;bottom:130px}
+    .supPanel{right:10px;bottom:186px;width:calc(100vw - 20px)}
+    .socWrap{height:calc(100dvh - 150px);min-height:420px}
+    .socConv{padding:10px 12px;gap:9px}.socBubble{font-size:13.5px;padding:8px 11px}
+    .socIconBtn{width:40px;height:40px;font-size:17px}.socSend{height:40px;padding:0 16px}
+  }
+
+  /* Mobile 360/390px perfect-fit guards */
+  @media(max-width:820px){
+    #shell{width:100%;max-width:100vw;overflow-x:clip}
+    main>*{max-width:100%;min-width:0}
+    .agentHead{flex-wrap:wrap}
+    .agentHead>div:nth-child(2){flex:1 1 190px;min-width:0 !important}
+    .agentLive{margin-left:53px}
+    #agentRefreshBtn{margin-left:auto;min-height:34px;padding:6px 11px;font-size:12.5px}
+    .agentItem .txt{overflow-wrap:anywhere}
+    .bannerWarn span{min-width:0}
+    .refRow input{min-width:0}
+    .mgrPostMain{min-width:0}
+    .vcLangPills button{min-width:0;flex:1;padding:9px 6px;font-size:13.5px}
+    .vcGenBtn{padding:13px 18px;font-size:16px}
+    .genHead h3,.vcHead h3{font-size:21px !important}
+    .plans3{gap:7px}.plans3 .p{padding:10px 4px;font-size:12px}.plans3 .p b{font-size:13.5px}
+    .selGrid{gap:9px}.idgrid{gap:9px}.idgrid .cell{padding:10px}
+    .psRow{gap:8px}.psRow .k{min-width:86px}
+    .mgrCal{gap:4px}.mgrDay{min-height:54px;padding:4px;font-size:11px}
+    .mgrDay .ev{font-size:10px;padding:2px 4px}
+    .vedPlayBar{gap:8px}.vedPlayBtn{width:44px;height:44px;font-size:17px}
+    .vedTime{min-width:76px;font-size:12px}
+    .vedToolBtn{flex-basis:60px;min-height:56px;font-size:11.5px}
+    .vedToolBtn .vi{font-size:20px}
+    #authGate{width:100%;max-width:100%;padding:22px 12px 96px}
+    #authGate .logo{font-size:30px}
+    #authGate .tag{font-size:13.5px}
+    .toggle button{padding:10px 8px;font-size:14px}
+  }
 </style>
 </head>
 <body data-page="dashboard">
