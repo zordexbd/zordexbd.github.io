@@ -113,6 +113,27 @@
   .bannerWarn span{ flex:1; min-width:200px; font-weight:600; }
   .bannerWarn .btn{ flex:none; }
   .bannerAnnounce{ background:linear-gradient(135deg,rgba(34,211,238,.15),rgba(34,211,238,.04)); border:1px solid rgba(34,211,238,.45); white-space:pre-line; box-shadow:0 6px 20px rgba(34,211,238,.08); }
+  /* Zordex AI Agent (proactive suggestions) */
+  .agentCard{ margin-bottom:18px; border:1px solid rgba(232,121,249,.45) !important;
+    background:linear-gradient(135deg,rgba(217,70,239,.16),rgba(124,58,237,.10) 55%,rgba(56,189,248,.08)) !important;
+    box-shadow:0 14px 36px rgba(5,0,18,.5),0 0 28px -10px rgba(217,70,239,.9) !important; }
+  .agentHead{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .agentMascot{ width:62px; height:62px; flex:none; border-radius:50%; padding:4px;
+    background:radial-gradient(circle at 35% 30%,rgba(240,171,252,.4),rgba(124,58,237,.2) 70%);
+    border:1px solid rgba(232,121,249,.55); box-shadow:0 0 22px -4px rgba(217,70,239,.95); }
+  .agentMascot .vsMascotImg{ animation:vsImgFloat 3.6s ease-in-out infinite; }
+  .agentHead h3{ margin:0; } .agentHead h3::before{ display:none !important; }
+  .agentLive{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#86efac; }
+  .agentLive i{ width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 10px #22c55e; }
+  .agentList{ display:grid; gap:10px; margin-top:16px; }
+  .agentItem{ display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    background:rgba(10,4,32,.45); border:1px solid rgba(192,132,252,.32);
+    border-radius:14px; padding:13px 15px; }
+  .agentItem .txt{ flex:1; min-width:220px; font-size:15px; line-height:1.55; }
+  .agentItem .txt small{ display:block; color:var(--mut); font-size:13px; margin-top:2px; }
+  .agentX{ flex:none; width:32px; height:32px; border-radius:50%; cursor:pointer;
+    background:transparent; border:1px solid rgba(192,132,252,.4); color:var(--mut); font-size:15px; }
+  .agentX:hover{ color:#fff; border-color:#e879f9; }
   .credCalc{ color:var(--mut); font-size:14px; margin-top:8px; line-height:1.65; }
   .credCalc b{ color:var(--acc); }
   .recentSub{ color:var(--mut); font-size:13px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; margin-bottom:8px; }
@@ -1180,8 +1201,69 @@
     background:linear-gradient(180deg,var(--acc),var(--acc2)); }
   .mgrTrend small{ color:var(--mut); font-size:10.5px; }
   .mgrLog{ font-size:13.5px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .mgrClick{ cursor:pointer; } .mgrClick:hover{ background:rgba(168,85,247,.07); border-radius:12px; }
+  .mgrThumb{ width:76px; height:76px; object-fit:cover; border-radius:12px; flex:none;
+    border:1px solid var(--line2); background:rgba(255,255,255,.04); }
+  .mgrMediaGrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+  .mgrMediaGrid button{ padding:0; border:1px solid var(--line2); border-radius:12px; overflow:hidden;
+    background:rgba(255,255,255,.04); cursor:pointer; aspect-ratio:1; position:relative; }
+  .mgrMediaGrid img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mgrMediaGrid .noimg{ display:flex; align-items:center; justify-content:center; height:100%;
+    font-size:11px; color:var(--mut); padding:6px; text-align:center; }
+  .mgrModalBack{ position:fixed; inset:0; z-index:9998; background:rgba(8,2,24,.78);
+    backdrop-filter:blur(4px); display:flex; align-items:flex-start; justify-content:center;
+    overflow-y:auto; padding:22px 14px; }
+  .mgrModal{ width:min(760px,100%); background:linear-gradient(160deg,#2a1454,#180b36);
+    border:1px solid rgba(217,70,239,.5); border-radius:20px; padding:20px;
+    box-shadow:0 24px 70px rgba(0,0,0,.65); color:var(--tx); }
+  .mgrModalHead{ display:flex; gap:10px; align-items:center; margin-bottom:14px; }
+  .mgrModalHead b{ font-size:17px; flex:1; }
+  .mgrDetailMedia{ width:100%; max-height:460px; object-fit:contain; border-radius:14px;
+    background:#000; display:block; }
+  .mgrDetailCap{ white-space:normal; line-height:1.65; font-size:15px; margin:14px 0;
+    word-break:break-word; }
+  .mgrComment{ display:flex; gap:10px; padding:11px 0; border-bottom:1px solid var(--line); }
+  .mgrComment:last-child{ border-bottom:0; }
+  .mgrComment img{ width:36px; height:36px; border-radius:50%; object-fit:cover; flex:none; }
+  .mgrComment .who{ font-weight:800; font-size:13.5px; }
+  .mgrComment .txt{ font-size:14px; line-height:1.55; word-break:break-word; }
   .mgrLog:last-child{ border-bottom:0; }
   @media(max-width:1000px){ .mgrStats{ grid-template-columns:1fr 1fr; } .mgrGrid3{ grid-template-columns:1fr; } }
+  /* ===== Video Editing (ffmpeg.wasm, browser-side) ===== */
+  .vedGrid{ display:grid; grid-template-columns:1.05fr .95fr; gap:18px; align-items:start; }
+  .vedDrop{ border:2px dashed rgba(217,70,239,.5); border-radius:16px; padding:22px 16px; text-align:center;
+    background:rgba(88,28,135,.22); cursor:pointer; transition:all .2s; }
+  .vedDrop:hover,.vedDrop.over{ border-color:#e879f9; background:rgba(88,28,135,.4); }
+  .vedDrop b{ font-size:16px; display:block; margin-bottom:4px; }
+  .vedDrop small{ color:var(--mut); font-size:13px; }
+  .vedPrevWrap{ position:relative; margin-top:14px; background:#000; border-radius:16px; overflow:hidden;
+    border:1px solid rgba(217,70,239,.4); display:none; }
+  .vedPrevWrap video{ width:100%; max-height:460px; display:block; background:#000; }
+  .vedTextPrev{ position:absolute; left:5%; right:5%; text-align:center; font-weight:800; pointer-events:none;
+    text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 3px 10px rgba(0,0,0,.8);
+    line-height:1.25; word-break:break-word; }
+  .vedTextPrev.top{ top:6%; } .vedTextPrev.center{ top:50%; transform:translateY(-50%); } .vedTextPrev.bottom{ bottom:7%; }
+  .vedSeg{ display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 4px; }
+  .vedSeg button{ background:rgba(255,255,255,.04); color:var(--tx); border:1px solid var(--line2);
+    border-radius:99px; padding:8px 15px; font-size:14px; font-weight:700; cursor:pointer; }
+  .vedSeg button.on{ background:linear-gradient(135deg,#f0abfc,#a855f7); color:#1e1040; border-color:transparent; }
+  .vedRow{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .vedRow input[type=range]{ flex:1; min-width:120px; accent-color:#d946ef; }
+  .vedRow input[type=number]{ width:92px; flex:none; }
+  .vedRow input[type=color]{ width:56px; height:42px; padding:4px; flex:none; cursor:pointer; }
+  .vedHint{ color:var(--mut); font-size:12.5px; margin-top:4px; }
+  .vedFileLine{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:8px; font-size:13.5px; }
+  .vedCheck{ display:flex; gap:9px; align-items:center; margin-top:14px; font-size:14.5px; cursor:pointer; color:var(--tx); }
+  .vedCheck input{ width:auto; accent-color:#d946ef; transform:scale(1.25); }
+  .vedProg{ display:none; margin-top:16px; }
+  .vedProg .mgrBar{ height:14px; }
+  .vedStatus{ font-size:13.5px; margin-top:10px; }
+  .vedLog{ display:none; max-height:180px; overflow:auto; background:#0d0419; border:1px solid var(--line);
+    border-radius:12px; padding:12px; font:11.5px/1.6 Consolas,Monaco,monospace; color:#f5d0fe;
+    white-space:pre-wrap; word-break:break-word; margin-top:10px; }
+  .vedResult{ display:none; margin-top:16px; }
+  .vedResult video{ width:100%; max-height:420px; background:#000; border-radius:14px; display:block; }
+  @media(max-width:980px){ .vedGrid{ grid-template-columns:1fr; } }
   @media(max-width:760px){ .mgrGrid2{ grid-template-columns:1fr; } .mgrDay{ min-height:64px; padding:5px; }
     .mgrNav .mgrUploadBtn{ margin-left:0; } }
 </style>
@@ -1280,6 +1362,18 @@
     <div class="page on" id="pg-dashboard">
       <div id="dashExpiry" class="dashBanner bannerWarn" style="display:none" role="alert"></div>
       <div id="dashAnnounce" class="dashBanner bannerAnnounce" style="display:none"></div>
+      <div class="card agentCard" id="agentCard">
+        <div class="agentHead">
+          <div class="agentMascot"><div class="vsMascotImg" role="img" aria-label="Zordex AI mascot"></div></div>
+          <div style="flex:1;min-width:200px">
+            <h3>Zordex AI Agent</h3>
+            <p class="mut" style="font-size:13.5px;margin-top:3px">Ami nije theke apnar baki kaj khuje dicchi — ek tap-ei shuru korun.</p>
+          </div>
+          <span class="agentLive"><i></i>Live check</span>
+          <button class="btn sm ghost" id="agentRefreshBtn" onclick="agentRefresh(true)">↻ Refresh</button>
+        </div>
+        <div class="agentList" id="agentList"><p class="mut">Checking your plan, credits, posts and chats…</p></div>
+      </div>
       <div class="dashTop">
         <div class="card dashCard">
           <div class="dashCardHead"><h3>Credit Balance</h3><span class="icoTile coin">◉</span></div>
@@ -1316,6 +1410,7 @@
           <button class="shortcutCard"  onclick="dashOpenTool('voice')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><h4>Voice Studio</h4><p>Premium Bangla/English/Hindi voice + Speech to Text</p><span class="credTag">~5 credit/min</span></span></button>
           <button class="shortcutCard"  onclick="dashOpenTool('img')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3 3 3.5-3.5L20 17"/></svg></span><span><h4>Image Generator</h4><p>Create premium AI images from a prompt, with download</p><span class="credTag">4 credit/image</span></span></button>
           <button class="shortcutCard" onclick="dashOpenTool('vidgen')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Generate</h4><p>AI video from a prompt — pick duration, resolution and model</p><span class="credTag">Coming soon</span></span></button>
+            <button class="shortcutCard" onclick="dashOpenTool('ved')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8L20 19M8.5 16.2L20 5"/></svg></span><span><h4>Video Editing</h4><p>Edit your own video — trim, speed, Reels/Shorts size, text, music and merge a second clip, then download MP4.</p><span class="credTag">Free export · active plan</span></span></button>
 
           <button class="shortcutCard"  onclick="dashOpenTool('thumb')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15l3-3 2.5 2.5L15 12l2 3"/><circle cx="8.5" cy="9" r="1.2"/></svg></span><span><h4>Thumbnail Generator</h4><p>Enter a title — AI text options + background, PNG download</p><span class="credTag">4 credit</span></span></button>
           <button class="shortcutCard"  onclick="dashOpenTool('pack')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>YouTube SEO</h4><p>Full SEO pack from a title — tags, description, hashtags</p><span class="credTag">Free</span></span></button>
@@ -1324,6 +1419,7 @@
           <button class="shortcutCard" onclick="dashOpenTool('code')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg></span><span><h4>Code Assistant</h4><p>Describe a website, app or game — AI builds it with live preview and download</p><span class="credTag">Free</span></span></button>
           <button class="shortcutCard" id="dashStudioCard" style="display:none" onclick="go('studio')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Studio</h4><p>Shorts, long videos and Master Prompt in one box — the AI picks the mode itself</p><span class="credTag">With credits</span></span></button>
           <button class="shortcutCard" onclick="go('manager')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>Manager Studio</h4><p>One upload to Facebook Reels, Instagram Reels and YouTube Shorts — with schedule and analytics</p><span class="credTag">2 credit / platform</span></span></button>
+          <button class="shortcutCard" onclick="dashOpenTool('ved')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8L20 19M8.5 16.2L20 5"/></svg></span><span><h4>Video Editing</h4><p>Trim, speed, size, text, music and merge — download MP4</p><span class="credTag">Free export · active plan</span></span></button>
       </div>
 
       <div class="cols" style="margin-top:26px">
@@ -1796,6 +1892,295 @@
         </div>
       </div>
 
+      <!-- Video Editing tool (browser-side ffmpeg.wasm) -->
+      <div id="tool-ved" style="display:none">
+        <div class="card" style="margin-bottom:18px">
+          <div class="vcHead">
+            <div><h3>🎬 Video Editing</h3><div class="vcSub">Trim, multi-clip timeline, filters, sticker, voiceover, green screen, captions — edit here, download MP4/GIF. <span class="mut">ভিডিও দিন, এডিট করুন, ডাউনলোড করুন — সব ব্রাউজারেই হবে।</span></div></div>
+            <div class="vcHeadRight"><button class="btn sm ghost" onclick="closeTool()">← Back to AI Tools</button></div>
+          </div>
+          <p class="vedStatus" id="vedEngineStatus">⏳ Loading video engine…</p>
+          <p class="mut" style="font-size:13.5px;margin:6px 0 0">Export needs an <b>active plan</b> — export is <b>free for now, no credits charged</b>. Editing happens on your device; your video is not uploaded anywhere.</p>
+        </div>
+        <div class="vedGrid">
+          <div>
+            <div class="card">
+              <h3>1. Your video</h3>
+              <div class="vedDrop" id="vedDrop" onclick="$('vedFile').click()" ondragover="vedDragOver(event)" ondragleave="vedDragLeave(event)" ondrop="vedDropFile(event)">
+                <b>📁 Tap to choose a video — or drag &amp; drop here</b>
+                <small>MP4 / MOV / WEBM · ছোট ভিডিওতে এডিট তাড়াতাড়ি হবে</small>
+              </div>
+              <input type="file" id="vedFile" accept="video/*" style="display:none" onchange="vedPickMain(this)">
+              <div class="vedFileLine" id="vedFileInfo" style="display:none"></div>
+              <div class="vedPrevWrap" id="vedPrevWrap">
+                <video id="vedPreview" controls playsinline></video>
+                <div class="vedTextPrev bottom" id="vedTextPrev"></div>
+              </div>
+              <label>Trim start (seconds) — কোথা থেকে শুরু</label>
+              <div class="vedRow">
+                <input type="range" id="vedTrimStartR" min="0" max="0" step="0.1" value="0" oninput="vedTrimSync('start','r')">
+                <input type="number" id="vedTrimStartN" min="0" step="0.1" value="0" onchange="vedTrimSync('start','n')">
+                <button class="btn sm ghost" onclick="vedSetTrimPoint('start')">Use current time</button>
+              </div>
+              <label>Trim end (seconds) — কোথায় শেষ</label>
+              <div class="vedRow">
+                <input type="range" id="vedTrimEndR" min="0" max="0" step="0.1" value="0" oninput="vedTrimSync('end','r')">
+                <input type="number" id="vedTrimEndN" min="0" step="0.1" value="0" onchange="vedTrimSync('end','n')">
+                <button class="btn sm ghost" onclick="vedSetTrimPoint('end')">Use current time</button>
+              </div>
+              <p class="vedHint" id="vedTrimInfo">Upload a video first — then set start and end.</p>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>2. Speed &amp; size</h3>
+              <label>Speed</label>
+              <div class="vedSeg" id="vedSpeedSeg">
+                <button type="button" data-v="0.5" onclick="vedSeg('speed','0.5',this)">0.5x slow</button>
+                <button type="button" data-v="1" class="on" onclick="vedSeg('speed','1',this)">1x normal</button>
+                <button type="button" data-v="1.5" onclick="vedSeg('speed','1.5',this)">1.5x</button>
+                <button type="button" data-v="2" onclick="vedSeg('speed','2',this)">2x fast</button>
+              </div>
+              <label>Video size — কোন সাইজে বানাবেন</label>
+              <div class="vedSeg" id="vedSizeSeg">
+                <button type="button" data-v="orig" class="on" onclick="vedSeg('size','orig',this)">Original</button>
+                <button type="button" data-v="9:16" onclick="vedSeg('size','9:16',this)">9:16 Reels/Shorts</button>
+                <button type="button" data-v="16:9" onclick="vedSeg('size','16:9',this)">16:9 YouTube</button>
+                <button type="button" data-v="1:1" onclick="vedSeg('size','1:1',this)">1:1 Square</button>
+                <button type="button" data-v="4:5" onclick="vedSeg('size','4:5',this)">4:5 Post</button>
+              </div>
+              <label>Fit style</label>
+              <div class="vedSeg" id="vedFitSeg">
+                <button type="button" data-v="fill" class="on" onclick="vedSeg('fit','fill',this)">Fill (crop sides)</button>
+                <button type="button" data-v="fit" onclick="vedSeg('fit','fit',this)">Fit (black bars)</button>
+              </div>
+              <label class="vedCheck"><input type="checkbox" id="vedBlurBg"> Blur background fill (9:16 / size preset) — পেছনে ঝাপসা ব্যাকগ্রাউন্ড</label>
+              <label style="margin-top:16px">Filter — রঙের ফিল্টার (preview-te dekhabe)</label>
+              <div class="vedSeg" id="vedFilterSeg">
+                <button type="button" data-v="none" class="on" onclick="vedSeg('filter','none',this)">None</button>
+                <button type="button" data-v="vivid" onclick="vedSeg('filter','vivid',this)">🌈 Vivid</button>
+                <button type="button" data-v="warm" onclick="vedSeg('filter','warm',this)">☀️ Warm</button>
+                <button type="button" data-v="cool" onclick="vedSeg('filter','cool',this)">❄️ Cool</button>
+                <button type="button" data-v="bw" onclick="vedSeg('filter','bw',this)">⚫ B&amp;W</button>
+                <button type="button" data-v="vintage" onclick="vedSeg('filter','vintage',this)">📼 Vintage</button>
+                <button type="button" data-v="bright" onclick="vedSeg('filter','bright',this)">💡 Bright</button>
+                <button type="button" data-v="dark" onclick="vedSeg('filter','dark',this)">🌙 Dark</button>
+              </div>
+              <label>Video effect / animation</label>
+              <div class="vedSeg" id="vedEffectSeg">
+                <button type="button" data-v="none" class="on" onclick="vedSeg('effect','none',this)">None</button>
+                <button type="button" data-v="zoomin" onclick="vedSeg('effect','zoomin',this)">🔍 Zoom in</button>
+                <button type="button" data-v="zoomout" onclick="vedSeg('effect','zoomout',this)">Zoom out</button>
+                <button type="button" data-v="shake" onclick="vedSeg('effect','shake',this)">📳 Shake</button>
+                <button type="button" data-v="vignette" onclick="vedSeg('effect','vignette',this)">Vignette</button>
+              </div>
+              <label class="vedCheck"><input type="checkbox" id="vedFadeIO"> Fade in / fade out (video + sound)</label>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>Adjust &amp; transform — Phase 3</h3>
+              <label>Brightness</label>
+              <div class="vedRow"><input type="range" id="vedAdjBright" min="-50" max="50" value="0" oninput="vedAdjustPrev()"><b id="vedAdjBrightTxt">0</b></div>
+              <label>Contrast</label>
+              <div class="vedRow"><input type="range" id="vedAdjContrast" min="50" max="150" value="100" oninput="vedAdjustPrev()"><b id="vedAdjContrastTxt">100</b></div>
+              <label>Saturation</label>
+              <div class="vedRow"><input type="range" id="vedAdjSat" min="0" max="200" value="100" oninput="vedAdjustPrev()"><b id="vedAdjSatTxt">100</b></div>
+              <label>Sharpness</label>
+              <div class="vedRow"><input type="range" id="vedAdjSharp" min="0" max="10" value="0" oninput="vedAdjustPrev()"><b id="vedAdjSharpTxt">0</b></div>
+              <button class="btn sm ghost" onclick="vedAdjustReset()">Reset adjust</button>
+              <label style="margin-top:14px">Rotate</label>
+              <div class="vedSeg">
+                <button type="button" class="on" onclick="vedSeg3('rotate','0',this)">None</button>
+                <button type="button" onclick="vedSeg3('rotate','90',this)">90°</button>
+                <button type="button" onclick="vedSeg3('rotate','180',this)">180°</button>
+                <button type="button" onclick="vedSeg3('rotate','270',this)">270°</button>
+              </div>
+              <label class="vedCheck"><input type="checkbox" id="vedFlipH"> Flip horizontal (mirror)</label>
+              <label class="vedCheck"><input type="checkbox" id="vedFlipV"> Flip vertical</label>
+              <label>Motion effect</label>
+              <div class="vedSeg">
+                <button type="button" class="on" onclick="vedSeg3('motion','none',this)">None</button>
+                <button type="button" onclick="vedSeg3('motion','reverse',this)">⏪ Reverse</button>
+                <button type="button" onclick="vedSeg3('motion','boomerang',this)">🔁 Boomerang</button>
+              </div>
+              <label class="vedCheck"><input type="checkbox" id="vedFreezeOn"> Freeze frame 1 second at time (seconds)</label>
+              <input type="number" id="vedFreezeAt" min="0" step="0.1" value="1">
+              <p class="vedHint">Reverse/boomerang/freeze boro video-te slow hote pare — choto clip-e best.</p>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>Green screen (chroma key)</h3>
+              <label class="vedCheck"><input type="checkbox" id="vedChromaOn"> Remove green screen — সবুজ ব্যাকগ্রাউন্ড সরান</label>
+              <label>Screen color</label>
+              <div class="vedRow"><input type="color" id="vedChromaColor" value="#00ff00"><span class="mut" style="font-size:13px">video-r background color select korun</span></div>
+              <label>Similarity</label>
+              <div class="vedRow"><input type="range" id="vedChromaSim" min="5" max="50" value="18" oninput="$('vedChromaSimTxt').textContent=this.value"><b id="vedChromaSimTxt">18</b></div>
+              <label>Edge blend</label>
+              <div class="vedRow"><input type="range" id="vedChromaBlend" min="0" max="20" value="5" oninput="$('vedChromaBlendTxt').textContent=this.value"><b id="vedChromaBlendTxt">5</b></div>
+              <label>New background</label>
+              <div class="vedSeg">
+                <button type="button" class="on" onclick="vedSeg3('chromaBg','color',this)">Color</button>
+                <button type="button" onclick="vedSeg3('chromaBg','image',this)">Image</button>
+              </div>
+              <label>Background color</label>
+              <input type="color" id="vedChromaBgColor" value="#1a0533">
+              <label>Background image</label>
+              <input type="file" id="vedChromaBgImg" accept="image/*" onchange="vedPickChromaBg(this)">
+              <div class="vedFileLine" id="vedChromaBgInfo" style="display:none"></div>
+              <p class="vedHint">Note: AI background removal (green screen chara) browser-e ekhono reliable na — tai green/blue screen chroma key deya hoyeche.</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>3. Text on video</h3>
+              <label>Text (optional) — ভিডিওর ওপরে লেখা</label>
+              <input id="vedText" placeholder="e.g. আমার নতুন ভিডিও 🔥" oninput="vedTextPrev()">
+              <label>Text size</label>
+              <div class="vedRow">
+                <input type="range" id="vedTextSize" min="24" max="120" step="2" value="56" oninput="vedTextPrev()">
+                <input type="color" id="vedTextColor" value="#ffffff" oninput="vedTextPrev()" title="Text color">
+              </div>
+              <label>Text position</label>
+              <div class="vedSeg" id="vedTextPosSeg">
+                <button type="button" data-v="top" onclick="vedSeg('textPos','top',this)">Top</button>
+                <button type="button" data-v="center" onclick="vedSeg('textPos','center',this)">Center</button>
+                <button type="button" data-v="bottom" class="on" onclick="vedSeg('textPos','bottom',this)">Bottom</button>
+              </div>
+              <label>Text animation</label>
+              <div class="vedSeg" id="vedTextAnimSeg">
+                <button type="button" data-v="none" class="on" onclick="vedSeg('textAnim','none',this)">None</button>
+                <button type="button" data-v="fade" onclick="vedSeg('textAnim','fade',this)">Fade in</button>
+                <button type="button" data-v="slide" onclick="vedSeg('textAnim','slide',this)">Slide up</button>
+                <button type="button" data-v="pop" onclick="vedSeg('textAnim','pop',this)">Pop / zoom</button>
+                <button type="button" data-v="typewriter" onclick="vedSeg('textAnim','typewriter',this)">⌨️ Typewriter</button>
+              </div>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>4. Music &amp; second clip</h3>
+              <label>Add music (optional) — গান যোগ করুন</label>
+              <input type="file" id="vedMusic" accept="audio/*" onchange="vedPickMusic(this)">
+              <div class="vedFileLine" id="vedMusicInfo" style="display:none"></div>
+              <label>Music volume</label>
+              <div class="vedRow">
+                <input type="range" id="vedMusicVol" min="0" max="100" step="5" value="60" oninput="$('vedMusicVolTxt').textContent=this.value+'%'">
+                <b id="vedMusicVolTxt">60%</b>
+              </div>
+              <label class="vedCheck"><input type="checkbox" id="vedMuteOrig"> Mute original sound — আসল সাউন্ড বন্ধ</label>
+              <label style="margin-top:16px">Second clip (optional) — শেষে আরেকটা ভিডিও জোড়া দিন</label>
+              <input type="file" id="vedClip2" accept="video/*" onchange="vedPickClip2(this)">
+              <div class="vedFileLine" id="vedClip2Info" style="display:none"></div>
+              <label>Transition between clips (second clip thakle)</label>
+              <div class="vedSeg" id="vedTransSeg">
+                <button type="button" data-v="none" class="on" onclick="vedSeg('transition','none',this)">None (cut)</button>
+                <button type="button" data-v="fade" onclick="vedSeg('transition','fade',this)">Fade</button>
+                <button type="button" data-v="crossfade" onclick="vedSeg('transition','crossfade',this)">Crossfade</button>
+                <button type="button" data-v="slide" onclick="vedSeg('transition','slide',this)">Slide</button>
+                <button type="button" data-v="zoom" onclick="vedSeg('transition','zoom',this)">Zoom</button>
+              </div>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>Timeline — up to 5 clips</h3>
+              <p class="mut" style="font-size:13.5px;margin:0 0 10px">Main video-r pore aro clip jog korun (mot 5 ta). Proti clip-er trim, order up/down. Uporer Transition select-ta sob clip-er majhe lagbe.</p>
+              <input type="file" id="vedTimelineFiles" accept="video/*" multiple onchange="vedTimelineAddFiles(this)">
+              <div id="vedTimelineList" style="margin-top:10px"></div>
+              <p class="vedHint" id="vedTimelineHint">Timeline faka thakle main video (+ second clip) diyei export hobe.</p>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>Sticker / emoji</h3>
+              <div id="vedStickerGrid" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+              <div class="vedFileLine" id="vedStickerInfo" style="display:none"></div>
+              <label>Sticker size</label>
+              <div class="vedRow"><input type="range" id="vedStickerSize" min="60" max="400" step="10" value="180" oninput="$('vedStickerSizeTxt').textContent=this.value"><b id="vedStickerSizeTxt">180</b></div>
+              <label>Sticker position</label>
+              <div class="vedSeg">
+                <button type="button" onclick="vedSeg3('stickerPos','top-left',this)">↖ Top-left</button>
+                <button type="button" class="on" onclick="vedSeg3('stickerPos','top-right',this)">↗ Top-right</button>
+                <button type="button" onclick="vedSeg3('stickerPos','center',this)">Center</button>
+                <button type="button" onclick="vedSeg3('stickerPos','bottom-left',this)">↙ Bottom-left</button>
+                <button type="button" onclick="vedSeg3('stickerPos','bottom-right',this)">↘ Bottom-right</button>
+              </div>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>Voiceover — নিজের গলা</h3>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn sm" id="vedVoiceRecBtn" onclick="vedVoiceRecord()">🎙 Record voice</button>
+                <button class="btn sm ghost" id="vedVoiceStopBtn" style="display:none" onclick="vedVoiceStop()">⏹ Stop</button>
+              </div>
+              <p class="msg" id="vedVoiceMsg"></p>
+              <label>Or upload voice audio</label>
+              <input type="file" id="vedVoiceFile" accept="audio/*" onchange="vedPickVoice(this)">
+              <div class="vedFileLine" id="vedVoiceInfo" style="display:none"></div>
+              <audio id="vedVoicePrev" controls style="display:none;width:100%;margin-top:8px"></audio>
+              <label>Voiceover volume</label>
+              <div class="vedRow"><input type="range" id="vedVoiceVol" min="0" max="150" step="5" value="100" oninput="$('vedVoiceVolTxt').textContent=this.value+'%'"><b id="vedVoiceVolTxt">100%</b></div>
+              <label>Voiceover mode</label>
+              <div class="vedSeg">
+                <button type="button" class="on" onclick="vedSeg3('voiceMode','add',this)">Add with original</button>
+                <button type="button" onclick="vedSeg3('voiceMode','replace',this)">Replace original</button>
+              </div>
+              <label class="vedCheck"><input type="checkbox" id="vedNoiseRed"> Noise reduction (original sound)</label>
+              <label class="vedCheck"><input type="checkbox" id="vedNormalize"> Volume normalize</label>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>5. Captions — সাবটাইটেল</h3>
+              <label>Caption mode</label>
+              <div class="vedSeg" id="vedCapSeg">
+                <button type="button" data-v="none" class="on" onclick="vedSeg('capMode','none',this)">None</button>
+                <button type="button" data-v="manual" onclick="vedSeg('capMode','manual',this)">✍️ Manual (free)</button>
+                <button type="button" data-v="auto" onclick="vedSeg('capMode','auto',this)">🤖 Auto (AI)</button>
+              </div>
+              <div id="vedCapBox" style="display:none">
+                <p class="mut" style="font-size:13.5px;margin:8px 0">Auto caption: video-r sound theke AI lekha banabe — <b>5 credits per minute</b> (min 5), age confirm dekhabe. Manual free. Niche lekha edit-o korte parben.</p>
+                <button class="btn sm" id="vedAutoCapBtn" onclick="vedAutoCaption()">🤖 Generate auto captions</button>
+                <label style="margin-top:14px">Caption lines — proti line: <code>start-end lekha</code> (second-e)</label>
+                <textarea id="vedCapText" rows="6" placeholder="0-3 আসসালামু আলাইকুম&#10;3-6 আজকের ভিডিওতে স্বাগতম"></textarea>
+                <p class="msg" id="vedCapMsg"></p>
+              </div>
+            </div>
+            <div class="card" style="margin-top:18px">
+              <h3>6. Export</h3>
+              <p class="mut" style="font-size:13.5px;margin:0">Active plan required · <b>free for now — no credits charged</b>. Big videos take longer on your device.</p>
+              <label>Export format</label>
+              <div class="vedSeg">
+                <button type="button" class="on" onclick="vedSeg3('xFormat','mp4',this)">🎬 MP4 video</button>
+                <button type="button" onclick="vedSeg3('xFormat','gif',this)">🖼 GIF</button>
+              </div>
+              <label>Quality / resolution</label>
+              <div class="vedSeg">
+                <button type="button" onclick="vedSeg3('xQuality','720',this)">720p</button>
+                <button type="button" class="on" onclick="vedSeg3('xQuality','1080',this)">1080p</button>
+                <button type="button" onclick="vedSeg3('xQuality','orig',this)">Original</button>
+              </div>
+              <label>Bitrate (MP4)</label>
+              <div class="vedSeg">
+                <button type="button" class="on" onclick="vedSeg3('xBitrate','auto',this)">Auto</button>
+                <button type="button" onclick="vedSeg3('xBitrate','2M',this)">2 Mbps</button>
+                <button type="button" onclick="vedSeg3('xBitrate','5M',this)">5 Mbps</button>
+                <button type="button" onclick="vedSeg3('xBitrate','10M',this)">10 Mbps</button>
+              </div>
+              <p class="vedHint">GIF: max 20 second, 480px wide — boro hole file onek boro hoy.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+                <button class="btn" id="vedExportBtn" onclick="vedExport()">🎬 Export MP4</button>
+                <button class="btn ghost" id="vedCancelBtn" style="display:none" onclick="vedCancel()">Cancel</button>
+                <button class="btn ghost" id="vedPlanBtn" style="display:none" onclick="go('pay')">Buy a package</button>
+              </div>
+              <div class="vedProg" id="vedProgWrap">
+                <div class="mgrBar"><i id="vedProgBar" style="width:0%"></i></div>
+                <b id="vedProgTxt">0%</b> <span class="mut" id="vedProgStage" style="font-size:13px"></span>
+              </div>
+              <p class="msg" id="vedMsg"></p>
+              <button class="btn sm ghost" onclick="vedToggleLog()">Show engine log</button>
+              <pre class="vedLog" id="vedLog"></pre>
+              <div class="vedResult" id="vedResult">
+                <h3>✅ Your edited video</h3>
+                <video id="vedOutVideo" controls playsinline></video>
+                <img id="vedOutImg" alt="Edited GIF" style="display:none;max-width:100%;border-radius:12px">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+                  <a class="btn" id="vedDownload" href="#" download="zordex-edited-video.mp4">⬇ Download MP4</a>
+                  <span class="mut" id="vedOutInfo" style="font-size:13.5px"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <!-- PLAN / CREDIT (v2): plan status + credit package/payment -->
@@ -1898,6 +2283,7 @@
       </div>
       <div id="mgrSetup" class="mgrSetup" style="display:none"></div>
       <p class="msg" id="mgrMsg"></p>
+      <div id="mgrDetailBack" class="mgrModalBack" style="display:none" onclick="if(event.target===this)mgrCloseDetail()"><div class="mgrModal" id="mgrDetailBox"></div></div>
 
       <div id="mgr-dashboard">
         <div class="mgrStats">
@@ -1906,9 +2292,9 @@
           <div class="card mgrStat"><small>Active Storage</small><b id="mgrStStorage">—</b><small>Videos waiting to publish</small></div>
           <div class="card mgrStat"><small>Auto-Deleted Saved</small><b id="mgrStSaved">—</b><small>Auto-freed after publish</small></div>
         </div>
-        <div class="card" style="margin-bottom:18px"><h3>Connected Accounts</h3>
+        <div class="card" style="margin-bottom:18px"><h3>Connected Accounts <button class="btn sm ghost" style="float:right" onclick="mgrLoad(true)">↻ Refresh live</button></h3>
           <div class="mgrGrid3" id="mgrDashAccts" style="margin:0"><p class="mut">Loading…</p></div></div>
-        <div class="card" style="margin-bottom:18px"><h3>Recent Posts on Your Accounts</h3>
+        <div class="card" style="margin-bottom:18px"><h3>Recent Posts on Your Accounts <small class="mut" style="font-size:12.5px">— tap any post to see it live inside ZORDEX</small></h3>
           <div id="mgrPagePosts"><p class="mut">Loading…</p></div></div>
         <div class="card" style="margin-bottom:18px"><h3>Peak View Windows by Platform</h3>
           <div class="mgrGrid3" id="mgrPeak" style="margin:0"><p class="mut">Publish a few videos and your best posting windows will appear here.</p></div>
@@ -2857,6 +3243,7 @@ function go(p){
   if(p === "aitools"){ closeTool(); }
   if(p === "studio"){ vsConnUpdate(); vsMascotEnter(); } else { vsMascotLeave(); }
   if(p === "manager" && !MGR.loaded) mgrLoad(false);
+  if(p === "dashboard" && Date.now() - AGENT.at > 300000) agentRefresh(false).catch(()=>{});
   window.scrollTo(0, 0);
 }
 async function enterApp(){
@@ -2880,6 +3267,7 @@ async function enterApp(){
   // an active plan was incorrectly rendered as "No plan activated yet".
   await refreshLicense();
   loadV2().catch(()=>{});
+  agentRefresh(false).catch(()=>{});
   syncProfile().catch(()=>{});
   mgrHandleReturn().catch(()=>{});
 }
@@ -2972,6 +3360,7 @@ function renderLicense(){
   if(!active && !licFetchError && !licAuthError){ try{ localStorage.setItem(rkey, "{}"); }catch(e){} }
   renderPaySide();
   renderProfiles();
+  renderAgent();
 }
 function credRow(label, val){
   return `<label>${esc(label)}</label><div class="cred"><code>${esc(val||"")}</code><button class="btn sm ghost" onclick="cp(this,'${esc(String(val||"").replace(/'/g,"\\'"))}')">Copy</button></div>`;
@@ -3227,8 +3616,8 @@ async function checkIP(){
   }catch(e){ out.innerHTML = '<p class="red">IP check failed — every IP service was unreachable. Check your internet / VPN connection, then press Check IP again.</p>'; }
 }
 /* ---------- AI Tools nav ---------- */
-function openTool(t){ if(t !== "chat") chStopSpeak(); document.body.dataset.tool = t; $("aiHub").style.display = "none"; ["mp","voice","img","vidgen","thumb","pack","transcript","chat","code"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } if(t === "img" || t === "vidgen") genMicInit(); updateCreditLabels(); }
-function closeTool(){ chStopSpeak(); delete document.body.dataset.tool; $("aiHub").style.display = ""; ["mp","voice","img","vidgen","thumb","pack","transcript","chat","code"].forEach(x => $("tool-" + x).style.display = "none"); }
+function openTool(t){ if(t !== "chat") chStopSpeak(); document.body.dataset.tool = t; $("aiHub").style.display = "none"; ["mp","voice","img","vidgen","ved","thumb","pack","transcript","chat","code"].forEach(x => $("tool-" + x).style.display = x === t ? "" : "none"); if(t === "ved") vedEnter(); if(t === "voice") fvLoadVoices(true); if(t === "chat"){ chEngineShow(); chLoadHistory(); } if(t === "img" || t === "vidgen") genMicInit(); updateCreditLabels(); }
+function closeTool(){ chStopSpeak(); delete document.body.dataset.tool; $("aiHub").style.display = ""; ["mp","voice","img","vidgen","ved","thumb","pack","transcript","chat","code"].forEach(x => $("tool-" + x).style.display = "none"); }
 /* ---------- Master Prompt ---------- */
 const NICHES = ["Finance","Tech","Cooking","Education","Business","Health","Gaming","Travel","Sports","News","History","Science","Motivation","Comedy","Music","Fashion","Crypto","Real Estate"];
 const STYLES = ["Economics Explained","Documentary","Tutorial","Storytelling","Case Study","Listicle","News Explainer","Review","Whiteboard","Motivational"];
@@ -5226,6 +5615,7 @@ function renderCredits(j){
   renderCredCalc();
   updateCreditLabels();
   renderPaySide();
+  renderAgent();
 }
 function renderPayPlans(){
   const box = $("payPlans"), sel = $("pay_plan");
@@ -5790,12 +6180,157 @@ async function vsGenerate(){
 
 vsConnUpdate();
 
+
+/* ================= Zordex AI Agent (proactive suggestions) =================
+   Real-state only: license/credits globals + Manager status/posts/analytics
+   + AI chat list. No server change, no fake suggestions. */
+let AGENT = { at: 0, mgrOk: false, setup: null, accounts: [], posts: [],
+  analytics: null, chats: null, busy: false };
+function agentDhakaParts(d){
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka",
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit",
+    hourCycle: "h23", weekday: "short" }).formatToParts(d || new Date());
+  const o = {}; parts.forEach(x => o[x.type] = x.value);
+  return { date: o.year + "-" + o.month + "-" + o.day,
+    hour: Number(o.hour) % 24,
+    dow: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday) };
+}
+function agentDismissKey(){
+  const s = getSes();
+  return "zx_agent_dismiss_" + (s && s.user ? s.user.id : "anon");
+}
+function agentDismissed(){
+  try{
+    const j = JSON.parse(localStorage.getItem(agentDismissKey()) || "{}");
+    return j.date === agentDhakaParts().date && Array.isArray(j.ids) ? j.ids : [];
+  }catch(e){ return []; }
+}
+function agentDismiss(id){
+  const ids = agentDismissed();
+  if(!ids.includes(id)) ids.push(id);
+  try{ localStorage.setItem(agentDismissKey(),
+    JSON.stringify({ date: agentDhakaParts().date, ids })); }catch(e){}
+  renderAgent();
+}
+function agentGo(tab){ go("manager"); mgrTab(tab); }
+async function agentRefresh(full){
+  if(AGENT.busy) return;
+  AGENT.busy = true;
+  const btn = $("agentRefreshBtn");
+  if(btn){ btn.disabled = true; btn.textContent = "Checking…"; }
+  try{
+    if(full){ await refreshLicense(); await loadV2(); }
+    const jwt = await v2Jwt();
+    const [st, lp, an, ch] = await Promise.all([
+      mgrCall("status").catch(() => ({ j: null })),
+      mgrCall("list_posts").catch(() => ({ j: null })),
+      mgrCall("analytics").catch(() => ({ j: null })),
+      jwt ? v2Call("chat_list", {}, jwt).catch(() => ({ j: null })) : Promise.resolve({ j: null })]);
+    if(st.j && st.j.ok){ AGENT.mgrOk = true; AGENT.setup = st.j.setup || null;
+      AGENT.accounts = st.j.accounts || []; }
+    if(lp.j && lp.j.ok) AGENT.posts = lp.j.posts || [];
+    if(an.j && an.j.ok) AGENT.analytics = an.j.analytics || null;
+    if(ch.j && ch.j.ok && Array.isArray(ch.j.chats)) AGENT.chats = ch.j.chats;
+    AGENT.at = Date.now();
+  }catch(e){ /* keep last real state; renderAgent stays honest */ }
+  AGENT.busy = false;
+  if(btn){ btn.disabled = false; btn.textContent = "↻ Refresh"; }
+  renderAgent();
+}
+function agentSuggestions(){
+  const out = [], now = new Date(), dh = agentDhakaParts(now);
+  const tomorrow = agentDhakaParts(new Date(now.getTime() + 86400000)).date;
+  // failed post
+  const failed = AGENT.posts.filter(p => ["fb","ig","yt"].some(k =>
+    (p.platforms || {})[k] && p.platforms[k].status === "failed"));
+  if(AGENT.mgrOk && failed.length) out.push({ id: "failed_post", icon: "⚠️",
+    text: failed.length + " ta post fail hoyeche — ami retry kore dei?",
+    sub: (failed[0].title || "Untitled video") + " · Manager Studio theke abar pathano jabe",
+    btn: "Retry dekhun", act: "agentGo('posts')" });
+  // plan expiring / expired
+  if(licState && licState.status === "expired") out.push({ id: "plan_expired", icon: "🔒",
+    text: "Plan expired hoye geche — renew korlei sob tool abar khulbe.",
+    sub: "Credits safe ache, plan active holei use korte parben",
+    btn: "Renew korun", act: "go('pay')" });
+  else if(licActive() && isFinite(Number(licState.days_left)) && Number(licState.days_left) <= 7)
+    out.push({ id: "plan_expiring", icon: "⏳",
+      text: "Plan matro " + licState.days_left + " din baki — ekhon renew kore rakhben?",
+      sub: "Renew korle meyad bere jabe, kaj theme jabe na",
+      btn: "Renew korun", act: "go('pay')" });
+  // credits low
+  if(V2_BALANCE !== null && V2_BALANCE !== undefined && isFinite(Number(V2_BALANCE)) && Number(V2_BALANCE) < 100)
+    out.push({ id: "credits_low", icon: "🪙",
+      text: "Credit kom ache (" + Number(V2_BALANCE).toLocaleString("en-IN") + ") — recharge kore rakhben?",
+      sub: "Premium image 4cr · post 2cr/platform · voice ~5cr/min",
+      btn: "Recharge", act: "go('pay')" });
+  // no social account connected
+  if(AGENT.mgrOk && !AGENT.accounts.length && AGENT.setup && (AGENT.setup.meta || AGENT.setup.yt))
+    out.push({ id: "connect_social", icon: "🔗",
+      text: "Connect your Facebook Page — tarpor 1 click-e Reels post hobe.",
+      sub: "Manager Studio → Accounts theke 1 minute-e connect",
+      btn: "Connect korun", act: "agentGo('accounts')" });
+  // connected but nothing scheduled today/tomorrow (and nothing published today)
+  if(AGENT.mgrOk && AGENT.accounts.length){
+    const hasUpcoming = AGENT.posts.some(p => p.status === "scheduled" && p.scheduled_at &&
+      [dh.date, tomorrow].includes(agentDhakaParts(new Date(p.scheduled_at)).date));
+    const publishedToday = AGENT.posts.some(p => p.published_at &&
+      agentDhakaParts(new Date(p.published_at)).date === dh.date);
+    if(!hasUpcoming && !publishedToday) out.push({ id: "no_schedule", icon: "📅",
+      text: "Ajke post schedule koren nai — ekhon upload koren?",
+      sub: "Video upload kore ajke/kalke schedule diye rakhun, auto post hobe",
+      btn: "Upload korun", act: "agentGo('upload')" });
+    // best-time window now (Dhaka)
+    const bt = AGENT.analytics && AGENT.analytics.best_time;
+    if(bt) for(const p of ["fb","ig","yt"]){
+      const b = bt[p];
+      if(!b || !AGENT.accounts.some(a => a.platform === p)) continue;
+      let bh = Number(b.hour) + 6, bdow = Number(b.dow);
+      if(bh >= 24){ bh -= 24; bdow = (bdow + 1) % 7; }
+      if(bdow === dh.dow && Math.abs(dh.hour - bh) <= 1){
+        const h12 = (bh % 12 === 0 ? 12 : bh % 12) + ":00 " + (bh < 12 ? "AM" : "PM");
+        out.push({ id: "best_time_" + p, icon: "🔥",
+          text: "Ekhon " + MGR_PLATS[p] + "-er best time (" + h12 + ") — post korle view beshi pawar chance.",
+          sub: "Apnar nijer post data theke · avg " + mgrNum(b.avg) + " views",
+          btn: "Ekhon post korun", act: "agentGo('upload')" });
+        break;
+      }
+    }
+  }
+  // no recent AI chat
+  if(AGENT.chats !== null){
+    const latest = AGENT.chats.length
+      ? Math.max(...AGENT.chats.map(c => Date.parse(c.updated_at || c.created_at || "") || 0)) : 0;
+    if(!latest || now.getTime() - latest > 7 * 86400000) out.push({ id: "try_tool", icon: "✨",
+      text: AGENT.chats.length ? "Onek din AI tool use koren nai — Code Assistant diye ekta website/game baniye dekhben?"
+        : "Code Assistant try korechen? Bollei website, app ba game baniye dibe — free.",
+      sub: "Preview + download shoho, credit lage na",
+      btn: "Try korun", act: "dashOpenTool('code')" });
+  }
+  const dismissed = agentDismissed();
+  return out.filter(x => !dismissed.includes(x.id)).slice(0, 5);
+}
+function renderAgent(){
+  const box = $("agentList"); if(!box) return;
+  if(!AGENT.at && !licState && V2_BALANCE === null){
+    box.innerHTML = '<p class="mut">Checking your plan, credits, posts and chats…</p>'; return;
+  }
+  const list = agentSuggestions();
+  box.innerHTML = list.length ? list.map(x =>
+    `<div class="agentItem"><span style="font-size:22px">${x.icon}</span>
+      <span class="txt"><b>${esc(x.text)}</b><small>${esc(x.sub)}</small></span>
+      <button class="btn sm" onclick="${x.act}">${esc(x.btn)}</button>
+      <button class="agentX" title="Ajker jonno bondho" aria-label="Dismiss" onclick="agentDismiss('${x.id}')">✕</button>
+    </div>`).join("")
+    : '<p class="mut" style="font-size:15px">✅ Sob thik ache — ekhon baki kaj nai. Notun kichu lagle ami nijei janiye dibo.</p>';
+}
+
 /* ================= Manager Studio (Social Media Manager) ================= */
 const MGR_FN = SB_URL + "/functions/v1/zordex-manager";
 const MGR_PLATS = { fb: "Facebook Reels", ig: "Instagram Reels", yt: "YouTube Shorts" };
 const MGR_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 let MGR = { loaded: false, setup: { meta: false, yt: false }, accounts: [], posts: [],
-  analytics: null, pageInfo: {}, tab: "dashboard", calOffset: 0, chooseState: null };
+  analytics: null, pageInfo: {}, tab: "dashboard", calOffset: 0, chooseState: null,
+  expanded: {}, detailKey: null };
 async function mgrCall(action, body) {
   const s = await ensureFreshSession(false);
   const r = await fetchT(MGR_FN, { method: "POST",
@@ -5859,7 +6394,9 @@ function mgrChip(p, info) {
   const name = { fb: "FB", ig: "IG", yt: "YT" }[p];
   if (!info) return "";
   if (info.status === "published")
-    return `<a class="mgrChip pub" href="${esc(info.url || "#")}" target="_blank" rel="noopener">${name} ✓ Live</a>`;
+    return info.id
+      ? `<button class="mgrChip pub" style="cursor:pointer;background:rgba(34,197,94,.12)" onclick="mgrOpenPost('${p}','${esc(info.id)}')">${name} ✓ Live — view inside</button>`
+      : `<a class="mgrChip pub" href="${esc(info.url || "#")}" target="_blank" rel="noopener">${name} ✓ Live</a>`;
   if (info.status === "failed")
     return `<span class="mgrChip fail" title="${esc(info.error || "")}">${name} ✕ Failed</span>`;
   if (info.status === "publishing") return `<span class="mgrChip wait">${name} … Publishing</span>`;
@@ -5900,6 +6437,10 @@ function mgrBestCard(p) {
     <b style="font-size:22px">${MGR_DAYS[b.dow]} · ${h12}</b>
     <p class="mut" style="margin-top:4px">Avg views: ${mgrNum(b.avg)} · from ${b.n} post${b.n > 1 ? "s" : ""} (Dhaka time)</p></div>`;
 }
+function mgrToggleAcct(p) {
+  MGR.expanded[p] = !MGR.expanded[p];
+  mgrRenderDashAccounts();
+}
 function mgrRenderDashAccounts() {
   const box = $("mgrDashAccts"), pbox = $("mgrPagePosts");
   if (!box) return;
@@ -5911,14 +6452,31 @@ function mgrRenderDashAccounts() {
   box.innerHTML = MGR.accounts.map(a => {
     const info = MGR.pageInfo[a.platform] || a.account_info || {};
     const folLabel = a.platform === "yt" ? "subscribers" : "followers";
+    const open = !!MGR.expanded[a.platform];
+    const posts = info.posts || [];
+    const grid = posts.length ? `<div class="mgrMediaGrid">` + posts.slice(0, 9).map(post =>
+      `<button onclick="mgrOpenPost('${a.platform}','${esc(post.id || "")}')" title="${esc((post.text || "").slice(0, 80))}">
+        ${post.picture ? `<img src="${esc(post.picture)}" alt="" loading="lazy">`
+          : `<span class="noimg">${esc((post.text || "Post").slice(0, 60))}</span>`}
+      </button>`).join("") + `</div>` : '<p class="mut" style="margin-top:10px">No recent media found.</p>';
     return `<div class="card mgrAcct"><div class="mgrAcctHead">
       ${info.picture ? `<img src="${esc(info.picture)}" alt="">` : ""}
       <div><div class="plat">${esc(info.name || a.account_name || MGR_PLATS[a.platform])}</div>
       <span class="mgrChip pub">● ${MGR_PLATS[a.platform]}</span></div></div>
-      <div class="fol" style="margin-top:10px">${info.followers != null ? mgrNum(info.followers) : "—"}</div>
-      <small class="mut">${folLabel}${info.media_count != null ? " · " + mgrNum(info.media_count) + (a.platform === "yt" ? " videos" : " posts") : ""}</small>
+      <div class="fol" style="margin-top:10px;font-size:26px;font-weight:800">${info.followers != null ? mgrNum(info.followers) : "—"}</div>
+      <small class="mut">${folLabel}${info.media_count != null ? " · " + mgrNum(info.media_count) + (a.platform === "yt" ? " videos" : " posts") : ""}${posts.length ? " · " + posts.length + " recent shown" : ""}</small>
       ${info.error ? `<p class="mut" style="color:#fca5a5;font-size:13px;margin-top:6px">Could not refresh: ${esc(info.error)}</p>` : ""}
-      ${info.link ? `<p style="margin-top:8px"><a href="${esc(info.link)}" target="_blank" rel="noopener">Open account ↗</a></p>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn sm" onclick="mgrToggleAcct('${a.platform}')">${open ? "Hide details" : "View inside ZORDEX"}</button>
+        <button class="btn sm ghost" onclick="mgrLoad(true)">↻ Refresh</button>
+      </div>
+      ${open ? `<div style="margin-top:12px">
+        ${info.category ? `<p class="mut" style="font-size:13px">${esc(info.category)}</p>` : ""}
+        ${info.about ? `<p style="font-size:14px;line-height:1.6;margin:6px 0">${esc(info.about)}</p>` : ""}
+        ${info.website ? `<p class="mut" style="font-size:13px">${esc(info.website)}</p>` : ""}
+        <b style="font-size:13.5px">Recent media — tap to open live</b>${grid}
+      </div>` : ""}
+      ${info.link ? `<p style="margin-top:10px;font-size:12.5px"><a href="${esc(info.link)}" target="_blank" rel="noopener">Open on ${MGR_PLATS[a.platform].split(" ")[0]} ↗</a></p>` : ""}
       </div>`;
   }).join("");
   const all = [];
@@ -5928,14 +6486,71 @@ function mgrRenderDashAccounts() {
   });
   all.sort((x, y) => String(y.created_time || "").localeCompare(String(x.created_time || "")));
   if (pbox) pbox.innerHTML = all.length ? all.slice(0, 10).map(post => `
-    <div class="mgrPost"><div class="mgrPostMain">
+    <div class="mgrPost mgrClick" onclick="mgrOpenPost('${post.platform}','${esc(post.id || "")}')">
+      ${post.picture ? `<img class="mgrThumb" src="${esc(post.picture)}" alt="" loading="lazy">` : ""}
+      <div class="mgrPostMain">
       <b>${esc((post.text || "(no caption)").slice(0, 140))}</b>
-      <div class="mgrMeta">${MGR_PLATS[post.platform]} · ${esc(mgrWhen(post.created_time))}
-      ${post.url ? ` · <a href="${esc(post.url)}" target="_blank" rel="noopener">View post ↗</a>` : ""}</div></div>
+      <div class="mgrMeta">${MGR_PLATS[post.platform]} · ${esc(mgrWhen(post.created_time))} · <span style="color:var(--acc)">Tap to view live inside →</span>
+      ${post.url ? ` · <a href="${esc(post.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open outside ↗</a>` : ""}</div></div>
       <div class="mgrNums">${post.views != null ? `<span>👁 <b>${mgrNum(post.views)}</b></span>` : ""}
       <span>♥ <b>${mgrNum(post.likes)}</b></span><span>💬 <b>${mgrNum(post.comments)}</b></span>
       ${post.shares ? `<span>↗ <b>${mgrNum(post.shares)}</b></span>` : ""}</div></div>`).join("")
-    : '<p class="mut">No old posts found on the connected account yet — or Facebook did not share them. Press Refresh in Posts to try again.</p>';
+    : '<p class="mut">No old posts found on the connected account yet — or Facebook did not share them. Press Refresh live to try again.</p>';
+}
+const MGR_REACT = { like: "👍", love: "❤️", haha: "😆", wow: "😮", sad: "😢", angry: "😠", care: "🤗" };
+function mgrCloseDetail() {
+  const back = $("mgrDetailBack");
+  if (back) back.style.display = "none";
+  const box = $("mgrDetailBox");
+  if (box) box.innerHTML = ""; // stops any playing video
+  MGR.detailKey = null;
+}
+async function mgrOpenPost(platform, postId) {
+  if (!postId) return;
+  MGR.detailKey = platform + ":" + postId;
+  const back = $("mgrDetailBack"), box = $("mgrDetailBox");
+  if (!back || !box) return;
+  back.style.display = "flex";
+  box.innerHTML = `<div class="mgrModalHead"><b>${esc(MGR_PLATS[platform] || platform)} post</b>
+    <button class="btn sm ghost" onclick="mgrCloseDetail()">✕ Close</button></div>
+    <p class="mut">Loading live from ${esc(MGR_PLATS[platform] || platform)}…</p>`;
+  const { j } = await mgrCall("post_detail", { platform, post_id: postId });
+  if (MGR.detailKey !== platform + ":" + postId) return; // closed / switched meanwhile
+  if (!j || !j.ok || !j.detail) {
+    box.innerHTML = `<div class="mgrModalHead"><b>${esc(MGR_PLATS[platform] || platform)} post</b>
+      <button class="btn sm ghost" onclick="mgrCloseDetail()">✕ Close</button></div>
+      <p style="color:#fca5a5;line-height:1.6">Could not load this post live: ${esc(mgrErrText(j))}</p>
+      <button class="btn sm" onclick="mgrOpenPost('${platform}','${esc(postId)}')">↻ Try again</button>`;
+    return;
+  }
+  const d = j.detail, st = d.stats || {}, media = d.media || {};
+  const mediaHtml = media.embed
+    ? `<iframe class="mgrDetailMedia" style="aspect-ratio:16/9;height:auto;border:0" src="${esc(media.embed)}" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture"></iframe>`
+    : media.video
+    ? `<video class="mgrDetailMedia" controls playsinline preload="metadata" ${media.image ? `poster="${esc(media.image)}"` : ""} src="${esc(media.video)}"></video>`
+    : media.image ? `<img class="mgrDetailMedia" src="${esc(media.image)}" alt="">` : "";
+  const react = Object.entries(d.reactions || {}).map(([k, n]) =>
+    `<span class="mgrChip">${MGR_REACT[k] || ""} ${esc(k)} ${mgrNum(n)}</span>`).join("");
+  const comments = (d.comments || []).length ? d.comments.map(c => `
+    <div class="mgrComment">${c.picture ? `<img src="${esc(c.picture)}" alt="" loading="lazy">` : ""}
+      <div><div class="who">${esc(c.name || "")} <span class="mut" style="font-weight:400">· ${esc(mgrWhen(c.time))}${c.likes ? " · ♥ " + mgrNum(c.likes) : ""}</span></div>
+      <div class="txt">${esc(c.message || "")}</div></div></div>`).join("")
+    : `<p class="mut">${d.comments_error ? "Comments could not be loaded: " + esc(d.comments_error) : "No comments yet."}</p>`;
+  box.innerHTML = `<div class="mgrModalHead">
+      <b>${esc(d.account_name || MGR_PLATS[platform])} · ${esc(MGR_PLATS[platform])}</b>
+      <button class="btn sm ghost" onclick="mgrOpenPost('${platform}','${esc(postId)}')">↻ Refresh live</button>
+      <button class="btn sm ghost" onclick="mgrCloseDetail()">✕ Close</button></div>
+    ${mediaHtml}
+    <div class="mgrMeta" style="margin-top:10px">${esc(mgrWhen(d.created_time))} · live inside ZORDEX${d.url ? ` · <a href="${esc(d.url)}" target="_blank" rel="noopener">Open outside ↗</a>` : ""}</div>
+    <div class="mgrDetailCap">${esc(d.caption || "(no caption)").replace(/\n/g, "<br>")}</div>
+    <div class="mgrNums" style="flex-wrap:wrap">
+      ${st.views != null ? `<span>👁 Views <b>${mgrNum(st.views)}</b></span>` : ""}
+      <span>♥ Likes <b>${mgrNum(st.likes)}</b></span>
+      <span>💬 Comments <b>${mgrNum(st.comments)}</b></span>
+      ${st.shares ? `<span>↗ Shares <b>${mgrNum(st.shares)}</b></span>` : ""}
+    </div>
+    ${react ? `<div style="margin-top:10px">${react}</div>` : ""}
+    <h3 style="margin:20px 0 4px">Comments (live)</h3>${comments}`;
 }
 function mgrRenderAll(logs) {
   mgrSetupBanner();
@@ -6233,6 +6848,1020 @@ function renderDashProfiles(all, run){
       + `<span><b>${esc(p.name)}</b><small><span class="stDot ${r ? "run" : "idle"}"></span>${esc(p.country)} · ${r ? "Running" : "Idle"}</small></span></div>`;
   }).join("");
 }
+
+/* ================= Video Editing (ffmpeg.wasm, browser-side) ================= */
+const VED = { ff:null, loading:null, loaded:false, file:null, url:null, dur:0, w:0, h:0,
+  speed:1, size:"orig", fit:"fill", textPos:"bottom",
+  filter:"none", effect:"none", transition:"none", textAnim:"none", capMode:"none",
+  clip2:null, clip2Dur:0, music:null, busy:false, exporting:false, outUrl:null, logs:[] };
+const VED_SIZES = { "9:16":[720,1280], "16:9":[1280,720], "1:1":[1080,1080], "4:5":[1080,1350] };
+function vedMsg(t, cls){ const m = $("vedMsg"); if(m){ m.textContent = t || ""; m.className = "msg " + (cls || ""); } }
+function vedFmtSec(s){ s = Math.max(0, Number(s) || 0); const m = Math.floor(s / 60), r = (s % 60).toFixed(1); return m + ":" + String(r).padStart(4, "0"); }
+function vedFmtMB(b){ return (b / 1048576).toFixed(1) + " MB"; }
+function vedEnter(){
+  const st = $("vedEngineStatus");
+  if(st && !VED.loaded && !VED.loading) st.textContent = "⏳ Loading video engine (first time takes a little while)…";
+  if(typeof vedStickerInit === "function") vedStickerInit();
+  vedLoadFFmpeg().catch(()=>{});
+}
+function vedLoadScript(src){
+  return new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = src; s.async = true;
+    s.onload = () => res(); s.onerror = () => rej(new Error("script_load_failed"));
+    document.head.appendChild(s);
+  });
+}
+async function vedLoadFFmpeg(){
+  if(VED.loaded && VED.ff) return VED.ff;
+  if(VED.loading) return VED.loading;
+  const st = $("vedEngineStatus");
+  VED.loading = (async () => {
+    const cdns = [
+      { js:"https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js",
+        util:"https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js",
+        core:"https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd" },
+      { js:"https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js",
+        util:"https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js",
+        core:"https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd" }
+    ];
+    let lastErr = null;
+    for(const c of cdns){
+      try{
+        if(!window.FFmpegWASM) await vedLoadScript(c.js);
+        if(!window.FFmpegUtil) await vedLoadScript(c.util);
+        const ff = new window.FFmpegWASM.FFmpeg();
+        ff.on("log", ({ message }) => {
+          VED.logs.push(String(message || ""));
+          if(VED.logs.length > 400) VED.logs.splice(0, VED.logs.length - 400);
+          const el = $("vedLog"); if(el && el.style.display !== "none") el.textContent = VED.logs.slice(-80).join("\n");
+        });
+        ff.on("progress", ({ progress }) => {
+          if(!VED.exporting) return;
+          const pct = Math.max(0, Math.min(100, Math.round((Number(progress) || 0) * 100)));
+          const bar = $("vedProgBar"), txt = $("vedProgTxt");
+          if(bar) bar.style.width = pct + "%";
+          if(txt) txt.textContent = pct + "%";
+        });
+        const toBlobURL = window.FFmpegUtil.toBlobURL;
+        await ff.load({
+          coreURL: await toBlobURL(c.core + "/ffmpeg-core.js", "text/javascript"),
+          wasmURL: await toBlobURL(c.core + "/ffmpeg-core.wasm", "application/wasm")
+        });
+        VED.ff = ff; VED.loaded = true;
+        if(st) st.innerHTML = "✅ Video engine ready — editing happens on your device, nothing is uploaded.";
+        return ff;
+      }catch(e){ lastErr = e; }
+    }
+    VED.loaded = false; VED.ff = null;
+    if(st) st.innerHTML = "❌ Video engine could not load — your internet or browser blocked the engine download. Check your connection, then " +
+      "<button class=\"btn sm ghost\" onclick=\"vedRetryEngine()\">try again</button>";
+    throw lastErr || new Error("engine_load_failed");
+  })();
+  try{ return await VED.loading; } finally { VED.loading = null; }
+}
+function vedRetryEngine(){
+  const st = $("vedEngineStatus");
+  if(st) st.textContent = "⏳ Loading video engine…";
+  vedLoadFFmpeg().catch(()=>{});
+}
+function vedDragOver(e){ e.preventDefault(); $("vedDrop").classList.add("over"); }
+function vedDragLeave(e){ e.preventDefault(); $("vedDrop").classList.remove("over"); }
+function vedDropFile(e){
+  e.preventDefault(); $("vedDrop").classList.remove("over");
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f) vedSetMain(f);
+}
+function vedPickMain(input){ const f = input.files && input.files[0]; if(f) vedSetMain(f); }
+function vedSetMain(f){
+  if(!/^video\//.test(f.type || "") && !/\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f.name || "")){
+    vedMsg("Please choose a video file (MP4 recommended).", "red"); return;
+  }
+  VED.file = f;
+  if(VED.url) URL.revokeObjectURL(VED.url);
+  VED.url = URL.createObjectURL(f);
+  const v = $("vedPreview");
+  v.src = VED.url;
+  $("vedPrevWrap").style.display = "";
+  const info = $("vedFileInfo");
+  info.style.display = "";
+  info.innerHTML = "<b>" + esc(f.name) + "</b><span class=\"mut\">" + vedFmtMB(f.size) + "</span>" +
+    (f.size > 200 * 1048576 ? "<span style=\"color:#fcd34d\">⚠ Boro file — edit hote onek somoy lagte pare / browser slow hote pare. Choto clip hole valo.</span>" : "");
+  vedMsg("");
+  v.onloadedmetadata = () => {
+    VED.dur = isFinite(v.duration) ? v.duration : 0;
+    VED.w = v.videoWidth || 0; VED.h = v.videoHeight || 0;
+    ["vedTrimStartR","vedTrimEndR"].forEach(id => { $(id).max = VED.dur.toFixed(1); });
+    $("vedTrimStartR").value = 0; $("vedTrimStartN").value = 0;
+    $("vedTrimEndR").value = VED.dur.toFixed(1); $("vedTrimEndN").value = VED.dur.toFixed(1);
+    info.innerHTML = "<b>" + esc(f.name) + "</b><span class=\"mut\">" + vedFmtMB(f.size) + " · " +
+      vedFmtSec(VED.dur) + " · " + VED.w + "×" + VED.h + "</span>" +
+      (f.size > 200 * 1048576 ? "<span style=\"color:#fcd34d\">⚠ Boro file — edit hote onek somoy lagte pare. Choto clip hole valo.</span>" : "");
+    vedTrimInfo(); vedTextPrev(); vedFilterPrev();
+  };
+}
+function vedTrimVals(){
+  let a = parseFloat($("vedTrimStartN").value) || 0;
+  let b = parseFloat($("vedTrimEndN").value) || 0;
+  if(VED.dur > 0){ a = Math.max(0, Math.min(a, VED.dur)); b = Math.max(0, Math.min(b, VED.dur)); }
+  return [a, b];
+}
+function vedTrimInfo(){
+  const el = $("vedTrimInfo"); if(!el) return;
+  if(!VED.file){ el.textContent = "Upload a video first — then set start and end."; return; }
+  const [a, b] = vedTrimVals();
+  const sel = Math.max(0, b - a);
+  el.textContent = "Selected: " + vedFmtSec(a) + " → " + vedFmtSec(b) + " (" + sel.toFixed(1) + "s)" +
+    (VED.clip2 ? " + second clip " + VED.clip2Dur.toFixed(1) + "s" : "") +
+    " · final length about " + ((sel + (VED.clip2 ? VED.clip2Dur : 0)) / VED.speed).toFixed(1) + "s at " + VED.speed + "x";
+}
+function vedTrimSync(which, src){
+  if(!VED.file) return;
+  const r = $(which === "start" ? "vedTrimStartR" : "vedTrimEndR");
+  const n = $(which === "start" ? "vedTrimStartN" : "vedTrimEndN");
+  let val = parseFloat(src === "r" ? r.value : n.value) || 0;
+  val = Math.max(0, Math.min(val, VED.dur || val));
+  let [a, b] = vedTrimVals();
+  if(which === "start"){ a = Math.min(val, Math.max(0, b - 0.1)); val = a; }
+  else { b = Math.max(val, a + 0.1); val = b; }
+  r.value = val.toFixed(1); n.value = val.toFixed(1);
+  const v = $("vedPreview");
+  if(v && isFinite(val)) { try{ v.currentTime = val; }catch(e){} }
+  vedTrimInfo();
+}
+function vedSetTrimPoint(which){
+  const v = $("vedPreview"); if(!v || !VED.file) return;
+  const n = $(which === "start" ? "vedTrimStartN" : "vedTrimEndN");
+  n.value = (v.currentTime || 0).toFixed(1);
+  vedTrimSync(which, "n");
+}
+function vedSeg(group, val, btn){
+  const seg = btn.parentElement;
+  seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+  if(group === "speed") VED.speed = parseFloat(val) || 1;
+  else if(group === "size") VED.size = val;
+  else if(group === "fit") VED.fit = val;
+  else if(group === "textPos"){ VED.textPos = val; vedTextPrev(); }
+  else if(group === "filter"){ VED.filter = val; vedFilterPrev(); }
+  else if(group === "effect") VED.effect = val;
+  else if(group === "transition") VED.transition = val;
+  else if(group === "textAnim") VED.textAnim = val;
+  else if(group === "capMode"){ VED.capMode = val; $("vedCapBox").style.display = val === "none" ? "none" : ""; }
+  vedTrimInfo();
+}
+function vedTextPrev(){
+  const el = $("vedTextPrev"); if(!el) return;
+  const t = ($("vedText").value || "").trim();
+  el.textContent = t;
+  el.className = "vedTextPrev " + VED.textPos;
+  el.style.color = $("vedTextColor").value || "#ffffff";
+  const size = parseFloat($("vedTextSize").value) || 56;
+  el.style.fontSize = Math.max(14, size * 0.62) + "px";
+  el.style.display = t ? "" : "none";
+}
+function vedPickMusic(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  VED.music = f;
+  const info = $("vedMusicInfo"); info.style.display = "";
+  info.innerHTML = "🎵 <b>" + esc(f.name) + "</b><span class=\"mut\">" + vedFmtMB(f.size) + "</span>" +
+    "<button class=\"btn sm ghost\" onclick=\"vedClearMusic()\">Remove</button>";
+}
+function vedClearMusic(){
+  VED.music = null; $("vedMusic").value = "";
+  $("vedMusicInfo").style.display = "none"; $("vedMusicInfo").innerHTML = "";
+}
+function vedPickClip2(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  if(!/^video\//.test(f.type || "") && !/\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f.name || "")){
+    vedMsg("Second clip must be a video file.", "red"); return;
+  }
+  VED.clip2 = f; VED.clip2Dur = 0;
+  const info = $("vedClip2Info"); info.style.display = "";
+  info.innerHTML = "🎞 <b>" + esc(f.name) + "</b><span class=\"mut\">" + vedFmtMB(f.size) + "</span>" +
+    (f.size > 200 * 1048576 ? "<span style=\"color:#fcd34d\">⚠ Boro file — slow hote pare.</span>" : "") +
+    "<button class=\"btn sm ghost\" onclick=\"vedClearClip2()\">Remove</button>";
+  const url = URL.createObjectURL(f);
+  const v = document.createElement("video");
+  v.preload = "metadata"; v.src = url;
+  v.onloadedmetadata = () => { VED.clip2Dur = isFinite(v.duration) ? v.duration : 0; URL.revokeObjectURL(url); vedTrimInfo(); };
+  v.onerror = () => { URL.revokeObjectURL(url); };
+  vedTrimInfo();
+}
+function vedClearClip2(){
+  VED.clip2 = null; VED.clip2Dur = 0; $("vedClip2").value = "";
+  $("vedClip2Info").style.display = "none"; $("vedClip2Info").innerHTML = "";
+  vedTrimInfo();
+}
+function vedToggleLog(){
+  const el = $("vedLog");
+  const show = el.style.display === "none" || !el.style.display;
+  el.style.display = show ? "block" : "none";
+  if(show) el.textContent = VED.logs.slice(-80).join("\n") || "No log yet.";
+}
+function vedExt(name, fallback){
+  const m = /\.([a-z0-9]{2,5})$/i.exec(name || "");
+  return m ? m[1].toLowerCase() : fallback;
+}
+async function vedProbeAudio(ff, fsName){
+  const before = VED.logs.length;
+  try{ await ff.exec(["-hide_banner", "-i", fsName]); }catch(e){}
+  const fresh = VED.logs.slice(before).join("\n");
+  return /Audio:/.test(fresh);
+}
+function vedMakeTextPng(W, H, overrideText){
+  return new Promise((resolve, reject) => {
+    const text = (overrideText !== undefined ? overrideText : ($("vedText").value || "")).trim();
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const base = parseFloat($("vedTextSize").value) || 56;
+    const fontPx = Math.max(18, Math.round(base * (W / 720)));
+    ctx.font = "800 " + fontPx + "px 'Segoe UI', system-ui, Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const maxW = W * 0.9, words = text.split(/\s+/), lines = [];
+    let line = "";
+    for(const w of words){
+      const test = line ? line + " " + w : w;
+      if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+      else line = test;
+    }
+    if(line) lines.push(line);
+    const lh = fontPx * 1.3, totalH = lines.length * lh;
+    let cy = VED.textPos === "top" ? H * 0.07 + totalH / 2
+      : VED.textPos === "center" ? H / 2 : H * 0.93 - totalH / 2;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(0,0,0,0.9)";
+    ctx.lineWidth = Math.max(3, fontPx / 7);
+    ctx.fillStyle = $("vedTextColor").value || "#ffffff";
+    lines.forEach((ln, i) => {
+      const y = cy - totalH / 2 + lh * (i + 0.5);
+      ctx.strokeText(ln, W / 2, y);
+      ctx.fillText(ln, W / 2, y);
+    });
+    canvas.toBlob(b => {
+      if(!b){ reject(new Error("text_image_failed")); return; }
+      b.arrayBuffer().then(ab => resolve(new Uint8Array(ab)), reject);
+    }, "image/png");
+  });
+}
+const VED_FILTERS = {
+  none:"", vivid:"eq=saturation=1.45:contrast=1.08",
+  warm:"colorbalance=rs=0.18:gs=0.05:bs=-0.18,eq=saturation=1.10",
+  cool:"colorbalance=rs=-0.15:gs=0.02:bs=0.20,eq=saturation=1.05",
+  bw:"hue=s=0,eq=contrast=1.05",
+  vintage:"curves=vintage,eq=saturation=0.75",
+  bright:"eq=brightness=0.08:contrast=1.02:saturation=1.05",
+  dark:"eq=brightness=-0.08:contrast=1.08:saturation=0.95"
+};
+const VED_FILTER_CSS = {
+  none:"", vivid:"saturate(1.5) contrast(1.08)", warm:"sepia(.35) saturate(1.2) hue-rotate(-8deg)",
+  cool:"saturate(1.05) hue-rotate(12deg) brightness(1.02)", bw:"grayscale(1) contrast(1.05)",
+  vintage:"sepia(.55) saturate(.75) contrast(.95)", bright:"brightness(1.12) saturate(1.05)",
+  dark:"brightness(.88) contrast(1.08)"
+};
+function vedFilterPrev(){
+  const v = $("vedPreview"); if(!v) return;
+  let css = VED_FILTER_CSS[VED.filter] || "";
+  if(typeof vedAdjustVals === "function"){
+    const a = vedAdjustVals();
+    css += " brightness(" + (1 + a.bright / 200).toFixed(3) + ") contrast(" +
+      (a.contrast / 100).toFixed(3) + ") saturate(" + (a.sat / 100).toFixed(3) + ")";
+  }
+  v.style.filter = css;
+}
+function vedParseCaptions(){
+  const raw = ($("vedCapText").value || "").split(/\n/).map(x => x.trim()).filter(Boolean);
+  const out = []; let cursor = 0;
+  for(const ln of raw){
+    const m = /^(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s+(.+)$/.exec(ln);
+    if(m){
+      const a = parseFloat(m[1]), b = parseFloat(m[2]);
+      if(b > a) out.push({ start:a, end:b, text:m[3].trim() });
+      cursor = Math.max(cursor, b);
+    } else {
+      out.push({ start:cursor, end:cursor + 3, text:ln });
+      cursor += 3;
+    }
+    if(out.length >= 80) break;
+  }
+  return out;
+}
+function vedMakeCaptionPng(W, H, text){
+  return new Promise((resolve, reject) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const fontPx = Math.max(20, Math.round(W * 0.052));
+    ctx.font = "800 " + fontPx + "px 'Segoe UI', system-ui, Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const maxW = W * 0.86, words = String(text).split(/\s+/), lines = [];
+    let line = "";
+    for(const w of words){
+      const test = line ? line + " " + w : w;
+      if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+      else line = test;
+    }
+    if(line) lines.push(line);
+    const lh = fontPx * 1.35, totalH = lines.length * lh;
+    const boxW = Math.min(W * 0.94, Math.max(...lines.map(l => ctx.measureText(l).width)) + fontPx * 1.1);
+    const boxH = totalH + fontPx * 0.7;
+    const boxX = (W - boxW) / 2, boxY = H * 0.94 - boxH;
+    ctx.fillStyle = "rgba(0,0,0,0.62)";
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(boxX, boxY, boxW, boxH, fontPx * 0.45);
+    else ctx.rect(boxX, boxY, boxW, boxH);
+    ctx.fill();
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(0,0,0,0.9)";
+    ctx.lineWidth = Math.max(3, fontPx / 8);
+    ctx.fillStyle = "#ffffff";
+    lines.forEach((ln, i) => {
+      const y = boxY + boxH / 2 - totalH / 2 + lh * (i + 0.5);
+      ctx.strokeText(ln, W / 2, y);
+      ctx.fillText(ln, W / 2, y);
+    });
+    canvas.toBlob(b => {
+      if(!b){ reject(new Error("caption_image_failed")); return; }
+      b.arrayBuffer().then(ab => resolve(new Uint8Array(ab)), reject);
+    }, "image/png");
+  });
+}
+async function vedAutoCaption(){
+  const m = $("vedCapMsg");
+  const say = (t, cls) => { m.textContent = t; m.className = "msg " + (cls || ""); };
+  if(!VED.file){ say("Age video choose korun (step 1).", "red"); return; }
+  const [tStart, tEnd] = vedTrimVals();
+  const dur = tEnd - tStart;
+  if(!(dur >= 0.5)){ say("Trim thik korun — kompokkhe 0.5 second lagbe.", "red"); return; }
+  if(!licActive()){
+    try{ await refreshLicense(); }catch(e){}
+    if(!licActive()){ say("Auto caption-e active plan lagbe. Manual caption free-te use korte paren.", "red"); return; }
+  }
+  const cost = sttCost(dur);
+  if(!confirm("Auto caption cost: " + cost + " credits (" + dur.toFixed(0) + " second video, 5 credits/minute).\n\nContinue?")) return;
+  const btn = $("vedAutoCapBtn");
+  btn.disabled = true;
+  say("⏳ Video theke sound ber korchi…");
+  let ff = null;
+  const inName = "ved_cap_in." + vedExt(VED.file.name, "mp4");
+  try{
+    ff = await vedLoadFFmpeg();
+    const fetchFile = window.FFmpegUtil.fetchFile;
+    await ff.writeFile(inName, await fetchFile(VED.file));
+    const ret = await ff.exec(["-ss", tStart.toFixed(3), "-to", tEnd.toFixed(3), "-i", inName,
+      "-vn", "-ac", "1", "-ar", "16000", "-b:a", "64k", "-y", "ved_cap.mp3"]);
+    if(ret !== 0) throw new Error("no_audio");
+    const data = await ff.readFile("ved_cap.mp3");
+    if(!data || data.length < 1000) throw new Error("no_audio");
+    const audioFile = new File([data.buffer], "zordex-caption-audio.mp3", { type:"audio/mpeg" });
+    say("🤖 AI caption banacche… (" + cost + " credits)");
+    const j = await serverStt(audioFile, dur);
+    let caps = [];
+    const words = Array.isArray(j.words) ? j.words.filter(w => w && w.text && isFinite(w.start)) : [];
+    if(words.length){
+      for(let i = 0; i < words.length; i += 6){
+        const grp = words.slice(i, i + 6);
+        caps.push({ start:grp[0].start, end:Math.max(grp[grp.length - 1].end || grp[0].start + 1, grp[0].start + 0.6),
+          text:grp.map(w => w.text).join(" ").replace(/\s+([,.!?।])/g, "$1") });
+      }
+    } else {
+      const toks = String(j.text || "").trim().split(/\s+/).filter(Boolean);
+      if(!toks.length) throw new Error("empty_transcript");
+      const per = dur / Math.ceil(toks.length / 6);
+      for(let i = 0; i < toks.length; i += 6){
+        const idx = i / 6;
+        caps.push({ start:idx * per, end:Math.min(dur, (idx + 1) * per), text:toks.slice(i, i + 6).join(" ") });
+      }
+    }
+    $("vedCapText").value = caps.map(c =>
+      c.start.toFixed(1) + "-" + c.end.toFixed(1) + " " + c.text).join("\n");
+    say("✅ Auto caption ready — " + (j.credits_charged || cost) + " credits charged. Lekha edit kore Export korun.", "grn");
+  }catch(e){
+    if(e && e.message === "no_audio") say("Video-te sound pawa jay nai — auto caption hobe na. Manual caption free-te likhte paren.", "red");
+    else if(e && e.message === "empty_transcript") say("AI kono kotha bujhte pare nai — manual caption likhun.", "red");
+    else {
+      const info = creditErrorInfo((e && e.code) || "engine_busy", e || {});
+      say("Auto caption holo na — " + info.text + " Manual caption free-te use korte paren.", "red");
+    }
+  }finally{
+    if(ff && VED.loaded){
+      try{ await ff.deleteFile(inName); }catch(e){}
+      try{ await ff.deleteFile("ved_cap.mp3"); }catch(e){}
+    }
+    btn.disabled = false;
+  }
+}
+function vedCancel(){
+  if(VED.ff){ try{ VED.ff.terminate(); }catch(e){} }
+  VED.ff = null; VED.loaded = false; VED.busy = false; VED.exporting = false;
+  $("vedExportBtn").disabled = false;
+  $("vedCancelBtn").style.display = "none";
+  $("vedProgStage").textContent = "Cancelled.";
+  vedMsg("Export cancelled. The engine will reload next time.", "");
+  const st = $("vedEngineStatus");
+  if(st) st.textContent = "Video engine stopped — it will load again when you export.";
+}
+/* ===== Video Editing Phase 3 ===== */
+VED.timeline = []; VED.sticker = ""; VED.stickerPos = "top-right";
+VED.rotate = "0"; VED.motion = "none"; VED.chromaBg = "color"; VED.chromaBgFile = null;
+VED.voice = null; VED.voiceMode = "add"; VED.voiceUrl = null;
+VED.xFormat = "mp4"; VED.xQuality = "1080"; VED.xBitrate = "auto";
+VED.voiceRec = null; VED.voiceChunks = []; VED.voiceStream = null;
+function vedSeg3(group, val, btn){
+  const seg = btn.parentElement;
+  seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+  VED[group] = val;
+  const eb = $("vedExportBtn");
+  if(group === "xFormat" && eb) eb.textContent = val === "gif" ? "🖼 Export GIF" : "🎬 Export MP4";
+}
+function vedAdjustVals(){
+  const g = id => { const e = $(id); return e ? parseFloat(e.value) || 0 : 0; };
+  return { bright:g("vedAdjBright"), contrast:g("vedAdjContrast") || 100,
+    sat:g("vedAdjSat"), sharp:g("vedAdjSharp") };
+}
+function vedAdjustChain(){
+  const a = vedAdjustVals(); const parts = [];
+  if(a.bright || a.contrast !== 100 || a.sat !== 100)
+    parts.push("eq=brightness=" + (a.bright / 200).toFixed(3) +
+      ":contrast=" + (a.contrast / 100).toFixed(3) + ":saturation=" + (a.sat / 100).toFixed(3));
+  if(a.sharp > 0) parts.push("unsharp=5:5:" + (a.sharp / 5).toFixed(2) + ":5:5:0");
+  return parts.join(",");
+}
+function vedAdjustPrev(){
+  const a = vedAdjustVals();
+  const set = (id, v) => { const e = $(id); if(e) e.textContent = v; };
+  set("vedAdjBrightTxt", a.bright); set("vedAdjContrastTxt", a.contrast);
+  set("vedAdjSatTxt", a.sat); set("vedAdjSharpTxt", a.sharp);
+  vedFilterPrev();
+}
+function vedAdjustReset(){
+  $("vedAdjBright").value = 0; $("vedAdjContrast").value = 100;
+  $("vedAdjSat").value = 100; $("vedAdjSharp").value = 0;
+  vedAdjustPrev();
+}
+/* timeline (up to 5 clips incl. main) */
+function vedTimelineEnsureMain(){
+  if(VED.file && !VED.timeline.some(c => c.isMain)){
+    const [a, b] = vedTrimVals();
+    VED.timeline.unshift({ file:VED.file, name:VED.file.name, dur:VED.dur || b,
+      start:a, end:(b > a ? b : (VED.dur || 0)), isMain:true });
+  }
+}
+function vedProbeDur(f){
+  return new Promise(res => {
+    const url = URL.createObjectURL(f);
+    const v = document.createElement("video");
+    v.preload = "metadata"; v.src = url;
+    v.onloadedmetadata = () => { const d = isFinite(v.duration) ? v.duration : 0; URL.revokeObjectURL(url); res(d); };
+    v.onerror = () => { URL.revokeObjectURL(url); res(0); };
+  });
+}
+async function vedTimelineAddFiles(input){
+  const files = Array.from(input.files || []);
+  input.value = "";
+  if(!files.length) return;
+  if(!VED.file){ vedMsg("Age main video choose korun (step 1), tarpor timeline-e clip jog korun.", "red"); return; }
+  vedTimelineEnsureMain();
+  for(const f of files){
+    if(VED.timeline.length >= 5){ vedMsg("Timeline-e sorbochcho 5 ta clip.", "red"); break; }
+    if(!/^video\//.test(f.type || "") && !/\.(mp4|mov|webm|mkv|avi|m4v)$/i.test(f.name || "")) continue;
+    const dur = await vedProbeDur(f);
+    VED.timeline.push({ file:f, name:f.name, dur:dur, start:0, end:dur, isMain:false });
+  }
+  vedTimelineRender();
+}
+function vedTimelineRender(){
+  const box = $("vedTimelineList"); if(!box) return;
+  if(!VED.timeline.length){ box.innerHTML = ""; return; }
+  box.innerHTML = VED.timeline.map((c, i) =>
+    "<div class=\"vedFileLine\" style=\"align-items:center\">" +
+    "<b>" + (i + 1) + ". " + esc(c.name) + (c.isMain ? " (main)" : "") + "</b>" +
+    "<span class=\"mut\">" + (c.dur ? c.dur.toFixed(1) + "s" : "") + "</span>" +
+    "<label style=\"margin:0\">start <input type=\"number\" min=\"0\" step=\"0.1\" value=\"" + c.start.toFixed(1) +
+      "\" style=\"width:74px\" onchange=\"vedClipTrim(" + i + ",'start',this.value)\"></label>" +
+    "<label style=\"margin:0\">end <input type=\"number\" min=\"0\" step=\"0.1\" value=\"" + c.end.toFixed(1) +
+      "\" style=\"width:74px\" onchange=\"vedClipTrim(" + i + ",'end',this.value)\"></label>" +
+    "<button class=\"btn sm ghost\" onclick=\"vedClipMove(" + i + ",-1)\" title=\"Up\">↑</button>" +
+    "<button class=\"btn sm ghost\" onclick=\"vedClipMove(" + i + ",1)\" title=\"Down\">↓</button>" +
+    (c.isMain ? "" : "<button class=\"btn sm ghost\" onclick=\"vedClipRemove(" + i + ")\">✕</button>") +
+    "</div>").join("");
+  const total = VED.timeline.reduce((s, c) => s + Math.max(0, c.end - c.start), 0);
+  $("vedTimelineHint").textContent = VED.timeline.length + " clip · mot pray " + total.toFixed(1) +
+    "s (speed/transition chara). Transition uporer select theke sob clip-er majhe lagbe.";
+}
+function vedClipTrim(i, field, val){
+  const c = VED.timeline[i]; if(!c) return;
+  val = Math.max(0, parseFloat(val) || 0);
+  if(c.dur > 0) val = Math.min(val, c.dur);
+  c[field] = val;
+  if(c.end <= c.start){ if(field === "start") c.end = Math.min(c.dur || val + 0.1, val + 0.1); else c.start = Math.max(0, val - 0.1); }
+  vedTimelineRender();
+}
+function vedClipMove(i, dir){
+  const j = i + dir;
+  if(j < 0 || j >= VED.timeline.length) return;
+  const t = VED.timeline[i]; VED.timeline[i] = VED.timeline[j]; VED.timeline[j] = t;
+  vedTimelineRender();
+}
+function vedClipRemove(i){
+  if(VED.timeline[i] && VED.timeline[i].isMain) return;
+  VED.timeline.splice(i, 1);
+  vedTimelineRender();
+}
+/* stickers */
+const VED_STICKERS = ["🔥","❤️","😂","😍","👍","🎉","⭐","💯","👑","🚀","🎵","⚡","🌟","💎","🏆","😎","🤩","👏","🙏","💪","🎬","📸","🌈","🍀"];
+function vedStickerInit(){
+  const g = $("vedStickerGrid"); if(!g || g.children.length) return;
+  g.innerHTML = VED_STICKERS.map(e =>
+    "<button type=\"button\" class=\"btn sm ghost\" style=\"font-size:22px;padding:6px 10px\" onclick=\"vedStickerPick('" + e + "',this)\">" + e + "</button>").join("") +
+    "<button type=\"button\" class=\"btn sm ghost\" onclick=\"vedStickerPick('',this)\">✕ None</button>";
+}
+function vedStickerPick(e, btn){
+  VED.sticker = e;
+  const g = $("vedStickerGrid");
+  if(g) g.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+  const info = $("vedStickerInfo");
+  if(e){ info.style.display = ""; info.innerHTML = "<span style=\"font-size:26px\">" + e + "</span><span class=\"mut\">sticker selected</span>"; }
+  else { info.style.display = "none"; info.innerHTML = ""; }
+}
+function vedMakeStickerPng(W, H){
+  return new Promise((resolve, reject) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    const size = Math.round((parseFloat($("vedStickerSize").value) || 180) * (W / 720));
+    ctx.font = size + "px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const pad = size * 0.62;
+    let x = W / 2, y = H / 2;
+    if(VED.stickerPos.indexOf("left") >= 0) x = pad;
+    if(VED.stickerPos.indexOf("right") >= 0) x = W - pad;
+    if(VED.stickerPos.indexOf("top") >= 0) y = pad;
+    if(VED.stickerPos.indexOf("bottom") >= 0) y = H - pad;
+    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = Math.max(4, size / 14);
+    ctx.fillText(VED.sticker, x, y);
+    canvas.toBlob(b => {
+      if(!b){ reject(new Error("sticker_image_failed")); return; }
+      b.arrayBuffer().then(ab => resolve(new Uint8Array(ab)), reject);
+    }, "image/png");
+  });
+}
+/* voiceover */
+function vedVoiceSay(t, cls){ const m = $("vedVoiceMsg"); if(m){ m.textContent = t || ""; m.className = "msg " + (cls || ""); } }
+function vedVoiceSet(f, label){
+  VED.voice = f;
+  if(VED.voiceUrl) URL.revokeObjectURL(VED.voiceUrl);
+  VED.voiceUrl = URL.createObjectURL(f);
+  const info = $("vedVoiceInfo"); info.style.display = "";
+  info.innerHTML = "🎙 <b>" + esc(label || f.name) + "</b><span class=\"mut\">" + vedFmtMB(f.size) + "</span>" +
+    "<button class=\"btn sm ghost\" onclick=\"vedVoiceClear()\">Remove</button>";
+  const p = $("vedVoicePrev"); p.src = VED.voiceUrl; p.style.display = "";
+}
+function vedVoiceClear(){
+  VED.voice = null;
+  if(VED.voiceUrl) URL.revokeObjectURL(VED.voiceUrl);
+  VED.voiceUrl = null;
+  $("vedVoiceFile").value = "";
+  $("vedVoiceInfo").style.display = "none"; $("vedVoiceInfo").innerHTML = "";
+  const p = $("vedVoicePrev"); p.removeAttribute("src"); p.style.display = "none";
+}
+function vedPickVoice(input){ const f = input.files && input.files[0]; if(f) vedVoiceSet(f); }
+async function vedVoiceRecord(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined"){
+    vedVoiceSay("Ei browser-e mic record hobe na — voice audio file upload korun.", "red"); return;
+  }
+  try{
+    VED.voiceStream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    VED.voiceChunks = [];
+    VED.voiceRec = new MediaRecorder(VED.voiceStream);
+    VED.voiceRec.ondataavailable = e => { if(e.data && e.data.size) VED.voiceChunks.push(e.data); };
+    VED.voiceRec.onstop = () => {
+      const type = (VED.voiceRec && VED.voiceRec.mimeType) || "audio/webm";
+      const ext = /mp4/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm";
+      const blob = new Blob(VED.voiceChunks, { type:type });
+      vedVoiceSet(new File([blob], "zordex-voiceover." + ext, { type:type }), "Recorded voiceover");
+      vedVoiceSay("✅ Voiceover recorded — preview shune Export korun.", "grn");
+      if(VED.voiceStream) VED.voiceStream.getTracks().forEach(t => t.stop());
+      VED.voiceStream = null; VED.voiceRec = null;
+      $("vedVoiceRecBtn").style.display = ""; $("vedVoiceStopBtn").style.display = "none";
+    };
+    VED.voiceRec.start();
+    $("vedVoiceRecBtn").style.display = "none"; $("vedVoiceStopBtn").style.display = "";
+    vedVoiceSay("🔴 Recording… bola sesh hole Stop chap din.");
+  }catch(e){
+    vedVoiceSay("Mic permission pawa jay nai — browser-e allow korun, ba audio file upload korun.", "red");
+  }
+}
+function vedVoiceStop(){ if(VED.voiceRec && VED.voiceRec.state !== "inactive") VED.voiceRec.stop(); }
+function vedPickChromaBg(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  VED.chromaBgFile = f;
+  const info = $("vedChromaBgInfo"); info.style.display = "";
+  info.innerHTML = "🖼 <b>" + esc(f.name) + "</b><span class=\"mut\">" + vedFmtMB(f.size) + "</span>";
+}
+async function vedExport(){
+  if(VED.busy) return;
+  vedMsg("");
+  $ ("vedPlanBtn").style.display = "none";
+  if(!VED.file){ vedMsg("First choose your video above.", "red"); return; }
+  const [tStart, tEnd] = vedTrimVals();
+  if(!(tEnd - tStart >= 0.1)){ vedMsg("Trim end must be after trim start.", "red"); return; }
+  if(!licActive()){
+    try{ await refreshLicense(); }catch(e){}
+    if(!licActive()){
+      vedMsg("Export needs an active plan — buy a package, then export free (no credits charged).", "red");
+      $("vedPlanBtn").style.display = "";
+      return;
+    }
+  }
+  VED.busy = true;
+  const btn = $("vedExportBtn");
+  btn.disabled = true;
+  $("vedCancelBtn").style.display = "";
+  $("vedProgWrap").style.display = "block";
+  $("vedProgBar").style.width = "0%"; $("vedProgTxt").textContent = "0%";
+  $("vedProgStage").textContent = "Loading engine…";
+  $("vedResult").style.display = "none";
+  const fsFiles = [];
+  try{
+    const ff = await vedLoadFFmpeg();
+    const fetchFile = window.FFmpegUtil.fetchFile;
+
+    /* clip list: timeline (max 5) or main (+ legacy second clip) */
+    let clips;
+    if(VED.timeline.length){
+      clips = VED.timeline.map(c => c.isMain
+        ? { file:VED.file, start:c.start, end:c.end }
+        : { file:c.file, start:c.start, end:c.end });
+    } else {
+      clips = [{ file:VED.file, start:tStart, end:tEnd }];
+      if(VED.clip2) clips.push({ file:VED.clip2, start:0, end:Math.max(0.1, VED.clip2Dur || 0.1) });
+    }
+    clips = clips.filter(c => c.file && c.end - c.start >= 0.1).slice(0, 5);
+    if(!clips.length) throw new Error("no_clips");
+
+    $ ("vedProgStage").textContent = "Reading your video(s)…";
+    const clipNames = [], clipAudio = [];
+    for(let i = 0; i < clips.length; i++){
+      const nm = "ved_in" + i + "." + vedExt(clips[i].file.name, "mp4");
+      await ff.writeFile(nm, await fetchFile(clips[i].file)); fsFiles.push(nm);
+      clipNames.push(nm);
+      clipAudio.push(await vedProbeAudio(ff, nm));
+    }
+    let musicName = null;
+    if(VED.music){
+      musicName = "ved_music." + vedExt(VED.music.name, "mp3");
+      await ff.writeFile(musicName, await fetchFile(VED.music)); fsFiles.push(musicName);
+    }
+    let voiceName = null;
+    if(VED.voice){
+      voiceName = "ved_voice." + vedExt(VED.voice.name, "webm");
+      await ff.writeFile(voiceName, await fetchFile(VED.voice)); fsFiles.push(voiceName);
+    }
+    const chromaOn = $("vedChromaOn") && $("vedChromaOn").checked;
+    let chromaBgName = null;
+    if(chromaOn && VED.chromaBg === "image" && VED.chromaBgFile){
+      chromaBgName = "ved_chromabg." + vedExt(VED.chromaBgFile.name, "png");
+      await ff.writeFile(chromaBgName, await fetchFile(VED.chromaBgFile)); fsFiles.push(chromaBgName);
+    }
+
+    let W, H;
+    if(VED_SIZES[VED.size]){ [W, H] = VED_SIZES[VED.size]; }
+    else {
+      W = VED.w || 1280; H = VED.h || 720;
+      const cap = 1920, sc = Math.min(1, cap / Math.max(W, H));
+      W = Math.round(W * sc / 2) * 2; H = Math.round(H * sc / 2) * 2;
+    }
+    if(VED.xQuality === "720" || VED.xQuality === "1080"){
+      const capQ = VED.xQuality === "720" ? 1280 : 1920;
+      const scQ = Math.min(1, capQ / Math.max(W, H));
+      W = Math.max(2, Math.round(W * scQ / 2) * 2); H = Math.max(2, Math.round(H * scQ / 2) * 2);
+    }
+
+    const text = ($("vedText").value || "").trim();
+    const textStates = [];
+    if(text){
+      if(VED.textAnim === "typewriter"){
+        const chars = Array.from(text);
+        const step = Math.max(1, Math.ceil(chars.length / 36));
+        for(let i = step; i <= chars.length; i += step){
+          textStates.push({ name:"ved_text_" + textStates.length + ".png",
+            png:await vedMakeTextPng(W, H, chars.slice(0, i).join("")),
+            at:(textStates.length) * 0.09 });
+        }
+        if(!textStates.length || textStates[textStates.length - 1].at === 0)
+          textStates.push({ name:"ved_text_last.png", png:await vedMakeTextPng(W, H, text), at:textStates.length * 0.09 });
+      } else {
+        textStates.push({ name:"ved_text.png", png:await vedMakeTextPng(W, H), at:0 });
+      }
+      for(const ts of textStates){ await ff.writeFile(ts.name, ts.png); fsFiles.push(ts.name); }
+    }
+    const captions = VED.capMode === "none" ? [] : vedParseCaptions();
+    const capStates = [];
+    for(let i = 0; i < captions.length; i++){
+      const name = "ved_cap_" + i + ".png";
+      await ff.writeFile(name, await vedMakeCaptionPng(W, H, captions[i].text));
+      fsFiles.push(name);
+      capStates.push({ name, start:captions[i].start / VED.speed, end:captions[i].end / VED.speed });
+    }
+    let stickerName = null;
+    if(VED.sticker){
+      stickerName = "ved_sticker.png";
+      await ff.writeFile(stickerName, await vedMakeStickerPng(W, H));
+      fsFiles.push(stickerName);
+    }
+
+    const durs = clips.map(c => Math.max(0.1, c.end - c.start));
+    const useTrans = clips.length > 1 && VED.transition !== "none";
+    let transDur = useTrans ? Math.min(0.7, Math.min.apply(null, durs) / 3) : 0;
+    if(transDur < 0.05) transDur = 0;
+    let clipDur = durs.reduce((s, d) => s + d, 0) - transDur * (clips.length - 1);
+    const freezeOn = $("vedFreezeOn") && $("vedFreezeOn").checked;
+    const freezeAt = Math.max(0, parseFloat($("vedFreezeAt").value) || 0);
+    const doFreeze = freezeOn && freezeAt > 0.05 && freezeAt < clipDur - 0.05;
+    if(doFreeze) clipDur += 1;
+    if(VED.motion === "boomerang") clipDur *= 2;
+    const totalDur = Math.max(0.1, clipDur / VED.speed);
+    const blurBg = $("vedBlurBg").checked && !!VED_SIZES[VED.size] && !chromaOn;
+    const filterChain = VED_FILTERS[VED.filter] || "";
+    const adjustChain = vedAdjustChain();
+    const lookChain = [filterChain, adjustChain].filter(Boolean).join(",");
+    const scaleChain = VED.fit === "fit"
+      ? "scale=" + W + ":" + H + ":force_original_aspect_ratio=decrease,pad=" + W + ":" + H + ":(ow-iw)/2:(oh-ih)/2:color=black"
+      : "scale=" + W + ":" + H + ":force_original_aspect_ratio=increase,crop=" + W + ":" + H;
+    const rotChain = VED.rotate === "90" ? "transpose=1"
+      : VED.rotate === "270" ? "transpose=2"
+      : VED.rotate === "180" ? "hflip,vflip" : "";
+    const flipChain = [ $("vedFlipH").checked ? "hflip" : "", $("vedFlipV").checked ? "vflip" : "" ]
+      .filter(Boolean).join(",");
+    const preChain = [rotChain, flipChain].filter(Boolean).join(",");
+    const chromaColor = (($("vedChromaColor").value || "#00ff00").replace("#", "0x"));
+    const chromaSim = ((parseFloat($("vedChromaSim").value) || 18) / 100).toFixed(2);
+    const chromaBlend = ((parseFloat($("vedChromaBlend").value) || 0) / 100).toFixed(2);
+    const chromaBgColor = (($("vedChromaBgColor").value || "#1a0533").replace("#", "0x"));
+
+    /* input order: clips, chroma bg image, music, voice, text, captions, sticker */
+    const args = [];
+    clipNames.forEach(nm => args.push("-i", nm));
+    let nextIdx = clipNames.length;
+    let chromaBgIdx = -1;
+    if(chromaBgName){ chromaBgIdx = nextIdx++; args.push("-loop", "1", "-framerate", "30", "-i", chromaBgName); }
+    let musicIdx = -1;
+    if(musicName){ musicIdx = nextIdx++; args.push("-i", musicName); }
+    let voiceIdx = -1;
+    if(voiceName){ voiceIdx = nextIdx++; args.push("-i", voiceName); }
+    const textIdxs = textStates.map(ts => { const i = nextIdx++; args.push("-loop", "1", "-framerate", "30", "-i", ts.name); return i; });
+    const capIdxs = capStates.map(cs => { const i = nextIdx++; args.push("-loop", "1", "-framerate", "30", "-i", cs.name); return i; });
+    let stickerIdx = -1;
+    if(stickerName){ stickerIdx = nextIdx++; args.push("-loop", "1", "-framerate", "30", "-i", stickerName); }
+
+    const fc = [];
+    const addClip = (idx, start, end, hasAudio, tag) => {
+      const head = "[" + idx + ":v]trim=start=" + start.toFixed(3) + ":end=" + end.toFixed(3) +
+        ",setpts=PTS-STARTPTS" + (preChain ? "," + preChain : "");
+      const tail = (lookChain ? lookChain + "," : "") + "fps=30,setsar=1,format=yuv420p[v" + tag + "]";
+      if(chromaOn){
+        fc.push(head + "," + scaleChain + ",format=rgba,chromakey=" + chromaColor + ":" +
+          chromaSim + ":" + chromaBlend + "[ck" + tag + "]");
+        if(chromaBgIdx >= 0){
+          fc.push("[" + chromaBgIdx + ":v]scale=" + W + ":" + H +
+            ":force_original_aspect_ratio=increase,crop=" + W + ":" + H +
+            ",trim=0:" + Math.max(0.1, end - start).toFixed(3) + ",setpts=PTS-STARTPTS[cbg" + tag + "]");
+        } else {
+          fc.push("color=c=" + chromaBgColor + ":s=" + W + "x" + H + ":r=30:d=" +
+            Math.max(0.1, end - start).toFixed(3) + "[cbg" + tag + "]");
+        }
+        fc.push("[cbg" + tag + "][ck" + tag + "]overlay=0:0:shortest=1," + tail);
+      } else if(blurBg){
+        fc.push(head + ",split=2[bg" + tag + "][fg" + tag + "]");
+        fc.push("[bg" + tag + "]scale=" + W + ":" + H + ":force_original_aspect_ratio=increase,crop=" + W + ":" + H +
+          ",gblur=sigma=24,eq=brightness=-0.08[bg2" + tag + "]");
+        fc.push("[fg" + tag + "]scale=" + W + ":" + H + ":force_original_aspect_ratio=decrease[fg2" + tag + "]");
+        fc.push("[bg2" + tag + "][fg2" + tag + "]overlay=(W-w)/2:(H-h)/2," + tail);
+      } else {
+        fc.push(head + "," + scaleChain + "," + tail);
+      }
+      if(hasAudio){
+        fc.push("[" + idx + ":a]atrim=start=" + start.toFixed(3) + ":end=" + end.toFixed(3) +
+          ",asetpts=PTS-STARTPTS,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[a" + tag + "]");
+      } else {
+        fc.push("anullsrc=cl=stereo:r=44100,atrim=0:" + Math.max(0.1, end - start).toFixed(3) +
+          ",asetpts=PTS-STARTPTS[a" + tag + "]");
+      }
+    };
+    clips.forEach((c, i) => addClip(i, c.start, c.end, clipAudio[i], String(i)));
+
+    let vLabel = "v0", aLabel = "a0", curDur = durs[0];
+    const xname = { fade:"fade", crossfade:"dissolve", slide:"slideleft", zoom:"zoomin" }[VED.transition] || "fade";
+    for(let i = 1; i < clips.length; i++){
+      const vo = "vc" + i, ao = "ac" + i;
+      if(transDur > 0){
+        fc.push("[" + vLabel + "][v" + i + "]xfade=transition=" + xname + ":duration=" + transDur.toFixed(3) +
+          ":offset=" + Math.max(0, curDur - transDur).toFixed(3) + ",format=yuv420p[" + vo + "]");
+        fc.push("[" + aLabel + "][a" + i + "]acrossfade=d=" + transDur.toFixed(3) + "[" + ao + "]");
+        curDur += durs[i] - transDur;
+      } else {
+        fc.push("[" + vLabel + "][" + aLabel + "][v" + i + "][a" + i + "]concat=n=2:v=1:a=1[" + vo + "][" + ao + "]");
+        curDur += durs[i];
+      }
+      vLabel = vo; aLabel = ao;
+    }
+
+    if(doFreeze){
+      const t = freezeAt, preFreezeDur = curDur;
+      fc.push("[" + vLabel + "]split=3[vfz1][vfz2][vfz3]");
+      fc.push("[vfz1]trim=0:" + t.toFixed(3) + ",setpts=PTS-STARTPTS[vfzA]");
+      fc.push("[vfz2]trim=start=" + t.toFixed(3) + ":end=" + (t + 0.034).toFixed(3) +
+        ",setpts=PTS-STARTPTS,loop=loop=29:size=1:start=0,fps=30,setpts=PTS-STARTPTS,trim=0:1[vfzB]");
+      fc.push("[vfz3]trim=start=" + t.toFixed(3) + ":end=" + preFreezeDur.toFixed(3) + ",setpts=PTS-STARTPTS[vfzC]");
+      fc.push("[vfzA][vfzB][vfzC]concat=n=3:v=1:a=0,format=yuv420p[vfrz]");
+      fc.push("[" + aLabel + "]asplit=2[afz1][afz3]");
+      fc.push("[afz1]atrim=0:" + t.toFixed(3) + ",asetpts=PTS-STARTPTS[afzA]");
+      fc.push("anullsrc=cl=stereo:r=44100,atrim=0:1,asetpts=PTS-STARTPTS[afzB]");
+      fc.push("[afz3]atrim=start=" + t.toFixed(3) + ":end=" + preFreezeDur.toFixed(3) + ",asetpts=PTS-STARTPTS[afzC]");
+      fc.push("[afzA][afzB][afzC]concat=n=3:v=0:a=1[afrz]");
+      vLabel = "vfrz"; aLabel = "afrz"; curDur += 1;
+    }
+    if(VED.motion === "reverse"){
+      fc.push("[" + vLabel + "]reverse,format=yuv420p[vrev]"); vLabel = "vrev";
+      fc.push("[" + aLabel + "]areverse[arev]"); aLabel = "arev";
+    } else if(VED.motion === "boomerang"){
+      fc.push("[" + vLabel + "]split=2[vbm1][vbm2]");
+      fc.push("[vbm2]reverse[vbmR]");
+      fc.push("[vbm1][vbmR]concat=n=2:v=1:a=0,format=yuv420p[vbm]");
+      fc.push("[" + aLabel + "]asplit=2[abm1][abm2]");
+      fc.push("[abm2]areverse[abmR]");
+      fc.push("[abm1][abmR]concat=n=2:v=0:a=1[abm]");
+      vLabel = "vbm"; aLabel = "abm"; curDur *= 2;
+    }
+
+    if(VED.speed !== 1){
+      fc.push("[" + vLabel + "]setpts=PTS/" + VED.speed + "[vsp]"); vLabel = "vsp";
+      fc.push("[" + aLabel + "]atempo=" + VED.speed + "[asp]"); aLabel = "asp";
+    }
+    const D = totalDur.toFixed(3);
+    if(VED.effect === "zoomin" || VED.effect === "zoomout"){
+      const a = VED.effect === "zoomin" ? "1+0.25*min(t/" + D + "\\,1)" : "1.25-0.25*min(t/" + D + "\\,1)";
+      fc.push("[" + vLabel + "]scale=w='" + W + "*(" + a + ")':h='" + H + "*(" + a + ")':eval=frame,crop=" + W + ":" + H + ",format=yuv420p[vefx]");
+      vLabel = "vefx";
+    } else if(VED.effect === "shake"){
+      const sw = Math.round(W * 1.06 / 2) * 2, sh = Math.round(H * 1.06 / 2) * 2;
+      fc.push("[" + vLabel + "]scale=" + sw + ":" + sh + ",crop=" + W + ":" + H +
+        ":x='(iw-ow)/2+sin(t*35)*" + Math.max(2, Math.round(W * 0.008)) +
+        "':y='(ih-oh)/2+cos(t*31)*" + Math.max(2, Math.round(H * 0.008)) + "',format=yuv420p[vefx]");
+      vLabel = "vefx";
+    } else if(VED.effect === "vignette"){
+      fc.push("[" + vLabel + "]vignette=PI/5,format=yuv420p[vefx]");
+      vLabel = "vefx";
+    }
+    const fadeIO = $("vedFadeIO").checked;
+    if(fadeIO){
+      const fd = Math.min(0.5, totalDur / 4);
+      fc.push("[" + vLabel + "]fade=t=in:st=0:d=" + fd.toFixed(3) +
+        ",fade=t=out:st=" + Math.max(0, totalDur - fd).toFixed(3) + ":d=" + fd.toFixed(3) + ",format=yuv420p[vfade]");
+      vLabel = "vfade";
+    }
+
+    textStates.forEach((ts, i) => {
+      const out = "vtxt" + i;
+      if(VED.textAnim === "typewriter"){
+        const nextAt = i + 1 < textStates.length ? textStates[i + 1].at : totalDur;
+        fc.push("[" + vLabel + "][" + textIdxs[i] + ":v]overlay=0:0:enable='between(t," +
+          ts.at.toFixed(3) + "," + Math.max(ts.at + 0.05, nextAt).toFixed(3) + ")'[" + out + "]");
+      } else if(VED.textAnim === "fade"){
+        fc.push("[" + textIdxs[i] + ":v]format=rgba,fade=t=in:st=0:d=0.6:alpha=1[txta]");
+        fc.push("[" + vLabel + "][txta]overlay=0:0:shortest=1[" + out + "]");
+      } else if(VED.textAnim === "slide"){
+        fc.push("[" + vLabel + "][" + textIdxs[i] + ":v]overlay=x=0:y='(main_h*0.12)*max(0\\,1-t/0.6)':shortest=1[" + out + "]");
+      } else if(VED.textAnim === "pop"){
+        fc.push("[" + textIdxs[i] + ":v]scale=w='" + W + "*(0.7+0.3*min(t/0.45\\,1))':h='" + H +
+          "*(0.7+0.3*min(t/0.45\\,1))':eval=frame[txta]");
+        fc.push("[" + vLabel + "][txta]overlay=x='(main_w-overlay_w)/2':y='(main_h-overlay_h)/2':shortest=1[" + out + "]");
+      } else {
+        fc.push("[" + vLabel + "][" + textIdxs[i] + ":v]overlay=0:0:shortest=1[" + out + "]");
+      }
+      vLabel = out;
+    });
+    if(stickerIdx >= 0){
+      fc.push("[" + vLabel + "][" + stickerIdx + ":v]overlay=0:0:shortest=1[vstk]");
+      vLabel = "vstk";
+    }
+    capStates.forEach((cs, i) => {
+      const out = "vcap" + i;
+      const fd = Math.min(0.15, Math.max(0.03, (cs.end - cs.start) / 4));
+      fc.push("[" + capIdxs[i] + ":v]format=rgba,fade=t=in:st=" + cs.start.toFixed(3) + ":d=" + fd.toFixed(3) +
+        ":alpha=1,fade=t=out:st=" + Math.max(cs.start, cs.end - fd).toFixed(3) + ":d=" + fd.toFixed(3) + ":alpha=1[capa" + i + "]");
+      fc.push("[" + vLabel + "][capa" + i + "]overlay=0:0:enable='between(t," + cs.start.toFixed(3) + "," + cs.end.toFixed(3) + ")'[" + out + "]");
+      vLabel = out;
+    });
+
+    /* audio: enhance original, then mix music + voiceover */
+    const enhance = [ $("vedNoiseRed").checked ? "afftdn=nf=-25" : "",
+      $("vedNormalize").checked ? "dynaudnorm=f=150:g=15" : "" ].filter(Boolean).join(",");
+    if(enhance){ fc.push("[" + aLabel + "]" + enhance + "[aenh]"); aLabel = "aenh"; }
+    const muteOrig = $("vedMuteOrig").checked || (voiceName && VED.voiceMode === "replace");
+    const aSources = [];
+    if(!muteOrig) aSources.push(aLabel);
+    if(musicName){
+      const vol = (parseFloat($("vedMusicVol").value) || 0) / 100;
+      fc.push("[" + musicIdx + ":a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=" + vol.toFixed(2) +
+        ",apad,atrim=0:" + totalDur.toFixed(3) + ",asetpts=PTS-STARTPTS[mus]");
+      aSources.push("mus");
+    }
+    if(voiceName){
+      const vvol = (parseFloat($("vedVoiceVol").value) || 100) / 100;
+      fc.push("[" + voiceIdx + ":a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,volume=" + vvol.toFixed(2) +
+        ",apad,atrim=0:" + totalDur.toFixed(3) + ",asetpts=PTS-STARTPTS[voi]");
+      aSources.push("voi");
+    }
+    if(!aSources.length){
+      fc.push("anullsrc=cl=stereo:r=44100,atrim=0:" + totalDur.toFixed(3) + ",asetpts=PTS-STARTPTS[aout]");
+      aLabel = "aout";
+    } else if(aSources.length === 1){
+      aLabel = aSources[0];
+    } else {
+      fc.push(aSources.map(s => "[" + s + "]").join("") +
+        "amix=inputs=" + aSources.length + ":duration=first:dropout_transition=0:normalize=0[aout]");
+      aLabel = "aout";
+    }
+    if(fadeIO){
+      const fd = Math.min(0.5, totalDur / 4);
+      fc.push("[" + aLabel + "]afade=t=in:st=0:d=" + fd.toFixed(3) +
+        ",afade=t=out:st=" + Math.max(0, totalDur - fd).toFixed(3) + ":d=" + fd.toFixed(3) + "[afade]");
+      aLabel = "afade";
+    }
+
+    const isGif = VED.xFormat === "gif";
+    const outName = isGif ? "ved_out.gif" : "ved_out.mp4";
+    if(isGif){
+      const gifW = Math.min(480, W);
+      fc.push("[" + vLabel + "]fps=15,scale=" + gifW + ":-2:flags=lanczos,split[gs0][gs1]");
+      fc.push("[gs0]palettegen=max_colors=128[gp]");
+      fc.push("[gs1][gp]paletteuse=dither=bayer[vgif]");
+      args.push("-filter_complex", fc.join(";"),
+        "-map", "[vgif]", "-t", Math.min(totalDur, 20).toFixed(3),
+        "-loop", "0", "-y", outName);
+    } else {
+      args.push("-filter_complex", fc.join(";"),
+        "-map", "[" + vLabel + "]", "-map", "[" + aLabel + "]",
+        "-t", totalDur.toFixed(3),
+        "-c:v", "libx264", "-preset", "veryfast");
+      if(VED.xBitrate !== "auto")
+        args.push("-b:v", VED.xBitrate, "-maxrate", VED.xBitrate,
+          "-bufsize", (parseInt(VED.xBitrate) * 2) + "M");
+      else args.push("-crf", "23");
+      args.push("-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-y", outName);
+    }
+    fsFiles.push(outName);
+
+    $("vedProgStage").textContent = "Editing your video on this device…";
+    VED.exporting = true;
+    const ret = await ff.exec(args);
+    VED.exporting = false;
+    if(ret !== 0) throw new Error("ffmpeg_exit_" + ret);
+    const data = await ff.readFile(outName);
+    const blob = new Blob([data.buffer], { type: isGif ? "image/gif" : "video/mp4" });
+    if(VED.outUrl) URL.revokeObjectURL(VED.outUrl);
+    VED.outUrl = URL.createObjectURL(blob);
+    const outV = $("vedOutVideo"), outI = $("vedOutImg");
+    if(isGif){
+      outV.style.display = "none"; outV.removeAttribute("src");
+      if(outI){ outI.src = VED.outUrl; outI.style.display = ""; }
+    } else {
+      if(outI){ outI.style.display = "none"; outI.removeAttribute("src"); }
+      outV.style.display = ""; outV.src = VED.outUrl;
+    }
+    const dl = $("vedDownload");
+    dl.href = VED.outUrl;
+    dl.download = "zordex-edited-" + Date.now() + (isGif ? ".gif" : ".mp4");
+    dl.textContent = isGif ? "⬇ Download GIF" : "⬇ Download MP4";
+    $("vedOutInfo").textContent = vedFmtMB(blob.size) + " · " + W + "×" + H + " · about " +
+      (isGif ? Math.min(totalDur, 20) : totalDur).toFixed(1) + "s" +
+      (clips.length > 1 ? " · " + clips.length + " clips" : "");
+    $("vedResult").style.display = "block";
+    $("vedProgBar").style.width = "100%"; $("vedProgTxt").textContent = "100%";
+    $("vedProgStage").textContent = "Done ✓";
+    vedMsg("✅ Export ready — download your " + (isGif ? "GIF" : "MP4") + " below. No credits were charged for export.", "grn");
+    zxToast("✅ Video exported — ready to download");
+  }catch(e){
+    VED.exporting = false;
+    if(VED.busy){
+      vedMsg("Export failed on this device — try a smaller/shorter video, or remove effects/clips/music and try again. Engine log below has details.", "red");
+      $("vedProgStage").textContent = "Failed.";
+      const el = $("vedLog");
+      el.style.display = "block";
+      el.textContent = VED.logs.slice(-80).join("\n");
+    }
+  }finally{
+    if(VED.ff && VED.loaded){
+      for(const n of fsFiles){ try{ await VED.ff.deleteFile(n); }catch(e){} }
+    }
+    VED.busy = false;
+    btn.disabled = false;
+    $("vedCancelBtn").style.display = "none";
+  }
+}
+
 </script>
 <div id="zxToast" class="zxToast"></div>
 </body>
