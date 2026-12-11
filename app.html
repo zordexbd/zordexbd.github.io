@@ -511,8 +511,42 @@
     background:rgba(38,16,64,.55); border:1px solid rgba(232,121,249,.30); transition:border-color .15s,box-shadow .15s; }
   .tbIcon:hover{ border-color:#e879f9; box-shadow:0 0 16px -6px rgba(217,70,239,.9); }
   .tbIcon svg{ width:19px; height:19px; }
-  .tbDot{ position:absolute; top:8px; right:9px; width:8px; height:8px; border-radius:50%;
+  .tbDot{ position:absolute; top:-7px; right:-7px; min-width:19px; height:19px; padding:0 5px;
+    border-radius:99px; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#ec4899,#d946ef); color:#fff; font-size:11px; font-weight:800;
+    box-shadow:0 0 10px rgba(236,72,153,.85); border:2px solid #1b0b38; }
+  /* notification bell panel */
+  .notifWrap{ position:relative; flex:none; display:inline-flex; }
+  .notifPanel{ position:absolute; right:0; top:54px; width:min(390px,calc(100vw - 32px)); z-index:1300;
+    background:linear-gradient(165deg,rgba(88,28,135,.96),rgba(24,8,52,.98));
+    border:1px solid rgba(232,121,249,.5); border-radius:18px; overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 34px -8px rgba(217,70,239,.8);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  .notifHead{ display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:15px 17px 11px; border-bottom:1px solid rgba(232,121,249,.25); font-size:16px; }
+  .notifHead small{ display:block; color:var(--mut); font-size:12.5px; font-weight:500; margin-top:2px; }
+  .notifX{ flex:none; width:32px; height:32px; border-radius:50%; cursor:pointer;
+    background:transparent; border:1px solid rgba(232,121,249,.45); color:var(--mut); font-size:15px; }
+  .notifX:hover{ color:#fff; border-color:#e879f9; }
+  .notifList{ max-height:min(64vh,520px); overflow-y:auto; padding:8px; }
+  .notifItem{ display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; cursor:pointer;
+    font-family:inherit; color:var(--tx); background:transparent; border:1px solid transparent;
+    border-radius:13px; padding:12px; transition:background .15s,border-color .15s; }
+  .notifItem:hover{ background:rgba(217,70,239,.13); border-color:rgba(232,121,249,.4); }
+  .notifItem.unread{ background:rgba(217,70,239,.16); border-color:rgba(232,121,249,.45); }
+  .notifIco{ flex:none; width:38px; height:38px; border-radius:12px; display:flex; align-items:center;
+    justify-content:center; font-size:19px; background:rgba(217,70,239,.16);
+    border:1px solid rgba(232,121,249,.35); }
+  .notifTxt{ flex:1; min-width:0; font-size:14.5px; line-height:1.5; }
+  .notifTxt b{ display:block; font-size:14.5px; }
+  .notifTxt small{ display:block; color:var(--mut); font-size:12.5px; margin-top:2px; line-height:1.45; }
+  .notifNew{ flex:none; width:9px; height:9px; border-radius:50%; margin-top:7px;
     background:#f472b6; box-shadow:0 0 8px #ec4899; }
+  .notifEmpty{ padding:28px 18px; text-align:center; color:var(--mut); font-size:14.5px; line-height:1.6; }
+  @media(max-width:860px){
+    .notifPanel{ right:-52px; top:52px; width:calc(100vw - 32px); }
+    .notifList{ max-height:62vh; }
+  }
   /* dashboard 3-card row */
   .dashTop{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
   .dashCard{ display:flex; flex-direction:column; }
@@ -1407,6 +1441,58 @@
   .supForm button{ background:linear-gradient(120deg,#7c3aed,#c026d3); color:#fff; border:0; border-radius:12px; padding:0 18px; font-weight:700; cursor:pointer; }
   .supForm button:disabled{ opacity:.55; cursor:wait; }
   @media(max-width:640px){ .supFloat{ right:14px; bottom:78px; width:52px; height:52px; } .supPanel{ right:12px; bottom:140px; } }
+
+  /* ===== Mobile version polish (bottom nav, compact topbar) ===== */
+  .mobNav,.mobMoreSheet,.mobBrand,.mobAvatar{display:none}
+  @media(max-width:820px){
+    #shell{grid-template-columns:1fr !important}
+    #shell>aside{display:none !important}
+    main{padding:14px 14px 104px !important;max-width:100%}
+    #topbar{flex-wrap:nowrap;align-items:center;gap:10px;margin-bottom:16px;position:sticky;top:0;z-index:60;padding:8px 2px;background:linear-gradient(180deg,rgba(20,6,44,.92),rgba(20,6,44,.72));backdrop-filter:blur(10px)}
+    .mobBrand{display:flex;align-items:center;gap:8px;flex:none}
+    .mobBrand .hexlogo{width:34px;height:34px;font-size:15px}
+    .mobBrand b{color:#fff;letter-spacing:2px;font-size:15px}
+    .tbTitle{flex:1;min-width:0}
+    .tbTitle h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tbTitle p{display:none}
+    .tbRight{margin-left:auto;width:auto;gap:8px}
+    .tbSearch{display:none}
+    .tbIcon{width:44px;height:44px}
+    .mobAvatar{display:inline-flex;flex:none;cursor:pointer}
+    .mobAvatar .avatar{width:42px;height:42px}
+    .notifPanel{right:-58px;width:calc(100vw - 28px)}
+    .dashTop{grid-template-columns:1fr !important;gap:14px}
+    .shortcutGrid{grid-template-columns:1fr 1fr !important;gap:12px}
+    .shortcutCard{flex-direction:column;gap:10px;padding:16px 14px;min-height:150px}
+    .shortcutCard p{font-size:12.5px}
+    .agentHead{gap:10px}.agentMascot{width:52px;height:52px}
+    .agentItem .btn{min-height:46px;flex:1}
+    .card{border-radius:18px}
+    .btn{min-height:46px}
+    input,select,textarea{font-size:16px}
+    .mgrNav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .mgrNav::-webkit-scrollbar{display:none}
+    .mgrNav button{flex:none;min-height:46px;padding:10px 18px}
+    .mgrNav .mgrUploadBtn{margin-left:0}
+    .socWrap{height:calc(100dvh - 205px)}
+    body[data-tool="ved"] .mobNav,body:has(.socWrap.chatOpen) .mobNav{display:none !important}
+    body[data-tool="ved"] main{padding-bottom:20px !important}
+    body[data-tool="ved"] .vedToolbar{bottom:0}
+    .supFloat{bottom:150px}.waFloat{bottom:86px !important}
+    .supPanel{bottom:214px}
+    .mobNav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:950;background:linear-gradient(165deg,rgba(76,29,149,.96),rgba(24,8,52,.98));border:1px solid rgba(232,121,249,.5);border-radius:22px;padding:8px;gap:4px;box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 30px -8px rgba(217,70,239,.85);backdrop-filter:blur(14px)}
+    .mobNav button{flex:1;min-height:58px;border:0;border-radius:16px;background:transparent;color:#d8b4fe;font-family:inherit;font-size:11.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;position:relative}
+    .mobNav button .mi-ico{font-size:21px;line-height:1}
+    .mobNav button.on{background:linear-gradient(135deg,#f0abfc,#a855f7);color:#1e1040}
+    .mobBadge{position:absolute;top:5px;right:calc(50% - 22px);min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:linear-gradient(135deg,#ec4899,#d946ef);color:#fff;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2px solid #2a0a4a}
+    .mobMoreSheet{position:fixed;inset:0;z-index:960;background:rgba(8,2,24,.72);align-items:flex-end}
+    .mobMoreSheet.open{display:flex}
+    .mobMoreCard{width:100%;background:linear-gradient(170deg,#2e1065,#150826);border-top:1px solid rgba(232,121,249,.55);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.6)}
+    .mobMoreCard h3{margin:0 0 14px;color:#fff}
+    .mobMoreGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .mobMoreGrid button{min-height:56px;border-radius:15px;border:1px solid rgba(232,121,249,.35);background:rgba(217,70,239,.10);color:#f5d0fe;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;text-align:left;padding:12px 14px}
+    .mobMoreGrid button:active{background:rgba(217,70,239,.28)}
+  }
 </style>
 </head>
 <body data-page="dashboard">
@@ -1515,11 +1601,20 @@
   </aside>
   <main>
     <header id="topbar">
+      <div class="mobBrand"><div class="hexlogo">✦</div><b>ZORDEX</b></div>
       <div class="tbTitle"><h1 id="pgTitle">Dashboard</h1><p id="pgSub">Welcome back — here's your ZORDEX overview</p></div>
       <div class="tbRight">
         <div class="tbSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="globalSearch" placeholder="Search tools, profiles..." oninput="zxSearch(this.value)"></div>
-        <button class="tbIcon" title="Notifications" aria-label="Notifications" onclick="go('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-1.7 3h15.4L18 16z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="tbDot" id="tbDot" style="display:none"></span></button>
+        <span class="notifWrap">
+        <button class="tbIcon" id="tbBell" title="Notifications" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" onclick="zxNotifToggle(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-1.7 3h15.4L18 16z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span class="tbDot" id="tbDot" style="display:none"></span></button>
+        <div class="notifPanel" id="notifPanel" style="display:none" role="menu" aria-label="Notifications">
+          <div class="notifHead"><span><b>🔔 Notifications</b><small>Tap a notification to open it</small></span>
+          <button class="notifX" aria-label="Close notifications" onclick="zxNotifClose()">✕</button></div>
+          <div class="notifList" id="notifList"><div class="notifEmpty">Loading…</div></div>
+        </div>
+        </span>
         <button class="tbIcon" title="Help &amp; Support" aria-label="Help and Support" onclick="supOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></button>
+        <span class="mobAvatar" id="mobAvatar" onclick="go('settings')" title="Settings"></span>
       </div>
     </header>
     <!-- DASHBOARD -->
@@ -1584,7 +1679,6 @@
           <button class="shortcutCard" id="dashStudioCard" style="display:none" onclick="go('studio')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Studio</h4><p>Shorts, long videos and Master Prompt in one box — the AI picks the mode itself</p><span class="credTag">With credits</span></span></button>
           <button class="shortcutCard" onclick="go('manager')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>Manager Studio</h4><p>One upload to Facebook Reels, Instagram Reels and YouTube Shorts — with schedule and analytics</p><span class="credTag">2 credit / platform</span></span></button>
           <button class="shortcutCard" onclick="go('social')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span><span><h4>Zordex Chat</h4><p>Chat with other Zordex users — group, photo, voice, file</p><span class="credTag">Free</span></span></button>
-          <button class="shortcutCard" onclick="dashOpenTool('ved')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8L20 19M8.5 16.2L20 5"/></svg></span><span><h4>Video Editing</h4><p>Trim, speed, size, text, music and merge — download MP4</p><span class="credTag">Free export · active plan</span></span></button>
       </div>
 
       <div class="cols" style="margin-top:26px">
@@ -1673,6 +1767,7 @@
             <button class="shortcutCard"  onclick="dashOpenTool('voice')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><h4>Voice Studio</h4><p>Premium server voice (credits charged) or free browser voice, plus Speech to Text. No API key or Voice ID needed.</p><span class="credTag">~5 credit/min</span></span></button>
             <button class="shortcutCard"  onclick="dashOpenTool('img')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3 3 3.5-3.5L20 17"/></svg></span><span><h4>Image Generator</h4><p>Create images from a prompt — 4 credits/image in Premium mode, 0 credits in Free mode. Square, landscape or portrait, with download.</p><span class="credTag">4 credit/image</span></span></button>
             <button class="shortcutCard" onclick="dashOpenTool('vidgen')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></span><span><h4>Video Generate</h4><p>Create AI videos from a prompt — pick duration (5s/10s/15s), resolution (480p/720p/1080p) and model, with a credit estimate.</p><span class="credTag">Coming soon</span></span></button>
+            <button class="shortcutCard" onclick="dashOpenTool('ved')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8L20 19M8.5 16.2L20 5"/></svg></span><span><h4>Video Editing</h4><p>CapCut-style editor — trim, multi-clip timeline, text, sticker, music, voiceover, effects, filters, transitions, captions and export MP4/GIF.</p><span class="credTag">Free export · active plan</span></span></button>
 
             <button class="shortcutCard"  onclick="dashOpenTool('thumb')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15l3-3 2.5 2.5L15 12l2 3"/><circle cx="8.5" cy="9" r="1.2"/></svg></span><span><h4>Thumbnail Generator</h4><p>Enter a title — get 3 AI thumbnail text options + a professional background, with big bold text and PNG download.</p><span class="credTag">Premium 4 credit · Free 0</span></span></button>
             <button class="shortcutCard"  onclick="dashOpenTool('pack')"><span class="icoTile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg></span><span><h4>YouTube SEO</h4><p>Professional SEO pack with AI — just enter a title and get the SEO title, keywords, description, tags, hashtags and pinned comment, all ready.</p><span class="credTag">Free — no credits charged</span></span></button>
@@ -2690,6 +2785,25 @@
   </main>
 </div>
 
+<nav class="mobNav" id="mobNav" aria-label="Mobile navigation">
+  <button data-mp="dashboard" onclick="mobGo('dashboard')"><span class="mi-ico">🏠</span>Home</button>
+  <button data-mp="aitools" onclick="mobGo('aitools')"><span class="mi-ico">✨</span>Tools</button>
+  <button data-mp="manager" onclick="mobGo('manager')"><span class="mi-ico">📊</span>Manager</button>
+  <button data-mp="social" onclick="mobGo('social')"><span class="mi-ico">💬</span>Chat<span class="mobBadge" id="mobChatBadge" style="display:none"></span></button>
+  <button data-mp="more" onclick="mobMore(true)"><span class="mi-ico">☰</span>More</button>
+</nav>
+<div class="mobMoreSheet" id="mobMoreSheet" onclick="if(event.target===this)mobMore(false)">
+  <div class="mobMoreCard"><h3>More</h3><div class="mobMoreGrid">
+    <button onclick="mobGo('profiles')">🗂️ Browser Profiles</button>
+    <button onclick="mobGo('vpn')">🛡️ VPN &amp; Bonus</button>
+    <button onclick="mobGo('checkip')">🌐 Check IP</button>
+    <button id="mobStudioBtn" style="display:none" onclick="mobGo('studio')">🎬 Video Studio</button>
+    <button onclick="mobGo('pay')">💳 Plan / Credit</button>
+    <button onclick="mobGo('settings')">⚙️ Settings</button>
+    <button onclick="mobMore(false);supOpen()">❓ Help &amp; Support</button>
+    <button onclick="mobMore(false);doLogout()">🚪 Log out</button>
+  </div></div>
+</div>
 <script>
 "use strict";
 const SB_URL = "https://xkoysntqrjjcvkjyastr.supabase.co";
@@ -2741,7 +2855,7 @@ function avatarHtml(name, email, avatar, cls){
 }
 function paintIdentity(){
   const s = getSes(); if(!s) return;
-  $("whoAvatar").innerHTML = avatarHtml(s.name, s.user.email, s.avatar, "sm");
+  $("whoAvatar").innerHTML = avatarHtml(s.name, s.user.email, s.avatar, "sm"); const _ma=$("mobAvatar"); if(_ma) _ma.innerHTML = avatarHtml(s.name, s.user.email, s.avatar, "sm");
   $("whoName").textContent = s.name || s.user.email;
   $("whoEmail").textContent = s.user.email;
   zxTopbar(document.body.dataset.page || "dashboard");
@@ -3491,19 +3605,23 @@ function doLogout(){
 let licState = null;
 let V2_BALANCE = null;
 let PAY_ROWS = null;
+let NOTIF = { open: false, busy: false, chatUnread: 0, seenSnap: null };
 let licLastGood = null;
 let licFetchError = false;
 let licAuthError = false;
 let licOwnerId = null;
 let licRefreshing = false;
 function licActive(){ return !!(licState && licState.ok && licState.status === "active"); }
+function mobGo(p){ mobMore(false); go(p); }
+function mobMore(open){ const e=$("mobMoreSheet"); if(e) e.classList.toggle("open", !!open); mobNavSync(); }
+function mobNavSync(){ const p=document.body.dataset.page||"dashboard"; document.querySelectorAll(".mobNav button[data-mp]").forEach(b=>b.classList.toggle("on", b.dataset.mp===p || (b.dataset.mp==="more" && ["profiles","vpn","checkip","studio","pay","settings"].includes(p)))); const st=$("miStudio"), mb=$("mobStudioBtn"); if(st&&mb) mb.style.display=st.style.display; }
 function go(p){
   chStopSpeak();
   document.body.dataset.page = p; if(p !== "aitools") delete document.body.dataset.tool;
   document.querySelectorAll(".page").forEach(e => e.classList.remove("on"));
   $("pg-" + p).classList.add("on");
   document.querySelectorAll(".mi[data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === p));
-  zxTopbar(p);
+  zxTopbar(p); mobNavSync();
   if(p === "aitools"){ closeTool(); }
   if(p === "studio"){ vsConnUpdate(); vsMascotEnter(); } else { vsMascotLeave(); }
   if(p === "manager" && !MGR.loaded) mgrLoad(false);
@@ -5923,6 +6041,7 @@ function payScrollPackages(){
 function renderMyPayments(rows){
   PAY_ROWS = Array.isArray(rows) ? rows : [];
   renderPaySide();
+  zxBell();
 }
 function renderPaySide(){
   const card = $("payStatusCard"), cols = $("payCols"), title = $("payStatusTitle");
@@ -6588,6 +6707,7 @@ function renderAgent(){
       <button class="agentX" title="Ajker jonno bondho" aria-label="Dismiss" onclick="agentDismiss('${x.id}')">✕</button>
     </div>`).join("")
     : '<p class="mut" style="font-size:15px">✅ Sob thik ache — ekhon baki kaj nai. Notun kichu lagle ami nijei janiye dibo.</p>';
+  zxBell();
 }
 
 /* ================= Manager Studio (Social Media Manager) ================= */
@@ -7074,6 +7194,8 @@ function socMyEmail(){ const s = getSes(); return s && s.user ? String(s.user.em
 function socBadgeSet(n){
   const b = $("socBadge"); if(!b) return;
   b.style.display = n > 0 ? "" : "none"; b.textContent = n > 99 ? "99+" : String(n);
+  const mb=$("mobChatBadge"); if(mb){ mb.style.display = n > 0 ? "" : "none"; mb.textContent = n > 99 ? "99+" : String(n); }
+  NOTIF.chatUnread = Number(n) || 0; zxBell();
 }
 async function socInit(){
   try{ const { j } = await socCall("me"); if(j && j.ok) socBadgeSet(j.unread || 0); }catch(e){}
@@ -7385,13 +7507,224 @@ function zxTopbar(p){
     } else sub.textContent = m[1] || "";
   }
 }
+/* ---------- notification bell panel (real data only) ---------- */
+function zxNotifHash(str){
+  let h = 0; str = String(str || "");
+  for(let i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+  return Math.abs(h).toString(36);
+}
+function zxNotifSeenKey(){
+  const s = getSes();
+  return "zx_notif_seen_" + (s && s.user ? s.user.id : "anon");
+}
+function zxNotifSeen(){
+  try{
+    const j = JSON.parse(localStorage.getItem(zxNotifSeenKey()) || "{}");
+    return (j.date === agentDhakaParts().date && Array.isArray(j.ids)) ? j.ids : [];
+  }catch(e){ return []; }
+}
+function zxNotifMarkSeen(items){
+  const ids = zxNotifSeen();
+  (items || []).forEach(x => { if(!ids.includes(x.id)) ids.push(x.id); });
+  try{ localStorage.setItem(zxNotifSeenKey(),
+    JSON.stringify({ date: agentDhakaParts().date, ids })); }catch(e){}
+}
+function zxNotifItems(){
+  const out = [], now = Date.now();
+  const recent = (iso, days) => {
+    const t = Date.parse(iso || ""); return isFinite(t) && now - t <= days * 86400000 && t <= now + 86400000;
+  };
+  // announcement (app_config, rendered into dashboard banner by loadV2)
+  try{
+    const an = $("dashAnnounce");
+    const txt = an && an.style.display !== "none"
+      ? an.textContent.replace(/^\s*📢\s*/, "").trim() : "";
+    if(txt) out.push({ id: "announce_" + zxNotifHash(txt), icon: "📢",
+      title: "Announcement", sub: txt, go: "announce" });
+  }catch(e){}
+  // plan expiring / expired
+  try{
+    if(licState && licState.status === "expired")
+      out.push({ id: "plan_expired", icon: "🔒", title: "Plan expired",
+        sub: "Renew korlei sob tool abar khulbe — credits safe ache.", go: "pay" });
+    else if(licActive() && isFinite(Number(licState.days_left)) && Number(licState.days_left) <= 7)
+      out.push({ id: "plan_expiring_" + licState.days_left, icon: "⏳",
+        title: "Plan matro " + licState.days_left + " din baki",
+        sub: "Ekhon renew kore rakhle kaj theme jabe na.", go: "pay" });
+  }catch(e){}
+  // credits low
+  try{
+    if(V2_BALANCE !== null && V2_BALANCE !== undefined &&
+       isFinite(Number(V2_BALANCE)) && Number(V2_BALANCE) < 100)
+      out.push({ id: "credits_low", icon: "🪙",
+        title: "Credit kom ache (" + Number(V2_BALANCE).toLocaleString("en-IN") + ")",
+        sub: "Recharge kore rakhun — premium image 4cr, post 2cr/platform.", go: "pay" });
+  }catch(e){}
+  // latest payment pending / approved / rejected
+  try{
+    const p = Array.isArray(PAY_ROWS) && PAY_ROWS.length ? PAY_ROWS[0] : null;
+    if(p){
+      const amt = "৳" + Number(p.amount_bdt || 0).toLocaleString("en-IN");
+      const oid = (typeof zxOrderId === "function") ? zxOrderId(p) : "";
+      if(p.status === "pending")
+        out.push({ id: "payment_" + (p.id || oid) + "_pending", icon: "⏳",
+          title: "Payment pending (" + amt + ")",
+          sub: "Order " + oid + " — verification usually takes 5-10 minutes.", go: "pay" });
+      else if(p.status === "rejected")
+        out.push({ id: "payment_" + (p.id || oid) + "_rejected", icon: "❌",
+          title: "Payment rejected (" + amt + ")",
+          sub: "Order " + oid + " — TrxID/screenshot check kore abar pathan, ba WhatsApp-e janun.", go: "pay" });
+      else if(p.status === "active" && recent(p.created_at, 14))
+        out.push({ id: "payment_" + (p.id || oid) + "_active", icon: "✅",
+          title: "Payment approved (" + amt + ")",
+          sub: "Order " + oid + " — credits + plan active hoyeche. Enjoy ZORDEX!", go: "pay" });
+    }
+  }catch(e){}
+  // Manager Studio: recent live / failed / scheduled today
+  try{
+    const byId = {};
+    const add = arr => (Array.isArray(arr) ? arr : []).forEach(p => {
+      if(p && p.id) byId[p.id] = p;
+    });
+    add(AGENT.posts); add(MGR.posts);
+    const dh = agentDhakaParts();
+    const mgrItems = [];
+    Object.values(byId).forEach(post => {
+      const plats = post.platforms || {};
+      const failed = ["fb","ig","yt"].filter(k => plats[k] && plats[k].status === "failed");
+      const live = ["fb","ig","yt"].filter(k => plats[k] && plats[k].status === "published");
+      const title = post.title || "Untitled video";
+      const when = post.published_at || post.scheduled_at || post.created_at;
+      if(failed.length)
+        mgrItems.push({ id: "mgr_failed_" + post.id, icon: "⚠️", at: Date.parse(when || "") || 0,
+          title: "Post failed: " + title,
+          sub: failed.map(k => MGR_PLATS[k]).join(", ") + " — Manager Studio theke retry korun.", go: "manager" });
+      else if(post.status === "scheduled" && post.scheduled_at &&
+              agentDhakaParts(new Date(post.scheduled_at)).date === dh.date)
+        mgrItems.push({ id: "mgr_sched_" + post.id, icon: "📅", at: Date.parse(post.scheduled_at) || 0,
+          title: "Ajke schedule ache: " + title,
+          sub: "Auto post hobe " + mgrWhen(post.scheduled_at) + " — Manager Studio → Posts.", go: "manager" });
+      else if(live.length && recent(post.published_at || post.created_at, 7))
+        mgrItems.push({ id: "mgr_live_" + post.id, icon: "✅", at: Date.parse(when || "") || 0,
+          title: "Post live: " + title,
+          sub: live.map(k => MGR_PLATS[k]).join(", ") + (when ? " · " + mgrWhen(when) : ""), go: "manager" });
+    });
+    mgrItems.sort((a, b) => b.at - a.at);
+    mgrItems.slice(0, 5).forEach(x => out.push(x));
+  }catch(e){}
+  // Zordex Chat unread
+  try{
+    const n = Number(NOTIF.chatUnread) || 0;
+    if(n > 0) out.push({ id: "chat_unread_" + n, icon: "💬",
+      title: n + " ta unread message ache",
+      sub: "Zordex Chat-e giye pore felun.", go: "social" });
+  }catch(e){}
+  // AI Agent suggestions
+  try{
+    const sugg = agentSuggestions();
+    if(sugg.length) out.push({
+      id: "agent_" + zxNotifHash(sugg.map(x => x.id).join(",")),
+      icon: "✨", title: "Zordex AI Agent: " + sugg.length + " ta suggestion ache",
+      sub: sugg[0].text, go: "agent" });
+  }catch(e){}
+  return out;
+}
 function zxBell(){
   const dot = $("tbDot"); if(!dot) return;
-  const ex = $("dashExpiry"), an = $("dashAnnounce");
-  const on = (ex && ex.style.display !== "none" && ex.innerHTML) ||
-             (an && an.style.display !== "none" && an.textContent.trim());
-  dot.style.display = on ? "" : "none";
+  let unread = 0;
+  try{
+    const seen = zxNotifSeen();
+    unread = zxNotifItems().filter(x => !seen.includes(x.id)).length;
+  }catch(e){ unread = 0; }
+  dot.style.display = unread > 0 ? "" : "none";
+  dot.textContent = unread > 99 ? "99+" : String(unread);
+  const bell = $("tbBell");
+  if(bell) bell.setAttribute("aria-label",
+    unread > 0 ? "Notifications, " + unread + " unread" : "Notifications");
 }
+function zxNotifRender(seenSnap){
+  const list = $("notifList"); if(!list) return [];
+  const items = zxNotifItems();
+  const seen = seenSnap || zxNotifSeen();
+  list.innerHTML = items.length ? items.map(x => {
+    const un = !seen.includes(x.id);
+    return `<button class="notifItem${un ? " unread" : ""}" role="menuitem" onclick="zxNotifGo('${x.go}')">
+      <span class="notifIco">${x.icon}</span>
+      <span class="notifTxt"><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span>
+      ${un ? '<span class="notifNew" aria-label="Unread"></span>' : ""}
+    </button>`;
+  }).join("")
+    : '<div class="notifEmpty">🔔<br><b>No new notifications</b><br>Sob thik ache — notun kichu hole ekhanei dekhabe.</div>';
+  return items;
+}
+async function zxNotifRefresh(){
+  if(NOTIF.busy || !getSes()) return;
+  NOTIF.busy = true;
+  try{
+    const jwt = await v2Jwt().catch(() => null);
+    await Promise.all([
+      mgrCall("list_posts").then(({ j }) => {
+        if(j && j.ok){ AGENT.posts = j.posts || []; AGENT.mgrOk = true;
+          if(MGR.loaded) MGR.posts = j.posts || []; }
+      }).catch(() => {}),
+      socCall("me").then(({ j }) => {
+        if(j && j.ok) socBadgeSet(j.unread || 0);
+      }).catch(() => {}),
+      jwt ? v2Call("mypayments", {}, jwt).then(({ ok, j }) => {
+        if(ok && j.ok) renderMyPayments(j.payments || []);
+      }).catch(() => {}) : Promise.resolve(),
+      jwt ? v2Call("mycredits", {}, jwt).then(({ ok, j }) => {
+        if(ok && j.ok) renderCredits(j);
+      }).catch(() => {}) : Promise.resolve(),
+      v2Call("myconfig", {}, jwt).then(({ ok, j }) => {
+        if(ok && j.ok){
+          const ann = typeof j.announcement === "string" ? j.announcement.trim() : "";
+          const ab = $("dashAnnounce");
+          if(ab){ ab.textContent = ann ? "📢 " + ann : ""; ab.style.display = ann ? "" : "none"; }
+        }
+      }).catch(() => {})
+    ]);
+  }catch(e){ /* keep last real state */ }
+  NOTIF.busy = false;
+}
+async function zxNotifToggle(ev){
+  if(ev) ev.stopPropagation();
+  const panel = $("notifPanel"); if(!panel) return;
+  if(NOTIF.open){ zxNotifClose(); return; }
+  NOTIF.open = true;
+  panel.style.display = "";
+  const bell = $("tbBell"); if(bell) bell.setAttribute("aria-expanded", "true");
+  NOTIF.seenSnap = zxNotifSeen();
+  zxNotifMarkSeen(zxNotifRender(NOTIF.seenSnap));
+  zxBell();
+  await zxNotifRefresh();
+  if(NOTIF.open){
+    zxNotifMarkSeen(zxNotifRender(NOTIF.seenSnap));
+    zxBell();
+  }
+}
+function zxNotifClose(){
+  NOTIF.open = false;
+  const panel = $("notifPanel"); if(panel) panel.style.display = "none";
+  const bell = $("tbBell"); if(bell) bell.setAttribute("aria-expanded", "false");
+}
+function zxNotifGo(kind){
+  zxNotifClose();
+  if(kind === "pay") go("pay");
+  else if(kind === "social") go("social");
+  else if(kind === "manager"){ go("manager"); mgrTab("posts"); }
+  else{
+    go("dashboard");
+    const target = kind === "agent" ? $("agentCard") : $("dashAnnounce");
+    if(target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  }
+}
+document.addEventListener("click", e => {
+  if(NOTIF.open && !e.target.closest(".notifWrap")) zxNotifClose();
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && NOTIF.open) zxNotifClose();
+});
 function dashOpenTool(t){ go("aitools"); openTool(t); }
 function zxSearch(q){
   q = String(q || "").trim().toLowerCase();
